@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: EffectObject
+  m_EditorClassIdentifier: 
+  m_GroupName: EffectObject
+  m_GUID: 4fb73e3c18e0d854787308c7e8290132
+  m_SerializeEntries:
+  - m_GUID: 0445bb9025b0bfd4b890ea0a23148468
+    m_Address: FireIce
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - EffectObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b636fd84af35b343ad833fc7f0e6352
+    m_Address: CharacterEffect
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - EffectObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ac77ecb90705cb2469e92314dee51b3e
+    m_Address: CatHit_Front
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - EffectObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be709f4a3ea01ca4ebb280882b4cd43f
+    m_Address: Staring
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - EffectObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ded260eab2d9b7d4c9381f8cddc12904
+    m_Address: RainyCloud_Front
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - EffectObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fce89e0021e25044e940389a02cd5c32
+    m_Address: InfiniteWave_Back
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - EffectObject
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 4f82cc6bfae47494fa4135aac34972a7, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: c7a30a99ce73577409ed1fc3d1a8dc87, type: 2}
+    - {fileID: 11400000, guid: 8d7412622c025c04faa1bdf10b8e4f52, type: 2}
+    - {fileID: 11400000, guid: 4771fa969c2712c499161efffd22cdbc, type: 2}
+    - {fileID: 11400000, guid: 9103de310dd51c14f831c31d1ea03d02, type: 2}

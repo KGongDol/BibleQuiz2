@@ -1,0 +1,322 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8277157505108710995
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d57ed238b12b4e09aba0c83117a55de7, type: 3}
+  m_Name: StartNode
+  m_EditorClassIdentifier: 
+  ErrorNodeNameIsEmpty: 0
+  ErrorDuplicateNameFoundInGraph: 0
+  m_inputSockets: []
+  m_outputSockets:
+  - m_connectionMode: 0
+    m_connections:
+    - m_inputConnectionPoint: {x: -2, y: 4}
+      m_outputConnectionPoint: {x: 106, y: 4}
+      m_id: e5165d52-3f70-46ea-b57b-d3aaf393ae67
+      m_inputNodeId: 21595a9c-6cfd-4a7a-ba57-4a6ec2367106
+      m_inputSocketId: a7144f5d-c060-403b-bd33-056540f9e3ab
+      m_outputNodeId: dcd11c9e-89aa-47ce-8e18-7efcf240893d
+      m_outputSocketId: 34bf1850-f138-4253-b7dc-8a4610762eb8
+    m_connectionPoints:
+    - {x: -2, y: 4}
+    - {x: 106, y: 4}
+    m_direction: 1
+    m_canBeDeleted: 0
+    m_canBeReordered: 0
+    m_curveModifier: 0
+    m_height: 24
+    m_width: 120
+    m_x: 0
+    m_y: 38
+    m_id: 34bf1850-f138-4253-b7dc-8a4610762eb8
+    m_nodeId: dcd11c9e-89aa-47ce-8e18-7efcf240893d
+    m_socketName: OutputSocket_0
+    m_value: '{"ButtonCategory":"General","ButtonName":"Unnamed","GameEvent":"","TimeDelay":3.0,"Trigger":0}'
+    m_valueTypeQualifiedName: Doozy.Engine.UI.Connections.UIConnection, Assembly-CSharp,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_nodeType: 0
+  m_allowDuplicateNodeName: 0
+  m_allowEmptyNodeName: 0
+  m_canBeDeleted: 0
+  m_debugMode: 0
+  m_useFixedUpdate: 0
+  m_useLateUpdate: 0
+  m_useUpdate: 0
+  m_height: 80
+  m_width: 120
+  m_x: -60
+  m_y: -16
+  m_minimumInputSocketsCount: 1
+  m_minimumOutputSocketsCount: 1
+  m_graphId: 3213d540-fb23-43f5-9fce-8148c3f7da0f
+  m_id: dcd11c9e-89aa-47ce-8e18-7efcf240893d
+  m_name: Start
+  m_notes: 
+  ErrorNodeIsNotConnected: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e021c5c27274514469ad2992883d55db, type: 3}
+  m_Name: Community
+  m_EditorClassIdentifier: 
+  DebugMode: 0
+  m_nodes:
+  - {fileID: -8277157505108710995}
+  - {fileID: 2315231690716580529}
+  - {fileID: 5126379727313346417}
+  m_isSubGraph: 0
+  m_version: 1
+  m_description: 
+  m_id: 3213d540-fb23-43f5-9fce-8148c3f7da0f
+  m_lastModified: 133732999004322012
+--- !u!114 &2315231690716580529
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 840a439e06374673a9115ed02deb5a54, type: 3}
+  m_Name: UINode
+  m_EditorClassIdentifier: 
+  ErrorNodeNameIsEmpty: 0
+  ErrorDuplicateNameFoundInGraph: 0
+  m_inputSockets:
+  - m_connectionMode: 1
+    m_connections:
+    - m_inputConnectionPoint: {x: -2, y: 4}
+      m_outputConnectionPoint: {x: 106, y: 4}
+      m_id: e5165d52-3f70-46ea-b57b-d3aaf393ae67
+      m_inputNodeId: 21595a9c-6cfd-4a7a-ba57-4a6ec2367106
+      m_inputSocketId: a7144f5d-c060-403b-bd33-056540f9e3ab
+      m_outputNodeId: dcd11c9e-89aa-47ce-8e18-7efcf240893d
+      m_outputSocketId: 34bf1850-f138-4253-b7dc-8a4610762eb8
+    - m_inputConnectionPoint: {x: 202, y: 4}
+      m_outputConnectionPoint: {x: 202, y: 4}
+      m_id: eaec54cf-7ff8-451e-a845-15f4d1b70753
+      m_inputNodeId: 21595a9c-6cfd-4a7a-ba57-4a6ec2367106
+      m_inputSocketId: a7144f5d-c060-403b-bd33-056540f9e3ab
+      m_outputNodeId: c3270a09-c0c4-410d-b748-96c71ee2d75c
+      m_outputSocketId: 29645e9d-5556-4755-89a2-e446cad03eaf
+    m_connectionPoints:
+    - {x: -2, y: 4}
+    - {x: 202, y: 4}
+    m_direction: 0
+    m_canBeDeleted: 0
+    m_canBeReordered: 0
+    m_curveModifier: 0
+    m_height: 24
+    m_width: 216
+    m_x: 0
+    m_y: 38
+    m_id: a7144f5d-c060-403b-bd33-056540f9e3ab
+    m_nodeId: 21595a9c-6cfd-4a7a-ba57-4a6ec2367106
+    m_socketName: InputSocket_0
+    m_value: '{"ButtonCategory":"General","ButtonName":"Unnamed","GameEvent":"","TimeDelay":3.0,"Trigger":0}'
+    m_valueTypeQualifiedName: Doozy.Engine.UI.Connections.UIConnection, Assembly-CSharp,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_outputSockets:
+  - m_connectionMode: 0
+    m_connections: []
+    m_connectionPoints:
+    - {x: -2, y: 4}
+    - {x: 202, y: 4}
+    m_direction: 1
+    m_canBeDeleted: 1
+    m_canBeReordered: 1
+    m_curveModifier: 0
+    m_height: 24
+    m_width: 216
+    m_x: 0
+    m_y: 62
+    m_id: c4bad5c6-2281-4d7c-819d-75a7b88d5630
+    m_nodeId: 21595a9c-6cfd-4a7a-ba57-4a6ec2367106
+    m_socketName: OutputSocket_0
+    m_value: '{"ButtonCategory":"General","ButtonName":"Back","GameEvent":"","TimeDelay":3.0,"Trigger":0}'
+    m_valueTypeQualifiedName: Doozy.Engine.UI.Connections.UIConnection, Assembly-CSharp,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - m_connectionMode: 0
+    m_connections:
+    - m_inputConnectionPoint: {x: 202, y: 4}
+      m_outputConnectionPoint: {x: 202, y: 4}
+      m_id: 697bca65-dfa1-4812-abd5-d9f372ba9998
+      m_inputNodeId: c3270a09-c0c4-410d-b748-96c71ee2d75c
+      m_inputSocketId: 9c40d014-d57b-4970-91c1-134b6811ce45
+      m_outputNodeId: 21595a9c-6cfd-4a7a-ba57-4a6ec2367106
+      m_outputSocketId: 1d64df52-162e-471c-a5c5-ebcd9f009fcd
+    m_connectionPoints:
+    - {x: -2, y: 4}
+    - {x: 202, y: 4}
+    m_direction: 1
+    m_canBeDeleted: 1
+    m_canBeReordered: 1
+    m_curveModifier: 0
+    m_height: 24
+    m_width: 216
+    m_x: 0
+    m_y: 86
+    m_id: 1d64df52-162e-471c-a5c5-ebcd9f009fcd
+    m_nodeId: 21595a9c-6cfd-4a7a-ba57-4a6ec2367106
+    m_socketName: OutputSocket_1
+    m_value: '{"ButtonCategory":"Community","ButtonName":"MyCommunity","GameEvent":"","TimeDelay":3.0,"Trigger":0}'
+    m_valueTypeQualifiedName: Doozy.Engine.UI.Connections.UIConnection, Assembly-CSharp,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_nodeType: 4
+  m_allowDuplicateNodeName: 0
+  m_allowEmptyNodeName: 0
+  m_canBeDeleted: 1
+  m_debugMode: 0
+  m_useFixedUpdate: 0
+  m_useLateUpdate: 0
+  m_useUpdate: 0
+  m_height: 152
+  m_width: 216
+  m_x: 120
+  m_y: -156
+  m_minimumInputSocketsCount: 1
+  m_minimumOutputSocketsCount: 1
+  m_graphId: 3213d540-fb23-43f5-9fce-8148c3f7da0f
+  m_id: 21595a9c-6cfd-4a7a-ba57-4a6ec2367106
+  m_name: FindCommunityView
+  m_notes: 
+  m_onEnterShowViews:
+  - Category: Community
+    InstantAction: 0
+    Name: FindCommunityView
+  m_onEnterHideViews: []
+  m_onExitShowViews: []
+  m_onExitHideViews:
+  - Category: Community
+    InstantAction: 0
+    Name: FindCommunityView
+--- !u!114 &5126379727313346417
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 840a439e06374673a9115ed02deb5a54, type: 3}
+  m_Name: UINode
+  m_EditorClassIdentifier: 
+  ErrorNodeNameIsEmpty: 0
+  ErrorDuplicateNameFoundInGraph: 0
+  m_inputSockets:
+  - m_connectionMode: 1
+    m_connections:
+    - m_inputConnectionPoint: {x: 202, y: 4}
+      m_outputConnectionPoint: {x: 202, y: 4}
+      m_id: 697bca65-dfa1-4812-abd5-d9f372ba9998
+      m_inputNodeId: c3270a09-c0c4-410d-b748-96c71ee2d75c
+      m_inputSocketId: 9c40d014-d57b-4970-91c1-134b6811ce45
+      m_outputNodeId: 21595a9c-6cfd-4a7a-ba57-4a6ec2367106
+      m_outputSocketId: 1d64df52-162e-471c-a5c5-ebcd9f009fcd
+    m_connectionPoints:
+    - {x: -2, y: 4}
+    - {x: 202, y: 4}
+    m_direction: 0
+    m_canBeDeleted: 0
+    m_canBeReordered: 0
+    m_curveModifier: 0
+    m_height: 24
+    m_width: 216
+    m_x: 0
+    m_y: 38
+    m_id: 9c40d014-d57b-4970-91c1-134b6811ce45
+    m_nodeId: c3270a09-c0c4-410d-b748-96c71ee2d75c
+    m_socketName: InputSocket_0
+    m_value: '{"ButtonCategory":"General","ButtonName":"Unnamed","GameEvent":"","TimeDelay":3.0,"Trigger":0}'
+    m_valueTypeQualifiedName: Doozy.Engine.UI.Connections.UIConnection, Assembly-CSharp,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_outputSockets:
+  - m_connectionMode: 0
+    m_connections: []
+    m_connectionPoints:
+    - {x: -2, y: 4}
+    - {x: 202, y: 4}
+    m_direction: 1
+    m_canBeDeleted: 1
+    m_canBeReordered: 1
+    m_curveModifier: 0
+    m_height: 24
+    m_width: 216
+    m_x: 0
+    m_y: 62
+    m_id: 0dbc51e5-82ed-4b48-978a-2b259a6ec11a
+    m_nodeId: c3270a09-c0c4-410d-b748-96c71ee2d75c
+    m_socketName: OutputSocket_0
+    m_value: '{"ButtonCategory":"General","ButtonName":"Back","GameEvent":"","TimeDelay":3.0,"Trigger":0}'
+    m_valueTypeQualifiedName: Doozy.Engine.UI.Connections.UIConnection, Assembly-CSharp,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - m_connectionMode: 0
+    m_connections:
+    - m_inputConnectionPoint: {x: 202, y: 4}
+      m_outputConnectionPoint: {x: 202, y: 4}
+      m_id: eaec54cf-7ff8-451e-a845-15f4d1b70753
+      m_inputNodeId: 21595a9c-6cfd-4a7a-ba57-4a6ec2367106
+      m_inputSocketId: a7144f5d-c060-403b-bd33-056540f9e3ab
+      m_outputNodeId: c3270a09-c0c4-410d-b748-96c71ee2d75c
+      m_outputSocketId: 29645e9d-5556-4755-89a2-e446cad03eaf
+    m_connectionPoints:
+    - {x: -2, y: 4}
+    - {x: 202, y: 4}
+    m_direction: 1
+    m_canBeDeleted: 1
+    m_canBeReordered: 1
+    m_curveModifier: 0
+    m_height: 24
+    m_width: 216
+    m_x: 0
+    m_y: 86
+    m_id: 29645e9d-5556-4755-89a2-e446cad03eaf
+    m_nodeId: c3270a09-c0c4-410d-b748-96c71ee2d75c
+    m_socketName: OutputSocket_1
+    m_value: '{"ButtonCategory":"Community","ButtonName":"FindCommunity","GameEvent":"","TimeDelay":3.0,"Trigger":0}'
+    m_valueTypeQualifiedName: Doozy.Engine.UI.Connections.UIConnection, Assembly-CSharp,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  m_nodeType: 4
+  m_allowDuplicateNodeName: 0
+  m_allowEmptyNodeName: 0
+  m_canBeDeleted: 1
+  m_debugMode: 0
+  m_useFixedUpdate: 0
+  m_useLateUpdate: 0
+  m_useUpdate: 0
+  m_height: 152
+  m_width: 216
+  m_x: 120
+  m_y: 24
+  m_minimumInputSocketsCount: 1
+  m_minimumOutputSocketsCount: 1
+  m_graphId: 3213d540-fb23-43f5-9fce-8148c3f7da0f
+  m_id: c3270a09-c0c4-410d-b748-96c71ee2d75c
+  m_name: MyCommunityView
+  m_notes: 
+  m_onEnterShowViews:
+  - Category: Community
+    InstantAction: 0
+    Name: MyCommunityView
+  m_onEnterHideViews: []
+  m_onExitShowViews: []
+  m_onExitHideViews:
+  - Category: Community
+    InstantAction: 0
+    Name: MyCommunityView

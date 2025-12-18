@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Textures
+  m_EditorClassIdentifier: 
+  m_GroupName: Textures
+  m_GUID: 01772e91aad37b140a6dcb45e95eac36
+  m_SerializeEntries:
+  - m_GUID: 1fba582043e957a4eb60c5f63792bb42
+    m_Address: Theme
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Texture
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 4f82cc6bfae47494fa4135aac34972a7, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: d04dd1e2fc06ff24bb398bb565da74c0, type: 2}
+    - {fileID: 11400000, guid: d65dc47fa807f344dbc34c52e2a6785a, type: 2}
+    - {fileID: 11400000, guid: 6fc6397b1150d764a96b586999571ca4, type: 2}
+    - {fileID: 11400000, guid: 10d8cd5edef332a4c8d638633bd5c3b5, type: 2}

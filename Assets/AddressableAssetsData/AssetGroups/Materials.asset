@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Materials
+  m_EditorClassIdentifier: 
+  m_GroupName: Materials
+  m_GUID: bb0d5231ccffc834db3bc407ec4d036d
+  m_SerializeEntries:
+  - m_GUID: f4c9aba696f6b60429591881a49eaedb
+    m_Address: FriendMat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Material
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 4f82cc6bfae47494fa4135aac34972a7, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: b5dc2d47a1623c847b3d159b6a04a084, type: 2}
+    - {fileID: 11400000, guid: e09e8b61b65ea9a408782b5bf4b4a20c, type: 2}
+    - {fileID: 11400000, guid: f4ffb760d8172bc43b5c0bebe1cf6f6a, type: 2}
+    - {fileID: 11400000, guid: 8383f40cfa9b0984792a6bb248af4623, type: 2}

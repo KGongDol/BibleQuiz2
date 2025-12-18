@@ -1,0 +1,1040 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.UI;
+using TMPro;
+using KoreanTyper;
+
+public struct ScriptDialogue
+{
+    public string scriptTitle; // 대사 제목
+    public int percentage;   // 이 대사가 등장할 수 있는 가중치 (높을 수록 우선)
+    public string[] scripts;
+
+    // 특정 레벨 구간에서만 등장
+    public int levelMinLimit; 
+    public int levelMaxLimit;
+
+    // 특정 책상 개수 이하에서 등장
+    public int deskCount;
+
+    // 특정 의상 개수 이하에서 등장
+    public int clothCount;
+
+    // 특정 테마일 때 등장
+    public int themeId;
+}
+
+public class PlayerController : MonoBehaviour
+{
+    // 대사 쿨타임
+    float coolTime = 0.0f;
+    float minCoolTime = 30;
+    float maxCoolTime = 60;
+    Coroutine dialogueCo;
+    // 대사 모음집
+    List<ScriptDialogue> scriptList = new List<ScriptDialogue>();
+
+    GameManager gameManager;
+
+    string myCharPath = "";
+
+    SpriteRenderer mySR;
+    Sprite[] animSet = new Sprite[3];
+    Sprite crySprite;
+
+    [Header("Dialogue")]
+    public GameObject dialogueBox;
+    public GameObject standDialogueBox;
+    public TextMeshProUGUI answerText;
+    public TextMeshProUGUI standText;
+
+    float animSpeed = 0.2f;
+    float timer = 0.2f;
+    int animIndex = 0;
+    bool indexUp = true;
+
+    [Header("Stand Body")]
+    public SpriteRenderer headStand;
+    public SpriteRenderer bodyStand;
+    public SpriteRenderer legStand;
+
+    [Header("Sit Body")]
+    public SpriteRenderer headSit;
+    public SpriteRenderer bodySit;
+
+    [Header("Stand Cloth")]
+    public SpriteRenderer hairStandCloth;
+    public SpriteRenderer shirtStandCloth;
+    public SpriteRenderer pantsStandCloth;
+    public SpriteRenderer shoesStandCloth;
+    public SpriteRenderer glassesStandCloth;
+    public SpriteRenderer earingStandCloth;
+    public SpriteRenderer paintingStandCloth;
+    public Transform effectStandCloth;
+    public SpriteRenderer eyeStand;
+    public SpriteRenderer lipStand;
+
+    [Header("Sit Cloth")]
+    public SpriteRenderer hairSitCloth;
+    public SpriteRenderer shirtSitCloth;
+    public SpriteRenderer glassesSitCloth;
+    public SpriteRenderer earingSitCloth;
+    public SpriteRenderer paintingSitCloth;
+    public Transform effectSitCloth;
+    public SpriteRenderer eyeSit;
+    public SpriteRenderer lipSit;
+
+    [Header("Profile")]
+    public Image headSkinImg;
+    public Image bodySkinImg;
+    public Image hairImg;
+    public Image shirtImg;
+    public Image glassesImg;
+    public Image earingImg;
+    public Image paintingImg;
+    public Image eyeImg;
+    public Image lipImg;
+
+    public Closet closet;
+    public Store  store;
+
+    List<GameObject> effectList = new List<GameObject>();
+
+    private void Awake()
+    {
+        mySR = GetComponent<SpriteRenderer>();
+    }
+
+    private void Start()
+    {
+        if(dialogueCo == null)
+            dialogueCo = StartCoroutine(ScriptTypingText(new string[] { "안녕! 오늘도 잘 부탁해!" }));
+        SetPlayerScript();
+        gameManager = FindObjectOfType<GameManager>();
+    }
+
+    private void Update()
+    {
+        timer -= Time.deltaTime;
+
+        if(!string.IsNullOrEmpty(myCharPath))
+        {
+            if (timer < 0)
+            {
+                if(indexUp)
+                {
+                    animIndex++;
+                    if(animIndex > 1)
+                        indexUp = false;
+                }
+                else
+                {
+                    animIndex--;
+                    if (animIndex < 1)
+                        indexUp = true;
+                }
+
+                mySR.sprite = animSet[animIndex];
+                timer = animSpeed;
+            }
+        }
+
+        if(string.IsNullOrEmpty(answerText.text))
+        {
+            dialogueBox.SetActive(false);
+        }
+        else
+        {
+            dialogueBox.SetActive(true);
+        }
+
+        if (string.IsNullOrEmpty(standText.text))
+        {
+            standDialogueBox.SetActive(false);
+        }
+        else
+        {
+            standDialogueBox.SetActive(true);
+        }
+
+        PlayerDialogue();
+    }
+
+    public void SetAvatar() // Skni & Cloth Avatar ( 로그인창부터 시작해야 시작할 때 피부색 적용됨 )
+    {
+        int skinColor = GlobalValue.userData.skinColor;
+        bool gender = GlobalValue.userData.gender;
+
+        string genderPath;
+
+        if (gender)
+            genderPath = "Male";
+        else
+            genderPath = "Female";
+
+        glassesStandCloth.gameObject.SetActive(false);
+        earingStandCloth.gameObject.SetActive(false);
+        paintingStandCloth.gameObject.SetActive(false);
+
+        glassesSitCloth.gameObject.SetActive(false);
+        earingSitCloth.gameObject.SetActive(false);
+        paintingSitCloth.gameObject.SetActive(false);
+
+        glassesImg.gameObject.SetActive(false);
+        earingImg.gameObject.SetActive(false);
+        paintingImg.gameObject.SetActive(false);
+
+        closet.glassesProfileImg.gameObject.SetActive(false);
+        closet.earingProfileImg.gameObject.SetActive(false);
+        closet.paintingProfileImg.gameObject.SetActive(false);
+
+        store.glassesImg.gameObject.SetActive(false);
+        store.earingImg.gameObject.SetActive(false);
+        store.paintingImg.gameObject.SetActive(false);
+
+        for (int i =0; i < effectList.Count; i++)
+        {
+            Addressables.Release(effectList[i]);
+            Destroy(effectList[i]);
+        }
+
+        effectList.Clear();
+
+        for (int i = 0; i < GlobalValue.userItemList.Count; i++)
+        {
+            UserItem node = GlobalValue.userItemList[i];
+
+            if (node.isEquip)
+            {
+                string typePath = "";
+                string itemPath = "";
+                bool genderSame = false;
+
+                if (node.gender != gender && (node.itemType == ItemType.shirt || node.itemType == ItemType.tightShirt || node.itemType == ItemType.pants))
+                    continue;
+
+                foreach (Item nodeItem in GlobalValue.productList)
+                {
+                    if (nodeItem.no == node.itemId)
+                    {
+                        itemPath = nodeItem.path;
+
+                        if(nodeItem.gender == GlobalValue.userData.gender)
+                        {
+                            genderSame = true;
+                        }
+                    }
+                }
+
+                if (node.itemType == ItemType.hair)
+                {
+                    typePath = "Hair";
+                    Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_H_" + itemPath + ".png").Completed += (spr) =>
+                    {
+                        if (hairStandCloth.sprite != null)
+                            Addressables.Release(hairStandCloth.sprite);
+
+                        hairStandCloth.sprite = spr.Result;
+                        hairSitCloth.sprite = spr.Result;
+                        SetProfileImg(spr.Result, ItemType.hair);
+                    };
+                }
+                else if (node.itemType == ItemType.shirt || node.itemType == ItemType.tightShirt)
+                {
+                    if (genderSame == false)
+                        continue;
+
+                    typePath = "Shirt";
+                    Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_S_" + itemPath + ".png").Completed += (spr) =>
+                    {
+                        if (shirtStandCloth.sprite != null)
+                            Addressables.Release(shirtStandCloth.sprite);
+
+                        shirtStandCloth.sprite = spr.Result;
+
+                        if(node.itemType == ItemType.shirt)
+                        { 
+                            shirtStandCloth.sortingOrder = 7;
+                            pantsStandCloth.sortingOrder = 6;
+                        }
+                        else if(node.itemType == ItemType.tightShirt)
+                        {
+                            pantsStandCloth.sortingOrder = 7;
+                            shirtStandCloth.sortingOrder = 6;
+                        }
+                        SetProfileImg(spr.Result, ItemType.shirt);
+                    };
+
+                    Addressables.LoadAssetAsync<Sprite>(GlobalValue.charSitPath + typePath + "/T_S_" + itemPath + ".png").Completed += (spr) =>
+                    {
+                        if (shirtSitCloth.sprite != null)
+                            Addressables.Release(shirtSitCloth.sprite);
+
+                        shirtSitCloth.sprite = spr.Result;
+                    };
+                }
+                else if (node.itemType == ItemType.pants)
+                {
+                    if (genderSame == false)
+                        continue;
+
+                    typePath = "Pants";
+                    Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_P_" + itemPath + ".png").Completed += (spr) =>
+                    {
+                        if (pantsStandCloth.sprite != null)
+                            Addressables.Release(pantsStandCloth.sprite);
+
+                        pantsStandCloth.sprite = spr.Result;
+                    };
+                }
+                else if (node.itemType == ItemType.shoes)
+                {
+                    typePath = "Shoes";
+                    Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_O_" + itemPath + ".png").Completed += (spr) =>
+                    {
+                        if (shoesStandCloth.sprite != null)
+                            Addressables.Release(shoesStandCloth.sprite);
+
+                        shoesStandCloth.sprite = spr.Result;
+                    };
+                }
+                else if(node.itemType == ItemType.glasses)
+                {
+                    typePath = "Accessory";
+                    Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_G_" + itemPath + ".png").Completed += (spr) =>
+                    {
+                        if (glassesStandCloth.sprite != null)
+                            Addressables.Release(glassesStandCloth.sprite);
+
+                        glassesStandCloth.sprite = spr.Result;
+                        glassesSitCloth.sprite = spr.Result;
+                        glassesStandCloth.gameObject.SetActive(true);
+                        glassesSitCloth.gameObject.SetActive(true);
+                        SetProfileImg(spr.Result, ItemType.glasses);
+                    };
+                }
+                else if(node.itemType == ItemType.earing)
+                {
+                    typePath = "Accessory";
+                    Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_E_" + itemPath + ".png").Completed += (spr) =>
+                    {
+                        if (earingStandCloth.sprite != null)
+                            Addressables.Release(earingStandCloth.sprite);
+
+                        earingStandCloth.sprite = spr.Result;
+                        earingSitCloth.sprite = spr.Result;
+                        earingStandCloth.gameObject.SetActive(true);
+                        earingSitCloth.gameObject.SetActive(true);
+                        SetProfileImg(spr.Result, ItemType.earing);
+                    };
+                }
+                else if(node.itemType == ItemType.painting)
+                {
+                    typePath = "Accessory";
+                    Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_A_" + itemPath + ".png").Completed += (spr) =>
+                    {
+                        if (paintingStandCloth.sprite != null)
+                            Addressables.Release(paintingStandCloth.sprite);
+
+                        paintingStandCloth.sprite = spr.Result;
+                        paintingSitCloth.sprite = spr.Result;
+                        paintingStandCloth.gameObject.SetActive(true);
+                        paintingSitCloth.gameObject.SetActive(true);
+                        SetProfileImg(spr.Result, ItemType.painting);
+                    };
+                }
+                else if(node.itemType == ItemType.effect)
+                {
+                    typePath = "Effect";
+                    effectStandCloth.gameObject.SetActive(true);
+                    GlobalValue globalValue = FindObjectOfType<GlobalValue>();
+
+                    foreach (AssetReferenceGameObject effectPrefab in globalValue.effectPrefabs_Ref)
+                    {
+                        Addressables.LoadResourceLocationsAsync(effectPrefab).Completed += (handle) =>
+                        {
+                            string key = handle.Result[0].PrimaryKey;
+                            if (key.Contains(itemPath))
+                            {
+                                Addressables.InstantiateAsync(key, effectStandCloth).Completed += (obj) =>
+                                {
+                                    GameObject standEffect = obj.Result;
+                                    standEffect.name = standEffect.name + "_Stand";
+
+                                    Addressables.InstantiateAsync(key, effectSitCloth).Completed += (obj2) =>
+                                    {
+                                        GameObject sitEffect = obj2.Result;
+                                        sitEffect.name = sitEffect.name + "_Sit";
+
+                                        EffectData effectData = standEffect.GetComponent<EffectData>();
+                                        if (effectData.slotType == EffectData.SlotType.Head)
+                                        {
+                                            standEffect.transform.parent = headStand.transform;
+                                            sitEffect.transform.parent = headSit.transform;
+                                        }
+                                        else if (effectData.slotType == EffectData.SlotType.Body)
+                                        {
+                                            standEffect.transform.parent = bodyStand.transform;
+                                            sitEffect.transform.parent = bodySit.transform;
+                                        }
+                                        else if (effectData.slotType == EffectData.SlotType.Leg)
+                                        {
+                                            standEffect.transform.parent = legStand.transform;
+                                        }
+
+                                        SpriteRenderer[] standSprs = standEffect.GetComponentsInChildren<SpriteRenderer>();
+                                        SpriteRenderer[] sitSprs = sitEffect.GetComponentsInChildren<SpriteRenderer>();
+
+                                        effectList.Add(standEffect);
+                                        effectList.Add(sitEffect);
+
+                                        for (int j = 0; j < standSprs.Length; j++)
+                                        {
+                                            if (standSprs[j].name.Contains("_Front"))
+                                            {
+                                                standSprs[j].sortingOrder = 7;
+                                            }
+                                            else if (standSprs[j].name.Contains("_Back"))
+                                            {
+                                                standSprs[j].sortingOrder = 4;
+                                            }
+                                        }
+
+                                        for (int j = 0; j < sitSprs.Length; j++)
+                                        {
+                                            if (sitSprs[j].name.Contains("_Front"))
+                                            {
+                                                sitSprs[j].sortingOrder = 4;
+                                            }
+                                            else if (sitSprs[j].name.Contains("_Back"))
+                                            {
+                                                sitSprs[j].sortingOrder = 3;
+                                            }
+
+                                            sitSprs[j].color = new Color(1.0f, 1.0f, 1.0f, 0.0f);
+                                        }
+                                    };
+                                };
+                            }
+
+                            Addressables.Release(handle);
+                        };
+                    }
+                }
+                else if(node.itemType == ItemType.eye)
+                {
+                    typePath = "Eye";
+                    Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/" + itemPath + "/" + itemPath + "_" + GlobalValue.userData.eyeColor + ".png").Completed += (spr) =>
+                    {
+                        if (eyeStand.sprite != null)
+                            Addressables.Release(eyeStand.sprite);
+
+                        eyeStand.sprite = spr.Result;
+                        eyeSit.sprite = spr.Result;
+                        SetProfileImg(spr.Result, ItemType.eye);
+                    };
+                }
+                else if(node.itemType == ItemType.lip)
+                {
+                    typePath = "Lip";
+                    Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/" + itemPath + "/" + itemPath + "_" + GlobalValue.userData.lipColor + ".png").Completed += (spr) =>
+                    {
+                        if (lipStand.sprite != null)
+                            Addressables.Release(lipStand.sprite);
+
+                        lipStand.sprite = spr.Result;
+                        lipSit.sprite = spr.Result;
+                        SetProfileImg(spr.Result, ItemType.lip);
+
+                    };
+                }
+            }
+        }
+
+        Addressables.LoadAssetAsync<Sprite>("Skin/Stand/Head/Head_" + skinColor + ".png").Completed += (spr) =>
+        {
+            // Stand
+            if (headStand.sprite != null)
+            {
+                Addressables.Release(headStand.sprite);
+            }
+
+            headStand.sprite = spr.Result;
+            SetProfileSkin(spr.Result, false);
+        };
+
+        Addressables.LoadAssetAsync<Sprite>("Skin/Stand/" + genderPath + "/Body/Body_" + skinColor + ".png").Completed += (spr) =>
+        {
+            if (bodyStand.sprite != null)
+            {
+                Addressables.Release(bodyStand.sprite);
+            }
+
+            bodyStand.sprite = spr.Result;
+            SetProfileSkin(spr.Result, true);
+        };
+
+        Addressables.LoadAssetAsync<Sprite>("Skin/Stand/" + genderPath + "/Leg/Leg_" + skinColor + ".png").Completed += (spr) =>
+        {
+            if (legStand.sprite != null)
+            {
+                Addressables.Release(legStand.sprite);
+            }
+
+            legStand.sprite = spr.Result;
+        };
+
+        Addressables.LoadAssetAsync<Sprite>("Skin/Sit/Head/Head_" + skinColor + ".png").Completed += (spr) =>
+        {
+            // Sit
+            if (headSit.sprite != null)
+                Addressables.Release(headSit.sprite);
+
+            headSit.sprite = spr.Result;
+        };
+
+        Addressables.LoadAssetAsync<Sprite>("Skin/Sit/" + genderPath + "/Body/Body_" + skinColor + ".png").Completed += (spr) =>
+        {
+            if (bodySit.sprite != null)
+                Addressables.Release(bodySit.sprite);
+
+            bodySit.sprite = spr.Result;
+        };
+    }
+
+    public void SetProfileImg(Sprite sprite, ItemType type)
+    {
+        if (type == ItemType.hair)
+            hairImg.sprite = sprite;
+        else if (type == ItemType.shirt)
+            shirtImg.sprite = sprite;
+        else if (type == ItemType.glasses)
+        {
+            glassesImg.gameObject.SetActive(true);
+            glassesImg.sprite = sprite;
+        }
+        else if (type == ItemType.earing)
+        {
+            earingImg.gameObject.SetActive(true);
+            earingImg.sprite = sprite;
+        }
+        else if (type == ItemType.painting)
+        {
+            paintingImg.gameObject.SetActive(true);
+            paintingImg.sprite = sprite;
+        }
+        else if (type == ItemType.eye)
+            eyeImg.sprite = sprite;
+        else if (type == ItemType.lip)
+            lipImg.sprite = sprite;
+
+        // 옷장의 프로필도 같이 설정해주기.
+        
+        if(closet != null)
+        {
+            if (type == ItemType.hair)
+                closet.hairProfileImg.sprite = sprite;
+            else if (type == ItemType.shirt)
+                closet.shirtProfileImg.sprite = sprite;
+            else if (type == ItemType.glasses)
+            {
+                closet.glassesProfileImg.gameObject.SetActive(true);
+                closet.glassesProfileImg.sprite = sprite;
+            }
+            else if (type == ItemType.earing)
+            {
+                closet.earingProfileImg.gameObject.SetActive(true);
+                closet.earingProfileImg.sprite = sprite;
+            }
+            else if (type == ItemType.painting)
+            {
+                closet.paintingProfileImg.gameObject.SetActive(true);
+                closet.paintingProfileImg.sprite = sprite;
+            }
+            else if (type == ItemType.eye)
+                closet.eyeProfileImg.sprite = sprite;
+            else if (type == ItemType.lip)
+                closet.lipProfileImg.sprite = sprite;
+        }
+
+        if(store != null)
+        {
+            if (type == ItemType.hair)
+                store.hairImg.sprite = sprite;
+            else if (type == ItemType.shirt)
+                store.shirtImg.sprite = sprite;
+            else if (type == ItemType.glasses)
+            {
+                store.glassesImg.gameObject.SetActive(true);
+                store.glassesImg.sprite = sprite;
+            }
+            else if (type == ItemType.earing)
+            {
+                store.earingImg.gameObject.SetActive(true);
+                store.earingImg.sprite = sprite;
+            }
+            else if (type == ItemType.painting)
+            {
+                store.paintingImg.gameObject.SetActive(true);
+                store.paintingImg.sprite = sprite;
+            }
+            else if (type == ItemType.eye)
+                store.eyeImg.sprite = sprite;
+            else if (type == ItemType.lip)
+                store.lipImg.sprite = sprite;
+        }
+    }
+
+    // 옷장의 프로필 설정
+    public void SetProfileSkin(Sprite sprite, bool isBody) // isBody : true = Body, false = Head 
+    {
+        if (!isBody)
+        { 
+            headSkinImg.sprite = sprite;
+            closet.headSkinImg.sprite = sprite;
+            store.headSkinImg.sprite = sprite;
+        }
+        else
+        { 
+            bodySkinImg.sprite = sprite;
+            closet.bodySkinImg.sprite = sprite;
+            store.bodySkinImg.sprite = sprite;
+        }
+    }
+
+    // 서있는 아바타 or 앉아있는 아바타 전환
+    public IEnumerator AvatarMode(bool isStand)
+    {
+        float standAlpha = 0;
+        float sitAlpha = 0;
+        float fadeSpeed = 0.1f;
+
+        if(isStand)
+        {
+            // 앉음 -> 섬
+            standAlpha = 0;
+            sitAlpha = 1.0f;
+        }
+        else
+        {
+            // 섬 -> 앉음
+            standAlpha = 1.0f;
+            sitAlpha = 0;
+        }
+        List<SpriteRenderer> effectStandSpr = new List<SpriteRenderer>();
+        List<SpriteRenderer> effectSitSpr = new List<SpriteRenderer>();
+        for (int i =0; i< effectList.Count; i++)
+        {
+            if(effectList[i].name.Contains("_Stand"))
+            {
+                int childCount = effectList[i].transform.childCount;
+
+                if(childCount > 0)
+                {
+                    for(int j =0; j < childCount; j++)
+                    {
+                        effectStandSpr.Add(effectList[i].transform.GetChild(j).GetComponent<SpriteRenderer>());
+                    }
+                }
+                else
+                {
+                    effectStandSpr.Add(effectList[i].GetComponent<SpriteRenderer>());
+                }
+            }
+            else if(effectList[i].name.Contains("_Sit"))
+            {
+                int childCount = effectList[i].transform.childCount;
+
+                if (childCount > 0)
+                {
+                    for (int j = 0; j < childCount; j++)
+                    {
+                        effectSitSpr.Add(effectList[i].transform.GetChild(j).GetComponent<SpriteRenderer>());
+                    }
+                }
+                else
+                {
+                    effectSitSpr.Add(effectList[i].GetComponent<SpriteRenderer>());
+                }
+            }
+        }
+
+        while (true)
+        {
+            if(isStand)
+            {
+                Color fadeInColor       = new Color(1.0f, 1.0f, 1.0f, standAlpha);
+                // 서있는 자세 FadeIn
+                headStand.color         = fadeInColor;
+                bodyStand.color         = fadeInColor;
+                legStand.color          = fadeInColor;
+
+                hairStandCloth.color    = fadeInColor;
+                shirtStandCloth.color   = fadeInColor;
+                pantsStandCloth.color   = fadeInColor;
+                shoesStandCloth.color   = fadeInColor;
+
+                eyeStand.color = fadeInColor;
+                lipStand.color = fadeInColor;
+
+                glassesStandCloth.color = fadeInColor;
+                paintingStandCloth.color = fadeInColor;
+                earingStandCloth.color = fadeInColor;
+                for(int i =0; i< effectStandSpr.Count; i++)
+                {
+                    effectStandSpr[i].color = fadeInColor;
+                }
+                //effectStandCloth.color = fadeInColor;
+
+                Color fadeOutColor      = new Color(1.0f, 1.0f, 1.0f, sitAlpha);
+                
+                headSit.color           = fadeOutColor;
+                bodySit.color           = fadeOutColor;
+                
+                hairSitCloth.color      = fadeOutColor;
+                shirtSitCloth.color     = fadeOutColor;
+                
+                eyeSit.color = fadeOutColor;
+                lipSit.color = fadeOutColor;
+                
+                glassesSitCloth.color = fadeOutColor;
+                earingSitCloth.color = fadeOutColor;
+                paintingSitCloth.color = fadeOutColor;
+                //effectSitCloth.color = fadeOutColor;
+                for (int i = 0; i < effectSitSpr.Count; i++)
+                {
+                    effectSitSpr[i].color = fadeOutColor;
+                }
+
+                if (standAlpha > 1.0f && sitAlpha < 0)
+                    yield break;
+
+                standAlpha += fadeSpeed;
+                sitAlpha   -= fadeSpeed;
+            }
+            else
+            {
+                Color fadeInColor       = new Color(1.0f, 1.0f, 1.0f, standAlpha);
+                // 서있는 자세 FadeIn
+                headStand.color         = fadeInColor;
+                bodyStand.color         = fadeInColor;
+                legStand.color          = fadeInColor;
+                
+                hairStandCloth.color    = fadeInColor;
+                shirtStandCloth.color   = fadeInColor;
+                pantsStandCloth.color   = fadeInColor;
+                shoesStandCloth.color   = fadeInColor;
+
+                eyeStand.color = fadeInColor;
+                lipStand.color = fadeInColor;
+                
+                glassesStandCloth.color = fadeInColor;
+                paintingStandCloth.color= fadeInColor;
+                earingStandCloth.color  = fadeInColor;
+                //effectStandCloth.color  = fadeInColor;
+                for (int i = 0; i < effectStandSpr.Count; i++)
+                {
+                    effectStandSpr[i].color = fadeInColor;
+                }
+                Color fadeOutColor      = new Color(1.0f, 1.0f, 1.0f, sitAlpha);
+                headSit.color           = fadeOutColor;
+                bodySit.color           = fadeOutColor;
+                
+                hairSitCloth.color      = fadeOutColor;
+                shirtSitCloth.color     = fadeOutColor;
+                
+                eyeSit.color = fadeOutColor;
+                lipSit.color = fadeOutColor;
+                
+                glassesSitCloth.color   = fadeOutColor;
+                earingSitCloth.color    = fadeOutColor;
+                paintingSitCloth.color  = fadeOutColor;
+                //effectSitCloth.color    = fadeOutColor;
+                for (int i = 0; i < effectSitSpr.Count; i++)
+                {
+                    effectSitSpr[i].color = fadeOutColor;
+                }
+
+                if (standAlpha < 0f && sitAlpha > 1.0f)
+                    yield break;
+
+                standAlpha -= fadeSpeed;
+                sitAlpha   += fadeSpeed;
+            }
+
+            yield return null;
+        }
+    }
+
+    // 플레이어 대사 모음 변수
+
+    // 대기중에 플레이어 캐릭터가 내뱉는 대사.
+    // 쿨타임이 있을 것. (최소 30초이상 ~ 최대 1분) -> 친구가 많아질 수록 쿨타임이 길어져서 최대한 대사 안겹치고 너무 많은 텍스트가 지속적으로 출력되지 않도록 해야함.
+    // 여러 선택지 중에 각각 대사가 가진 확률에 따라 출력
+    // 특정한 조건에서만 내뱉는 대사가 있음.
+    public void PlayerDialogue()
+    {
+        if (gameManager.gameState != GameState.Ready)
+            return;
+
+        coolTime -= Time.deltaTime;
+
+        if(coolTime < 0 && dialogueCo == null)
+        {
+            // 조건에 맞는 것 중에서 가장 높은 가중치의 텍스트들중 랜덤으로
+            // 뽑힌 가중치는 가중치가 감소(전체 텍스트 수 + 1 만큼)하며 뽑히지 않은 다른 모든 텍스트들은 가중치가 증가한다.
+            int index = 0;
+            int maxPercentage = -10;
+            
+            for(int i =0; i < scriptList.Count; i++)
+            {
+                if(maxPercentage < scriptList[i].percentage)
+                {
+                    maxPercentage = scriptList[i].percentage;
+                }
+            }
+
+            for (int i =0; i<scriptList.Count; i++)
+            {
+                if(maxPercentage == scriptList[i].percentage)
+                {
+                    index = i;
+                    ScriptDialogue node = scriptList[i];
+                    node.percentage -= (scriptList.Count + 1);
+                    scriptList[i] = node;
+                }
+                else
+                {
+                    ScriptDialogue node = scriptList[i];
+                    node.percentage += Random.Range(0, 5);
+                    scriptList[i] = node;
+                }
+            }
+
+            dialogueCo = StartCoroutine(ScriptTypingText(scriptList[index].scripts));
+        }
+    }
+
+    public IEnumerator ScriptTypingText(string[] str)
+    {
+        standText.text = "";
+
+        for (int i = 0; i < str.Length; i++)
+        {
+            int strTypingLength = str[i].GetTypingLength();
+
+            for(int j =0; j <= strTypingLength; j++)
+            {
+                standText.text = str[i].Typing(j);
+                yield return new WaitForSeconds(0.03f);
+            }
+            yield return new WaitForSeconds(0.5f);
+        }
+
+        yield return new WaitForSeconds(1.00f);
+        standText.text = "";
+        dialogueCo = null;
+        coolTime = Random.Range(minCoolTime, maxCoolTime);
+    }
+
+    void SetPlayerScript()
+    {
+        ScriptDialogue node = new ScriptDialogue();
+        node.scripts = new string[] { "성장에서 교실의 레벨을 올리면 다양한 소품이 생긴대!" };
+        node.percentage = Random.Range(0, 30);
+        node.levelMinLimit = 0;
+        node.levelMaxLimit = 30;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.scripts = new string[] { "얼른 친구들이 많아졌으면 좋겠다..." };
+        node.percentage = Random.Range(0, 30);
+        node.levelMinLimit = -1;
+        node.levelMaxLimit = -1;
+        node.deskCount = 5;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.scripts = new string[] {"새로운 의상을 입어보고 싶은걸?"};
+        node.percentage = Random.Range(0, 30);
+        node.levelMinLimit = -1;
+        node.levelMaxLimit = -1;
+        node.deskCount = -1;
+        node.clothCount = 15;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.scripts = new string[] {"내 레벨이 오르면 성장에서 친구들이 앉을 책상을 구매할 수 있어!"};
+        node.percentage = Random.Range(0, 30);
+        node.levelMinLimit = 0;
+        node.levelMaxLimit = 20;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.scripts = new string[] {"새로운 공간에서 공부하는 느낌은 어떨까?"};
+        node.percentage = Random.Range(0, 30);
+        node.levelMinLimit = 0;
+        node.levelMaxLimit = 40;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = 0;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.percentage = Random.Range(0, 30);
+        node.scripts = new string[] { "도전과제를 수행하면 좋은 보상을 얻을 수 있을지도 몰라" };
+        node.levelMinLimit = 0;
+        node.levelMaxLimit = 50;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        // 일반 대사
+        node = new ScriptDialogue();
+        node.percentage = Random.Range(0, 30);
+        node.scripts = new string[] { "오늘도 열심히 퀴즈를 풀어볼까?" };
+        node.levelMinLimit = -1;
+        node.levelMaxLimit = -1;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.percentage = Random.Range(0, 30);
+        node.scripts = new string[] { "열심히 하다보면 나도 언젠가 순위에 오를 수 있겠지?" };
+        node.levelMinLimit = -1;
+        node.levelMaxLimit = -1;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.percentage = Random.Range(0, 30);
+        node.scripts = new string[] { "좋았어!" };
+        node.levelMinLimit = -1;
+        node.levelMaxLimit = -1;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.percentage = Random.Range(0, 30);
+        node.scripts = new string[] { "오늘도 좋은 하루!" };
+        node.levelMinLimit = -1;
+        node.levelMaxLimit = -1;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.percentage = Random.Range(0, 30);
+        node.scripts = new string[] { "언제나 힘내!" };
+        node.levelMinLimit = -1;
+        node.levelMaxLimit = -1;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.percentage = Random.Range(0, 30);
+        node.scripts = new string[] { "(끄적 끄적...)" };
+        node.levelMinLimit = -1;
+        node.levelMaxLimit = -1;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.percentage = Random.Range(0, 30);
+        node.scripts = new string[] { "파이팅!!" };
+        node.levelMinLimit = -1;
+        node.levelMaxLimit = -1;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.percentage = Random.Range(0, 30);
+        node.scripts = new string[] { "오늘은 어떤 일이 있을까? 기대돼!" };
+        node.levelMinLimit = -1;
+        node.levelMaxLimit = -1;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        node = new ScriptDialogue();
+        node.percentage = Random.Range(0, 30);
+        node.scripts = new string[] { "우린 할 수 있어!" };
+        node.levelMinLimit = -1;
+        node.levelMaxLimit = -1;
+        node.deskCount = -1;
+        node.clothCount = -1;
+        node.themeId = -1;
+        scriptList.Add(node);
+
+        for(int i =0; i < scriptList.Count; i++)
+        {
+            // 레벨검사
+            if(scriptList[i].levelMinLimit >= 0 && scriptList[i].levelMaxLimit >= 0)
+            { 
+                if(scriptList[i].levelMinLimit > GlobalValue.userData.level || scriptList[i].levelMaxLimit > GlobalValue.userData.level)
+                {
+                    scriptList.RemoveAt(i);
+                }
+            }
+
+            // 책상수 검사
+            if (scriptList[i].deskCount >= 0)
+            { 
+                if(GlobalValue.userData.deskCount > scriptList[i].deskCount)
+                {
+                    scriptList.RemoveAt(i);
+                }
+            }
+
+            // 의상수 검사
+            if (scriptList[i].clothCount >= 0)
+            { 
+                if(GlobalValue.userItemList.Count > scriptList[i].clothCount)
+                {
+                    scriptList.RemoveAt(i);
+                }
+            }
+
+            // 테마 검사
+            if (scriptList[i].themeId >= 0)
+            { 
+                for(int j =0; j < GlobalValue.userThemeList.Count; j++)
+                {
+                    if(GlobalValue.userThemeList[j].isEquip)
+                    {
+                        if(scriptList[i].themeId != GlobalValue.userThemeList[j].themeId)
+                        {
+                            scriptList.RemoveAt(i);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

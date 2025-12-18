@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: GameObject
+  m_EditorClassIdentifier: 
+  m_GroupName: GameObject
+  m_GUID: 97aee5ef483447642ab93bd0b373f934
+  m_SerializeEntries:
+  - m_GUID: 00d8c6b03c70361449b6d0ffda24e66b
+    m_Address: Hyemin
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1df042f1787732c44818990c7d14fc6e
+    m_Address: Doctor
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 27f700576d578254fbbad44d821488f4
+    m_Address: Songah
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2b32c4da8255d894db0985d6fdbfcf2b
+    m_Address: Minji
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 41dd60af847de714a86e0b25016b12d8
+    m_Address: LobbyTheme
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - LobbyTheme
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 423becdf8b7bafe478810ed302ee66a6
+    m_Address: ThemeUI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ThemeUI
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4449d90e54f013947810fb4ffad72097
+    m_Address: Jaewoo
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 617de309f826a244eaf2162738a0c8fb
+    m_Address: Detective
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 720b7e33eb8bb3743b48daeebb92bbff
+    m_Address: Sunshine
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 769de9c37cb466a4e88e3f2687a7bfc7
+    m_Address: Issac
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 884f6ee2f7a40744da4adf0389cb30b6
+    m_Address: Explorer
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 901f5262444b46144b65654de9899ba9
+    m_Address: Hero
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9128e759f8fa50d4aad5ec03564bdbb8
+    m_Address: Jiwoo
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9af9b9bc11632e54e8b2ebaf8694866f
+    m_Address: Donghyun
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b9a57e792ee67ee43a07275de6474304
+    m_Address: Beat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d51559cb3b3e75d4a8950508ae3bc537
+    m_Address: Cheolwoo
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df7f049fba4e0e444b01606930f6191b
+    m_Address: Astronaut
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FriendObject
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 4f82cc6bfae47494fa4135aac34972a7, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 36a2075541e80584d9e19ed9f02ae574, type: 2}
+    - {fileID: 11400000, guid: fc56065d964131044b14af1cba43682f, type: 2}
+    - {fileID: 11400000, guid: 598baa96a39eb47429c5445112a66c7d, type: 2}
+    - {fileID: 11400000, guid: d149bb5c46da4314ba2d978e2b14730d, type: 2}

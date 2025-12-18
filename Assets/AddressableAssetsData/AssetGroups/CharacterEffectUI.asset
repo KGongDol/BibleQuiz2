@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: CharacterEffectUI
+  m_EditorClassIdentifier: 
+  m_GroupName: CharacterEffectUI
+  m_GUID: 981de3d23caae704587d8abadc67697c
+  m_SerializeEntries:
+  - m_GUID: 8046397e177db3144b25ee481203a858
+    m_Address: UI
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - EffectUI
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 4f82cc6bfae47494fa4135aac34972a7, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 517cf9c58c0df444a8c23ef9e82fc6cc, type: 2}
+    - {fileID: 11400000, guid: ccdc6ca436430534d8a2c3277cc011d1, type: 2}
+    - {fileID: 11400000, guid: e35f963261ddbf94dbec0d60fd6ee188, type: 2}
+    - {fileID: 11400000, guid: 34a8baebbefec364f9a3dedacda37e06, type: 2}

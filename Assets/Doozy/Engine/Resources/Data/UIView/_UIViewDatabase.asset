@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 889794c411054f7ca8e6fbdc6728c846, type: 3}
+  m_Name: _UIViewDatabase
+  m_EditorClassIdentifier: 
+  DatabaseType: 2
+  CategoryNames:
+  - Custom
+  - Example
+  - General
+  - Lobby
+  - MyInfo
+  - MyInfo_BibleData
+  - Quiz
+  - Rank
+  - Closet
+  - Store
+  - Community
+  Categories:
+  - {fileID: 11400000, guid: b01e98f4801f7124ba39e1dac4debf90, type: 2}
+  - {fileID: 11400000, guid: 8990f6d86e937bc4a946fc6028ddae69, type: 2}
+  - {fileID: 11400000, guid: 3507fa45950036347a347051e29fbaf9, type: 2}
+  - {fileID: 11400000, guid: 1b599b47bd9fc1d4386fbdcf4e2f916b, type: 2}
+  - {fileID: 11400000, guid: 86bb4b40a2bde814e886c343bfd02277, type: 2}
+  - {fileID: 11400000, guid: 31323ea4ef7282146b0556dc59e17f79, type: 2}
+  - {fileID: 11400000, guid: 359f64e03e5060e439e125bd506fabd2, type: 2}
+  - {fileID: 11400000, guid: 16a6113be1bbcbb4898429fbae0439b0, type: 2}
+  - {fileID: 11400000, guid: 302424d7ea864db4fa57382496fba850, type: 2}
+  - {fileID: 11400000, guid: 48ac5fa9b145af547af791c014513c37, type: 2}

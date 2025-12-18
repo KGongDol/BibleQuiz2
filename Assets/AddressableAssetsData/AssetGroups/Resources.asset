@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Resources
+  m_EditorClassIdentifier: 
+  m_GroupName: Resources
+  m_GUID: f13c919577cfba94593b6665c1e71297
+  m_SerializeEntries:
+  - m_GUID: 43c7948f5960dc44d84f00ae78e33863
+    m_Address: Skin
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Resource
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 44635f12819cbf74699fee08070bece4
+    m_Address: Friend_Stand
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Resource
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4aa206f8794c21a41835870bbd3a75a9
+    m_Address: Customizing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Resource
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d406ce43c57aa8f459f16540ff4e91f7
+    m_Address: Friend_Sit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Resource
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 4f82cc6bfae47494fa4135aac34972a7, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: adf0e799234702e4c91dcf6a2a5a3bbc, type: 2}
+    - {fileID: 11400000, guid: de6a1043625c273409a3c5f644b1a2b9, type: 2}
+    - {fileID: 11400000, guid: 883b8341791158648b72be86cf0f1c3a, type: 2}
+    - {fileID: 11400000, guid: 0245e22763b1e4d41850e3c4ef5fa540, type: 2}

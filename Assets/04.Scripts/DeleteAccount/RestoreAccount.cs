@@ -1,0 +1,71 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using Doozy.Engine.UI;
+using UnityEngine.Networking;
+
+public class RestoreAccount : MonoBehaviour
+{
+    public UIButton okBtn;
+    public UIButton restoreBtn;
+
+    internal int userNo;
+    internal string id;
+    internal string nickname;
+    public RectTransform containerRect;
+
+    private void OnEnable()
+    {
+        GlobalValue.ResizeRect(containerRect, 0.9f);
+    }
+    void Start()
+    {
+        okBtn.OnClick.OnTrigger.Event.AddListener(() =>
+        {
+
+#if UNITY_ANDROID
+            FindObjectOfType<TitleManager>().GoogleLogout();
+#elif UNITY_IPHONE
+
+#endif
+
+            GetComponent<UIPopup>().Hide();
+        });
+
+        restoreBtn.OnClick.OnTrigger.Event.AddListener(() =>
+        {
+            StartCoroutine(IRequestRestoreAccount());
+        });
+    }
+
+    // 계정복구
+    IEnumerator IRequestRestoreAccount()
+    {
+        WWWForm form = new WWWForm();
+        form.AddField("Input_UserNo", userNo);
+        form.AddField("Input_Id", id);
+        form.AddField("Input_Nickname", nickname);
+
+        UnityWebRequest www = UnityWebRequest.Post(GlobalValue.RestoreAccountUrl, form);
+
+        yield return www.SendWebRequest();
+
+        if(www.error == null)
+        {
+            System.Text.Encoding enc = System.Text.Encoding.UTF8;
+
+            string sz = enc.GetString(www.downloadHandler.data);
+
+            if(sz.Contains("Success"))
+            {
+                // 정상적으로 계정이 복구되었습니다.
+                UIPopup popup = UIPopup.GetPopup("RestoreAccountAlarm");
+                if(popup != null)
+                {
+                    popup.Show();
+                    GetComponent<UIPopup>().Hide();
+                }
+            }
+        }
+    }
+}
