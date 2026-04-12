@@ -23,7 +23,7 @@ public class LoadingSceneManager : MonoBehaviour
     {
         if (pause)
         {
-            // ���ҽ� ��ε� �ڵ� ƨ�����ʰ�
+            // ���ҽ� ��ε� �ڵ� ƨ�����ʰ�
             Resources.UnloadUnusedAssets();
         }
     }
@@ -111,13 +111,23 @@ public class LoadingSceneManager : MonoBehaviour
 
                 if (timer >= 4f)
                 {
-                    if(loadHandle.Status == AsyncOperationStatus.Succeeded)
-                    { 
-                        loadHandle.Result.ActivateAsync();
+                    if (loadHandle.Status == AsyncOperationStatus.Succeeded)
+                    {
+                        yield return loadHandle.Result.ActivateAsync();
+                        Addressables.Release(loadHandle);
                         yield break;
                     }
                     if (loadHandle.Status == AsyncOperationStatus.Failed)
                     {
+                        Addressables.Release(loadHandle);
+                        SceneManager.LoadScene("01.Logo");
+                        yield break;
+                    }
+                    // Status.None: 아직 로드 중 — 추가 10초 대기 후 강제 폴백
+                    if (timer >= 14f)
+                    {
+                        Debug.LogError("[LoadingScene] 씬 로드 타임아웃 → 로고로 복귀");
+                        Addressables.Release(loadHandle);
                         SceneManager.LoadScene("01.Logo");
                         yield break;
                     }

@@ -198,7 +198,7 @@ public class PuzzleBalloonManager : MonoBehaviour
                 return;
         }
         
-        FindObjectOfType<GameManager>().CorrectEffect(true);
+        GameManager.Instance.CorrectEffect(true);
 
         // 모든 정답처리가 완료됐다면...
         WarningMessageFade msg = Instantiate(msgPrefab, GameObject.Find("MasterCanvas").transform).GetComponent<WarningMessageFade>();

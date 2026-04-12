@@ -12,64 +12,65 @@ using AssetKits.ParticleImage;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance { get; private set; }
     public PlayerController playerController;
     public GameObject[] touchEffectObj;
 
-    [Header("1.ÄûÁî ½ºÅµ¹öÆ°/°­Á¦¹öÆ° ½ºÇÁ¶óÀÌÆ®")]
+    [Header("1.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Åµï¿½ï¿½Æ°/ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®")]
     public Sprite skipSprite;
     public Sprite nextForceSprite;
 
-    [Header("2.»ó´Ü ÇÁ·ÎÇÊ Á¤º¸")]
+    [Header("2.ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½")]
     public TextMeshProUGUI nickNameTxt;
     public TextMeshProUGUI churchTxt;
     public TextMeshProUGUI levelTxt;
     public Image expGaugeBar;
     public Image profileFrame;
 
-    [Header("3.ÄûÁî ¹øÈ£ ÅØ½ºÆ®")]
+    [Header("3.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È£ ï¿½Ø½ï¿½Æ®")]
     public TextMeshProUGUI  quizNum;
 
-    [Header("4.ÄûÁî ÂüÁ¶ ÅØ½ºÆ®")]
+    [Header("4.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ®")]
     public TextMeshProUGUI refText;
 
-    [Header("5.ÄûÁî ÂüÁ¶ ÅØ½ºÆ®")]
+    [Header("5.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ®")]
     public TMP_FontAsset[] refFontAssets;
 
-    [Header("6.ÄûÁî ½ÃÀÛ ¹öÆ°")]
+    [Header("6.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ°")]
     public UIButton         startBibleQuizBtn;
 
-    [Header("7.Çì´õ/ÇªÅÍ Rect")]
+    [Header("7.ï¿½ï¿½ï¿½/Çªï¿½ï¿½ Rect")]
     public RectTransform    headerPanelRT;
     public RectTransform    footerPanelRT;
 
-    [Header("8.Å¸ÀÌÇÎ¿ë ÅØ½ºÆ®")]
+    [Header("8.Å¸ï¿½ï¿½ï¿½Î¿ï¿½ ï¿½Ø½ï¿½Æ®")]
     public TextMeshProUGUI teacherText;
     public TextMeshProUGUI questionText;
     public TextMeshProUGUI playerText;
 
-    [Header("9.Å¸ÀÌ¸Ó ÅØ½ºÆ®")]
+    [Header("9.Å¸ï¿½Ì¸ï¿½ ï¿½Ø½ï¿½Æ®")]
     public TextMeshProUGUI readyTimerText;
     public TextMeshProUGUI quizTimerText;
     
-    [Header("10.°´°ü½Ä ¹öÆ° ÀÌ¹ÌÁö")]
+    [Header("10.ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½Ì¹ï¿½ï¿½ï¿½")]
     public Sprite[] buttonOnOff;
     public Sprite[] buttonOnOff_LongIdx;
 
-    [Header("11.´Ü´ä½Ä °ü·Ã º¯¼ö")]
-    public GameObject     virtualKeyboard_Kor; // ÇÑ±ÛÅ°º¸µå
-    public InputField     virtualIF;           // °¡»óÅ°º¸µå ÀÎÇ²ÇÊµå
+    [Header("11.ï¿½Ü´ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½")]
+    public GameObject     virtualKeyboard_Kor; // ï¿½Ñ±ï¿½Å°ï¿½ï¿½ï¿½ï¿½
+    public InputField     virtualIF;           // ï¿½ï¿½ï¿½ï¿½Å°ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ç²ï¿½Êµï¿½
     public VirtualKeyboard virtualKeyboard;
-    public RectTransform  QuizFGUISRect;           // ÄûÁî ÇªÅÍ GUIS
+    public RectTransform  QuizFGUISRect;           // ï¿½ï¿½ï¿½ï¿½ Çªï¿½ï¿½ GUIS
 
-    public GameObject saRowPrefab;  // ´Ü´ä½Ä Å°¿öµå ¶óÀÎ
-    public GameObject saKeyword;    // ´Ü´ä½Ä ´ä¾È Å°¿öµå
-    public GameObject saSpace;      // ´Ü´ä½Ä ´ä¾È Å°¿öµå
+    public GameObject saRowPrefab;  // ï¿½Ü´ï¿½ï¿½ Å°ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+    public GameObject saKeyword;    // ï¿½Ü´ï¿½ï¿½ ï¿½ï¿½ï¿½ Å°ï¿½ï¿½ï¿½ï¿½
+    public GameObject saSpace;      // ï¿½Ü´ï¿½ï¿½ ï¿½ï¿½ï¿½ Å°ï¿½ï¿½ï¿½ï¿½
     public Transform  saPanel;
 
-    [Header("12.½ºÅµ ¹öÆ°")]
+    [Header("12.ï¿½ï¿½Åµ ï¿½ï¿½Æ°")]
     public UIButton skipBtn;
 
-    [Header("13.°´°ü½Ä ¹öÆ°")]
+    [Header("13.ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ°")]
     // Objective_Short
     public UIButton[] objectiveBtns;
 
@@ -78,25 +79,25 @@ public class GameManager : MonoBehaviour
     public UIButton[] objectiveBtns_Long;
     public UIButton[] objectiveBtns_LongIdx;
 
-    [Header("14.ÄûÁî °á°ú ÆäÀÌÁö")]
+    [Header("14.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½")]
     public GameObject resultPageObj;
 
-    [Header("15.À¯Àú ÄûÁî Á¤º¸ °ü·Ã ÅØ½ºÆ®")]
-    public TextMeshProUGUI newText;          // »õ·Ó°Ô Çª´Â ¹®Á¦ÀÎÁö ÀÌÀü¿¡ Ç®¾ú´ø ¹®Á¦ÀÎÁö ( ÀÌÀü¿¡ Ç®¾ú´ø ¹®Á¦¸é ÅØ½ºÆ® Off )
-    public TextMeshProUGUI recentResultText; // ÃÖ±Ù¿¡ ¸Â¾Ò´ÂÁö Æ²·È´ÂÁö ¾Ë·ÁÁÖ´Â ÅØ½ºÆ®
+    [Header("15.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ®")]
+    public TextMeshProUGUI newText;          // ï¿½ï¿½ï¿½Ó°ï¿½ Çªï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ç®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ( ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ç®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ® Off )
+    public TextMeshProUGUI recentResultText; // ï¿½Ö±Ù¿ï¿½ ï¿½Â¾Ò´ï¿½ï¿½ï¿½ Æ²ï¿½È´ï¿½ï¿½ï¿½ ï¿½Ë·ï¿½ï¿½Ö´ï¿½ ï¿½Ø½ï¿½Æ®
 
-    [Header("16.·Îºñ GUI")]
+    [Header("16.ï¿½Îºï¿½ GUI")]
     public UIButton noteBtn;
     public UIButton myInfoBtn;
     public GameObject myInfoPanel;
     public UIButton menuBtn;
     public TextMeshProUGUI talentText;
     public TextMeshProUGUI heartText;
-    public TextMeshProUGUI CBLText; // ¼º°æ ÄûÁî µµÀü ·¹º§ ÅØ½ºÆ®
+    public TextMeshProUGUI CBLText; // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ®
     public UIButton mailBtn;
     public UIButton noticeBtn;
 
-    [Header("17.ÄûÁî ÀçÈ­/Á¡¼ö")]
+    [Header("17.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È­/ï¿½ï¿½ï¿½ï¿½")]
     public TextMeshProUGUI quizTalentText;
     public TextMeshProUGUI quizheartText;
     public TextMeshProUGUI quizScoreText;
@@ -104,13 +105,13 @@ public class GameManager : MonoBehaviour
     public Transform quizHeartTr;
 
 
-    [Header("18.Á¤´ä ³ëµå")]
+    [Header("18.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½")]
     public GameObject answerNode;
     public Transform answerTr;
     public Sprite[] answerSprite;
     List<AnswerNode> answerNodeList = new List<AnswerNode>();
 
-    [Header("19.ÀÌÆåÆ®")]
+    [Header("19.ï¿½ï¿½ï¿½ï¿½Æ®")]
     public Transform particleGetTalentParentTr;
     public Transform particleGetTalent100ParentTr;
 
@@ -126,42 +127,42 @@ public class GameManager : MonoBehaviour
     public ParticleImage particleHighlightPass;
     public ParticleImage particleRain;
 
-    // ¸¶Áö¸· ¹®Á¦¿¡¼­ µîÀåÇÏ´Â Á¤´ä ÀÌÆåÆ®
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®
     public ParticleImage particleCorrectSmoke;
     public ParticleImage particleCorrectText;
     public ParticleImage particleCorrectTwinle;
 
-    // Á¤´ä
+    // ï¿½ï¿½ï¿½ï¿½
     public ParticleImage particleDefCorrect;
     public ParticleImage particleDefCorrectText;
 
     public Sprite[] correctTextSpr;
 
 
-    [Header("20.ÄûÁî ½ºÅ©·Ñ")]
+    [Header("20.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å©ï¿½ï¿½")]
     public ScrollRect quizScroll;
-    [Header("21.ÄûÁî °´°ü½Ä ¹öÆ° À§Ä¡")]
+    [Header("21.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½ï¿½Ä¡")]
     public Transform[] objectiveBtnPos;
-    [Header("22.¾Ë¶÷")]
+    [Header("22.ï¿½Ë¶ï¿½")]
     public GameObject commuAlarm;
     public GameObject mailAlarm;
     public GameObject achieveAlarm;
 
-    [Header("23.³²Àº ÄûÁî±âÈ¸")]
+    [Header("23.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½È¸")]
     public GameObject[] quizLife;
     
-    [Header("24.ÀÌÆåÆ®¸¦ À§ÇÑ º¯¼öµé... ¤Ì¤Ì")]
+    [Header("24.ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½... ï¿½Ì¤ï¿½")]
     public Transform talentBackground;
     public Transform heartBackground;
     public Transform originParent;
     public Image lobbyTalentImg;
     public Image lobbyHeartImg;
-    public Transform quizTalentEmitterPos; // ÄûÁî¸¦ Ç® ¶§ ´Ş¶õÆ® ÀÌÆåÆ®°¡ »ı¼ºµÉ À§Ä¡
+    public Transform quizTalentEmitterPos; // ï¿½ï¿½ï¿½î¸¦ Ç® ï¿½ï¿½ ï¿½Ş¶ï¿½Æ® ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡
 
-    [Header("25.¹öÇÁ ¸®½ºÆ® °ü·Ã º¯¼öµé")]
+    [Header("25.ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½")]
     public GameObject buffNodePrefab;
     public Transform  buffListTr;
-    public Transform  quizbuffListTr; // ´Ü¼øÈ÷ Àû¿ëµÈ ¹öÇÁ Á¾·ù¸¸ º¸¿©ÁÜ
+    public Transform  quizbuffListTr; // ï¿½Ü¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
     float            readyTimer      = 5.99f;
     int              prevTimer       =  -1;
@@ -170,8 +171,8 @@ public class GameManager : MonoBehaviour
     internal int     mySelAnswer     = -1;
 
     internal float maxTime = 40;
-    internal float quizTimer       = 0.0f; // ÄûÁî Ç® ¼ö ÀÖ´Â ½Ã°£
-    internal bool  isDialEnd       = false; // ÅØ½ºÆ® Ãâ·ÂÀÌ ³¡³µ´ÂÁö
+    internal float quizTimer       = 0.0f; // ï¿½ï¿½ï¿½ï¿½ Ç® ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½Ã°ï¿½
+    internal bool  isDialEnd       = false; // ï¿½Ø½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
     internal GameState gameState     = GameState.Ready;
     internal GameState prevGameState = GameState.Ready;
@@ -180,7 +181,7 @@ public class GameManager : MonoBehaviour
 
     internal List<Quiz> curQuizList = new List<Quiz>();
 
-    internal int inCorrect = 0; // Æ²¸°È½¼ö;
+    internal int inCorrect = 0; // Æ²ï¿½ï¿½È½ï¿½ï¿½;
 
     internal int earnScore;
     internal int earnTalent;
@@ -199,26 +200,33 @@ public class GameManager : MonoBehaviour
     Color selectedObjBtnTxtColor = Color.white;
     Color unselectObjBtnTxtColor = new Color(156.0f / 255.0f, 122.0f / 255.0f, 105.0f / 255.0f);
 
-    // ¼­¹ö¿¡¼­ ¸¶Áö¸· Á¢¼Ó ³¯Â¥¸¦ Á¶È¸ÇÏ°í ¿À´Ã Ã³À½ Á¢¼ÓÇß´Ù¸é...
-    // Á¢¼Ó½Ã°£ ÃÊ±âÈ­(¼­¹ö ¾÷µ¥ÀÌÆ®) ¹× ¸¶Áö¸· Á¢¼Ó³¯Â¥ ¾÷µ¥ÀÌÆ®
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Â¥ï¿½ï¿½ ï¿½ï¿½È¸ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß´Ù¸ï¿½...
+    // ï¿½ï¿½ï¿½Ó½Ã°ï¿½ ï¿½Ê±ï¿½È­(ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®) ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ó³ï¿½Â¥ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®
 
-    // À¯Àú°¡ °°Àº ³¯¿¡µµ Á¢¼ÓÇß´Ù Á¾·áÇß´Ù¸¦ ¿©·¯¹ø ÇÒ ¼ö ÀÖÀ½.
-    // µû¶ó¼­, ÀÌÀü Á¢¼Ó½Ã°£À» ºÒ·¯¿Í¼­ ÀÌ¾î°¡¾ßÇÒ ÇÊ¿ä°¡ ÀÖÀ½.
-    // 5ºĞ¸¶´Ù Á¢¼Ó±â·ÏÀ» ¾÷µ¥ÀÌÆ®
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß´Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
+    // ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ó½Ã°ï¿½ï¿½ï¿½ ï¿½Ò·ï¿½ï¿½Í¼ï¿½ ï¿½Ì¾î°¡ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¿ä°¡ ï¿½ï¿½ï¿½ï¿½.
+    // 5ï¿½Ğ¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ó±ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®
 
     public Text virtualText; 
+    private void OnDestroy()
+    {
+        GlobalValue.OnCurrencyUpdated -= UpdateUserMoney;
+    }
+
     private void OnApplicationPause(bool pause)
     {
         if (pause)
         {
-            // ¸®¼Ò½º Àç·Îµù ÄÚµå Æ¨±âÁö¾Ê°Ô
+            // ï¿½ï¿½ï¿½Ò½ï¿½ ï¿½ï¿½Îµï¿½ ï¿½Úµï¿½ Æ¨ï¿½ï¿½ï¿½ï¿½ï¿½Ê°ï¿½
             Resources.UnloadUnusedAssets();
         }
     }
 
     private void Awake()
     {
-        Application.targetFrameRate = 60;// °ÔÀÓ Æ¨±âÁö ¾Ê°Ô
+        Instance = this;
+        GlobalValue.OnCurrencyUpdated += UpdateUserMoney;
+        Application.targetFrameRate = 60;// ï¿½ï¿½ï¿½ï¿½ Æ¨ï¿½ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½
     }
 
     void Start()
@@ -227,7 +235,7 @@ public class GameManager : MonoBehaviour
         //SoundManager.instance.PlaySFXSoundDelayDelegate(SFX.perfectResult_Cheer, 0.8f);
         //SoundManager.instance.PlaySFXSoundDelayDelegate(SFX.perfectResult_Fanfare, 0.5f);
 
-        // </ °´°ü½Ä ¹öÆ° ´ë±âÇÔ¼ö
+        // </ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½
         for (int i = 0; i < objectiveBtns.Length; i++)
         {
             int index;
@@ -238,7 +246,7 @@ public class GameManager : MonoBehaviour
             {
                 mySelAnswer = index;
                 ButtonOnOffSwitch(index);
-                // ¹öÆ° ´­·¶À» ¶§ ´ë´ä ¶ç¿ì±â
+                // ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 string answerStr = objectiveBtns[index].GetComponentInChildren<TextMeshProUGUI>().text;
                 if(answerStr.Length > 12)
                 {
@@ -268,7 +276,7 @@ public class GameManager : MonoBehaviour
             {
                 mySelAnswer = index;
                 ButtonOnOffSwitch_Long(index);
-                // ¹öÆ° ´­·¶À» ¶§ ´ë´ä ¶ç¿ì±â
+                // ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 string answerStr = objectiveBtns_Long[index].GetComponentInChildren<TextMeshProUGUI>().text;
                 if (answerStr.Length > 12)
                 {
@@ -297,7 +305,7 @@ public class GameManager : MonoBehaviour
             {
                 mySelAnswer = index;
                 ButtonOnOffSwitch_Long(index);
-                // ¹öÆ° ´­·¶À» ¶§ ´ë´ä ¶ç¿ì±â
+                // ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 string answerStr = objectiveBtns_Long[index].GetComponentInChildren<TextMeshProUGUI>().text;
                 if (answerStr.Length > 12)
                 {
@@ -314,9 +322,9 @@ public class GameManager : MonoBehaviour
                 }
             });
         }
-        // °´°ü½Ä ¹öÆ° ´ë±âÇÔ¼ö />
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½ />
 
-        // </ ¼º°æ ÄûÁî ½ÃÀÛ ¹öÆ° ´ë±âÇÔ¼ö
+        // </ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½
         startBibleQuizBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             questionText.text = "";
@@ -324,9 +332,9 @@ public class GameManager : MonoBehaviour
             readyTimer = 5.99f;
             ShowQuizConfirmPopup();
         });
-        // ¼º°æ ÄûÁî ½ÃÀÛ ¹öÆ° ´ë±âÇÔ¼ö />
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½ />
 
-        // °´°ü½Ä ¹öÆ°Àº ²¨³õ±â
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         HideObjectiveBtn();
 
         myInfoBtn.OnClick.OnTrigger.Event.AddListener(() =>
@@ -339,14 +347,14 @@ public class GameManager : MonoBehaviour
             GlobalValue.HapticVibration();
 
 
-            // ÄûÁî Å¸ÀÌ¸Ó ÀÛµ¿ÁßÀÎ Á¶°Ç Ãß°¡
+            // ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½Ì¸ï¿½ ï¿½Ûµï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ß°ï¿½
             if (quizState == QuizState.Ongoing && prevQuizState == quizState && quizTimer > 0.0f)
             {
-                // ÄûÁî Å¸ÀÌ¸Ó µµÁß
+                // ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½
                 quizTimer = 0.5f;
                 skipBtn.gameObject.SetActive(false);
                 SoundManager.instance.StopSFXSound(SFX.timerQuiz);
-                // Ä£±¸µé Á¤´ä ¿ÜÄ¡±â
+                // Ä£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½
                 for(int i=0; i < FriendManager.assignedList.Count; i++)
                 {
                     FriendManager.assignedList[i].UserTimerSkip();
@@ -385,7 +393,7 @@ public class GameManager : MonoBehaviour
         SetBuff();
     }
 
-    float tempPlayTime = 0; // 5ºĞ¸¶´Ù ÃÊ±âÈ­µÇ´Â ÇÃ·¹ÀÌÅ¸ÀÓ
+    float tempPlayTime = 0; // 5ï¿½Ğ¸ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­ï¿½Ç´ï¿½ ï¿½Ã·ï¿½ï¿½ï¿½Å¸ï¿½ï¿½
     private void Update()
     {
         if (addTalentIdx.Count > 0 && addTalentTextList.Count > 0)
@@ -406,24 +414,24 @@ public class GameManager : MonoBehaviour
         {
             GlobalValue.playTime += tempPlayTime;
             PlayerPrefs.SetFloat("DailyPlayTime_" + GlobalValue.userData.id, GlobalValue.playTime);
-            // ÇÃ·¹ÀÌ Å¸ÀÓ ¾÷µ¥ÀÌÆ® ÇÏ±â.
+            // ï¿½Ã·ï¿½ï¿½ï¿½ Å¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½Ï±ï¿½.
             //StartCoroutine(IUpdatePlayTime());
-            // ÀÓ½Ã Å¸ÀÌ¸Ó ÃÊ±âÈ­
+            // ï¿½Ó½ï¿½ Å¸ï¿½Ì¸ï¿½ ï¿½Ê±ï¿½È­
             tempPlayTime = 0;
-            // ¾Ë¸²»çÇ× ¾÷µ¥ÀÌÆ® (¸ŞÀÏ, °øµ¿Ã¼, µµÀü°úÁ¦)
-            // °øµ¿Ã¼   : (¸®´õ±âÁØ) °øµ¿Ã¼¿¡ Ã³¸®ÇÏÁö ¾ÊÀº Áö¿ø¼­°¡ ÀÖÀ» ¶§
-            // ¸ŞÀÏ     : ¾ÈÀĞÀº ¸ŞÀÏÀÌ Á¸ÀçÇÒ ¶§
-            // µµÀü°úÁ¦ : º¸»óÀ» ¼ö·ÉÇÏÁö ¾ÊÀº µµÀü°úÁ¦°¡ Á¸ÀçÇÒ ¶§
+            // ï¿½Ë¸ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® (ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½Ã¼, ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½)
+            // ï¿½ï¿½ï¿½ï¿½Ã¼   : (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½) ï¿½ï¿½ï¿½ï¿½Ã¼ï¿½ï¿½ Ã³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+            // ï¿½ï¿½ï¿½ï¿½     : ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ : ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
             NewAlarmConfirm();
         }
 
 #if UNITY_ANDROID
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            // ·ÎºñÀÏ°æ¿ì
+            // ï¿½Îºï¿½ï¿½Ï°ï¿½ï¿½
             if(FindObjectOfType<HeartGenerator>().graphCtrl.GraphModel.ActiveNode.Name == "Main" || FindObjectOfType<HeartGenerator>().graphCtrl.GraphModel.ActiveNode.Name == "Lobby" )
             {
-                // °ÔÀÓÁ¾·áÆË¾÷ ¶ç¿ì±â
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¾ï¿½ ï¿½ï¿½ï¿½ï¿½
                 UIPopup popup = UIPopup.GetPopup("AppQuit");
                 if (popup != null)
                 {
@@ -432,7 +440,7 @@ public class GameManager : MonoBehaviour
             }
             else if (FindObjectOfType<HeartGenerator>().graphCtrl.GraphModel.ActiveNode.Name == "Quiz")
             {
-                // ÄûÁî Á¾·á ÆË¾÷ ¶ç¿ì±â
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ë¾ï¿½ ï¿½ï¿½ï¿½ï¿½
                 UIPopup popup = UIPopup.GetPopup("QuizStop");
                 if(popup != null)
                 {
@@ -442,7 +450,7 @@ public class GameManager : MonoBehaviour
         }
 #endif
 
-        // ÀÏ½ÃÁ¤Áö ±â´É
+        // ï¿½Ï½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
         if (isPause == true)
         {
             Time.timeScale = 0;
@@ -465,14 +473,14 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        #region ÄûÁî ÇÁ·Î±×·¹½º
+        #region ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Î±×·ï¿½ï¿½ï¿½
 
-        #region 0. ½ÃÀÛÇÏ°í ³ª¼­ 5ÃÊ Å¸ÀÌ¸Ó Àç±â
+        #region 0. ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ 5ï¿½ï¿½ Å¸ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½
         if (gameState == GameState.Playing)
         {
             if(prevGameState == GameState.Ready)
             {
-                // ÁØºñ Å¸ÀÌ¸Ó°¡ 0ÃÊ ÀÌ»óÀÌ¶ó¸é...
+                // ï¿½Øºï¿½ Å¸ï¿½Ì¸Ó°ï¿½ 0ï¿½ï¿½ ï¿½Ì»ï¿½ï¿½Ì¶ï¿½ï¿½...
                 if (readyTimer > 0.0f)
                 {
                     readyTimer -= Time.deltaTime;
@@ -510,50 +518,50 @@ public class GameManager : MonoBehaviour
                     earnTalent      = 0;
                     earnHeart       = 0;
                     CalculateBonusRate();
-                    StartCoroutine(IResetCL()); // ½ÃÀÛÇÒ ¶§ µµÀü·¹º§ 1 °¨¼Ò½ÃÄÑ³õ±â (Å»ÁÖÇßÀ» ¶§¸¦ ´ëºñÇØ¼­)
-                    PlayQuizBGM(); // BGM º¯°æ
+                    StartCoroutine(IResetCL()); // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 1 ï¿½ï¿½ï¿½Ò½ï¿½ï¿½Ñ³ï¿½ï¿½ï¿½ (Å»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½)
+                    PlayQuizBGM(); // BGM ï¿½ï¿½ï¿½ï¿½
                 }
             }
         }
         #endregion
 
-        // ÁØºñ Å¸ÀÌ¸Ó°¡ ¿Ï·áµÇ¸é
+        // ï¿½Øºï¿½ Å¸ï¿½Ì¸Ó°ï¿½ ï¿½Ï·ï¿½Ç¸ï¿½
         if (gameState == GameState.Playing && prevGameState == GameState.Playing)
         {
-            #region 1. "N¹ø ¹®Á¦ÀÔ´Ï´Ù." À¼±â
-            // ÄûÁî ½ÃÀÛ
+            #region 1. "Nï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½." ï¿½ï¿½ï¿½ï¿½
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             if (quizState == QuizState.None)
             {
-                isDialEnd = false; // ´ëÈ­½ÃÀÛ
-                // N¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.
+                isDialEnd = false; // ï¿½ï¿½È­ï¿½ï¿½ï¿½ï¿½
+                // Nï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
                 if( quizIndex < curQuizList.Count -1 )
                 { 
                     StartCoroutine(TypingText(GlobalValue.quizNumStr[quizIndex], new TextMeshProUGUI[] { teacherText, questionText }));
                 }
                 else
                 { 
-                    StartCoroutine(TypingText("¸¶Áö¸· ¹®Á¦ÀÔ´Ï´Ù.", new TextMeshProUGUI[] { teacherText, questionText }));
+                    StartCoroutine(TypingText("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.", new TextMeshProUGUI[] { teacherText, questionText }));
                 }
 
-                // ÀÌÀü¿¡ Ç®¾îºÃ´ø ¹®Á¦ÀÎÁö °Ë»çÇÏ±â 
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ç®ï¿½ï¿½Ã´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ë»ï¿½ï¿½Ï±ï¿½ 
                 foreach(UserQuizData node in GlobalValue.userQuizDataList)
                 {
                     //Debug.Log(GlobalValue.totalTestamentsEng[curQuizList[quizIndex].section]);
-                    if(node.sectionName == GlobalValue.totalTestamentsEng[curQuizList[quizIndex].section]) // ( ¿©±â¼­ ¿À·ù³² )
+                    if(node.sectionName == GlobalValue.totalTestamentsEng[curQuizList[quizIndex].section]) // ( ï¿½ï¿½ï¿½â¼­ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ )
                     { 
                         for(int i =0; i< node.quizIdArray.Length; i++)
                         {
-                            // ÀÌ¹Ì Ç®¾îº» ¹®Á¦¶ó¸é...
+                            // ï¿½Ì¹ï¿½ Ç®ï¿½îº» ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½...
                             if (curQuizList[quizIndex].id == node.quizIdArray[i])
                             {
                                 recentResultText.gameObject.SetActive(true);
                                 if(node.quizCorrectArray[i] == true)
                                 {
-                                    recentResultText.text = "ÀÌÀü¿¡ ¸ÂÈù ¹®Á¦";
+                                    recentResultText.text = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½";
                                 }
                                 else
                                 {
-                                    recentResultText.text = "ÀÌÀü¿¡ Æ²·È´ø ¹®Á¦";
+                                    recentResultText.text = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Æ²ï¿½È´ï¿½ ï¿½ï¿½ï¿½ï¿½";
                                 }
                                 break;
                             }
@@ -561,7 +569,7 @@ public class GameManager : MonoBehaviour
                     }
                 }
 
-                // ÃÖ±Ù Ç¬ °á°ú ÅØ½ºÆ®°¡ ²¨Á®ÀÖ´Ù¸é Ã³À½ Ç®¾îº¸´Â ¹®Á¦ÀÌ´Ù.
+                // ï¿½Ö±ï¿½ Ç¬ ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ö´Ù¸ï¿½ Ã³ï¿½ï¿½ Ç®ï¿½îº¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ì´ï¿½.
                 if(recentResultText.gameObject.activeSelf == false)
                 {
                     newText.gameObject.SetActive(true);
@@ -571,19 +579,19 @@ public class GameManager : MonoBehaviour
             }
             #endregion
 
-            #region 2. ¹®Á¦ ¸»ÇÏ±â
+            #region 2. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï±ï¿½
             if (quizState == QuizState.Intro && prevQuizState != quizState)
             {
                 if(isDialEnd)
                 {
-                    // ÄûÁîº° ½ÃÀÛ ÀÌº¥Æ®
+                    // ï¿½ï¿½ï¿½îº° ï¿½ï¿½ï¿½ï¿½ ï¿½Ìºï¿½Æ®
                     for (int i = 0; i < FriendManager.assignedList.Count; i++)
                     {
                         FriendManager.assignedList[i].QuizEvent(curQuizList[quizIndex]);
                     }
                     
-                    // ÀÎÆ®·Î ¼³¸í ÇÑ ¹ø¸¸ ³»º¸³»±â
-                    isDialEnd = false; // ´ëÈ­½ÃÀÛ
+                    // ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+                    isDialEnd = false; // ï¿½ï¿½È­ï¿½ï¿½ï¿½ï¿½
                     teacherText.text = "";
                     ProgressIntro(quizIndex);
                     prevQuizState = quizState;
@@ -598,11 +606,11 @@ public class GameManager : MonoBehaviour
 
             if(quizState == QuizState.Intro && prevQuizState == quizState)
             {
-                // ¹®Á¦¼³¸í ³¡³µ´ÂÁö È®ÀÎ
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½
                 if(isDialEnd)
                 {
-                    isDialEnd = false; // ´ëÈ­½ÃÀÛ
-                    StartCoroutine(TypingText("¹«¾ùÀÏ±î¿ä?", new TextMeshProUGUI[] { teacherText }, false, false));
+                    isDialEnd = false; // ï¿½ï¿½È­ï¿½ï¿½ï¿½ï¿½
+                    StartCoroutine(TypingText("ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ï¿½?", new TextMeshProUGUI[] { teacherText }, false, false));
                     quizState = QuizState.Ongoing;
 
                     for (int i = 0; i < FriendManager.assignedList.Count; i++)
@@ -613,7 +621,7 @@ public class GameManager : MonoBehaviour
             }
             #endregion
 
-            #region 3. À¯Àú ¹®Á¦ Ç®±â (Å¸ÀÌ¸Ó½ÃÀÛ)
+            #region 3. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ç®ï¿½ï¿½ (Å¸ï¿½Ì¸Ó½ï¿½ï¿½ï¿½)
             if (quizState == QuizState.Ongoing && prevQuizState != quizState)
             {
                 if(isDialEnd)
@@ -622,8 +630,8 @@ public class GameManager : MonoBehaviour
                     //{
                     //    Debug.Log(curQuizList[quizIndex].objective[i]);
                     //}
-                    // ÇÑ¹ø¸¸
-                    // ¹öÆ°
+                    // ï¿½Ñ¹ï¿½ï¿½ï¿½
+                    // ï¿½ï¿½Æ°
                     if(curQuizList[quizIndex].quizType == false)
                     { 
                         ShowObjectiveBtn(quizIndex);
@@ -641,7 +649,7 @@ public class GameManager : MonoBehaviour
                     //}
                     //StartCoroutine(AIShouting());
 
-                    // Á¦ÇÑ½Ã°£ ÁÖ±â (40ÃÊ)
+                    // ï¿½ï¿½ï¿½Ñ½Ã°ï¿½ ï¿½Ö±ï¿½ (40ï¿½ï¿½)
                     quizTimer = maxTime;
 
                     prevQuizState = quizState;
@@ -649,10 +657,10 @@ public class GameManager : MonoBehaviour
             }
             #endregion
 
-            #region 4. ¹®Á¦Ç®±â Å¸ÀÌ¸Ó Á¾·á ÈÄ Á¤´ä ¾Ë·ÁÁÖ±â
+            #region 4. ï¿½ï¿½ï¿½ï¿½Ç®ï¿½ï¿½ Å¸ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ë·ï¿½ï¿½Ö±ï¿½
             if (quizState == QuizState.Ongoing && prevQuizState == quizState)
             {
-                if(curQuizList[quizIndex].quizType == true)// ´Ü´ä½Ä ÀÏ ¶§¸¸ µ¿ÀÛ
+                if(curQuizList[quizIndex].quizType == true)// ï¿½Ü´ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 {
                     //Debug.Log(virtualText.text);
 
@@ -695,63 +703,63 @@ public class GameManager : MonoBehaviour
                 {
                     skipBtn.gameObject.SetActive(false);
                 }
-                // Å¸ÀÓ¿À¹ö (ÇÑ¹ø¸¸)
+                // Å¸ï¿½Ó¿ï¿½ï¿½ï¿½ (ï¿½Ñ¹ï¿½ï¿½ï¿½)
                 if (quizTimer <= 0.0f)
                 {
-                    newText.gameObject.SetActive(false); // Ã³À½ Ç®¾îº¸´Â ÄûÁî ÅØ½ºÆ® ²ô±â
-                    recentResultText.gameObject.SetActive(false); // ÀÌÀü¿¡ Ç®¾îºÃ´ø ¹®Á¦ÀÎÁö ¾Ë·ÁÁÖ´Â ÅØ½ºÆ® ²ô±â
+                    newText.gameObject.SetActive(false); // Ã³ï¿½ï¿½ Ç®ï¿½îº¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
+                    recentResultText.gameObject.SetActive(false); // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ç®ï¿½ï¿½Ã´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ë·ï¿½ï¿½Ö´ï¿½ ï¿½Ø½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
                     quizTimerText.gameObject.SetActive(false);
                     HideObjectiveBtn();
                     HideVirtualKeyboard();
 
-                    isDialEnd = false; // ´ëÈ­½ÃÀÛ
-                                       // Á¤´ä ¾È³» ÅØ½ºÆ® ¶ç¿ì±â
+                    isDialEnd = false; // ï¿½ï¿½È­ï¿½ï¿½ï¿½ï¿½
+                                       // ï¿½ï¿½ï¿½ï¿½ ï¿½È³ï¿½ ï¿½Ø½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
 
-                    // Á¤´äÀº ...(ÃµÃµÈ÷)
+                    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ...(ÃµÃµï¿½ï¿½)
                     string answerStr = "";
                     if (curQuizList[quizIndex].quizType == false)
-                        answerStr = curQuizList[quizIndex].objective[curQuizList[quizIndex].answer-1] + " ÀÔ´Ï´Ù!!";
+                        answerStr = curQuizList[quizIndex].objective[curQuizList[quizIndex].answer-1] + " ï¿½Ô´Ï´ï¿½!!";
                     else
                     {
                         for(int i =0; i < curQuizList[quizIndex].saAnswers.Length; i++)
                         {
                             if(!string.IsNullOrEmpty(answerStr) || !string.IsNullOrWhiteSpace(answerStr))
                             {
-                                answerStr += " ¶Ç´Â ";
+                                answerStr += " ï¿½Ç´ï¿½ ";
                             }
 
                             answerStr += curQuizList[quizIndex].saAnswers[i];
                         }
 
-                        answerStr += " ÀÔ´Ï´Ù!!";
+                        answerStr += " ï¿½Ô´Ï´ï¿½!!";
                     }
                     
                     StartCoroutine(TypingAnswerText(answerStr, new TextMeshProUGUI[] { teacherText, questionText }));
-                    // ~ ÀÔ´Ï´Ù!
+                    // ~ ï¿½Ô´Ï´ï¿½!
                     quizState = QuizState.Result;
                 }
             }
             #endregion
 
-            #region 5. Ã¤Á¡ÇÏ±â
+            #region 5. Ã¤ï¿½ï¿½ï¿½Ï±ï¿½
             if (quizState == QuizState.Result && quizState != prevQuizState)
             {
                 if(isDialEnd)
                 {
-                    int friendTalentReward = 0; // Ä£±¸µéÀÌ ¹®Á¦¸¦ ¸ÂÇô ¾òÀº º¸»ó (¸ÂÈù Ä£±¸´ç +1)
-                    int friendHeartReward = 0;  // ÇÏÆ®Äİ·ºÅÍ Æ¯¼ºÀ» °¡Áø Ä£±¸µéÀÌ ¹®Á¦¸¦ ¸ÂÇô ¾òÀº º¸»ó (¸ÂÈù Ä£±¸´ç +1)
+                    int friendTalentReward = 0; // Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½ Ä£ï¿½ï¿½ï¿½ï¿½ +1)
+                    int friendHeartReward = 0;  // ï¿½ï¿½Æ®ï¿½İ·ï¿½ï¿½ï¿½ Æ¯ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½ Ä£ï¿½ï¿½ï¿½ï¿½ +1)
                     int friendScoreReward = 0;
-                    // ÇÑ¹ø¸¸
+                    // ï¿½Ñ¹ï¿½ï¿½ï¿½
 
-                    // Á¤´äÃ¼Å©ÇØ¼­ ½ÇÆĞÇÑ AI Ã£±â
-                    //Debug.Log("³»°¡ ¼±ÅÃÇÑ ¹øÈ£´Â " + mySelAnswer);
-                    //Debug.Log("Á¤´äÀº " + curQuizList[quizIndex].objective[curQuizList[quizIndex].answer-1]);
-                    //Debug.Log("³»°¡ ¼±ÅÃÇÑ ´äÀº " + objectiveBtns[mySelAnswer].TextMeshProLabel.text);
+                    // ï¿½ï¿½ï¿½ï¿½Ã¼Å©ï¿½Ø¼ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ AI Ã£ï¿½ï¿½
+                    //Debug.Log("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È£ï¿½ï¿½ " + mySelAnswer);
+                    //Debug.Log("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ " + curQuizList[quizIndex].objective[curQuizList[quizIndex].answer-1]);
+                    //Debug.Log("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ " + objectiveBtns[mySelAnswer].TextMeshProLabel.text);
                     //Debug.Log(objectiveBtns[mySelAnswer].TextMeshProLabel.text.Length);
                     //Debug.Log(objectiveBtns[mySelAnswer].TextMeshProLabel.text.Length);
-                    // ³»°¡ Æ²·È´ÂÁö Ã¼Å©
+                    // ï¿½ï¿½ï¿½ï¿½ Æ²ï¿½È´ï¿½ï¿½ï¿½ Ã¼Å©
                     refText.text = "";
-                    // Ä£±¸µé Á¤´ä °ø°³µÆÀ» ¶§
+                    // Ä£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
                     if (quizIndex < curQuizList.Count - 1)
                     {
                         for (int i = 0; i < FriendManager.assignedList.Count; i++)
@@ -778,24 +786,24 @@ public class GameManager : MonoBehaviour
                         }
                     }
 
-                    int answerIdx = 0; // 0ÀÌ¸é ¸ø°í¸§, 1ÀÌ¸é ¿À´ä, 2ÀÌ¸é Á¤´ä
+                    int answerIdx = 0; // 0ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½, 1ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½, 2ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½
                     ClearSAKeyword();
 
-                    if (mySelAnswer == -1 && curQuizList[quizIndex].quizType == false) // Á¤´äÀ» °í¸£Áö ¸øÇßÀ» °æ¿ì (°´°ü½Ä °æ¿ì¿¡¸¸ ÀÌ°ÍÀ» Ã¼Å©)
+                    if (mySelAnswer == -1 && curQuizList[quizIndex].quizType == false) // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ì¿¡ï¿½ï¿½ ï¿½Ì°ï¿½ï¿½ï¿½ Ã¼Å©)
                     {
-                        Debug.Log("Á¤´ä ¸ø°í¸§");
+                        Debug.Log("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
                         answerIdx = 0;
                         inCorrect++;
-                        if (inCorrect > 3) // 4°³ ÀÌ»ó Æ²¸±½Ã Å»¶ô
+                        if (inCorrect > 3) // 4ï¿½ï¿½ ï¿½Ì»ï¿½ Æ²ï¿½ï¿½ï¿½ï¿½ Å»ï¿½ï¿½
                         {
                             quizState = QuizState.End;
                         }
                         StartCoroutine(IUpdateUserQuizData(curQuizList[quizIndex], false));
-                        // O, X Ç¥±â
+                        // O, X Ç¥ï¿½ï¿½
                         answerNodeList[quizIndex].correctImg.sprite = answerSprite[1];
                         StartCoroutine(answerNodeList[quizIndex].IPlayChildAnimOn());
 
-                        // Á¤´ä ¿¬Ãâ (¿À´ä)
+                        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½)
                         CorrectEffect(false);
                         
                         for(int i =0; i < quizLife.Length; i++)
@@ -807,8 +815,8 @@ public class GameManager : MonoBehaviour
                             }
                         }
 
-                        // Ä£±¸µé º¸»ó
-                        // ´Ş¶õÆ® ¹öÇÁ °è¼ö Àû¿ë (À§¿¡¼­ Àû¿ëÇØ¹ö¸®¸é ÄûÁî Á¤´ä½Ã Áßº¹ Àû¿ë µÇ¾î¹ö¸²)
+                        // Ä£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+                        // ï¿½Ş¶ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ø¹ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ßºï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½)
                         earnTalent += friendTalentReward;
                         earnHeart += friendHeartReward;
                         earnScore += friendScoreReward;
@@ -823,14 +831,14 @@ public class GameManager : MonoBehaviour
                     {
                         bool a_IsAnswer = false;
 
-                        // °´°ü½Ä Ã¤Á¡
+                        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã¤ï¿½ï¿½
                         if (curQuizList[quizIndex].quizType == false)
                         {
                             if(mySelAnswer == curQuizList[quizIndex].answer - 1)
                                 a_IsAnswer = true;
                         }
 
-                        // ´Ü´ä½Ä Ã¤Á¡
+                        // ï¿½Ü´ï¿½ï¿½ Ã¤ï¿½ï¿½
                         if (curQuizList[quizIndex].quizType == true)
                         {
                             for(int i =0; i < curQuizList[quizIndex].saAnswers.Length; i++)
@@ -844,25 +852,25 @@ public class GameManager : MonoBehaviour
                         {
                             answerIdx = 1;
 
-                            // ³»°¡ Æ²·È´Ù¸é...
-                            Debug.Log("¿À´ä");
+                            // ï¿½ï¿½ï¿½ï¿½ Æ²ï¿½È´Ù¸ï¿½...
+                            Debug.Log("ï¿½ï¿½ï¿½ï¿½");
 
-                            // ÀÌÁ¦ ¿©±â¼­ ¹Ù·Î ³¡³»Áö ¾ÊÀ½
+                            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½â¼­ ï¿½Ù·ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                             //quizState = QuizState.End;
 
-                            // Æ²¸°È½¼ö Áõ°¡
+                            // Æ²ï¿½ï¿½È½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                             inCorrect++;
-                            if(inCorrect > 3) // 4°³ ÀÌ»ó Æ²¸±½Ã Å»¶ô
+                            if(inCorrect > 3) // 4ï¿½ï¿½ ï¿½Ì»ï¿½ Æ²ï¿½ï¿½ï¿½ï¿½ Å»ï¿½ï¿½
                             {
                                 quizState = QuizState.End;
                             }
 
                             StartCoroutine(IUpdateUserQuizData(curQuizList[quizIndex], false));
 
-                            // O, X Ç¥±â
+                            // O, X Ç¥ï¿½ï¿½
                             answerNodeList[quizIndex].correctImg.sprite = answerSprite[1];
 
-                            // Á¤´ä ¿¬Ãâ (¿À´ä)
+                            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½)
                             CorrectEffect(false);
                             for (int i = 0; i < quizLife.Length; i++)
                             {
@@ -872,7 +880,7 @@ public class GameManager : MonoBehaviour
                                     break;
                                 }
                             }
-                            // Ä£±¸µé º¸»ó
+                            // Ä£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                             earnTalent += friendTalentReward;
                             earnHeart  += friendHeartReward;
                             earnScore += friendScoreReward;
@@ -888,24 +896,27 @@ public class GameManager : MonoBehaviour
                         {
                             answerIdx = 2;
 
-                            // ³»°¡ ¸Â¾Ò´Ù¸é...
-                            Debug.Log("Á¤´ä");
+                            // ï¿½ï¿½ï¿½ï¿½ ï¿½Â¾Ò´Ù¸ï¿½...
+                            Debug.Log("ï¿½ï¿½ï¿½ï¿½");
 
-                            // ´Ş¶õÆ®
+                            // ï¿½Ş¶ï¿½Æ®
                             int AddTalentValue = (int)( ( ( (quizIndex + 1) - inCorrect) + (curQuizList[quizIndex].level * 2) ) * bonusTalent);
 
-                            // ¹öÇÁ °è¼ö Àû¿ë
+                            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                             AddTalentValue = (int)(AddTalentValue * GetBuffFactor(Buff.Talent));
 
-                            // + ¸ÂÃá Ä£±¸µé º¸»ó
+                            // + ï¿½ï¿½ï¿½ï¿½ Ä£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                             AddTalentValue += friendTalentReward;
 
-                            // ½ºÄÚ¾î
-                            int AddScoreValue  = (int)( ( ( (quizIndex + 1) - inCorrect) + (GlobalValue.userData.CBL - 1) ) * bonusScore);
+                            // ë³´ìƒ ê³„ì‚°ìš© CBL ìƒí•œì„  40 (CBL ìì²´ëŠ” ë³€ê²½í•˜ì§€ ì•ŠìŒ)
+                            int rewardCBL = Mathf.Min(GlobalValue.userData.CBL, 40);
 
-                            if (GlobalValue.userData.CBL > 30)
+                            // ì ìˆ˜
+                            int AddScoreValue = (int)( ( ( (quizIndex + 1) - inCorrect) + (rewardCBL - 1) ) * bonusScore);
+
+                            if (rewardCBL > 30)
                             {
-                                float cblVal = GlobalValue.userData.CBL - 30;
+                                float cblVal = rewardCBL - 30;
                                 cblVal *= 0.01f;
                                 AddScoreValue += (int)(AddScoreValue * cblVal);
                             }
@@ -913,7 +924,7 @@ public class GameManager : MonoBehaviour
                             Debug.Log(AddScoreValue);
                             Debug.Log(bonusScore);
 
-                            // + ¸ÂÃá Ä£±¸µé º¸»ó
+                            // + ë°°ì¹˜ ì¹œêµ¬ì˜ ë³´ìƒ
                             AddScoreValue += friendScoreReward;
                             Debug.Log(friendScoreReward);
 
@@ -924,39 +935,39 @@ public class GameManager : MonoBehaviour
                             //Debug.LogWarning(AddScoreValue);
                             //Debug.LogWarning(friendScoreReward);
 
-                            // ([ÇöÀç±îÁö ¸ÂÈù ÄûÁî ¼ö](ÇöÀçÄûÁî¹øÈ£ - Æ²¸°¼ö) + [µµÀü·¹º§¿¡ ÀÇÇÑ º¸Á¤ °æÇèÄ¡](µµÀü·¹º§-1)*2) * bonusExp
-                            earnExp += (int)(((quizIndex+1 - inCorrect) + ((GlobalValue.userData.CBL - 1) * 2)) * bonusExp);
+                            // ([í€´ì¦ˆì§„í–‰ ê´€ë ¨ ë³´ìƒ ë¶„](í€´ì¦ˆë²ˆí˜¸ - í‹€ë¦°ìˆ˜) + [ë„ì „ë ˆë²¨ ê´€ë ¨ ë³´ìƒ ë°°ìœ¨](ë„ì „ë ˆë²¨-1)*2) * bonusExp
+                            earnExp += (int)(((quizIndex+1 - inCorrect) + ((rewardCBL - 1) * 2)) * bonusExp);
                             //Debug.Log(earnExp);
                             StartCoroutine(IUpdateUserQuizData(curQuizList[quizIndex], true));
-                            // º¸»ó È¹µæ ¿¬Ãâ
+                            // ï¿½ï¿½ï¿½ï¿½ È¹ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                             if(AddTalentValue > 0)
                                 GetQuizTalent(AddTalentValue, quizTalentTr, quizTalentText, earnTalent, quizTalentEmitterPos);
                             if (friendHeartReward > 0)
                                 GetQuizHeart(friendHeartReward, quizHeartTr, quizheartText, earnHeart, quizTalentEmitterPos);
                             if (AddScoreValue > 0)
                                 StartCoroutine(IGetScoreEffect(AddScoreValue));
-                            // Á¤´ä ¿¬Ãâ (Á¤´ä)
+                            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½)
                             if (quizIndex < curQuizList.Count-1)
                             {
                                 CorrectEffect(true);
                             }
                             else
                             {
-                                // ¸¶Áö¸· Á¤´ä ¿¬Ãâ
+                                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                                 particleCorrectSmoke.Play();
                                 particleCorrectText.Play();
                                 particleCorrectTwinle.Play();
                             }
 
-                            // O, X Ç¥±â
+                            // O, X Ç¥ï¿½ï¿½
                             answerNodeList[quizIndex].correctImg.sprite = answerSprite[0];
                         }
 
-                        // O, X µîÀå½ÃÅ°±â
+                        // O, X ï¿½ï¿½ï¿½ï¿½ï¿½Å°ï¿½ï¿½
                         StartCoroutine(answerNodeList[quizIndex].IPlayChildAnimOn());
                     }
 
-                    // ºÎ¿¬¼³¸í (¸¶Áö¸· ¹®Á¦ÀÎ °æ¿ì ºÎ¿¬¼³¸í ¾ÈÇÔ, 4°³ Æ²·Á¼­ ½ÇÆĞÇßÀ» °æ¿ì ºÎ¿¬¼³¸í ¾ÈÇÔ.)
+                    // ï¿½Î¿ï¿½ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Î¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, 4ï¿½ï¿½ Æ²ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Î¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.)
                     if (curQuizList[quizIndex].addDscp != null && curQuizList[quizIndex].addDscp.Length > 0 && (quizIndex < curQuizList.Count-1) && (inCorrect < 4) )
                     {
                         isDialEnd = false;
@@ -965,32 +976,32 @@ public class GameManager : MonoBehaviour
                     }
                     else
                     {
-                        // ¾ÆÁ÷ ³¡ÀÌ ¾Æ´Ñ °æ¿ì
+                        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´ï¿½ ï¿½ï¿½ï¿½
                         if (quizState != QuizState.End)
                         { 
                             isDialEnd = false;
                             string tempStr = "";
                             
-                            // ½ÇÆĞÇßÀ» °æ¿ì
+                            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
                             if (inCorrect > 3)
                             {
                                 GlobalValue.HapticVibration();
 
-                                tempStr = "¾Æ½±°Ôµµ 3°³ÀÌ»ó ¹®Á¦¸¦ Æ²¸®¼Ì½À´Ï´Ù...\n´õ ¿­½ÉÈ÷ ÁØºñÇØ¼­ ´ÙÀ½¿¡ µµÀüÇØº¸¾Æ¿ä!";
+                                tempStr = "ï¿½Æ½ï¿½ï¿½Ôµï¿½ 3ï¿½ï¿½ï¿½Ì»ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Æ²ï¿½ï¿½ï¿½Ì½ï¿½ï¿½Ï´ï¿½...\nï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Øºï¿½ï¿½Ø¼ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Øºï¿½ï¿½Æ¿ï¿½!";
                             }
                             else
                             { 
-                                // ¸ğµç ¹®Á¦¸¦ ´Ù Ç®¾ú°í Åë°úÇßÀ» °æ¿ì...
+                                // ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ Ç®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½...
                                 if(curQuizList.Count == quizIndex+1)
                                 { 
                                     if (inCorrect == 0)
                                     {
                                         GlobalValue.Vibration();
 
-                                        tempStr = "¿Í!!! ¸ğµç ¹®Á¦¸¦ ¸ÂÈ÷¼Ì¾î¿ä!\n´ë´ÜÇÑ°É¿ä? ÀÌ ±â¼¼·Î ´ÙÀ½ ÄûÁîµµ ³ë·Áº¸¾Æ¿ä!";
-                                        // ÆÛÆåÆ® º¸»óÈ¹µæ
+                                        tempStr = "ï¿½ï¿½!!! ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ì¾ï¿½ï¿½!\nï¿½ï¿½ï¿½ï¿½Ñ°É¿ï¿½? ï¿½ï¿½ ï¿½â¼¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½îµµ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ¿ï¿½!";
+                                        // ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½È¹ï¿½ï¿½
                                         
-                                        // ÀÌÆåÆ® ³ª¿­
+                                        // ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
                                         particlePassTop.rateOverTime = 300;
                                         particlePassTop.Play();
                                         particlePassLeft.Play();
@@ -1004,10 +1015,10 @@ public class GameManager : MonoBehaviour
                                     else if(inCorrect <= 3)
                                     {
                                         StartCoroutine(GlobalValue.IMultipleVibration(2));
-                                        tempStr = "±Â! ÃÑ " + (curQuizList.Count - inCorrect) + "¹®Á¦¸¦ ¸ÂÈ÷¼Ì¾î¿ä!\n´ÙÀ½ ÄûÁî¿¡¼­ ¸¸³ª¿ä!";
-                                        // Åë°ú º¸»óÈ¹µæ
+                                        tempStr = "ï¿½ï¿½! ï¿½ï¿½ " + (curQuizList.Count - inCorrect) + "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ì¾ï¿½ï¿½!\nï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½!";
+                                        // ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½È¹ï¿½ï¿½
 
-                                        // ÀÌÆåÆ® ³ª¿­
+                                        // ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
                                         particlePassTop.rateOverTime = 100;
                                         particlePassTop.Play();
                                         particleHighlightPass.Play();
@@ -1016,39 +1027,39 @@ public class GameManager : MonoBehaviour
                                         SoundManager.instance.PlaySFXSoundDelayDelegate(SFX.goodResult_Fanfare, 0.5f);
                                     }
                                 }
-                                else // ÄûÁî¸¦ ÁøÇàÁßÀÎ °æ¿ì
+                                else // ï¿½ï¿½ï¿½î¸¦ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
                                 {
                                     if(answerIdx == 0)
                                     {
                                         GlobalValue.HapticVibration();
 
-                                        tempStr = "¾ÈÅ¸±õ°Ôµµ... °í¹ÎÀÌ ¸¹À¸¼Ì´ÂÁö Á¤´äÀ» °í¸£Áö ¸øÇÏ¼Ì½À´Ï´Ù.";
+                                        tempStr = "ï¿½ï¿½Å¸ï¿½ï¿½ï¿½Ôµï¿½... ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ì´ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï¼Ì½ï¿½ï¿½Ï´ï¿½.";
                                     }
                                     else if(answerIdx == 1)
                                     {
                                         GlobalValue.HapticVibration();
 
-                                        tempStr = "¿À´äÀÔ´Ï´Ù... ´ÙÀ½ ¹®Á¦´Â Àß Ç®¾îº¸¾Æ¿ä!";
+                                        tempStr = "ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½... ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ Ç®ï¿½îº¸ï¿½Æ¿ï¿½!";
                                     }
                                     else
                                     {
                                         GlobalValue.Vibration();
 
-                                        tempStr = "Á¤´äÀÔ´Ï´Ù! ´ÙÀ½ ¹®Á¦ ÁØºñÇØÁÖ¼¼¿ä!";
+                                        tempStr = "ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½! ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Øºï¿½ï¿½ï¿½ï¿½Ö¼ï¿½ï¿½ï¿½!";
                                     }
                                 }
                             }
 
                             StartCoroutine(TypingAddDispText(tempStr, new TextMeshProUGUI[] { teacherText, questionText}));
                         }
-                        else // 4¹®Á¦ Æ²·Á¼­ ½ÇÆĞÇÑ °æ¿ì
+                        else // 4ï¿½ï¿½ï¿½ï¿½ Æ²ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
                         {
                             isDialEnd = false;
-                            string tempStr = "¾Æ½±°Ôµµ 3°³ÀÌ»ó ¹®Á¦¸¦ Æ²¸®¼Ì½À´Ï´Ù...\n¿­½ÉÈ÷ ÁØºñÇØ¼­ ´ÙÀ½ ±âÈ¸¿¡ Åë°úÇØº¸¾Æ¿ä!";
+                            string tempStr = "ï¿½Æ½ï¿½ï¿½Ôµï¿½ 3ï¿½ï¿½ï¿½Ì»ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Æ²ï¿½ï¿½ï¿½Ì½ï¿½ï¿½Ï´ï¿½...\nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Øºï¿½ï¿½Ø¼ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Øºï¿½ï¿½Æ¿ï¿½!";
 
                             StartCoroutine(TypingAddDispText(tempStr, new TextMeshProUGUI[] { teacherText, questionText }));
 
-                            // ÀÌÆåÆ® ³ª¿­
+                            // ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
                             particleRain.Play();
 
                             SoundManager.instance.PlaySFXSound(SFX.failResult_Fanfare);
@@ -1057,14 +1068,14 @@ public class GameManager : MonoBehaviour
                     }
 
                     if(quizState != QuizState.End) 
-                        prevQuizState = quizState; // ¸ÂÃèÀ» °æ¿ì¿¡¸¸ ¾Æ·¡ÀÇ ÇÁ·Î¼¼½º¸¦ °ÅÄ£´Ù. Æ²·ÈÀ» °æ¿ì¿£ ¹Ù·Î End ÇÁ·Î¼¼½º·Î °Ç³Ê¶Ú´Ù.
+                        prevQuizState = quizState; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ì¿¡ï¿½ï¿½ ï¿½Æ·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Î¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä£ï¿½ï¿½. Æ²ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ì¿£ ï¿½Ù·ï¿½ End ï¿½ï¿½ï¿½Î¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ç³Ê¶Ú´ï¿½.
                 }
             }
             #endregion
 
-            #region 6. ÄûÁî ³¡³»±â
+            #region 6. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-            // ¸ğµç ÄûÁî¸¦ ´ÙÇ®¾úÀ» °æ¿ì³ª ¸ÂÃèÀ» °æ¿ì... (¹®Á¦¸¦ Æ²¸°°æ¿ì´Â ÀÌ °úÁ¤À» °ÅÄ¡Áö ¾ÊÀ½)
+            // ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î¸¦ ï¿½ï¿½Ç®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ì³ª ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½... (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Æ²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
             if (quizState == QuizState.Result && quizState == prevQuizState)
             {
                 if (isDialEnd)
@@ -1076,28 +1087,28 @@ public class GameManager : MonoBehaviour
                     }
                     mySelAnswer = -1;
                     quizIndex++;
-                    if (quizIndex >= curQuizList.Count) // 1. ¸ğµç ÄûÁî¸¦ ´Ù Ç®¾úÀ» °æ¿ì...
+                    if (quizIndex >= curQuizList.Count) // 1. ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î¸¦ ï¿½ï¿½ Ç®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½...
                     {
                         quizState = QuizState.End;
-                        // ³¡³»±â
+                        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                     }
                     else
                     {
                         isDialEnd = false;
                         quizState = QuizState.None;
-                        // ´ÙÀ½ ÄûÁî Ç®±â
+                        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ç®ï¿½ï¿½
                     }
                 }
             }
 
             if(quizState == QuizState.End && quizState != prevQuizState)
             {
-                // °á»êÃ¢ º¸¿©ÁÖ°í ·ÎºñÈ­¸éÀ¸·Î...
+                // ï¿½ï¿½ï¿½Ã¢ ï¿½ï¿½ï¿½ï¿½ï¿½Ö°ï¿½ ï¿½Îºï¿½È­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½...
                 if (isDialEnd == true)
                 {
                     int updateLevel = 1;
 
-                    if(inCorrect == 0) // ÆÛÆåÆ® ¸àÆ®
+                    if(inCorrect == 0) // ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½Æ®
                     {
                         for (int i = 0; i < FriendManager.assignedList.Count; i++)
                         {
@@ -1105,7 +1116,7 @@ public class GameManager : MonoBehaviour
                             FriendManager.assignedList[i].EndQuiz(0);
                         }
                     }
-                    else if(inCorrect <= 3) // ÀÏ¹İ Åë°ú ¸àÆ®
+                    else if(inCorrect <= 3) // ï¿½Ï¹ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½Æ®
                     {
                         for (int i = 0; i < FriendManager.assignedList.Count; i++)
                         {
@@ -1114,11 +1125,11 @@ public class GameManager : MonoBehaviour
                         }
                     }
 
-                    if (inCorrect > 3) // ½ÇÆĞ (³ªÁß¿¡ °­µî ¹æ¾î±Ç »ç¿ëÇÒ ¼ö ÀÖ°Ô)
+                    if (inCorrect > 3) // ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ß¿ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö°ï¿½)
                     {
                         StartCoroutine(RequestUpdateEndGame(earnExp, earnScore, updateLevel, earnTalent, quizIndex, 0, GlobalValue.userData.CBL));
 
-                        // Å»¶ô ¸àÆ®
+                        // Å»ï¿½ï¿½ ï¿½ï¿½Æ®
                         for (int i = 0; i < FriendManager.assignedList.Count; i++)
                         {
                             float randDelay = Random.Range(0, 0.7f);
@@ -1128,11 +1139,11 @@ public class GameManager : MonoBehaviour
                     }
                     else
                     {
-                        // Åë°ú
+                        // ï¿½ï¿½ï¿½
                         StartCoroutine(RequestUpdateEndGame(earnExp, earnScore, updateLevel, earnTalent, quizIndex, 1, GlobalValue.userData.CBL));
                     }
 
-                    // °øµ¿Ã¼ °æÇèÄ¡, Á¡¼ö Ãß°¡
+                    // ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½Ä¡, ï¿½ï¿½ï¿½ï¿½ ï¿½ß°ï¿½
                     if(GlobalValue.userData.churchNo > 1)
                         StartCoroutine(IDevotionChurch(earnScore, earnExp, GlobalValue.userData.churchNo));
                     
@@ -1140,7 +1151,7 @@ public class GameManager : MonoBehaviour
                     ShowResultPopUp(curQuizList.Count, curQuizList.Count - inCorrect, earnScore, earnExp, earnTalent, quizIndex, earnHeart);
                     StartCoroutine(GlobalValue.IGetUserQuizData());
                     PlayLobbyBGM();
-                    // º¯¼ö ÃÊ±âÈ­
+                    // ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
                     earnExp = 0;
                     earnScore  = 0;
                     earnTalent = 0;
@@ -1156,7 +1167,7 @@ public class GameManager : MonoBehaviour
         }
         #endregion
 
-        #region Å¸ÀÌ¸Ó
+        #region Å¸ï¿½Ì¸ï¿½
         if (quizTimer > 0.0f)
         {
             quizTimer -= Time.deltaTime;
@@ -1170,10 +1181,10 @@ public class GameManager : MonoBehaviour
                     SoundManager.instance.PlaySFXSound(SFX.timerQuiz);
                 }
 
-                // ÄûÁî ½ÃÀÛÈÄ 8ÃÊ ÀÌÈÄ, 6ÃÊ ÀÌ»óÀÏ ¶§, Â¦¼öÃÊ¶ó¸é
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 8ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, 6ï¿½ï¿½ ï¿½Ì»ï¿½ï¿½ï¿½ ï¿½ï¿½, Â¦ï¿½ï¿½ï¿½Ê¶ï¿½ï¿½
                 if((int)quizTimer % 2 == 0 && quizTimer < (maxTime-8))
                 {
-                    // ÁÖ±âÀûÀÎ ÆĞ½Ãºê Æ¯¼ö ´É·Â¿¡ ´ëÇÑ ÇÔ¼ö È£Ãâ
+                    // ï¿½Ö±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ğ½Ãºï¿½ Æ¯ï¿½ï¿½ ï¿½É·Â¿ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½ È£ï¿½ï¿½
                     for(int i =0; i< FriendManager.assignedList.Count; i++)
                     {
                         FriendManager.assignedList[i].PassiveSpecialAbilityQuiz_Periodic();
@@ -1184,18 +1195,18 @@ public class GameManager : MonoBehaviour
         }
         #endregion
     }
-    // Á¤´ä ¿¬ÃâÇÏ±â
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½
     public void CorrectEffect(bool isCorrect)
     {
         if(isCorrect)
         {
-            // Á¤´ä ¿¬Ãâ (Á¤´ä)
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½)
             particleDefCorrectText.sprite = correctTextSpr[0];
             SoundManager.instance.PlaySFXSound(SFX.correct);
         }
         else
         {
-            // Á¤´ä ¿¬Ãâ (¿À´ä)
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½)
             particleDefCorrectText.sprite = correctTextSpr[1];
             SoundManager.instance.PlaySFXSound(SFX.incorrect);
         }
@@ -1222,7 +1233,7 @@ public class GameManager : MonoBehaviour
             }
         }
     }
-    IEnumerator IDevotionChurch(int score, int exp, int churchNo) // ÄûÁî Ç®°í³ª¸é °øµ¿Ã¼¿¡ Á¡¼ö, °æÇèÄ¡ ±â¿©ÇÏ±â
+    IEnumerator IDevotionChurch(int score, int exp, int churchNo) // ï¿½ï¿½ï¿½ï¿½ Ç®ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ã¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½Ä¡ ï¿½â¿©ï¿½Ï±ï¿½
     {
         WWWForm form = new WWWForm();
         form.AddField("Input_UserNo", GlobalValue.userData.no);
@@ -1247,7 +1258,7 @@ public class GameManager : MonoBehaviour
     }
     IEnumerator IResetCL()
     {
-        // ¾Û °­Á¦ Á¾·á¿¡ ´ëºñÇØ ÄûÁî¸¦ ½ÃÀÛÇÏÀÚ¸¶ÀÚ À¯Àú µµÀü·¹º§À» 1 °¨¼Ò½ÃÅ²´Ù. (¸¸¾à ÄûÁî¸¦ ¸ğµÎ Ç®¸é Á¤»óÀûÀ¸·Î ÄûÁî·¹º§ÀÌ Áõ°¡ÇÏ°Ô µÈ´Ù.)
+        // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½á¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î¸¦ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 1 ï¿½ï¿½ï¿½Ò½ï¿½Å²ï¿½ï¿½. (ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î¸¦ ï¿½ï¿½ï¿½ Ç®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î·¹ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½È´ï¿½.)
         WWWForm form = new WWWForm();
 
         form.AddField("Input_id", GlobalValue.userData.id);
@@ -1265,7 +1276,7 @@ public class GameManager : MonoBehaviour
         bonusExp = 1;
         bonusTalent = 1;
         
-        // ÄûÁî ÁøÇàÁß ¿µÇâÀ» ¹ÌÄ¡´Â Ä£±¸µéÀÇ ´É·ÂÄ¡
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½É·ï¿½Ä¡
         foreach(UserFriend friend in GlobalValue.userFriendList)
         {
             if(friend.deskIndex > 1)
@@ -1282,7 +1293,7 @@ public class GameManager : MonoBehaviour
 
                             for(int j =0; j < gaCount; j++)
                             {
-                                // ÇÏÆ® ´É·ÂÄ¡´Â ¿©±â¼­¸»°í µû·Î... °ÔÀÓ Á¢¼Ó½Ã, Ä£±¸µé ¹èÁ¤½Ã¸¶´Ù »õ·Î°íÄ§
+                                // ï¿½ï¿½Æ® ï¿½É·ï¿½Ä¡ï¿½ï¿½ ï¿½ï¿½ï¿½â¼­ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½... ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ó½ï¿½, Ä£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ã¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Î°ï¿½Ä§
 
                                 if(tempFriend.gameAbility[j].type == GameAbilityType.ExpBonus)
                                 {
@@ -1306,7 +1317,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        // °øµ¿Ã¼¿¡ °¡ÀÔµÇ¾î ÀÖ´Ù¸é...
+        // ï¿½ï¿½ï¿½ï¿½Ã¼ï¿½ï¿½ ï¿½ï¿½ï¿½ÔµÇ¾ï¿½ ï¿½Ö´Ù¸ï¿½...
         if(GlobalValue.userData.churchNo > 1)
         {
             Community myCommu = new Community();
@@ -1323,7 +1334,7 @@ public class GameManager : MonoBehaviour
             {
                 switch(gaNode[i].type)
                 {
-                    // °æÇèÄ¡ º¸³Ê½º
+                    // ï¿½ï¿½ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½Ê½ï¿½
                     case GameAbilityType.ExpBonus :
                     { 
                         float addValue = gaNode[i].startValue / 100;
@@ -1331,14 +1342,14 @@ public class GameManager : MonoBehaviour
                         break;
                     }
 
-                    // Á¡¼ö º¸³Ê½º
+                    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ê½ï¿½
                     case GameAbilityType.ScoreBonus:
                     { 
                         float addValue = gaNode[i].startValue / 100;
                         bonusScore += bonusScore * addValue;
                         break;
                     }
-                    // ´Ş¶õÆ® º¸³Ê½º
+                    // ï¿½Ş¶ï¿½Æ® ï¿½ï¿½ï¿½Ê½ï¿½
                     case GameAbilityType.TalentBonus:
                     { 
                         float addValue = gaNode[i].startValue / 100;
@@ -1358,7 +1369,7 @@ public class GameManager : MonoBehaviour
             GlobalValue.dailyPass++;
             PlayerPrefs.SetInt("DailyPass_" + GlobalValue.userData.id, GlobalValue.dailyPass);
         }
-        // ¿ì¼± ÁÖ°£Á¤º¸ ÃÊ±âÈ­ÇØ¾ßÇÏ´ÂÁö È®ÀÎºÎÅÍ
+        // ï¿½ì¼± ï¿½Ö°ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­ï¿½Ø¾ï¿½ï¿½Ï´ï¿½ï¿½ï¿½ È®ï¿½Îºï¿½ï¿½ï¿½
         WWWForm form = new WWWForm();
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.UpdateRegularData, form);
 
@@ -1380,7 +1391,7 @@ public class GameManager : MonoBehaviour
                 form.AddField("Input_score", p_Score);
                 form.AddField("Input_talent", p_Talent);
                 form.AddField("Input_quizNum", quizNum);
-                form.AddField("Input_clear", increaseCL); // 1ÀÌ¸é µµÀü·¹º§ Áõ°¡, 0ÀÌ¸é 1 °¨¼Ò
+                form.AddField("Input_clear", increaseCL); // 1ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, 0ï¿½Ì¸ï¿½ 1 ï¿½ï¿½ï¿½ï¿½
                 form.AddField("Input_chanllengeLevel", cl);
 
                 www = UnityWebRequest.Post(GlobalValue.RequestUpdateEndQuiz, form);
@@ -1392,13 +1403,13 @@ public class GameManager : MonoBehaviour
                     sz = enc.GetString(www.downloadHandler.data);
                     if (sz.Contains("UpdateSuccess"))
                     {
-                        // ¼º°ø
+                        // ï¿½ï¿½ï¿½ï¿½
                         StartCoroutine(IGetUserData());
                         yield break;
                     }
                     else
                     {
-                        // Á¤º¸ ¹Ş¾Æ¿À±â ½ÇÆĞ
+                        // ï¿½ï¿½ï¿½ï¿½ ï¿½Ş¾Æ¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                     }
                 }
             }
@@ -1464,7 +1475,7 @@ public class GameManager : MonoBehaviour
         addTalentIdx.Add(val);
         addTalentTextList.Add(text);
     }
-    public void GetQuizTalent(int value, Transform imgTr, TextMeshProUGUI text, int finalVal, Transform emitterTr) // ÄûÁî¿¡¼­ ´Ş¶õÆ®¸¦ È¹µæÇÒ ¶§
+    public void GetQuizTalent(int value, Transform imgTr, TextMeshProUGUI text, int finalVal, Transform emitterTr) // ï¿½ï¿½ï¿½î¿¡ï¿½ï¿½ ï¿½Ş¶ï¿½Æ®ï¿½ï¿½ È¹ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
     {
         int under100 = value % 100;
         int upper100 = value / 100;
@@ -1477,7 +1488,7 @@ public class GameManager : MonoBehaviour
 
         if (under100 > 0)
         {
-            // °ªÀ» ¹Ş¾Æ ±× ¼ıÀÚ¸¸Å­ ¿Ã¸®´Â ¿¬Ãâ
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½Ş¾ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½Ú¸ï¿½Å­ ï¿½Ã¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             ParticleImage particle = GetEffect(particleGetTalentParentTr);
             particle.SetBurst(0, 0, under100);
             particle.emitterConstraintTransform = emitterTr;
@@ -1502,7 +1513,7 @@ public class GameManager : MonoBehaviour
         }
         if (upper100 > 0)
         {
-            // °ªÀ» ¹Ş¾Æ ±× ¼ıÀÚ¸¸Å­ ¿Ã¸®´Â ¿¬Ãâ
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½Ş¾ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½Ú¸ï¿½Å­ ï¿½Ã¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             ParticleImage particle = GetEffect(particleGetTalent100ParentTr);
             particle.SetBurst(0, 0, upper100);
             particle.emitterConstraintTransform = emitterTr;
@@ -1527,7 +1538,7 @@ public class GameManager : MonoBehaviour
             particle.Play();
         }
 
-        // °ªÀ» ¹Ş¾Æ ±× ¼ıÀÚ¸¸Å­ ¿Ã¸®´Â ¿¬Ãâ
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½Ş¾ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½Ú¸ï¿½Å­ ï¿½Ã¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         //ParticleImage particle = particleGetTalent.GetComponent<ParticleImage>();
         //particle.SetBurst(0, 0, value);
         //particle.emitterConstraintTransform = emitterTr;
@@ -1547,9 +1558,9 @@ public class GameManager : MonoBehaviour
 
         //particle.Play();
     }
-    public void GetQuizHeart(int value, Transform imgTr, TextMeshProUGUI text, int finalVal, Transform emitterTr) // ÄûÁî¿¡¼­ ÇÏÆ®¸¦ È¹µæÇÒ ¶§
+    public void GetQuizHeart(int value, Transform imgTr, TextMeshProUGUI text, int finalVal, Transform emitterTr) // ï¿½ï¿½ï¿½î¿¡ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½ È¹ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
     {
-        // °ªÀ» ¹Ş¾Æ ±× ¼ıÀÚ¸¸Å­ ¿Ã¸®´Â ¿¬Ãâ
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½Ş¾ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½Ú¸ï¿½Å­ ï¿½Ã¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         ParticleImage particle = GetEffect(particleGetHeartParentTr);
         particle.SetBurst(0, 0, value);
 
@@ -1614,15 +1625,15 @@ public class GameManager : MonoBehaviour
     {
         StartCoroutine(GameObject.Find("GlobalValue").GetComponent<GlobalValue>().ChangeBGM(Menu.Quiz));
     }
-    // ¼º°æÄûÁî ½ÃÀÛ¹öÆ° Å¬¸¯½Ã µ¿ÀÛÇÔ¼ö, ¸Å°³º¯¼ö´Â ÇØ´çÄûÁî µµÀü·¹º§
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Û¹ï¿½Æ° Å¬ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½, ï¿½Å°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ø´ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public int SetBibleQuiz(int p_CL)
     {
 
-        // 1. µµÀü·¹º§°ú °°Àº ·¹º§¹®Á¦ °¡Á®¿À±â.
-        // 2. »ç¿ëÀÚ·¹º§ÀÌ ³ô¾ÆÁú¼ö·Ï µµÀü·¹º§º¸´Ù ³ôÀº ¹®Á¦ °¡Á®¿À±â.
+        // 1. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½.
+        // 2. ï¿½ï¿½ï¿½ï¿½Ú·ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½.
 
-        int minLv  = 1;  // ¹®Á¦ ÃÖ¼Ò ³­ÀÌµµ
-        int maxLv  = p_CL;  // ¹®Á¦ ÃÖ´ë ³­ÀÌµµ
+        int minLv  = 1;  // ï¿½ï¿½ï¿½ï¿½ ï¿½Ö¼ï¿½ ï¿½ï¿½ï¿½Ìµï¿½
+        int maxLv  = p_CL;  // ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½Ìµï¿½
 
         if (maxLv <= 10)
         {
@@ -1653,18 +1664,18 @@ public class GameManager : MonoBehaviour
         if (minLv < 1)
             minLv = 1;
 
-        //int num    = GlobalValue.userData.CBL + 9;  // ¹®Ç× ÃâÁ¦ ¼ö
-        int num = 10 + ((GlobalValue.userData.CBL - 1) / 5) - 3;  // ¹®Ç× ÃâÁ¦ ¼ö
+        //int num    = GlobalValue.userData.CBL + 9;  // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+        int num = 10 + ((GlobalValue.userData.CBL - 1) / 5) - 3;  // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
         if (num > 12)
             num = 12;
         //maxLv += (int)(GlobalValue.userData.level / 100.0f);
 
-        if (maxLv > 30) // ÃÖ´ë ³­ÀÌµµ Á¦ÇÑ
+        if (maxLv > 30) // ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½Ìµï¿½ ï¿½ï¿½ï¿½ï¿½
             maxLv = 30;
 
         List<Quiz> nodeList = new List<Quiz>();
-        int minIndex = -1;   // ÃÖ¼Ò ³­ÀÌµµ Ã¹¹øÂ° ÄûÁîÀÇ ÀÎµ¦½º
-        int count = 0;       // ³­ÀÌµµ ¹üÀ§ ¾ÈÀÇ ÄûÁî °³¼ö
+        int minIndex = -1;   // ï¿½Ö¼ï¿½ ï¿½ï¿½ï¿½Ìµï¿½ Ã¹ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Îµï¿½ï¿½ï¿½
+        int count = 0;       // ï¿½ï¿½ï¿½Ìµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         int index = 0;
 
         foreach(Quiz node in GlobalValue.bibleQuizList)
@@ -1685,7 +1696,7 @@ public class GameManager : MonoBehaviour
             index++;
         }
 
-        int length = GlobalValue.bibleQuizList.Count; // ÃÑ ¹®Á¦ÀÇ ¼ö
+        int length = GlobalValue.bibleQuizList.Count; // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
 
         if (length - minIndex < count)
             return -1;
@@ -1693,19 +1704,19 @@ public class GameManager : MonoBehaviour
         if (minIndex < 0)
             return -1;
 
-        nodeList = GlobalValue.bibleQuizList.GetRange(minIndex, count); // Àß¶ó³½ ¹®Á¦
+        nodeList = GlobalValue.bibleQuizList.GetRange(minIndex, count); // ï¿½ß¶ï¿½ ï¿½ï¿½ï¿½ï¿½
 
         curQuizList = new List<Quiz>();
 
-        if(nodeList.Count < num) // Àß¶ó³½ ¹®Ç×ÀÇ °³¼ö°¡ ÃâÁ¦ÇØ¾ßÇÒ ¹®Ç×ÀÇ ¼öº¸´Ù Àû´Ù¸é
+        if(nodeList.Count < num) // ï¿½ß¶ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ø¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½
         {
             num = nodeList.Count;
         }
 
-        #region ÄûÁî »Ì±â
-        // ¹üÀ§ ³»ÀÇ ÄûÁîÁß ÄûÁî ·£´ı »Ì±â
+        #region ï¿½ï¿½ï¿½ï¿½ ï¿½Ì±ï¿½
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ì±ï¿½
 
-        int fixedLevel_Idx = (int)(num * 0.65f); // ÇöÀç ³­ÀÌµµÀÇ ÄûÁî°¡ ÃÖ¼Ò 65%´Â µîÀåÇÒ ¼ö ÀÖµµ·Ï...
+        int fixedLevel_Idx = (int)(num * 0.65f); // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ìµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î°¡ ï¿½Ö¼ï¿½ 65%ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Öµï¿½ï¿½ï¿½...
 
         if(p_CL > 30)
         {
@@ -1716,7 +1727,7 @@ public class GameManager : MonoBehaviour
             fixedLevel_Idx = (int)(num * 0.8f);
         }
 
-        // 1. N%ÀÇ ÄûÁî¸¦ ÇØ´ç ³­ÀÌµµ¿¡¼­ ¸ÕÀú °¡Á®¿À±â
+        // 1. N%ï¿½ï¿½ ï¿½ï¿½ï¿½î¸¦ ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½Ìµï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         for (int i = 0; i < fixedLevel_Idx;)
         {
             int addIdx = Random.Range(0, nodeList.Count);
@@ -1730,7 +1741,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        // 2. ³ª¸ÓÁö ÄûÁî »Ì±â
+        // 2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ì±ï¿½
         for(int i = fixedLevel_Idx; i < num; i++)
         {
             int addIdx = Random.Range(0, nodeList.Count);
@@ -1738,10 +1749,10 @@ public class GameManager : MonoBehaviour
             nodeList.RemoveAt(addIdx);
         }
 
-        // 3. ÄûÁî ³­ÀÌµµ ¼ø¼­·Î ¹è¿­
+        // 3. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ìµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½è¿­
         curQuizList.Sort(CompLevelASC);
 
-        // 4. 10% ÁöÁ¡ºÎÅÍ 70%ÁöÁ¡±îÁö ¹è¿­ ¼¯±â
+        // 4. 10% ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 70%ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½è¿­ ï¿½ï¿½ï¿½ï¿½
         int minIdx = (int)(curQuizList.Count * 0.0f);
         int maxIdx = (int)(curQuizList.Count * 0.7f);
 
@@ -1759,7 +1770,7 @@ public class GameManager : MonoBehaviour
         }
         #endregion
 
-        #region ´Ü´ä½Ä ÄûÁî ³Ö±â
+        #region ï¿½Ü´ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö±ï¿½
         List<Quiz> nodeListSA = new List<Quiz>();
         int saMinIndex = -1;
         int saCount = 0;
@@ -1781,13 +1792,13 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        nodeListSA = GlobalValue.bibleQuizSAList.GetRange(saMinIndex, saCount); // Àß¶ó³½ ¹®Á¦
+        nodeListSA = GlobalValue.bibleQuizSAList.GetRange(saMinIndex, saCount); // ï¿½ß¶ï¿½ ï¿½ï¿½ï¿½ï¿½
         bool isOnePick = false;
         for (int i = 0; i < 3;)
         {
             int randIdx = Random.Range(0, nodeListSA.Count);
 
-            // ÇÑ ¹®Á¦´Â ÇöÀç ³­ÀÌµµ¿Í µ¿ÀÏÇÑ ³­ÀÌµµ·Î...
+            // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ìµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ìµï¿½ï¿½ï¿½...
             if(isOnePick == false)
             {
                 if (nodeListSA[randIdx].level == maxLv)
@@ -1811,8 +1822,8 @@ public class GameManager : MonoBehaviour
         }
         #endregion
 
-        #region »ó´Ü Á¤´ä ³ëµå »ı¼º
-        // »ó´Ü¿¡ ¸Â¾Ò´ÂÁö Æ²·È´ÂÁö Ç¥½ÃÇÏ´Â°Å »ı¼º
+        #region ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+        // ï¿½ï¿½Ü¿ï¿½ ï¿½Â¾Ò´ï¿½ï¿½ï¿½ Æ²ï¿½È´ï¿½ï¿½ï¿½ Ç¥ï¿½ï¿½ï¿½Ï´Â°ï¿½ ï¿½ï¿½ï¿½ï¿½
         int childCount = answerTr.childCount;
         for(int i =0; i< childCount; i++)
         {
@@ -1835,7 +1846,7 @@ public class GameManager : MonoBehaviour
     }
     int CompLevelASC(Quiz a, Quiz b)
     {
-        // ¿À¸§Â÷¼ø(ASC)
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½(ASC)
         return a.level.CompareTo(b.level);
     }
     void EmptyPlayerDialogue()
@@ -1853,27 +1864,27 @@ public class GameManager : MonoBehaviour
 
         skipBtn.gameObject.SetActive(true);
 
-        // ¼±»ı´Ô Ä³¸¯ÅÍ ¹®Á¦ À¼±â
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         //StartCoroutine(TypingText(curQuiz.quiz, teacherText));
 
-        // È­¸é »ó´Ü¿¡ ¹®Á¦¶ç¿ì±â
+        // È­ï¿½ï¿½ ï¿½ï¿½Ü¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         StartCoroutine(TypingText(curQuiz.quiz, new TextMeshProUGUI[] { questionText }, true));
     }
 
-    #region ¹öÆ° OnOff °ü·Ã ÇÔ¼ö
+    #region ï¿½ï¿½Æ° OnOff ï¿½ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½
     void ButtonOnOffSwitch(int index)
     {
         for (int i = 0; i < objectiveBtns.Length; i++)
         {
             if (i == index)
             {
-                // ´­¸°¹öÆ° ÀüÈ¯
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ° ï¿½ï¿½È¯
                 objectiveBtns[i].GetComponent<Image>().sprite = buttonOnOff[1];
                 objectiveBtns[i].TextMeshProLabel.color = selectedObjBtnTxtColor;
             }
             else
             {
-                // ¾È´­¸°¹öÆ° ÀüÈ¯
+                // ï¿½È´ï¿½ï¿½ï¿½ï¿½ï¿½Æ° ï¿½ï¿½È¯
                 objectiveBtns[i].GetComponent<Image>().sprite = buttonOnOff[0];
                 objectiveBtns[i].TextMeshProLabel.color = unselectObjBtnTxtColor;
             }
@@ -1885,7 +1896,7 @@ public class GameManager : MonoBehaviour
         {
             if (i == index)
             {
-                // ´­¸°¹öÆ° ÀüÈ¯
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ° ï¿½ï¿½È¯
                 objectiveBtns_LongIdx[i].GetComponent<Image>().sprite = buttonOnOff_LongIdx[1];
 
                 objectiveBtns_Long[i].TextMeshProLabel.color = Color.white;
@@ -1893,7 +1904,7 @@ public class GameManager : MonoBehaviour
             }
             else
             {
-                // ¾È´­¸°¹öÆ° ÀüÈ¯
+                // ï¿½È´ï¿½ï¿½ï¿½ï¿½ï¿½Æ° ï¿½ï¿½È¯
                 objectiveBtns_LongIdx[i].GetComponent<Image>().sprite = buttonOnOff_LongIdx[0];
 
                 objectiveBtns_Long[i].TextMeshProLabel.color = new Color(70.0f/255.0f, 49.0f/255.0f, 46.0f/255.0f);
@@ -1912,7 +1923,7 @@ public class GameManager : MonoBehaviour
 
         buttonRowsObj.SetActive(false);
     }
-    void ShowObjectiveBtn(int index) // ¸Å°³º¯¼ö index´Â ÇöÀç ÄûÁîÀÇ ÀÎµ¦½º
+    void ShowObjectiveBtn(int index) // ï¿½Å°ï¿½ï¿½ï¿½ï¿½ï¿½ indexï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Îµï¿½ï¿½ï¿½
     {
         Quiz curQuiz = curQuizList[index];
 
@@ -1933,10 +1944,10 @@ public class GameManager : MonoBehaviour
     {
         for (int i = 0; i < objectiveBtns.Length; i++)
         {
-            // ¹®ÀÚ¿­ ±æÀÌ°¡ 17À» ÃÊ°úÇÏ´Â °æ¿ì
+            // ï¿½ï¿½ï¿½Ú¿ï¿½ ï¿½ï¿½ï¿½Ì°ï¿½ 17ï¿½ï¿½ ï¿½Ê°ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½
             if (objStrs[i].Length > 13)
             {
-                // 14¹øÂ° ÀÎµ¦½ººÎÅÍ °ø¹éÀÌ ÀÖÀ» °æ¿ì... 
+                // 14ï¿½ï¿½Â° ï¿½Îµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½... 
                 int emptyIdx = objStrs[i].IndexOf(" ", 14);
                 if (emptyIdx >= 10)
                 {
@@ -1948,13 +1959,13 @@ public class GameManager : MonoBehaviour
             objectiveBtns[i].gameObject.SetActive(true);
         }
 
-        // ¹öÆ° À§Ä¡ ¼¯±â
+        // ï¿½ï¿½Æ° ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½ï¿½
         for (int i = 0; i < objectiveBtns.Length; i++)
         {
             int ranIdx = Random.Range(0, objectiveBtns.Length);
 
-            // ¼­·Î À§Ä¡ µÚ¹Ù²Ù±â
-            //  ÇöÀç ³ªÀÇ À§Ä¡ ÆÄ¾ÇÇØµÎ±â
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ ï¿½Ú¹Ù²Ù±ï¿½
+            //  ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ ï¿½Ä¾ï¿½ï¿½ØµÎ±ï¿½
             int myPosIdx = -1;
             for (int j = 0; j < objectiveBtnPos.Length; j++)
             {
@@ -1963,18 +1974,18 @@ public class GameManager : MonoBehaviour
                     myPosIdx = j;
                 }
             }
-            //  À§Ä¡ ¹Ù²Ü »ó´ë¹æ ¸ÕÀú ÆÄ½ÌÇØ³õ±â
+            //  ï¿½ï¿½Ä¡ ï¿½Ù²ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ä½ï¿½ï¿½Ø³ï¿½ï¿½ï¿½
             Transform otherRect = objectiveBtnPos[ranIdx].GetChild(0);
 
-            // ³» À§Ä¡ »ó´ë¹æÀ¸·Î ³Ñ±â±â
+            // ï¿½ï¿½ ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ±ï¿½ï¿½
             objectiveBtns[i].transform.SetParent(objectiveBtnPos[ranIdx]);
             RectTransform tarRect = objectiveBtnPos[ranIdx].GetComponent<RectTransform>();
             objectiveBtns[i].transform.position = new Vector2(
                                                             tarRect.anchoredPosition.x + (tarRect.sizeDelta.x / 2),
                                                             tarRect.anchoredPosition.y + (tarRect.sizeDelta.y / 2));
 
-            // »ó´ë À§Ä¡ ³»°¡ ÀÖ´ø À§Ä¡·Î °¡Á®¿À±â
-            otherRect.SetParent(objectiveBtnPos[myPosIdx]); // ¿©±â°¡ ³»°¡ ¿ø·¡ ÀÖ¾ú´ø À§Ä¡°¡ µÇ¾î¾ßÇÔ.
+            // ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+            otherRect.SetParent(objectiveBtnPos[myPosIdx]); // ï¿½ï¿½ï¿½â°¡ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö¾ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½.
             RectTransform myRect = objectiveBtnPos[myPosIdx].GetComponent<RectTransform>();
             otherRect.position = new Vector2(
                                                             myRect.anchoredPosition.x + (myRect.sizeDelta.x / 2),
@@ -2015,10 +2026,10 @@ public class GameManager : MonoBehaviour
 
     }
     #endregion
-    #region Å¸ÀÌÇÎ °ü·Ã ÇÔ¼ö
-    // N¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.
-    // ¹«¾ùÀÏ±î¿ä?
-    // ¹®Á¦¿¡ ´ëÇÑ ¼³¸í
+    #region Å¸ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½
+    // Nï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+    // ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ï¿½?
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     public IEnumerator TypingText(string str, TextMeshProUGUI[] textUI, bool isQuiz = false, bool isSkipOn = true)
     {
         for (int i = 0; i < textUI.Length; i++)
@@ -2070,8 +2081,8 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         isDialEnd = true;
     }
-    // ¿À´äÀÔ´Ï´Ù. Á¤´äÀÔ´Ï´Ù. ´ÙÀ½ ¹®Á¦ ÁØºñÇØÁÖ¼¼¿ä.
-    // ¹®Á¦¿¡ ´ëÇÑ Ãß°¡ ¼³¸í
+    // ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½. ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Øºï¿½ï¿½ï¿½ï¿½Ö¼ï¿½ï¿½ï¿½.
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ß°ï¿½ ï¿½ï¿½ï¿½ï¿½
     public IEnumerator TypingAddDispText(string strs, TextMeshProUGUI[] textUI)
     {
         for (int i = 0; i < textUI.Length; i++)
@@ -2086,7 +2097,7 @@ public class GameManager : MonoBehaviour
         
         bool isTag = false;
 
-        // ÅØ½ºÆ® ³Ö±â
+        // ï¿½Ø½ï¿½Æ® ï¿½Ö±ï¿½
         for (int i = 0; i <= strTypingLength; i++)
         {
             for (int j = 0; j < textUI.Length; j++)
@@ -2114,7 +2125,7 @@ public class GameManager : MonoBehaviour
 
         skipBtn.gameObject.SetActive(false);
 
-        // À§¿¡¼­ ÅØ½ºÆ® ´Ù Ç¥ÃâÇÏ¸é(½ºÅµÇÑ °Íµµ ¸¶Âù°¡Áö) ¾Æ·¡¼­
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ® ï¿½ï¿½ Ç¥ï¿½ï¿½ï¿½Ï¸ï¿½(ï¿½ï¿½Åµï¿½ï¿½ ï¿½Íµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½) ï¿½Æ·ï¿½ï¿½ï¿½
         if (isSkip == true)
         {
             isSkip = false;
@@ -2127,7 +2138,7 @@ public class GameManager : MonoBehaviour
         { 
             if(isSkip)
             {
-                // »¡°£ ¹öÆ°À¸·Î º¯°æ
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ°ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 isDialEnd = true;
                 isSkip = false;
                 yield break;
@@ -2136,7 +2147,7 @@ public class GameManager : MonoBehaviour
             yield return null;
         }
     }
-    // Á¤´ä ¸»ÇØÁÖ´Â Å¸ÀÌÆÛ
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ö´ï¿½ Å¸ï¿½ï¿½ï¿½ï¿½
     public IEnumerator TypingAnswerText(string str, TextMeshProUGUI[] textUI)
     {
         for (int i = 0; i < textUI.Length; i++)
@@ -2147,7 +2158,7 @@ public class GameManager : MonoBehaviour
         skipBtn.GetComponent<Image>().sprite = skipSprite;
         skipBtn.gameObject.SetActive(true);
 
-        string temp = "Á¤´äÀº...";
+        string temp = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½...";
         int strTypingLength = temp.GetTypingLength();
 
         for (int i = 0; i <= strTypingLength; i++)
@@ -2162,9 +2173,9 @@ public class GameManager : MonoBehaviour
                 textUI[j].text = temp.Typing(i);
 
             if (i > 8)
-                yield return new WaitForSeconds(0.35f);  // "..." ÄğÅ¸ÀÓ
+                yield return new WaitForSeconds(0.35f);  // "..." ï¿½ï¿½Å¸ï¿½ï¿½
             else
-                yield return new WaitForSeconds(0.03f); // "Á¤´äÀº" ÄğÅ¸ÀÓ
+                yield return new WaitForSeconds(0.03f); // "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" ï¿½ï¿½Å¸ï¿½ï¿½
         }
 
         yield return new WaitForSeconds(0.25f);
@@ -2185,8 +2196,8 @@ public class GameManager : MonoBehaviour
                 {
                     if (textUI[j].text.Length > 18)
                     {
-                        textUI[j].text = textUI[j].text.Replace(" ÀÔ´Ï´Ù!!","");
-                        textUI[j].text = textUI[j].text.Substring(0, 12) + "... ÀÔ´Ï´Ù!!";
+                        textUI[j].text = textUI[j].text.Replace(" ï¿½Ô´Ï´ï¿½!!","");
+                        textUI[j].text = textUI[j].text.Substring(0, 12) + "... ï¿½Ô´Ï´ï¿½!!";
                     }
                 }
             }
@@ -2223,7 +2234,7 @@ public class GameManager : MonoBehaviour
             if(cLevel >= 30)
                 quizConfirm.challengeLevelText.text = "Lv Max" + "(+"+ remain + ")";
             else
-                quizConfirm.challengeLevelText.text = "µµÀü Lv " + GlobalValue.userData.CBL;
+                quizConfirm.challengeLevelText.text = "ï¿½ï¿½ï¿½ï¿½ Lv " + GlobalValue.userData.CBL;
             confirmPopup.Show();
         }
     }
@@ -2290,7 +2301,7 @@ public class GameManager : MonoBehaviour
             }
 
 
-            // ÀçÈ­, ·¹º§, °æÇèÄ¡ »õ·Î°íÄ§
+            // ï¿½ï¿½È­, ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½Î°ï¿½Ä§
             nickNameTxt.text = GlobalValue.userData.nickName;
             churchTxt.text = GlobalValue.userData.church;
             //levelTxt.text = "Lv " + GlobalValue.userData.level.ToString() + " [" + (((float)GlobalValue.userData.exp / GlobalValue.needExpArray[GlobalValue.userData.level - 1]) * 100).ToString("F2") + "%]";
@@ -2308,12 +2319,12 @@ public class GameManager : MonoBehaviour
             if (cLevel >= 30)
                 CBLText.text = "Lv Max" + " (+" + remain + ")";
             else
-                CBLText.text = "µµÀü Lv " + GlobalValue.userData.CBL;
+                CBLText.text = "ï¿½ï¿½ï¿½ï¿½ Lv " + GlobalValue.userData.CBL;
         }
     }
     public void SetUserProfile()
     {
-        // ÀçÈ­, ·¹º§, °æÇèÄ¡ »õ·Î°íÄ§
+        // ï¿½ï¿½È­, ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½Î°ï¿½Ä§
         nickNameTxt.text = GlobalValue.userData.nickName;
         churchTxt.text = GlobalValue.userData.church;
         //levelTxt.text = "Lv " + GlobalValue.userData.level.ToString() + " [" + (((float)GlobalValue.userData.exp / GlobalValue.needExpArray[GlobalValue.userData.level - 1]) * 100).ToString("F2") + "%]";
@@ -2330,7 +2341,7 @@ public class GameManager : MonoBehaviour
         if (cLevel >= 30)
             CBLText.text = "Lv Max" + " (+" + remain + ")";
         else
-            CBLText.text = "µµÀü Lv " + GlobalValue.userData.CBL;
+            CBLText.text = "ï¿½ï¿½ï¿½ï¿½ Lv " + GlobalValue.userData.CBL;
     }
     public void UpdateUserMoney()
     {
@@ -2373,16 +2384,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    #region ¾Ë¶÷ °ü·Ã ÇÔ¼ö
+    #region ï¿½Ë¶ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½
     Coroutine alarmCo = null;
     public void NewAlarmConfirm()
     {
-        // Á¢¼ÓÇßÀ» ¶§ È®ÀÎ                            *
-        // 5ºĞ¸¶´Ù (ÇÃ·¹ÀÌÅ¸ÀÓ ¾÷µ¥ÀÌÆ® µÉ ¶§) È®ÀÎ    *
-        // ÄûÁî ³¡³¯ ¶§¸¶´Ù È®ÀÎ                       * 
-        // ¸ŞÀÏ ÀĞÀ» ¶§¸¶´Ù È®ÀÎ                       *
-        // Áö¿ø¼­ ¼ö·ÉÇÏ°Å³ª °ÅÀıÇÒ ¶§¸¶´Ù È®ÀÎ        *
-        // µµÀü°úÁ¦ º¸»ó ¼ö·ÉÇÒ ¶§¸¶´Ù È®ÀÎ            
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ È®ï¿½ï¿½                            *
+        // 5ï¿½Ğ¸ï¿½ï¿½ï¿½ (ï¿½Ã·ï¿½ï¿½ï¿½Å¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ ï¿½ï¿½) È®ï¿½ï¿½    *
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½                       * 
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½                       *
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°Å³ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½        *
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½            
         commuAlarm.SetActive(false);
         achieveAlarm.SetActive(false);
         mailAlarm.SetActive(false);
@@ -2396,43 +2407,36 @@ public class GameManager : MonoBehaviour
         if (CheckAheivement())
             achieveAlarm.SetActive(true);
     }
-    public bool CheckAheivement() // ¿Ï·áµÆÁö¸¸ º¸»óÀ» ¹Ì¼ö·ÉÇÑ µµÀü°úÁ¦°¡ ÀÖ´ÂÁö Ã¼Å©
+    public bool CheckAheivement() // ï¿½Ï·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ï¿½ï¿½ Ã¼Å©
     {
-        // °°Àº °è¿­ÀÇ µµÀü°úÁ¦µéÀº °¡Àå °¡±î¿î ¸ñÇ¥ ÇÑ °³¸¸ º¸¿©ÁÖ±â À§ÇØ¼­...
+        // ê°™ì€ íƒ€ì…ì˜ ì—…ì ì€ ì²« ë²ˆì§¸ ë¯¸ì™„ë£Œ í•­ëª©ë§Œ í‰ê°€ (isExist = í•´ë‹¹ íƒ€ì… í‰ê°€ ì™„ë£Œ)
         bool[] isExist = new bool[System.Enum.GetValues(typeof(AchieveType)).Length];
-        for (int j = 0; j < isExist.Length; j++)
-        {
-            isExist[j] = false;
-        }
+
+        // O(1) ì¡°íšŒë¥¼ ìœ„í•´ achievementList -> HashSet
+        var completedSet = new System.Collections.Generic.HashSet<int>(GlobalValue.userData.achievementList);
 
         for (int i = 0; i < GlobalValue.achieveDataList.Count; i++)
         {
             AchieveData data = GlobalValue.achieveDataList[i];
-            bool isDone = false;
 
-            // °°Àº Å¸ÀÔÀº °¡Àå °¡±î¿î ¸ñÇ¥¸¸
-            if (isExist[(int)data.achievetype] == true)
+            // ë¹„ì¼ì¼ ì—…ì : í•´ë‹¹ íƒ€ì…ì˜ ì²« ë¯¸ì™„ë£Œ í•­ëª©ë§Œ í‰ê°€
+            if (!data.isDaily && isExist[(int)data.achievetype])
                 continue;
 
-            // ¿Ï·áÇÑ ÀÏÀÏ µµÀü °úÁ¦ °Å¸£±â
-            if(data.isDaily == true)
+            // ì¼ì¼ ì—…ì : ì˜¤ëŠ˜ ì´ë¯¸ ì™„ë£Œí–ˆìœ¼ë©´ ê±´ë„ˆëœ€
+            if (data.isDaily)
             {
-                if (GlobalValue.dailyAchievementIdList[data.no])
+                if (GlobalValue.dailyAchievementIdList.TryGetValue(data.no, out bool doneToday) && doneToday)
                     continue;
             }
-            
 
-            // ÀÌ¹Ì º¸»óÀ» ¼ö·ÉÇÑ µµÀü°úÁ¦µéÀº ³Ñ±â±â
-            for (int j = 0; j < GlobalValue.userData.achievementList.Length; j++)
-            {
-                if (GlobalValue.userData.achievementList[j] == data.no)
-                {
-                    isDone = true;
-                }
-            }
-
-            if (isDone)
+            // ì´ë¯¸ ì˜êµ¬ ì™„ë£Œëœ ì—…ì  ê±´ë„ˆëœ€
+            if (completedSet.Contains(data.no))
                 continue;
+
+            // ë¹„ì¼ì¼: ì´ íƒ€ì…ì˜ ì²« ë¯¸ì™„ë£Œ í•­ëª© ë„ë‹¬ -> ì´í›„ ê°™ì€ íƒ€ì… ê±´ë„ˆëœ€
+            if (!data.isDaily)
+                isExist[(int)data.achievetype] = true;
 
             float progressValue = 0;
 
@@ -2476,10 +2480,10 @@ public class GameManager : MonoBehaviour
                     break;
             }
 
-            // ¿Ï·áµÈ ¹Ì¼ÇÀÏ °æ¿ì true ¸®ÅÏ
+            // ï¿½Ï·ï¿½ï¿½ ï¿½Ì¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ true ï¿½ï¿½ï¿½ï¿½
             if ((progressValue / data.achieveGoal) >= 1)
             {
-                //Debug.LogWarning("¾Ë¶÷ !!!!!!!!!!! : " + data.content);
+                //Debug.LogWarning("ï¿½Ë¶ï¿½ !!!!!!!!!!! : " + data.content);
                 //Debug.LogWarning("goal : " + data.achieveGoal);
                 //Debug.LogWarning("value : " + progressValue);
 
@@ -2520,21 +2524,21 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-    // ¹Ì¼ÇÇÒ ¶§ ´Ş¶õÆ®, ÇÏÆ® ¶ç¿ì´Â°Å °¡Á®°¨.
+    // ï¿½Ì¼ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ş¶ï¿½Æ®, ï¿½ï¿½Æ® ï¿½ï¿½ï¿½Â°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½.
     public void TakeMoneyBack(Transform takerTr)
     {
         talentBackground.parent = takerTr;
         heartBackground.parent = takerTr;
     }
 
-    // ´Ş¶õÆ®, ÇÏÆ® ¶ç¿ì´Â °ÍÀ» ´Ù½Ã ¸ŞÀÎLobby·Î µ¹·ÁÁÜ
+    // ï¿½Ş¶ï¿½Æ®, ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½ï¿½ï¿½ï¿½Lobbyï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public void ReturnMoneyBack()
     {
         talentBackground.parent = originParent;
         heartBackground.parent = originParent;
     }
 
-    #region ¹öÇÁ °ü·Ã ÇÔ¼ö
+    #region ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½
     public void AddBuff(Buff buff, int chance, float effect)
     {
         string setVal = GlobalValue.GetToday() + "," + chance + "," + effect;
@@ -2582,7 +2586,7 @@ public class GameManager : MonoBehaviour
     }
     public void SetBuff()
     {
-        // ±âÁ¸ ¹öÇÁ ³ëµå°¡ ÀÖ´Ù¸é ¸ğµÎ »èÁ¦
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½å°¡ ï¿½Ö´Ù¸ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         int childCount = buffListTr.childCount;
         for (int i = 0; i < childCount; i++)
         {
@@ -2600,8 +2604,8 @@ public class GameManager : MonoBehaviour
 
         string buffTalentData = "";
 
-        // ÀÌÀü¿¡ ÀúÀåÇß´ø ´Ş¶õÆ® ¹öÇÁÀÇ °³¼ö ±¸ÇØ¿À±â
-        int buffTalentLastIndex = 0; // ¸¶Áö¸·À¸·Î ÀúÀåÇß´ø ¹öÇÁÀÇ ÀÎµ¦½º
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß´ï¿½ ï¿½Ş¶ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ø¿ï¿½ï¿½ï¿½
+        int buffTalentLastIndex = 0; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Îµï¿½ï¿½ï¿½
         if(PlayerPrefs.HasKey("Buff_Talent_LastIndex"))
         {
             buffTalentLastIndex = PlayerPrefs.GetInt("Buff_Talent_LastIndex");
@@ -2609,7 +2613,7 @@ public class GameManager : MonoBehaviour
         
         System.DateTime dateToday = System.DateTime.ParseExact(today, dateFormat, null);
 
-        // ÀúÀåÇß´ø °³¼ö¸¸Å­ ´Ş¶õÆ® ¹öÇÁ Á¶È¸ÇÏ±â.
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ß´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å­ ï¿½Ş¶ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¸ï¿½Ï±ï¿½.
         if (buffTalentLastIndex > 0)
         {
             int deleteCount = 0;
@@ -2618,7 +2622,7 @@ public class GameManager : MonoBehaviour
                 string buffKey = "Buff_Talent_" + i;
                 if (PlayerPrefs.HasKey(buffKey))
                 {
-                    // ÀÌÀü¿¡ ÀúÀåÇß´ø ´Ş¶õÆ® ¹öÇÁ°¡ ÀÖ´Ù¸é...
+                    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß´ï¿½ ï¿½Ş¶ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´Ù¸ï¿½...
                     buffTalentData = PlayerPrefs.GetString(buffKey);
                     buffTalentData = buffTalentData.Replace(" ", "");
                     if(deleteCount > 0)
@@ -2628,13 +2632,13 @@ public class GameManager : MonoBehaviour
                         {
                             string prevBuffKey = "Buff_Talent_" + index;
                             PlayerPrefs.SetString(prevBuffKey, buffTalentData);
-                            // »õ·Î¿î Å°¸¦ ÇÒ´çÇß´Ù¸é ±âÁ¸ Å°´Â ÇÊ¿ä ¾øÀ¸¹Ç·Î »èÁ¦
+                            // ï¿½ï¿½ï¿½Î¿ï¿½ Å°ï¿½ï¿½ ï¿½Ò´ï¿½ï¿½ß´Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ Å°ï¿½ï¿½ ï¿½Ê¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç·ï¿½ ï¿½ï¿½ï¿½ï¿½
                             PlayerPrefs.DeleteKey(buffKey);
                             buffKey = prevBuffKey;
                         }
                     }
 
-                    string[] buffSplit = buffTalentData.Split(","); // ³¯Â¥, Âù½º, È¿°ú·Î ³ª´©±â
+                    string[] buffSplit = buffTalentData.Split(","); // ï¿½ï¿½Â¥, ï¿½ï¿½ï¿½ï¿½, È¿ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                     if (buffSplit.Length < 3)
                     {
                         PlayerPrefs.DeleteKey(buffKey);
@@ -2645,9 +2649,9 @@ public class GameManager : MonoBehaviour
                     System.DateTime buffDate = System.DateTime.ParseExact(buffDateStr, dateFormat, null);
                     int compareVal = System.DateTime.Compare(dateToday, buffDate);
 
-                    // compareValÀÌ 0º¸´Ù ÀÛÀº °æ¿ì -> ¿À´ÃÀÌ ´õ ÀÌÀü          (¿¡·¯)
-                    // compareValÀÌ 0°ú   °°Àº °æ¿ì -> ¿À´Ã°ú ¹öÇÁ ³¯Â¥°¡ °°À½ (¹öÇÁ À¯È¿)
-                    // compareValÀÌ 0º¸´Ù Å«   °æ¿ì -> ¹öÇÁ³¯Â¥°¡ ´õ ÀÌÀü      (¹öÇÁ ¹«È¿)
+                    // compareValï¿½ï¿½ 0ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ -> ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½          (ï¿½ï¿½ï¿½ï¿½)
+                    // compareValï¿½ï¿½ 0ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ -> ï¿½ï¿½ï¿½Ã°ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Â¥ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¿)
+                    // compareValï¿½ï¿½ 0ï¿½ï¿½ï¿½ï¿½ Å«   ï¿½ï¿½ï¿½ -> ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â¥ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½      (ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¿)
                     if (compareVal == 0)
                     {
                         BuffNode buffNode = Instantiate(buffNodePrefab, buffListTr).GetComponent<BuffNode>();
@@ -2688,7 +2692,7 @@ public class GameManager : MonoBehaviour
                 }
                 else
                 {
-                    // ÇØ´çÅ°¸¸ Á¸ÀçÇÏÁö ¾ÊÀ» °æ¿ì...
+                    // ï¿½Ø´ï¿½Å°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½...
                     deleteCount++;
                 }
             }
@@ -2703,7 +2707,7 @@ public class GameManager : MonoBehaviour
     }
     void PrintBuffList()
     {
-        int buffTalentLastIndex = 0; // ¸¶Áö¸·À¸·Î ÀúÀåÇß´ø ¹öÇÁÀÇ ÀÎµ¦½º
+        int buffTalentLastIndex = 0; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Îµï¿½ï¿½ï¿½
         if (PlayerPrefs.HasKey("Buff_Talent_LastIndex"))
         {
             buffTalentLastIndex = PlayerPrefs.GetInt("Buff_Talent_LastIndex");
@@ -2735,7 +2739,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        //Debug.LogWarning(buff.ToString() + "¹öÇÁ°è¼ö: " + returnVal);
+        //Debug.LogWarning(buff.ToString() + "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: " + returnVal);
         return returnVal;
     }
     int GetLastBuffIndex()
@@ -2767,7 +2771,7 @@ public class GameManager : MonoBehaviour
                         chance--;
                         if(chance < 1)
                         {
-                            // Å° »èÁ¦
+                            // Å° ï¿½ï¿½ï¿½ï¿½
                             PlayerPrefs.DeleteKey(buffKey);
                         }
                         else
@@ -2784,7 +2788,7 @@ public class GameManager : MonoBehaviour
     }
     public void SetQuizBuffList()
     {
-        // ±âÁ¸¿¡ ÀÖ´ø ÄûÁî¹öÇÁ¸®½ºÆ® Ã»¼Ò
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® Ã»ï¿½ï¿½
         for(int i =0; i < quizbuffListTr.childCount; i++)
         {
             Destroy(quizbuffListTr.GetChild(i).gameObject);
@@ -2806,13 +2810,13 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-    #region °¡»ó Å°º¸µå °ü·Ã ÇÔ¼ö
-    public void EmptyVirtualIF() // °¡»ó Å°º¸µå ÀÎÇ²ÇÊµå ºñ¿ì±â
+    #region ï¿½ï¿½ï¿½ï¿½ Å°ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½
+    public void EmptyVirtualIF() // ï¿½ï¿½ï¿½ï¿½ Å°ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ç²ï¿½Êµï¿½ ï¿½ï¿½ï¿½ï¿½
     {
         //virtualIF.text = "";
         virtualKeyboard.Clear();
     }
-    public void ShowVirtualKeyboard(bool isKor) // °¡»ó Å°º¸µå ¶ç¿ì±â
+    public void ShowVirtualKeyboard(bool isKor) // ï¿½ï¿½ï¿½ï¿½ Å°ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     {
         if(isKor)
             virtualKeyboard_Kor.SetActive(true);
@@ -2821,7 +2825,7 @@ public class GameManager : MonoBehaviour
         }
         TakeGUIs();
     }
-    public void HideVirtualKeyboard() // °¡»ó Å°º¸µå °¨Ãß±â
+    public void HideVirtualKeyboard() // ï¿½ï¿½ï¿½ï¿½ Å°ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ß±ï¿½
     {
         virtualKeyboard_Kor.SetActive(false);
         ReturnGUIs();
@@ -2857,23 +2861,23 @@ public class GameManager : MonoBehaviour
 
         saKeyList.Clear();
         
-        // ´ä¾È °¡Á®¿À±â
+        // ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         string answerStr = curQuizList[quizIndex].saAnswers[0];
 
-        // °ø¹é ¼ö ±â¾ïÇÏ±â
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ï±ï¿½
         int spaceCount = answerStr.Count(f => (f == ' '));
 
-        // °ø¹é ¼ö »« ¸¸Å­ Å°¿öµå »ı¼º
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½Å­ Å°ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         int keywordCount = answerStr.Length - spaceCount;
 
-        // ÀÎÇ²ÇÊµå ±æÀÌ Á¦ÇÑ
+        // ï¿½ï¿½Ç²ï¿½Êµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         virtualIF.characterLimit = keywordCount;
         VirtualKeyboard.MaxTextCount = keywordCount;
         
         GameObject rowObj = null;
         for(int i =0; i < answerStr.Length; i++)
         {
-            if (i % 8 == 0) // 6±ÛÀÚ¸¶´Ù Row »ı¼º
+            if (i % 8 == 0) // 6ï¿½ï¿½ï¿½Ú¸ï¿½ï¿½ï¿½ Row ï¿½ï¿½ï¿½ï¿½
             {
                 rowObj = Instantiate(saRowPrefab, saPanel);
             }
@@ -2887,7 +2891,7 @@ public class GameManager : MonoBehaviour
             {
                 if (rowObj != null)
                 {
-                    // Å°¿öµå »ı¼º°ú µ¿½Ã¿¡ ¸®½ºÆ® ÀúÀå
+                    // Å°ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ã¿ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
                     saKeyList.Add(Instantiate(saKeyword, rowObj.transform).GetComponentInChildren<TextMeshProUGUI>());
                 }
             }

@@ -1,0 +1,12 @@
+{
+    "name": "Google.Play.AppUpdate.Samples",
+    "references": [
+        "Google.Play.AppUpdate",
+        "Google.Play.Common",
+        "Google.Play.Core"
+    ],
+    "includePlatforms": [
+        "Android",
+        "Editor"
+    ]
+}

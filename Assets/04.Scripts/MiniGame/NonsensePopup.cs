@@ -23,7 +23,7 @@ public class NonsensePopup : MonoBehaviour
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             GetComponent<UIPopup>().Hide();
-            FindObjectOfType<GameManager>().TakeMoneyBack(GameObject.Find("MasterCanvas").transform.Find("UIView - PuzzleBalloon").transform);
+            GameManager.Instance.TakeMoneyBack(GameObject.Find("MasterCanvas").transform.Find("UIView - PuzzleBalloon").transform);
         });     
     }
 }

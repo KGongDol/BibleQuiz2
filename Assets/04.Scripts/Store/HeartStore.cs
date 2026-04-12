@@ -11,6 +11,7 @@ public class HeartStore : MonoBehaviour
 
     public UIButton removeAdBtn;
     public UIButton changeNickBtn;
+    public UIButton restoreBtn;   // iOS êµ¬ë§¤ ë³µì› ë²„íŠ¼
     public GameObject removeAdSoldOut;
     public GameObject changeNicknamePopup;
     void Start()
@@ -64,11 +65,26 @@ public class HeartStore : MonoBehaviour
 
         changeNickBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // 1. ¿ì¼± ¿øÇÏ´Â ´Ð³×ÀÓÀÌ ÀÖ´ÂÁö È®ÀÎºÎÅÍ...
-            // 2. ¿øÇÏ´Â ´Ð³×ÀÓÀÖ´Ù¸é -> º¯°æ ¹öÆ°À» ´©¸£¸é -> º¯°æÇÏ±â ¿øÇÏ´Â ´Ð³×ÀÓÀ» ÀúÀåÇÏ°í ±¸¸ÅÃ¢ÀÌ ¶ä
-            // 3. ´Ð³×ÀÓÀ» º¯°æÇÏ°í º¯°æÀÌ ¿Ï·áµÇ¸é ±¸¸Å ¿Ï·á
+            // 1. ë¨¼ì € ì›í•˜ëŠ” ë‹‰ë„¤ìž„ì´ ìžˆëŠ”ì§€ í™•ì¸ë¶€í„°...
+            // 2. ì›í•˜ëŠ” ë‹‰ë„¤ìž„ìžˆë‹¤ë©´ -> ê²°ì œ ë²„íŠ¼ì„ ëˆŒëŸ¬ì„œ -> êµ¬ë§¤í•˜ê¸° ì›í•˜ëŠ” ë‹‰ë„¤ìž„ì„ ìž…ë ¥í•˜ê³  ê²°ì œì°½ì„ ë„ì›€
+            // 3. ë‹‰ë„¤ìž„ì„ ìž…ë ¥í•˜ê³  êµ¬ë§¤ê°€ ì™„ë£Œë˜ë©´ ê²°ì œ ì™„ë£Œ
             Instantiate(changeNicknamePopup, GameObject.Find("MasterCanvas").transform);
             GlobalValue.HapticVibration();
         });
+
+#if UNITY_IOS
+        if (restoreBtn != null)
+        {
+            restoreBtn.gameObject.SetActive(true);
+            restoreBtn.OnClick.OnTrigger.Event.AddListener(() =>
+            {
+                IAPManager.Instance.RestorePurchases();
+                GlobalValue.HapticVibration();
+            });
+        }
+#else
+        if (restoreBtn != null)
+            restoreBtn.gameObject.SetActive(false);
+#endif
     }
 }

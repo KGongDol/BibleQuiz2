@@ -21,7 +21,7 @@ public class QuizConfirm : MonoBehaviour
     {
         GlobalValue.ResizeRect(containerRect, 0.8f);
 
-        gameManager = FindObjectOfType<GameManager>();
+        gameManager = GameManager.Instance;
         quizNum = gameManager.SetBibleQuiz(GlobalValue.userData.CBL);
     }
 

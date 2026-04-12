@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class ThemeDirector : MonoBehaviour
 {
@@ -43,6 +44,11 @@ public class ThemeDirector : MonoBehaviour
 
         Addressables.InstantiateAsync("LobbyTheme/Theme_" + themeName + ".prefab", transform).Completed += (obj) =>
         {
+            if (obj.Status != AsyncOperationStatus.Succeeded)
+            {
+                Debug.LogError("[ThemeDirector] 테마 프리팹 로드 실패: " + themeName + " / " + obj.OperationException);
+                return;
+            }
         };
         //Instantiate(themeObj[idx], transform);
 

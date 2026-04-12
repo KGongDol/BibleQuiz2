@@ -25,17 +25,17 @@ public enum GameState
 
 public enum QuizState
 {
-    None,       // °ÔÀÓ ¹Ì½ÃÀÛ »óÅÂ
-    Intro,      // ¹®Á¦ ¼³¸í
-    Ongoing,    // ¹®Á¦ Çª´ÂÁß
-    Result,     // °á°ú
-    End,        // ¸ðµç ÄûÁî¸¦ ´Ù Ç®¾úÀ» °æ¿ì
+    None,       // ï¿½ï¿½ï¿½ï¿½ ï¿½Ì½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+    Intro,      // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+    Ongoing,    // ï¿½ï¿½ï¿½ï¿½ Çªï¿½ï¿½ï¿½ï¿½
+    Result,     // ï¿½ï¿½ï¿½
+    End,        // ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î¸¦ ï¿½ï¿½ Ç®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
 }
 
 public enum BibleSection
 {
     None,
-    // ±¸¾à
+    // ï¿½ï¿½ï¿½ï¿½
     Genesis,
     Exodus,
     Leviticus,
@@ -57,7 +57,7 @@ public enum BibleSection
     Psamls,
     Proverbs,
     Ecclesiastes,
-    SongOfSolomon,  // ¾Æ°¡
+    SongOfSolomon,  // ï¿½Æ°ï¿½
     Isaiah,
     Jeremiah,
     Lamentations,
@@ -68,14 +68,14 @@ public enum BibleSection
     Amos,
     Obadiah,
     Jonah,
-    Micah,  // ¹Ì°¡
+    Micah,  // ï¿½Ì°ï¿½
     Nahum,
     Habakkuk,
     Zephaniah,
     Haggai,
     Zechariah,
     Malachi,
-    // ½Å¾à
+    // ï¿½Å¾ï¿½
     Matthew,
     Mark,
     Luke,
@@ -96,22 +96,22 @@ public enum BibleSection
     Philemon,
     Hebrews,
     James,
-    Peter1, // º£µå·ÎÀü¼­
-    Peter2, // º£µå·ÎÈÄ¼­
+    Peter1, // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    Peter2, // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½
     John1,
     John2,
     John3,
-    Jude,       // À¯´Ù¼­
-    Revelation  // ¿äÇÑ°è½Ã·Ï
+    Jude,       // ï¿½ï¿½ï¿½Ù¼ï¿½
+    Revelation  // ï¿½ï¿½ï¿½Ñ°ï¿½Ã·ï¿½
 }
 
 public enum ItemType
 {
     hair,
-    shirt,      // »© ÀÔ´Â ¿Ê
+    shirt,      // ï¿½ï¿½ ï¿½Ô´ï¿½ ï¿½ï¿½
     pants,
     shoes,
-    tightShirt, // ³Ö¾î ÀÔ´Â ¿Ê
+    tightShirt, // ï¿½Ö¾ï¿½ ï¿½Ô´ï¿½ ï¿½ï¿½
     eye,
     lip,
     accessory = 10,
@@ -122,7 +122,7 @@ public enum ItemType
     count,      
 }
 
-// È­ÆóÁ¾·ù
+// È­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 public enum Payment
 {
     talent,
@@ -138,11 +138,11 @@ public class Item
     internal ItemType itemType;
     internal Payment payment;
     internal int price;
-    internal int possibleLevel; // ±¸¸Å°¡´É·¹º§
-    internal int levelUpPrice; // ·¹º§¾÷½Ã ÃÖÃÊ ¼Ò¸ðºñ¿ë
+    internal int possibleLevel; // ï¿½ï¿½ï¿½Å°ï¿½ï¿½É·ï¿½ï¿½ï¿½
+    internal int levelUpPrice; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ò¸ï¿½ï¿½ï¿½
     internal int maxLevel;
     internal bool store;
-    internal bool gender; // true¸é ³²ÀÚ, false¸é ¿©ÀÚ
+    internal bool gender; // trueï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, falseï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 }
 
 public class UserItem
@@ -179,12 +179,12 @@ public class Quiz
     internal int        category;
     internal int        section;
     internal int        level           = 1;
-    internal string     quiz;                               // ¹®Á¦
-    internal string[]   objective       = new string[4];    // °´°ü½Ä ¹®Ç×
-    internal int        answer          = -1;               // Á¤´ä
-    internal string     addDscp;                            // ¹®Á¦ Á¤´ä °ø°³ÈÄ Ãß°¡¼³¸í
+    internal string     quiz;                               // ï¿½ï¿½ï¿½ï¿½
+    internal string[]   objective       = new string[4];    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+    internal int        answer          = -1;               // ï¿½ï¿½ï¿½ï¿½
+    internal string     addDscp;                            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß°ï¿½ï¿½ï¿½ï¿½ï¿½
     internal int        reference;
-    internal bool       quizType        = false;            // false¸é °´°ü½Ä, true¸é ÁÖ°ü½Ä
+    internal bool       quizType        = false;            // falseï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½, trueï¿½ï¿½ ï¿½Ö°ï¿½ï¿½ï¿½
 
     internal string[]   saAnswers;
 }
@@ -194,7 +194,7 @@ public class UserData
     internal int    no = 1;
     internal string id = "wjst";
     internal AccountType acType;
-    internal string nickName = "È«±æµ¿";
+    internal string nickName = "È«ï¿½æµ¿";
     internal int    level = 1;
     internal string church;
     internal int    churchNo = -1;
@@ -204,38 +204,38 @@ public class UserData
     internal int    CBL = 1;
     internal int    MCL = 1;
 
-    internal int    deskCount = 1; // ÇØ±ÝÇÑ Ã¥»ó ¼ö
+    internal int    deskCount = 1; // ï¿½Ø±ï¿½ï¿½ï¿½ Ã¥ï¿½ï¿½ ï¿½ï¿½
     internal int    skinColor = 1;
     internal int    eyeColor = 1;
     internal int    lipColor = 1;
-    internal int    paymentAmount = 0; // ÀÌ¹ø ´Þ °áÁ¦±Ý¾× (ÇÑµµ 10¸¸¿ø)
-    // ¿À´Ã   È¹µæ Á¡¼ö
+    internal int    paymentAmount = 0; // ï¿½Ì¹ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ý¾ï¿½ (ï¿½Ñµï¿½ 10ï¿½ï¿½ï¿½ï¿½)
+    // ï¿½ï¿½ï¿½ï¿½   È¹ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     internal int dailyScore = 0;
 
-    // ÀÌ¹øÁÖ È¹µæ Á¡¼ö
+    // ï¿½Ì¹ï¿½ï¿½ï¿½ È¹ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     internal int weeklyScore = 0;
 
-    // ÀüÃ¼   È¹µæ Á¡¼ö
+    // ï¿½ï¿½Ã¼   È¹ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     internal int totalScore = 0;
 
-    // ÀüÃ¼ Ç¬ ¹®Á¦ ¼ö
+    // ï¿½ï¿½Ã¼ Ç¬ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
     internal int totalQuizNum = 0;
 
-    // ¿À´Ã Ç¬ ¹®Á¦ ¼ö
+    // ï¿½ï¿½ï¿½ï¿½ Ç¬ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
     internal int dailyQuizNum = 0;
 
-    // ¿À´Ã ¾òÀº ´Þ¶õÆ®
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Þ¶ï¿½Æ®
     internal int dailyGetTalent = 0;
 
-    // ¿À´Ã ¾òÀº ÇÏÆ®
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ®
     internal int dailyGetHeart = 0;
 
     internal int[] achievementList;
 
-    internal bool removeAd = false; // ±¤°íÁ¦°Å
-    internal bool gender = false;   // Ä³¸¯ÅÍ ¼ºº°
+    internal bool removeAd = false; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    internal bool gender = false;   // Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
-    internal bool isNonsense = false; // ³Í¼¾½ºÄûÁî ¼öÇàÇß´ÂÁö
+    internal bool isNonsense = false; // ï¿½Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß´ï¿½ï¿½ï¿½
 }
 
 public class UserQuizData
@@ -280,19 +280,24 @@ public enum Buff
 
 public class GlobalValue : MonoBehaviour
 {
+    // ===== Currency UI Event =====
+    public static event System.Action OnCurrencyUpdated;
+    public static void NotifyCurrencyUpdated() => OnCurrencyUpdated?.Invoke();
+    // ==============================
+
     public AudioMixer bcMixer; // Bible Challange Mixer;
     public AudioMixer doozyMixer;
     
     internal static float appVersion = 1.0f;
 
-    internal static string myPart = "¹ÌÁöÁ¤";
+    internal static string myPart = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½";
     internal static string myCharName = "Student_B";
     internal static string charStandPath = "Customizing/Stand/";
     internal static string charSitPath = "Customizing/Sit/";
 
     internal static bool closetUpdate = false;
 
-    internal static int maxDeskCount = 14; // ¼ÒÁö °¡´ÉÇÑ ÃÖ´ë Ã¥»ó ¼ö
+    internal static int maxDeskCount = 14; // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ Ã¥ï¿½ï¿½ ï¿½ï¿½
 
     internal static bool g_MuteAudio = false;
     internal static float g_MasterVolume = 1.0f;
@@ -312,7 +317,7 @@ public class GlobalValue : MonoBehaviour
     internal const string GetRankingDataUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetRankingData.php";
     internal const string GetAchievementDataUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetAhcievementData.php";
 
-    // À¯Àú Á¤º¸
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     internal const string GetUserDataUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetUserData.php";
     internal const string GetUserPaymentAmountUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetUserPaymentAmount.php";
 
@@ -321,61 +326,62 @@ public class GlobalValue : MonoBehaviour
     internal const string GetReferenceDataUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetReferenceData.php";
     internal const string GetNeedExpUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetNeedExp.php";
 
-    // °èÁ¤Ã¼Å©
+    // ï¿½ï¿½ï¿½ï¿½Ã¼Å©
     internal const string AccountCheckUrl = "https://wjst4321.mycafe24.com/BibleQuiz/AccountCheck.php";
 
-    // ÅäÅ«°Ë»ç
+    // ï¿½ï¿½Å«ï¿½Ë»ï¿½
     internal const string GoogleAuthTestUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GoogleAuthTest.php";
+    internal const string AppleAuthTestUrl  = "https://wjst4321.mycafe24.com/BibleQuiz/AppleAuthTest.php";
 
-    // °èÁ¤ Á¤º¸ »èÁ¦
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     internal const string RequestDeleteAccountUrl = "https://wjst4321.mycafe24.com/BibleQuiz/DeleteAccount.php";
 
-    // °øµ¿Ã¼ Á¤º¸ °¡Á®¿À±â
+    // ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     internal const string GetCommunityDataUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetCommunityData.php";
-    // ³» °øµ¿Ã¼ Á¤º¸ °¡Á®¿À±â
+    // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     internal const string GetMyCommunityDataUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetMyCommunityDataUrl.php";
-    // °øµ¿Ã¼ ¸â¹ö Á¤º¸ °¡Á®¿À±â
+    // ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     internal const string GetCommunityMemberDataUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetCommunityMemberData.php";
-    // (À¯ÀúÀÔÀå)°øµ¿Ã¼ Áö¿ø¼­ ³Ö±â
+    // (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½)ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö±ï¿½
     internal const string ApplyCommunityUrl = "https://wjst4321.mycafe24.com/BibleQuiz/ApplyCommunity.php";
-    // (À¯ÀúÀÔÀå)°øµ¿Ã¼ Áï½Ã°¡ÀÔÇÏ±â
+    // (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½)ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½Ã°ï¿½ï¿½ï¿½ï¿½Ï±ï¿½
     internal const string DirectJoinCommunityUrl = "https://wjst4321.mycafe24.com/BibleQuiz/DirectJoinCommunity.php";
 
-    // (À¯ÀúÀÔÀå)Æ¯Á¤ °øµ¿Ã¼ Áö¿ø±â·Ï Ã£¾Æº¸±â
+    // (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½)Æ¯ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½Æºï¿½ï¿½ï¿½
     internal const string GetApplyLogUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetApplyLog.php";
-    // (À¯ÀúÀÔÀå)°øµ¿Ã¼ Áö¿ø Ãë¼ÒÇÏ±â
+    // (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½)ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ï±ï¿½
     internal const string CancelApplyUrl = "https://wjst4321.mycafe24.com/BibleQuiz/CancelApply.php";
-    // (À¯ÀúÀÔÀå)¸ðµç °øµ¿Ã¼ Áö¿ø±â·Ï Ã£¾Æº¸±â
+    // (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½)ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½Æºï¿½ï¿½ï¿½
     internal const string GetApplyListUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetApplyList.php";
-    // °øµ¿Ã¼ ¸â¹ö Ãß¹æÇÏ±â
+    // ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ ï¿½ß¹ï¿½ï¿½Ï±ï¿½
     internal const string BanMemberUrl = "https://wjst4321.mycafe24.com/BibleQuiz/BanMember.php";
-    // °øµ¿Ã¼ Á¤º¸ ¾÷µ¥ÀÌÆ® ÇÏ±â
+    // ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½Ï±ï¿½
     internal const string UpdateCommunityUrl = "https://wjst4321.mycafe24.com/BibleQuiz/UpdateCommunity.php";
-    // °øµ¿Ã¼ ¸®´õ ±ÇÇÑ À§ÀÓÇÏ±â
+    // ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½
     internal const string ChangeCommunityLeaderUrl = "https://wjst4321.mycafe24.com/BibleQuiz/ChangeCommunityLeader.php";
-    // °øµ¿Ã¼°¡ ¹ÞÀº Áö¿ø¸®½ºÆ® ¹Þ¾Æ¿À±â
+    // ï¿½ï¿½ï¿½ï¿½Ã¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½Þ¾Æ¿ï¿½ï¿½ï¿½
     internal const string GetCommunityApplyListUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetCommunityApplyList.php";
-    // °¡ÀÔ½ÅÃ»¼­ ¼ö¶ôÇÏ±â
+    // ï¿½ï¿½ï¿½Ô½ï¿½Ã»ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½
     internal const string AcceptApplyUrl = "https://wjst4321.mycafe24.com/BibleQuiz/AcceptApply.php";
-    // °¡ÀÔ½ÅÃ»¼­ °ÅÀýÇÏ±â
+    // ï¿½ï¿½ï¿½Ô½ï¿½Ã»ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½
     internal const string ReffuseApplyUrl = "https://wjst4321.mycafe24.com/BibleQuiz/ReffuseApply.php";
-    // °øµ¿Ã¼ Å»ÅðÇÏ±â
+    // ï¿½ï¿½ï¿½ï¿½Ã¼ Å»ï¿½ï¿½ï¿½Ï±ï¿½
     internal const string LeaveCommunityUrl = "https://wjst4321.mycafe24.com/BibleQuiz/LeaveCommunity.php";
-    // °øµ¿Ã¼ ÇØÃ¼ÇÏ±â
+    // ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½Ã¼ï¿½Ï±ï¿½
     internal const string DissolutionCommunityUrl = "https://wjst4321.mycafe24.com/BibleQuiz/DissolutionCommunity.php";
-    // °øµ¿Ã¼ ÀÌ¸§ Áßº¹ °Ë»ç
+    // ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½Ì¸ï¿½ ï¿½ßºï¿½ ï¿½Ë»ï¿½
     internal const string CheckOverlapCommuNameUrl = "https://wjst4321.mycafe24.com/BibleQuiz/CheckOverlapCommuName.php";
-    // °øµ¿Ã¼ ÀÌ¸§ Áßº¹ °Ë»ç
+    // ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½Ì¸ï¿½ ï¿½ßºï¿½ ï¿½Ë»ï¿½
     internal const string CreateCommunityUrl = "https://wjst4321.mycafe24.com/BibleQuiz/CreateCommunity.php";
-    // °øµ¿Ã¼ ÄûÁî °æÇèÄ¡, ½ºÄÚ¾î ±â¿©
+    // ï¿½ï¿½ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ä¡, ï¿½ï¿½ï¿½Ú¾ï¿½ ï¿½â¿©
     internal const string DevotionToChurchUrl = "https://wjst4321.mycafe24.com/BibleQuiz/DevotionToChurch.php";
 
-    // ¾ÆÀÌÅÛ Data
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Data
     internal const string GetItemDataUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetItemData.php";
     internal const string GetThemeDataUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetThemeData.php";
     internal const string GetFriendDataUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetFriendData.php";
 
-    // À¯Àú ¾ÆÀÌÅÛ Data
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Data
     internal const string GetUserItemUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetUserItem.php";
     internal const string GetUserThemeUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetUserTheme.php";
     internal const string GetUserFriendUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetUserFriend.php";
@@ -396,20 +402,20 @@ public class GlobalValue : MonoBehaviour
     internal const string AssignFriendUrl = "https://wjst4321.mycafe24.com/BibleQuiz/AssignFriend.php";
     internal const string RemoveAssignFriendUrl = "https://wjst4321.mycafe24.com/BibleQuiz/RemoveAssignFriend.php";
 
-    // ·©Å© À¯Àú Á¤º¸ °¡Á®¿À±â
+    // ï¿½ï¿½Å© ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     internal const string GetRankUserDataUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetRankUserData.php";
     internal const string GetRankUserFriendUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetRankUserFriend.php";
 
-    // µµÀü°úÁ¦ ¿Ï·áÇÏ±â
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½ï¿½Ï±ï¿½
     internal const string UpdateCompleteAchievementUrl = "https://wjst4321.mycafe24.com/BibleQuiz/UpdateCompleteAchievement.php";
 
-    // Á¾·ùº° º¸»ó ¼ö·É
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     internal const string InsertClothRewardUrl = "https://wjst4321.mycafe24.com/BibleQuiz/InsertClothReward.php";
     internal const string InsertThemeRewardUrl = "https://wjst4321.mycafe24.com/BibleQuiz/InsertThemeReward.php";
     internal const string InsertFriendRewardUrl = "https://wjst4321.mycafe24.com/BibleQuiz/InsertFriendReward.php";
     internal const string RecieveNormalRewardUrl = "https://wjst4321.mycafe24.com/BibleQuiz/RecieveNormalReward.php";
 
-    // TitleManager¿¡¼­ È¸¿ø°¡ÀÔ ¾ç½Ä °Ë»ç
+    // TitleManagerï¿½ï¿½ï¿½ï¿½ È¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Ë»ï¿½
     internal const string loginSubmitUrl = "https://wjst4321.mycafe24.com/BibleQuiz/LoginRequest.php";
     internal const string registAccountUrl = "https://wjst4321.mycafe24.com/BibleQuiz/RegistAccountRequest.php";
     internal const string checkOverlapIDUrl = "https://wjst4321.mycafe24.com/BibleQuiz/CheckOverlapID.php";
@@ -418,54 +424,54 @@ public class GlobalValue : MonoBehaviour
     internal const string setNewPWUrl = "https://wjst4321.mycafe24.com/BibleQuiz/SetNewPasswordRequest.php";
     internal const string registAccountNewUrl = "https://wjst4321.mycafe24.com/BibleQuiz/RegistAccountNew.php";
 
-    // Mail °ü·Ã
+    // Mail ï¿½ï¿½ï¿½ï¿½
     internal const string GetMailUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetMail.php";
     internal const string UpdateMailReadUrl = "https://wjst4321.mycafe24.com/BibleQuiz/UpdateMailRead.php";
     internal const string DeleteMailUrl = "https://wjst4321.mycafe24.com/BibleQuiz/DeleteMailUrl.php";
     internal const string SendMailUrl = "https://wjst4321.mycafe24.com/BibleQuiz/SendMail.php";
     internal const string GetHeartUrl = "https://wjst4321.mycafe24.com/BibleQuiz/GetHeart.php";
     
-    // ÇÃ·¹ÀÌ Å¸ÀÓ ¾÷µ¥ÀÌÆ®
+    // ï¿½Ã·ï¿½ï¿½ï¿½ Å¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®
     internal const string UpdatePlayTimeUrl = "https://wjst4321.mycafe24.com/BibleQuiz/UpdatePlayTime.php";
     internal const string RestoreAccountUrl = "https://wjst4321.mycafe24.com/BibleQuiz/RestoreAccount.php";
     internal const string AlarmConfirmUrl = "https://wjst4321.mycafe24.com/BibleQuiz/AlarmConfirm.php";
 
-    // °ú±Ý ¾ÆÀÌÅÛ ±¸¸Å
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     internal const string PurchaseRemoveAdUrl = "https://wjst4321.mycafe24.com/BibleQuiz/PurchaseRemoveAd.php";
     internal const string PurchaseHeartUrl = "https://wjst4321.mycafe24.com/BibleQuiz/PurchaseHeart.php";
-    // ¿µ¼öÁõ ÀúÀå
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     internal const string RegistReceiptUrl = "https://wjst4321.mycafe24.com/BibleQuiz/RegistReceipt.php";
-    // ´Ð³×ÀÓ Àç¼³Á¤
+    // ï¿½Ð³ï¿½ï¿½ï¿½ ï¿½ç¼³ï¿½ï¿½
     internal const string ModifyNicknameUrl = "https://wjst4321.mycafe24.com/BibleQuiz/ModifyNickname.php";
 
-    // ÄíÆù Á¦Ãâ
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     internal const string SubmitCouponUrl = "https://wjst4321.mycafe24.com/BibleQuiz/SubmitCoupon.php";
     internal const string UpdateErrorLogUrl = "https://wjst4321.mycafe24.com/BibleQuiz/UpdateErrorLog.php";
     internal const string UpdateMissionResultUrl = "https://wjst4321.mycafe24.com/BibleQuiz/UpdateMissionResult.php";
 
-    // Å°º¸µå ½ºÅ² ±¸¸ÅÇÏ±â
+    // Å°ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å² ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½
     internal const string RequestPurchaseKeySkin = "https://wjst4321.mycafe24.com/BibleQuiz/RequestPurchaseKeySkin.php";
 
-    // ´ÜÀÏ ·©Å© À¯Àú °¡Á®¿À±â
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å© ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     internal const string GetRankUserSingle = "https://wjst4321.mycafe24.com/BibleQuiz/GetRankUserSingle.php";
 
     internal static string[] referenceArray;
 
-    internal static string[] oldTestaments = {  "Ã¢¼¼±â", "Ãâ¾Ö±Á±â", "·¹À§±â", "¹Î¼ö±â", "½Å¸í±â", "¿©È£¼ö¾Æ", "»ç»ç±â", "·í±â", "»ç¹«¿¤»ó", "»ç¹«¿¤ÇÏ", "¿­¿Õ±â»ó", "¿­¿Õ±âÇÏ", "¿ª´ë»ó", "¿ª´ëÇÏ",
-                                                "¿¡½º¶ó", "´ÀÇì¹Ì¾ß", "¿¡½º´õ", "¿é±â", "½ÃÆí", "Àá¾ð", "Àüµµ¼­", "¾Æ°¡", "ÀÌ»ç¾ß", "¿¹·¹¹Ì¾ß", "¿¹·¹¹Ì¾ß¾Ö°¡", "¿¡½º°Ö",
-                                                "´Ù´Ï¿¤", "È£¼¼¾Æ", "¿ä¿¤", "¾Æ¸ð½º", "¿À¹Ù´ô", "¿ä³ª", "¹Ì°¡", "³ªÈÉ", "ÇÏ¹Ú±¹", "½º¹Ù³Ä", "ÇÐ°³", "½º°¡·ª", "¸»¶ó±â" };
+    internal static string[] oldTestaments = {  "Ã¢ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½Ö±ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½Î¼ï¿½ï¿½ï¿½", "ï¿½Å¸ï¿½ï¿½ï¿½", "ï¿½ï¿½È£ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½", "ï¿½ç¹«ï¿½ï¿½ï¿½ï¿½", "ï¿½ç¹«ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½Õ±ï¿½ï¿½", "ï¿½ï¿½ï¿½Õ±ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½",
+                                                "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½Ì¾ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½Æ°ï¿½", "ï¿½Ì»ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½Ì¾ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½Ì¾ß¾Ö°ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½",
+                                                "ï¿½Ù´Ï¿ï¿½", "È£ï¿½ï¿½ï¿½ï¿½", "ï¿½ä¿¤", "ï¿½Æ¸ï¿½", "ï¿½ï¿½ï¿½Ù´ï¿½", "ï¿½ä³ª", "ï¿½Ì°ï¿½", "ï¿½ï¿½ï¿½ï¿½", "ï¿½Ï¹Ú±ï¿½", "ï¿½ï¿½ï¿½Ù³ï¿½", "ï¿½Ð°ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½" };
 
-    internal static string[] newTestaments = {  "¸¶ÅÂº¹À½", "¸¶°¡º¹À½", "´©°¡º¹À½", "¿äÇÑº¹À½", "»çµµÇàÀü", "·Î¸¶¼­", "°í¸°µµÀü¼­", "°í¸°µµÈÄ¼­", "°¥¶óµð¾Æ¼­", "¿¡º£¼Ò¼­", "ºô¸³º¸¼­", "°ñ·Î»õ¼­",
-                                                "µ¥»ì·Î´Ï°¡Àü¼­", "µ¥»ì·Î´Ï°¡ÈÄ¼­", "µ¥¸ðµ¥Àü¼­", "µð¸ðµ¥ÈÄ¼­", "µðµµ¼­", "ºô·¹¸ó¼­", "È÷ºê¸®¼­", "¾ß°íº¸¼­", "º£µå·ÎÀü¼­", "º£µå·ÎÈÄ¼­", "¿äÇÑÀÏ¼­",
-                                                "¿äÇÑÀÌ¼­", "¿äÇÑ»ï¼­", "À¯´Ù¼­", "¿äÇÑ°è½Ã·Ï" };
+    internal static string[] newTestaments = {  "ï¿½ï¿½ï¿½Âºï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½Ñºï¿½ï¿½ï¿½", "ï¿½çµµï¿½ï¿½ï¿½ï¿½", "ï¿½Î¸ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½Ò¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½Î»ï¿½ï¿½ï¿½",
+                                                "ï¿½ï¿½ï¿½ï¿½Î´Ï°ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½Î´Ï°ï¿½ï¿½Ä¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½", "ï¿½ðµµ¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ê¸®ï¿½ï¿½", "ï¿½ß°ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½Ï¼ï¿½",
+                                                "ï¿½ï¿½ï¿½ï¿½ï¿½Ì¼ï¿½", "ï¿½ï¿½ï¿½Ñ»ï¼­", "ï¿½ï¿½ï¿½Ù¼ï¿½", "ï¿½ï¿½ï¿½Ñ°ï¿½Ã·ï¿½" };
 
-    internal static string[] totalTestaments = { "¹ÌÁöÁ¤" ,
-                                                "Ã¢¼¼±â", "Ãâ¾Ö±Á±â", "·¹À§±â", "¹Î¼ö±â", "½Å¸í±â", "¿©È£¼ö¾Æ", "»ç»ç±â", "·í±â", "»ç¹«¿¤»ó", "»ç¹«¿¤ÇÏ", "¿­¿Õ±â»ó", "¿­¿Õ±âÇÏ", "¿ª´ë»ó", "¿ª´ëÇÏ",
-                                                "¿¡½º¶ó", "´ÀÇì¹Ì¾ß", "¿¡½º´õ", "¿é±â", "½ÃÆí", "Àá¾ð", "Àüµµ¼­", "¾Æ°¡", "ÀÌ»ç¾ß", "¿¹·¹¹Ì¾ß", "¿¹·¹¹Ì¾ß¾Ö°¡", "¿¡½º°Ö",
-                                                "´Ù´Ï¿¤", "È£¼¼¾Æ", "¿ä¿¤", "¾Æ¸ð½º", "¿À¹Ù´ô", "¿ä³ª", "¹Ì°¡", "³ªÈÉ", "ÇÏ¹Ú±¹", "½º¹Ù³Ä", "ÇÐ°³", "½º°¡·ª", "¸»¶ó±â",
-                                                "¸¶ÅÂº¹À½", "¸¶°¡º¹À½", "´©°¡º¹À½", "¿äÇÑº¹À½", "»çµµÇàÀü", "·Î¸¶¼­", "°í¸°µµÀü¼­", "°í¸°µµÈÄ¼­", "°¥¶óµð¾Æ¼­", "¿¡º£¼Ò¼­", "ºô¸³º¸¼­", "°ñ·Î»õ¼­",
-                                                "µ¥»ì·Î´Ï°¡Àü¼­", "µ¥»ì·Î´Ï°¡ÈÄ¼­", "µ¥¸ðµ¥Àü¼­", "µð¸ðµ¥ÈÄ¼­", "µðµµ¼­", "ºô·¹¸ó¼­", "È÷ºê¸®¼­", "¾ß°íº¸¼­", "º£µå·ÎÀü¼­", "º£µå·ÎÈÄ¼­", "¿äÇÑÀÏ¼­",
-                                                "¿äÇÑÀÌ¼­", "¿äÇÑ»ï¼­", "À¯´Ù¼­", "¿äÇÑ°è½Ã·Ï" };
+    internal static string[] totalTestaments = { "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" ,
+                                                "Ã¢ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½Ö±ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½Î¼ï¿½ï¿½ï¿½", "ï¿½Å¸ï¿½ï¿½ï¿½", "ï¿½ï¿½È£ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½", "ï¿½ç¹«ï¿½ï¿½ï¿½ï¿½", "ï¿½ç¹«ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½Õ±ï¿½ï¿½", "ï¿½ï¿½ï¿½Õ±ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½",
+                                                "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½Ì¾ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½Æ°ï¿½", "ï¿½Ì»ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½Ì¾ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½Ì¾ß¾Ö°ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½",
+                                                "ï¿½Ù´Ï¿ï¿½", "È£ï¿½ï¿½ï¿½ï¿½", "ï¿½ä¿¤", "ï¿½Æ¸ï¿½", "ï¿½ï¿½ï¿½Ù´ï¿½", "ï¿½ä³ª", "ï¿½Ì°ï¿½", "ï¿½ï¿½ï¿½ï¿½", "ï¿½Ï¹Ú±ï¿½", "ï¿½ï¿½ï¿½Ù³ï¿½", "ï¿½Ð°ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½",
+                                                "ï¿½ï¿½ï¿½Âºï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½Ñºï¿½ï¿½ï¿½", "ï¿½çµµï¿½ï¿½ï¿½ï¿½", "ï¿½Î¸ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½Ò¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½Î»ï¿½ï¿½ï¿½",
+                                                "ï¿½ï¿½ï¿½ï¿½Î´Ï°ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½Î´Ï°ï¿½ï¿½Ä¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½", "ï¿½ðµµ¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ê¸®ï¿½ï¿½", "ï¿½ß°ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½", "ï¿½ï¿½ï¿½ï¿½ï¿½Ï¼ï¿½",
+                                                "ï¿½ï¿½ï¿½ï¿½ï¿½Ì¼ï¿½", "ï¿½ï¿½ï¿½Ñ»ï¼­", "ï¿½ï¿½ï¿½Ù¼ï¿½", "ï¿½ï¿½ï¿½Ñ°ï¿½Ã·ï¿½" };
     internal static string[] totalTestamentsEng =
     {
         "None",
@@ -486,10 +492,10 @@ public class GlobalValue : MonoBehaviour
     internal static List<UserTheme> userThemeList = new List<UserTheme>();
     internal static List<UserFriend> userFriendList = new List<UserFriend>();
 
-    internal static List<Item> productList = new List<Item>();                // ÀÇ»ó»óÇ°¸®½ºÆ®
-    internal static List<Theme> themeList = new List<Theme>();               // Å×¸¶ ¸®½ºÆ®
-    internal static List<Friend> friendList = new List<Friend>();              // Ä£±¸ ¸®½ºÆ®
-    internal static List<AchieveData> achieveDataList = new List<AchieveData>();// µµÀü°úÁ¦ ¸®½ºÆ®
+    internal static List<Item> productList = new List<Item>();                // ï¿½Ç»ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½Æ®
+    internal static List<Theme> themeList = new List<Theme>();               // ï¿½×¸ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®
+    internal static List<Friend> friendList = new List<Friend>();              // Ä£ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®
+    internal static List<AchieveData> achieveDataList = new List<AchieveData>();// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®
 
     internal static List<Community> communityList = new List<Community>();
 
@@ -500,7 +506,7 @@ public class GlobalValue : MonoBehaviour
 
     public UIView blackScreen;
 
-    // Daily Data ( ÃÖ±ÙÁ¢¼Ó³¯Â¥¸¦ ÇÃ·¹ÀÌ¾îÇÁ·¾½º¿Í ºñ±³ÇØ¼­ ´Ù¸£¸é ÃÊ±âÈ­µÇ´Â º¯¼öµé )
+    // Daily Data ( ï¿½Ö±ï¿½ï¿½ï¿½ï¿½Ó³ï¿½Â¥ï¿½ï¿½ ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ø¼ï¿½ ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­ï¿½Ç´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ )
     internal static float playTime = 0;
     internal static int dailyPass = 0;
 
@@ -513,21 +519,21 @@ public class GlobalValue : MonoBehaviour
     public AssetReferenceGameObject[] effectUI_Back_Prefabs_Ref;
 
     public KeyboardObj keyboardObj;
-    // ÃÊ±â DB¿¡¼­ Á¤º¸ ¹Þ¾Æ¿À´Â ³×Æ®¿öÅ© ÀÛ¾÷À» ¸®½ºÆ®¿¡ ÀúÀåÈÄ ½ÇÇà
-    // ¸ðµÎ½ÇÇà ÈÄ ¸®½ºÆ®¿¡ ÀÛ¾÷ÀÌ ÁøÇàÁßÀÎÁö °¨½ÃÇÏ´Â ÄÚ·çÆ¾À» ½ÇÇà
-    // ÀÛ¾÷ÀÌ ¸ðµÎ ³¡³µ´Ù¸é ±âÃÊ ¼ÂÆÃ ÇÔ¼öµéÀ» ½ÇÇà
+    // ï¿½Ê±ï¿½ DBï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Þ¾Æ¿ï¿½ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½Å© ï¿½Û¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+    // ï¿½ï¿½Î½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½Û¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½Ú·ï¿½Æ¾ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+    // ï¿½Û¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     internal int workingCoCount = 0;
 
-    internal static int getDBID = 0; // DB¿¡¼­ µ¥ÀÌÅÍ¸¦ ¹Þ¾Æ¿À´Â °úÁ¤ ID (·ÎµùÀ» À§ÇØ)
+    internal static int getDBID = 0; // DBï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Í¸ï¿½ ï¿½Þ¾Æ¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ID (ï¿½Îµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
     bool isFirstAccess = true;
-    // ÀÏÀÏ µµÀü°úÁ¦ ¾ÆÀÌµð ¸®½ºÆ®
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ìµï¿½ ï¿½ï¿½ï¿½ï¿½Æ®
     public static Dictionary<int, bool> dailyAchievementIdList = new Dictionary<int, bool>();
 
-    public static int paymentLimit = 100000; // ¿ù °áÁ¦ÇÑµµ
+    public static int paymentLimit = 100000; // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñµï¿½
 
-    internal static int quizChallengeNum = 0; // ÀÌ º¯¼ö¸¦ 2·Î ³ª´« ³ª¸ÓÁö°¡ 0ÀÏ ¶§ ±¤°í ¹ß»ý (¾à µÎ ¹ø¿¡ ÇÑ ¹ø ²Ã·Î ±¤°í)
+    internal static int quizChallengeNum = 0; // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 2ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 0ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ß»ï¿½ (ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½Ã·ï¿½ ï¿½ï¿½ï¿½ï¿½)
 
-    internal static int[] userKeySkins; // À¯Àú°¡ °¡Áö°í ÀÖ´Â Å°º¸µå ½ºÅ²
+    internal static int[] userKeySkins; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ Å°ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å²
 
     private void Awake()
     {
@@ -535,13 +541,13 @@ public class GlobalValue : MonoBehaviour
 
         blackScreen.gameObject.SetActive(true);
 
-        // Get DB Coroutine ÇÔ¼öµé
+        // Get DB Coroutine ï¿½Ô¼ï¿½ï¿½ï¿½
         CoCounting(IGetUserData());
 
         CoCounting(IGetItemData(), 2);
         CoCounting(IGetCommunityData());
 
-        // Å×¸¶ Á¤º¸´Â À¯ÀúÄ£±¸µ¥ÀÌÅÍ ºÒ·¯¿À±â°¡ ³¡³­ÈÄ °¡Á®¿Â´Ù.
+        // ï¿½×¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ò·ï¿½ï¿½ï¿½ï¿½â°¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Â´ï¿½.
         CoCounting(IGetFriendData(), 2);
 
         CoCounting(IGetReferenceData());
@@ -571,7 +577,7 @@ public class GlobalValue : MonoBehaviour
         }
 
         FindObjectOfType<CamMove>().InitCamOffset();
-        FindObjectOfType<GameManager>().NewAlarmConfirm();
+        GameManager.Instance.NewAlarmConfirm();
         blackScreen.Hide();
         //UIPopup noticePopup = UIPopup.GetPopup("NoticePopup");
         //if (noticePopup != null)
@@ -599,33 +605,30 @@ public class GlobalValue : MonoBehaviour
         if (PlayerPrefs.HasKey("QuizFontSize"))
         { 
             g_FontSize = PlayerPrefs.GetInt("QuizFontSize");
-            GameManager gameManager = FindObjectOfType<GameManager>();
+            GameManager.Instance.questionText.fontSize = g_FontSize;
 
-            gameManager.questionText.fontSize = g_FontSize;
-
-            for (int i = 0; i < gameManager.objectiveBtns.Length; i++)
+            for (int i = 0; i < GameManager.Instance.objectiveBtns.Length; i++)
             {
-                gameManager.objectiveBtns[i].TextMeshProLabel.fontSize = g_FontSize;
+                GameManager.Instance.objectiveBtns[i].TextMeshProLabel.fontSize = g_FontSize;
             }
 
-            for(int i =0; i < gameManager.objectiveBtns_Long.Length; i++)
+            for(int i =0; i < GameManager.Instance.objectiveBtns_Long.Length; i++)
             {
-                gameManager.objectiveBtns_Long[i].TextMeshProLabel.fontSize = g_FontSize;
+                GameManager.Instance.objectiveBtns_Long[i].TextMeshProLabel.fontSize = g_FontSize;
             }
         }
         else
         {
-            GameManager gameManager = FindObjectOfType<GameManager>();
-            gameManager.questionText.fontSize = g_FontSize;
+            GameManager.Instance.questionText.fontSize = g_FontSize;
 
-            for (int i = 0; i < gameManager.objectiveBtns.Length; i++)
+            for (int i = 0; i < GameManager.Instance.objectiveBtns.Length; i++)
             {
-                gameManager.objectiveBtns[i].TextMeshProLabel.fontSize = g_FontSize;
+                GameManager.Instance.objectiveBtns[i].TextMeshProLabel.fontSize = g_FontSize;
             }
 
-            for (int i = 0; i < gameManager.objectiveBtns_Long.Length; i++)
+            for (int i = 0; i < GameManager.Instance.objectiveBtns_Long.Length; i++)
             {
-                gameManager.objectiveBtns_Long[i].TextMeshProLabel.fontSize = g_FontSize;
+                GameManager.Instance.objectiveBtns_Long[i].TextMeshProLabel.fontSize = g_FontSize;
             }
         }
 
@@ -641,7 +644,7 @@ public class GlobalValue : MonoBehaviour
 
         if(g_MuteAudio == false)
         { 
-            // ¸¶½ºÅÍ º¼·ý
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             bcMixer.SetFloat("Master", g_MasterVolume);
             doozyMixer.SetFloat("Master", g_MasterVolume);
             // BGM
@@ -651,7 +654,7 @@ public class GlobalValue : MonoBehaviour
         }
         else
         {
-            // ¸¶½ºÅÍ º¼·ý
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             bcMixer.SetFloat("Master", -80.0f);
             doozyMixer.SetFloat("Master", -80.0f);
             // BGM
@@ -681,7 +684,7 @@ public class GlobalValue : MonoBehaviour
 
         while(true)
         {
-            // ¿ì¼± Àç»ýµÇ´ø À½¾ÇÀÌ Á¡Á¡ ²¨Áü
+            // ï¿½ì¼± ï¿½ï¿½ï¿½ï¿½Ç´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             if(!isFadeIn)
             {
                 volume -= Time.deltaTime * 2;
@@ -733,7 +736,7 @@ public class GlobalValue : MonoBehaviour
                 }
             }
 
-            FindObjectOfType<GameManager>().SetUserProfile();
+            GameManager.Instance.SetUserProfile();
         }
     }
     public IEnumerator IGetCommunityData()
@@ -775,25 +778,25 @@ public class GlobalValue : MonoBehaviour
                     community.gameAbility = new GameAbility[4];
                     if (community.level == 1)
                     {
-                        // °æÇèÄ¡
+                        // ï¿½ï¿½ï¿½ï¿½Ä¡
                         community.gameAbility[0] = new GameAbility();
                         community.gameAbility[0].type = GameAbilityType.ExpBonus;
                         community.gameAbility[0].startValue = 0.6f;
                         community.gameAbility[0].endValue = 0.6f;
 
-                        // Á¡¼ö
+                        // ï¿½ï¿½ï¿½ï¿½
                         community.gameAbility[1] = new GameAbility();
                         community.gameAbility[1].type = GameAbilityType.ScoreBonus;
                         community.gameAbility[1].startValue = 0.5f;
                         community.gameAbility[1].endValue = 0.5f;
 
-                        // ´Þ¶õÆ®
+                        // ï¿½Þ¶ï¿½Æ®
                         community.gameAbility[2] = new GameAbility();
                         community.gameAbility[2].type = GameAbilityType.TalentBonus;
                         community.gameAbility[2].startValue = 1.0f;
                         community.gameAbility[2].endValue = 1.0f;
 
-                        // ÇÏÆ®
+                        // ï¿½ï¿½Æ®
                         community.gameAbility[3] = new GameAbility();
                         community.gameAbility[3].type = GameAbilityType.HeartBonus;
                         community.gameAbility[3].startValue = 0f;
@@ -801,25 +804,25 @@ public class GlobalValue : MonoBehaviour
                     }
                     else if (community.level == 2)
                     {
-                        // °æÇèÄ¡
+                        // ï¿½ï¿½ï¿½ï¿½Ä¡
                         community.gameAbility[0] = new GameAbility();
                         community.gameAbility[0].type = GameAbilityType.ExpBonus;
                         community.gameAbility[0].startValue = 1.0f;
                         community.gameAbility[0].endValue = 1.0f;
 
-                        // Á¡¼ö
+                        // ï¿½ï¿½ï¿½ï¿½
                         community.gameAbility[1] = new GameAbility();
                         community.gameAbility[1].type = GameAbilityType.ScoreBonus;
                         community.gameAbility[1].startValue = 1.0f;
                         community.gameAbility[1].endValue = 1.0f;
 
-                        // ´Þ¶õÆ®
+                        // ï¿½Þ¶ï¿½Æ®
                         community.gameAbility[2] = new GameAbility();
                         community.gameAbility[2].type = GameAbilityType.TalentBonus;
                         community.gameAbility[2].startValue = 3.0f;
                         community.gameAbility[2].endValue = 3.0f;
 
-                        // ÇÏÆ®
+                        // ï¿½ï¿½Æ®
                         community.gameAbility[3] = new GameAbility();
                         community.gameAbility[3].type = GameAbilityType.HeartBonus;
                         community.gameAbility[3].startValue = 0.2f;
@@ -827,25 +830,25 @@ public class GlobalValue : MonoBehaviour
                     }
                     else if (community.level == 3)
                     {
-                        // °æÇèÄ¡
+                        // ï¿½ï¿½ï¿½ï¿½Ä¡
                         community.gameAbility[0] = new GameAbility();
                         community.gameAbility[0].type = GameAbilityType.ExpBonus;
                         community.gameAbility[0].startValue = 1.5f;
                         community.gameAbility[0].endValue = 1.5f;
 
-                        // Á¡¼ö
+                        // ï¿½ï¿½ï¿½ï¿½
                         community.gameAbility[1] = new GameAbility();
                         community.gameAbility[1].type = GameAbilityType.ScoreBonus;
                         community.gameAbility[1].startValue = 2.0f;
                         community.gameAbility[1].endValue = 2.0f;
 
-                        // ´Þ¶õÆ®
+                        // ï¿½Þ¶ï¿½Æ®
                         community.gameAbility[2] = new GameAbility();
                         community.gameAbility[2].type = GameAbilityType.TalentBonus;
                         community.gameAbility[2].startValue = 6.0f;
                         community.gameAbility[2].endValue = 6.0f;
 
-                        // ÇÏÆ®
+                        // ï¿½ï¿½Æ®
                         community.gameAbility[3] = new GameAbility();
                         community.gameAbility[3].type = GameAbilityType.HeartBonus;
                         community.gameAbility[3].startValue = 0.5f;
@@ -853,25 +856,25 @@ public class GlobalValue : MonoBehaviour
                     }
                     else if (community.level == 4)
                     {
-                        // °æÇèÄ¡
+                        // ï¿½ï¿½ï¿½ï¿½Ä¡
                         community.gameAbility[0] = new GameAbility();
                         community.gameAbility[0].type = GameAbilityType.ExpBonus;
                         community.gameAbility[0].startValue = 2.1f;
                         community.gameAbility[0].endValue = 2.1f;
 
-                        // Á¡¼ö
+                        // ï¿½ï¿½ï¿½ï¿½
                         community.gameAbility[1] = new GameAbility();
                         community.gameAbility[1].type = GameAbilityType.ScoreBonus;
                         community.gameAbility[1].startValue = 4.0f;
                         community.gameAbility[1].endValue = 4.0f;
 
-                        // ´Þ¶õÆ®
+                        // ï¿½Þ¶ï¿½Æ®
                         community.gameAbility[2] = new GameAbility();
                         community.gameAbility[2].type = GameAbilityType.TalentBonus;
                         community.gameAbility[2].startValue = 10.0f;
                         community.gameAbility[2].endValue = 10.0f;
 
-                        // ÇÏÆ®
+                        // ï¿½ï¿½Æ®
                         community.gameAbility[3] = new GameAbility();
                         community.gameAbility[3].type = GameAbilityType.HeartBonus;
                         community.gameAbility[3].startValue = 1.0f;
@@ -879,25 +882,25 @@ public class GlobalValue : MonoBehaviour
                     }
                     else if (community.level == 5)
                     {
-                        // °æÇèÄ¡
+                        // ï¿½ï¿½ï¿½ï¿½Ä¡
                         community.gameAbility[0] = new GameAbility();
                         community.gameAbility[0].type = GameAbilityType.ExpBonus;
                         community.gameAbility[0].startValue = 3.0f;
                         community.gameAbility[0].endValue = 3.0f;
 
-                        // Á¡¼ö
+                        // ï¿½ï¿½ï¿½ï¿½
                         community.gameAbility[1] = new GameAbility();
                         community.gameAbility[1].type = GameAbilityType.ScoreBonus;
                         community.gameAbility[1].startValue = 8.0f;
                         community.gameAbility[1].endValue = 8.0f;
 
-                        // ´Þ¶õÆ®
+                        // ï¿½Þ¶ï¿½Æ®
                         community.gameAbility[2] = new GameAbility();
                         community.gameAbility[2].type = GameAbilityType.TalentBonus;
                         community.gameAbility[2].startValue = 15.0f;
                         community.gameAbility[2].endValue = 15.0f;
 
-                        // ÇÏÆ®
+                        // ï¿½ï¿½Æ®
                         community.gameAbility[3] = new GameAbility();
                         community.gameAbility[3].type = GameAbilityType.HeartBonus;
                         community.gameAbility[3].startValue = 1.6f;
@@ -922,7 +925,7 @@ public class GlobalValue : MonoBehaviour
             yield break;
         }
     }
-    // Á¤±âÀûÀ¸·Î Á¡¼ö ÃÊ±âÈ­
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
     IEnumerator IUpdateRegularData()
     {
         getDBID = 10;
@@ -1428,7 +1431,7 @@ public class GlobalValue : MonoBehaviour
                         }
                     }
 
-                    if(friend.name == "¾ÆÀÌÀÛ")
+                    if(friend.name == "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½")
                     {
                         for(int i = 1; i < totalTestamentsEng.Length; i++)
                         {
@@ -1554,7 +1557,7 @@ public class GlobalValue : MonoBehaviour
                     userFriendList.Add(userFriend);
                 }
                 workingCoCount--;
-                CoCounting(IGetThemeData(), 2); // ThemeÀÇ SetTheme()ÇÔ¼ö¿¡¼­ Ä£±¸µéÀ» È£ÃâÇÏ¹Ç·Î À¯ÀúÅ×¸¶µ¥ÀÌÅÍ¸¦ ºÒ·¯¿ÔÀ» ¶§´Â Ä£±¸µ¥ÀÌÅÍ È£ÃâÀÌ ÀÌ¹Ì ³¡³µ¾î¾ß ÇÑ´Ù.
+                CoCounting(IGetThemeData(), 2); // Themeï¿½ï¿½ SetTheme()ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½ï¿½ Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È£ï¿½ï¿½ï¿½Ï¹Ç·ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½×¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¸ï¿½ ï¿½Ò·ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È£ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ´ï¿½.
             }
             else
             {
@@ -1572,28 +1575,28 @@ public class GlobalValue : MonoBehaviour
     }
     public static string[] quizNumStr = new string[]
     {
-        "Ã¹¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.", 
-        "µÎ¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¼¼¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "³×¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "´Ù¼¸¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿©¼¸¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "ÀÏ°ö¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿©´ü¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¾ÆÈ©¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿­¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿­ÇÑ¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿­µÎ¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿­¼¼¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿­³×¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿­´Ù¼¸¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿­¿©¼¸¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿­ÀÏ°ö¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿­¿©´ü¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "¿­¾ÆÈ©¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
-        "½º¹«¹øÂ° ¹®Á¦ÀÔ´Ï´Ù.",
+        "Ã¹ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.", 
+        "ï¿½Î¹ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½×¹ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½Ù¼ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½Ï°ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½È©ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½Ñ¹ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½Î¹ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½×¹ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½Ù¼ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½Ï°ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½ï¿½È©ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
+        "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â° ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.",
     };
-    // ±× µ¿¾È À¯Àú°¡ Ç¬ ÄûÁî Á¤º¸
+    // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ç¬ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     public static IEnumerator IGetUserQuizData()
     {
         WWWForm form = new WWWForm();
@@ -1648,7 +1651,7 @@ public class GlobalValue : MonoBehaviour
     internal IEnumerator IGetUserData()
     {
         getDBID = 1;
-        Debug.LogWarning("À¯Àú Á¤º¸ ºÒ·¯¿À´Â Áß...");
+        Debug.LogWarning("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ò·ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½...");
 
         WWWForm form = new WWWForm();
         form.AddField("Input_id", userData.id);
@@ -1698,13 +1701,13 @@ public class GlobalValue : MonoBehaviour
                     userKeySkins[i] = keyboard["keyboard"][i].AsInt;
                 }
 
-                userData.gender     = !System.Convert.ToBoolean(N["data"]["Gender"].AsInt); // 0ÀÌ¸é true(³²ÀÚ), 1ÀÌ¸é false(¿©ÀÚ)
-                userData.removeAd   = System.Convert.ToBoolean(N["data"]["RemoveAd"].AsInt); // [±¤°íÁ¦°Å] 0ÀÌ¸é ºñ±¸¸Å, 1ÀÌ¸é ±¸¸Å
+                userData.gender     = !System.Convert.ToBoolean(N["data"]["Gender"].AsInt); // 0ï¿½Ì¸ï¿½ true(ï¿½ï¿½ï¿½ï¿½), 1ï¿½Ì¸ï¿½ false(ï¿½ï¿½ï¿½ï¿½)
+                userData.removeAd   = System.Convert.ToBoolean(N["data"]["RemoveAd"].AsInt); // [ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½] 0ï¿½Ì¸ï¿½ ï¿½ñ±¸¸ï¿½, 1ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½
                 if (N["data"]["FirstAccess"].AsBool == true)
                 {
                     isFirstAccess = true;
 
-                    // ¿À´Ã Ã³À½ Á¢¼Ó
+                    // ï¿½ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                     playTime = 0;
                     dailyPass = 0;
                     PlayerPrefs.SetFloat("DailyPlayTime_" + userData.id, 0);
@@ -1714,7 +1717,7 @@ public class GlobalValue : MonoBehaviour
                 {
                     isFirstAccess = false;
 
-                    // ¿À´Ã Á¢¼Ó ±â·Ï ºÒ·¯¿À±â
+                    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Ò·ï¿½ï¿½ï¿½ï¿½ï¿½
                     //playTime = N["data"]["PlayTime"];
                     if (PlayerPrefs.HasKey("DailyPlayTime_" + userData.id))
                         playTime   = PlayerPrefs.GetFloat("DailyPlayTime_" + userData.id);
@@ -1724,25 +1727,25 @@ public class GlobalValue : MonoBehaviour
 
                 if(N["data"]["Nonsense"].AsBool == true)
                 {
-                    // ±ÝÀÏ ÀÌ¹Ì ³Í¼¾½º ÄûÁî ¼öÇàÇÔ.
+                    // ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½Í¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½.
                     userData.isNonsense = true;
                 }
                 else
                 {
-                    // ±ÝÀÏ ¾ÆÁ÷ ³Í¼¾½º ÄûÁî ¼öÇà ¾ÈÇÔ.
+                    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Í¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
                     userData.isNonsense = false;
                 }
 
                 keyboardObj.InitKeySkins();
                 GoogleAdmob.Instance.InitAdSystem();
-                // ±¤°íÁ¦°Å¿¡ µû¸¥ UI¹èÄ¡ ÇÔ¼ö È£ÃâÇÒ °Í.
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å¿ï¿½ ï¿½ï¿½ï¿½ï¿½ UIï¿½ï¿½Ä¡ ï¿½Ô¼ï¿½ È£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½.
                 StartCoroutine(IGetNeedExp());
                 StartCoroutine(GetPaymentAmount());
                 workingCoCount--;
             }
             else if(sz.Contains("Not Exist"))
             {
-                Debug.LogWarning("¾ÆÀÌµð°¡ Á¸ÀçÇÏÁö ¾ÊÀ½");
+                Debug.LogWarning("ï¿½ï¿½ï¿½Ìµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½");
                 Application.Quit();
                 yield break;
             }
@@ -1753,13 +1756,13 @@ public class GlobalValue : MonoBehaviour
                 yield break;
             }
 
-            // ÀçÈ­, ·¹º§, °æÇèÄ¡ »õ·Î°íÄ§
+            // ï¿½ï¿½È­, ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½Î°ï¿½Ä§
             //nickNameTxt.text = GlobalValue.userData.nickName;
             //churchTxt.text = GlobalValue.userData.church;
             //levelTxt.text = "Lv " + GlobalValue.userData.level.ToString() + " [" + (((float)GlobalValue.userData.exp / GlobalValue.CalculateNeedExp()) * 100).ToString("F2") + "%]";
             //UpdateUserMoney();
             //expGaugeBar.fillAmount = ((float)GlobalValue.userData.exp / (float)GlobalValue.CalculateNeedExp());
-            //CBLText.text = "µµÀü Lv " + GlobalValue.userData.CBL;
+            //CBLText.text = "ï¿½ï¿½ï¿½ï¿½ Lv " + GlobalValue.userData.CBL;
         }
         else
         {
@@ -1768,7 +1771,7 @@ public class GlobalValue : MonoBehaviour
             yield break;
         }
     }
-    // ÀÌ¹ø´Þ ÃÑ °áÁ¦±Ý¾×    
+    // ï¿½Ì¹ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ý¾ï¿½    
     public IEnumerator GetPaymentAmount()
     {
         WWWForm form = new WWWForm();
@@ -1826,14 +1829,14 @@ public class GlobalValue : MonoBehaviour
 
                     achieveData.isDaily = System.Convert.ToBoolean(n.Value["achieve_daily"].AsInt);
 
-                    if(achieveData.isDaily == true) // ÀÏÀÏ µµÀü°úÁ¦¶ó¸é
+                    if(achieveData.isDaily == true) // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                     {
                         dailyAchievementIdList.Add(achieveData.no, false);
                     }
                     
                     achieveDataList.Add(achieveData);
                 }
-                // ¿À´Ã Ã³À½ Á¢¼ÓÀÌ¶ó¸é...
+                // ï¿½ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ì¶ï¿½ï¿½...
                 if(isFirstAccess == true)
                 {
                     foreach (KeyValuePair<int, bool> dict in dailyAchievementIdList)
@@ -1878,7 +1881,7 @@ public class GlobalValue : MonoBehaviour
 #if UNITY_ANDROID
             Handheld.Vibrate();
 #elif UNITY_IOS
-            iPhoneUtils.Vibrate();
+            Handheld.Vibrate();
 #endif
         }
     }
@@ -1902,7 +1905,7 @@ public class GlobalValue : MonoBehaviour
     {
         StartCoroutine(ISendMail(title, content, sender, receiver));
     }
-    public IEnumerator ISendMail(string title, string content, int sender, int[] receiver) // -1ÀÌ¸é ¿î¿µÁø
+    public IEnumerator ISendMail(string title, string content, int sender, int[] receiver) // -1ï¿½Ì¸ï¿½ ï¿½î¿µï¿½ï¿½
     {
         WWWForm form = new WWWForm();
         form.AddField("Input_Title", title);
@@ -1928,11 +1931,11 @@ public class GlobalValue : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // ¸ÞÀÏ º¸³»±â ¼º°ø
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             }
         }
     }
-    // ¾Û Àç½ÇÇà
+    // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½
     public void Restart()
     {
         string[] endings = new string[]{
@@ -1961,30 +1964,30 @@ public class GlobalValue : MonoBehaviour
             unitStr = val.ToString("#,##0");
         }
 
-        // 1¸¸ ÀÌ»óÀÎ °æ¿ì
+        // 1ï¿½ï¿½ ï¿½Ì»ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
         if (val / 10000 > 0)
         {
             long quotient = val / 10000;
             long remain = val % 10000;
-            unitStr = quotient + "¸¸ " + remain;
+            unitStr = quotient + "ï¿½ï¿½ " + remain;
         }
 
-        // 1¾ï ÀÌ»óÀÎ °æ¿ì
+        // 1ï¿½ï¿½ ï¿½Ì»ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
         if(val / 10000000 > 0)
         {
             long quotient = val / 100000000;
             long remain = val % 100000000;
             remain = val / 10000;
-            unitStr = quotient + "¾ï " + remain + "¸¸";
+            unitStr = quotient + "ï¿½ï¿½ " + remain + "ï¿½ï¿½";
         }
 
-        // 1Á¶ ÀÌ»óÀÎ °æ¿ì
+        // 1ï¿½ï¿½ ï¿½Ì»ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
         if (val / 1000000000000 > 0)
         {
             long quotient = val / 1000000000000;
             long remain = val % 1000000000000;
             remain = val / 100000000;
-            unitStr = quotient + "Á¶ " + remain + "¾ï";
+            unitStr = quotient + "ï¿½ï¿½ " + remain + "ï¿½ï¿½";
         }
 
         return unitStr;

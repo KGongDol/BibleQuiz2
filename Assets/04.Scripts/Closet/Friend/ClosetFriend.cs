@@ -520,7 +520,7 @@ public class ClosetFriend : MonoBehaviour
             Closet closet = FindObjectOfType<Closet>();
             closet.talentText.text = GlobalValue.userData.talent.ToString("#,##0");
             closet.heartText.text = GlobalValue.userData.heart.ToString("#,##0");
-            FindObjectOfType<GameManager>().UpdateUserMoney();
+            GlobalValue.NotifyCurrencyUpdated();
             //ThemeUpgradeInit();
             //DeskInit();
             ThemeRefresh();

@@ -87,7 +87,7 @@ public class DissolveCommunity : MonoBehaviour
                 GlobalValue.userData.churchNo = N["data"]["churchNo"].AsInt;
             }
             // 내 정보 변경
-            FindObjectOfType<GameManager>().churchTxt.text = GlobalValue.userData.church;
+            GameManager.Instance.churchTxt.text = GlobalValue.userData.church;
 
             // 커뮤니티 정보 다시 받기 AND 커뮤니티 찾기 페이지로 이동
             CommunityView tempView = FindObjectOfType<CommunityView>();

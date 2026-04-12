@@ -98,7 +98,7 @@ public class CommuApplyNode : MonoBehaviour
                 int[] receiver = new int[1];
                 receiver[0] = userNo;
                 FindObjectOfType<GlobalValue>().DelegateSendMail(title, content, sender, receiver);
-                FindObjectOfType<GameManager>().NewAlarmConfirm();
+                GameManager.Instance.NewAlarmConfirm();
             }
         }
     }
@@ -122,7 +122,7 @@ public class CommuApplyNode : MonoBehaviour
             if (sz.Contains("Success"))
             {
                 parentClass.DelegateInitApplyListCo();
-                FindObjectOfType<GameManager>().NewAlarmConfirm();
+                GameManager.Instance.NewAlarmConfirm();
             }
         }
     }

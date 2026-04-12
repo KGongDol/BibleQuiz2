@@ -23,10 +23,10 @@ public class RestoreAccount : MonoBehaviour
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
 
-#if UNITY_ANDROID
+#if UNITY_IOS
+            FindObjectOfType<TitleManager>().AppleLogout();
+#else
             FindObjectOfType<TitleManager>().GoogleLogout();
-#elif UNITY_IPHONE
-
 #endif
 
             GetComponent<UIPopup>().Hide();
@@ -38,7 +38,7 @@ public class RestoreAccount : MonoBehaviour
         });
     }
 
-    // °èÁ¤º¹±¸
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     IEnumerator IRequestRestoreAccount()
     {
         WWWForm form = new WWWForm();
@@ -58,7 +58,7 @@ public class RestoreAccount : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // Á¤»óÀûÀ¸·Î °èÁ¤ÀÌ º¹±¸µÇ¾ú½À´Ï´Ù.
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
                 UIPopup popup = UIPopup.GetPopup("RestoreAccountAlarm");
                 if(popup != null)
                 {

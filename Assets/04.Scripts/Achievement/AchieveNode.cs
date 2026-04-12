@@ -367,14 +367,14 @@ public class AchieveNode : MonoBehaviour
                 
                 //achievement.talentText.text = GlobalValue.userData.talent.ToString("#,##0");
                 //achievement.heartText.text = GlobalValue.userData.heart.ToString("#,##0");
-                FindObjectOfType<GameManager>().UpdateUserMoney();
+                GlobalValue.NotifyCurrencyUpdated();
                 achievement.isNetworking = false;
                 
                 if(rewardType == RewardType.Desk)
                     FindObjectOfType<ThemeDirector>().InitDesk();
 
                 StartCoroutine(IPlayAnimOff());
-                FindObjectOfType<GameManager>().NewAlarmConfirm();
+                GameManager.Instance.NewAlarmConfirm();
             }
             else
                 achievement.isNetworking = false;

@@ -16,7 +16,7 @@ public class ResultPopup : MonoBehaviour
     public UIButton okBtn;
     public Slider expSlider;
 
-    [Header("ÇÁ·ÎÇÊ ÀÌ¹ÌÁö")]
+    [Header("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ï¿½ï¿½")]
     public Image headImg;
     public Image bodyImg;
     public Image legImg;
@@ -65,8 +65,8 @@ public class ResultPopup : MonoBehaviour
             gameManager.GetComponent<GameManager>().EmptyText();
             StartCoroutine(FindObjectOfType<PlayerController>().AvatarMode(true));
             
-            // ÁøÇàÇÑ ÄûÁî°¡ 8°³ ÀÌ»óÀÏ °æ¿ì Àü¸é±¤°í ¶ç¿ì±â
-            if(quizStep >= 8 && (GlobalValue.quizChallengeNum % 3 == 2) )
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î°¡ 8ï¿½ï¿½ ï¿½Ì»ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½é±¤ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+            if(quizStep >= 8 && (GlobalValue.quizChallengeNum % 3 == 2) && !GlobalValue.userData.removeAd)
             {
                 GoogleAdmob admob = FindObjectOfType<GoogleAdmob>();
                 if(admob != null)
@@ -76,34 +76,15 @@ public class ResultPopup : MonoBehaviour
             }
             else
             {
-                // ¸®ºä Á¶°Ç (2ÆÇ ÀÌ»ó) -> °ÅÀýÇÑ °æ¿ì 6ÆÇÀ» ´õ ÇØ¾ß ¸®ºä ±ÇÀ¯
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (2ï¿½ï¿½ ï¿½Ì»ï¿½) -> ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ 6ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ø¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 reviewCount += GlobalValue.quizChallengeNum;
-                // ¸®ºä´Â ±¤°í°¡ ¾øÀ» ¶§ && ÄûÁî¸¦ Åë°úÇßÀ» ¶§
-                if(reviewCount % 5 == 0 && (totalQuiz - correctQuiz) < 4)
+                if(reviewCount % 5 == 0 && (totalQuiz - correctQuiz) < 4
+                    && PlayerPrefs.GetInt("Review", 0) == 0)
                 {
-                    if(PlayerPrefs.HasKey("Reveiw"))
+                    UIPopup popup = UIPopup.GetPopup("ReviewPopup");
+                    if(popup != null)
                     {
-                        int reviewVal = PlayerPrefs.GetInt("Review");
-                        if(reviewVal == 0) // ¾ÆÁ÷ ¸®ºä¸¦ ÀÛ¼ºÇÏÁö ¾Ê¾Ò´Ù¸é...
-                        {
-                            UIPopup popup = UIPopup.GetPopup("ReviewPopup");
-                            if(popup != null)
-                            {
-                                popup.Show();
-                            }
-                        }
-                    }
-                    else
-                    {
-                        int reviewVal = PlayerPrefs.GetInt("Review");
-                        if (reviewVal == 0) // ¾ÆÁ÷ ¸®ºä¸¦ ÀÛ¼ºÇÏÁö ¾Ê¾Ò´Ù¸é...
-                        {
-                            UIPopup popup = UIPopup.GetPopup("ReviewPopup");
-                            if (popup != null)
-                            {
-                                popup.Show();
-                            }
-                        }
+                        popup.Show();
                     }
                 }
             }
@@ -166,7 +147,7 @@ public class ResultPopup : MonoBehaviour
 
     }
 
-    IEnumerator ICorrectQuiz() // ¸ÂÀº ¹®Á¦ ¿¬Ãâ
+    IEnumerator ICorrectQuiz() // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     {
         int correctCount = 0;
         while (true)
@@ -181,7 +162,7 @@ public class ResultPopup : MonoBehaviour
 
             if (correctCount >= correctQuiz)
             {
-                // ¾òÀº Á¡¼ö ¿¬Ãâ
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 StartCoroutine(IGetScore());
                 yield break;
             }
@@ -204,11 +185,11 @@ public class ResultPopup : MonoBehaviour
                 isSkip = false;
             }
 
-            scoreTxt.text = getScore.ToString("#,##0") + " Á¡";
+            scoreTxt.text = getScore.ToString("#,##0") + " ï¿½ï¿½";
 
             if(getScore >= score)
             {
-                // ´ÙÀ½ ¿¬Ãâ
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 StartCoroutine(IGetTalent());
 
                 yield break;
@@ -239,7 +220,7 @@ public class ResultPopup : MonoBehaviour
 
             if(expSlider.value >=1)
             {
-                // ·¹º§¾÷ ¿¬Ãâ
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 expSlider.value = 0;
                 curLevel++;
                 curExp = 0;
@@ -248,7 +229,7 @@ public class ResultPopup : MonoBehaviour
 
             if (getExp >= exp)
             {
-                // ´ÙÀ½¿¬Ãâ
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                 okBtn.Interactable = true;
                 yield break;
             }

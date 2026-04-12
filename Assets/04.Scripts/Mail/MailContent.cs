@@ -114,7 +114,7 @@ public class MailContent : MonoBehaviour
                 // 현재 팝업의 첨부리스트 확인표시 출력하기.
                 ChangeAttachCheck();
                 OKBtnInit();
-                FindObjectOfType<GameManager>().NewAlarmConfirm();
+                GameManager.Instance.NewAlarmConfirm();
 
                 // 정보 다시 가져오기는 첨부아이템이 있을 때만...
                 if (talent > 0 || heart > 0 || (clothes != null && clothes.Length > 0) || (friends != null && friends.Length > 0) )
@@ -155,9 +155,7 @@ public class MailContent : MonoBehaviour
                 GlobalValue.userData.talent = N["data"]["talent"];
                 GlobalValue.userData.heart = N["data"]["heart"];
 
-                GameManager gm = FindObjectOfType<GameManager>();
-                gm.talentText.text = GlobalValue.userData.talent.ToString("#,##0");
-                gm.heartText.text = GlobalValue.userData.heart.ToString("#,##0");
+                GlobalValue.NotifyCurrencyUpdated();
 
                 StartCoroutine(IGetUserItem());
             }

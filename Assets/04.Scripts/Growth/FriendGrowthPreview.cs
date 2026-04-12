@@ -278,7 +278,7 @@ public class FriendGrowthPreview : MonoBehaviour
             Growth growth = FindObjectOfType<Growth>();
             growth.userTalentText.text = GlobalValue.userData.talent.ToString("#,##0");
             growth.userHeartText.text = GlobalValue.userData.heart.ToString("#,##0");
-            FindObjectOfType<GameManager>().UpdateUserMoney();
+            GlobalValue.NotifyCurrencyUpdated();
 
             // 친구 목록 다시 받아오기
             StartCoroutine(IGetUserFriend());

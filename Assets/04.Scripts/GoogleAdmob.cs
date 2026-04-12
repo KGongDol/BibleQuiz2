@@ -8,20 +8,20 @@ using Doozy.Engine.UI;
 public class GoogleAdmob : MonoBehaviour
 {
     #region Test Unit ID
-    // ¹è³Ê
+    // ï¿½ï¿½ï¿½
     private readonly string test_unitID = "ca-app-pub-3940256099942544/6300978111";
     private readonly string unitID = "ca-app-pub-8494428425915220/9918607600";
-    // ¾Û ¿ÀÇÁ´×
+    // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     //private readonly string test_opening_unitID = "ca-app-pub-3940256099942544/9257395921";
-    // Àü¸é
+    // ï¿½ï¿½ï¿½ï¿½
     private readonly string test_full_unitID = "ca-app-pub-3940256099942544/1033173712";
     private readonly string full_unitID = "ca-app-pub-8494428425915220/8605525939";
-    // º¸»óÇü
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     internal readonly static string test_reward_unitID = "ca-app-pub-3940256099942544/5224354917";
     internal readonly static string reward_unitID = "ca-app-pub-8494428425915220/5148678410";
-    // º¸»óÇü Àü¸é
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     internal readonly static string rewardFull_unitID = "ca-app-pub-8494428425915220/7180966883";
-    // ³×ÀÌÆ¼ºê
+    // ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½
     //private readonly string test_native_unitID = "ca-app-pub-3940256099942544/2247696110";
     #endregion
 
@@ -34,7 +34,7 @@ public class GoogleAdmob : MonoBehaviour
 
     public static float bannerHeight = 0;
 
-    [Header("¹è³Ê±¤°í¿¡ ¸ÂÃç À§Ä¡ Á¶Á¤µÉ ¿©·¯ Footerµé")]
+    [Header("ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Footerï¿½ï¿½")]
     public RectTransform[] footerRects;
 
     private static GoogleAdmob instance = null;
@@ -64,7 +64,7 @@ public class GoogleAdmob : MonoBehaviour
 
     private void Start()
     {
-        // ÄÝ¹éÇÔ¼ö´Â ÇÔ¼ö ÇÑ °³¸¸ ½ÇÇàÇÒ °æ¿ì ÀÌ·¸°Ôµµ ÀÛ¼ºÇÒ ¼ö ÀÖ´Ù.
+        // ï¿½Ý¹ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Ì·ï¿½ï¿½Ôµï¿½ ï¿½Û¼ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½.
         //MobileAds.Initialize( (initStatus) => InitAd() );
     }
 
@@ -86,7 +86,7 @@ public class GoogleAdmob : MonoBehaviour
                 else
                     bannerHeight = 0;
 
-                // ½ºÅ×ÀÌÅÍ½º È®ÀÎ
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í½ï¿½ È®ï¿½ï¿½
                 var statusMap = initStatus.getAdapterStatusMap();
 
                 foreach (var status in statusMap)
@@ -97,10 +97,10 @@ public class GoogleAdmob : MonoBehaviour
         );
     }
 
-    #region ¹è³Ê±¤°í
+    #region ï¿½ï¿½Ê±ï¿½ï¿½ï¿½
     private void InitBannerAd()
     {
-        string id = unitID; // Build ¿É¼Ç¿¡¼­ Development build¿¡ Ã¼Å©Çß´Ù¸é test_unitID ¾Æ´Ï¸é unitID
+        string id = unitID; // Build ï¿½É¼Ç¿ï¿½ï¿½ï¿½ Development buildï¿½ï¿½ Ã¼Å©ï¿½ß´Ù¸ï¿½ test_unitID ï¿½Æ´Ï¸ï¿½ unitID
         
         if (banner != null)
         {
@@ -124,7 +124,7 @@ public class GoogleAdmob : MonoBehaviour
                 }
             }
 #else
-            // ¹è³Ê±¤°í¿ë Äµ¹ö½º¸¦ Ã£¾Æ¼­ YÀÇ ½ºÄÉÀÏ ±¸ÇÏ±â.
+            // ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ Äµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½Æ¼ï¿½ Yï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï±ï¿½.
             GameObject bannerObj = GameObject.Find("SMART_BANNER(Clone)");
 
             if(bannerObj == null)
@@ -134,7 +134,7 @@ public class GoogleAdmob : MonoBehaviour
 
             RectTransform bannerCanvasRect = bannerObj.GetComponent<RectTransform>();
 #endif
-            // ÀÏºÎ ÇØ»óµµÀÇ °æ¿ì ¸¶½ºÅÍÄµ¹ö½ºÀÇ ½ºÄÉÀÏµµ º¯°æµÊ.
+            // ï¿½Ïºï¿½ ï¿½Ø»ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Äµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ïµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½.
             RectTransform masterCanvas = GameObject.Find("MasterCanvas").GetComponent<RectTransform>();
             float masterScaleY = masterCanvas.localScale.y;
 
@@ -143,7 +143,7 @@ public class GoogleAdmob : MonoBehaviour
 #else
             float scaleY = bannerCanvasRect.localScale.y;
 #endif
-            // ¹è³Ê ³ôÀÌÀÇ ½ºÄÉÀÏ°ªÀ» °öÇÏ¸é °£´ÜÇÏ°Ô ÇØ°á!
+            // ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½Ø°ï¿½!
             bannerHeight = banner.GetHeightInPixels() * scaleY / masterScaleY;
             SetFooterUI();
             Debug.LogWarning("Banner Load Success!!");
@@ -166,7 +166,7 @@ public class GoogleAdmob : MonoBehaviour
         banner.LoadAd(adRequest);
     }
 
-    public void SetFooterUI() // ÇÏ´Ü ±¤°í¹è³Ê¿¡ µû¸¥ ÇªÅÍ uiÁ¶Àý
+    public void SetFooterUI() // ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¿ï¿½ ï¿½ï¿½ï¿½ï¿½ Çªï¿½ï¿½ uiï¿½ï¿½ï¿½ï¿½
     {
         for(int i =0; i< footerRects.Length; i++)
         { 
@@ -193,9 +193,9 @@ public class GoogleAdmob : MonoBehaviour
     }
 #endregion
 
-#region Àü¸é±¤°í
+#region ï¿½ï¿½ï¿½é±¤ï¿½ï¿½
 
-    // ´ÙÀ½¿¡ ¶ç¿ï Àü¸é ±¤°í¸¦ ¹Ì¸® ·ÎµåÇÏ±â.
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ ï¿½Îµï¿½ï¿½Ï±ï¿½.
     private void RegisterReloadHandler(InterstitialAd interstitialAd)
     {
         // Raised when the ad closed full screen content.
@@ -218,9 +218,12 @@ public class GoogleAdmob : MonoBehaviour
         };
     }
 
-    // Àü¸é±¤°í ·Îµå
+    // ì „ë©´ê´‘ê³  ë¡œë“œ
     public void LoadFrontAd()
     {
+        // ê´‘ê³  ì œê±° êµ¬ë§¤ ê³„ì •ì€ ì „ë©´ê´‘ê³  ë¯¸ë…¸ì¶œ
+        if (GlobalValue.userData.removeAd) return;
+
         string id = full_unitID;
 
         // Clean up the old ad before loading a new one.
@@ -233,26 +236,23 @@ public class GoogleAdmob : MonoBehaviour
         Debug.Log("Loading the interstitial ad.");
 
         AdRequest adRequest = new AdRequest.Builder().Build();
-        //AdRequest adRequest = new AdRequest();
-        InterstitialAd.Load(id, adRequest, (InterstitialAd ad, LoadAdError error)=>
+        InterstitialAd.Load(id, adRequest, (InterstitialAd ad, LoadAdError error) =>
         {
-            // if error is not null, the load request failed.
-            if(error != null || ad == null)
+            if (error != null || ad == null)
             {
-                Debug.LogError("interstitial ad failed to load an ad " +
-                    "with error : " + error);
+                Debug.LogError("interstitial ad failed to load an ad with error : " + error);
                 return;
             }
 
             Debug.Log("Interstitial ad loaded with response : " + ad.GetResponseInfo());
 
             frontAd = ad;
-
+            RegisterReloadHandler(frontAd);
             ShowInterstitialAd();
         });
     }
 
-    // Àü¸é±¤°í Ç¥½Ã
+    // ï¿½ï¿½ï¿½é±¤ï¿½ï¿½ Ç¥ï¿½ï¿½
     public void ShowInterstitialAd()
     {
         if(frontAd != null && frontAd.CanShowAd())
@@ -266,22 +266,22 @@ public class GoogleAdmob : MonoBehaviour
         }
     }
 
-    // Àü¸é±¤°í ÀÌº¥Æ® ¼ö½Å
+    // ï¿½ï¿½ï¿½é±¤ï¿½ï¿½ ï¿½Ìºï¿½Æ® ï¿½ï¿½ï¿½ï¿½
     private void RegisterEventHandler(InterstitialAd interstitialAd)
     {
-        // Raised when the ad is estimated to have earned money. (¼öÀÍ Ã¢Ãâ½Ã)
+        // Raised when the ad is estimated to have earned money. (ï¿½ï¿½ï¿½ï¿½ Ã¢ï¿½ï¿½ï¿½)
         interstitialAd.OnAdPaid += (AdValue adValue) =>
         {
             Debug.Log(string.Format("Interstitial ad paid {0} {1}.", adValue.Value, adValue.CurrencyCode));
         };
 
-        // Raised when an impression is recorded for an ad. (±¤°í ³ëÃâ½Ã)
+        // Raised when an impression is recorded for an ad. (ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½)
         interstitialAd.OnAdImpressionRecorded += () =>
         {
             Debug.Log("Interstitial ad recorded an impression.");
         };
 
-        // Raised when a click is recorded for an ad. (±¤°í Å¬¸¯, Áï ÀüÈ¯À» ÀÇ¹ÌÇÏ´Â µí)
+        // Raised when a click is recorded for an ad. (ï¿½ï¿½ï¿½ï¿½ Å¬ï¿½ï¿½, ï¿½ï¿½ ï¿½ï¿½È¯ï¿½ï¿½ ï¿½Ç¹ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½)
         interstitialAd.OnAdClicked += () =>
         {
             Debug.Log("Interstitial ad was clicked");
@@ -313,6 +313,6 @@ public class GoogleAdmob : MonoBehaviour
     }
 #endregion
 
-    // º¸»óÇü ±¤°í ( ±¤°íÇÏÆ®Ç³¼± & ÇÏÆ®»óÁ¡¿¡¼­ ±¤°í½ÃÃ»ÇÏ°í ¹«·á·Î ÇÏÆ® ¾ò±â ) => HeartGenerator.cs ¿¡¼­ Á¤ÀÇ
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ( ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®Ç³ï¿½ï¿½ & ï¿½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ ) => HeartGenerator.cs ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
 }

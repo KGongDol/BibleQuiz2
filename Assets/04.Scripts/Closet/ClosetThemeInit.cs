@@ -533,7 +533,7 @@ public class ClosetThemeInit : MonoBehaviour
 
             // 재화, 레벨, 경험치 새로고침
             FindObjectOfType<Closet>().RefreshUserMoney();
-            FindObjectOfType<GameManager>().UpdateUserMoney();
+            GlobalValue.NotifyCurrencyUpdated();
             //ThemeUpgradeInit();
             //DeskInit();
             //ThemeRefresh();

@@ -11,9 +11,9 @@ public class HeartGenerator : MonoBehaviour
 {
     public TouchCamera touchCam;
 
-    // ÇÏÆ® Ç³¼± ÇÁ¸®ÆË
+    // ï¿½ï¿½Æ® Ç³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public GameObject balloonPrefab;
-    // ±¤°í Ç³¼± ÇÁ¸®ÆË
+    // ï¿½ï¿½ï¿½ï¿½ Ç³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public GameObject adBalloonPrefab;
 
     public GameObject heartEffectPrefab;
@@ -26,18 +26,18 @@ public class HeartGenerator : MonoBehaviour
 
     float timer = 10.0f;
 
-    // ±¤°í Ç³¼±Àº 3ºÐ¸¶´Ù ÇÑ ¹ø¾¿ ¹«Á¶°Ç µîÀå
+    // ï¿½ï¿½ï¿½ï¿½ Ç³ï¿½ï¿½ï¿½ï¿½ 3ï¿½Ð¸ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     float adTimer = 180.0f;
 
     public Doozy.Engine.Nody.GraphController graphCtrl;
     public static bool isLobby = true;
-    // ±â´É 1
-    // ÇöÀç ·ÎºñÃ¢À» º¸°íÀÖÁö ¾ÊÀº °æ¿ì => Ç³¼± ÅÍÄ¡°¡ ¾Æ¿¹ ¾ÈµÇ°Ô
+    // ï¿½ï¿½ï¿½ 1
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½Ã¢ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ => Ç³ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½Æ¿ï¿½ ï¿½ÈµÇ°ï¿½
 
-    // ±â´É 2
-    // ÀÏ¹Ý Ç³¼± : ÇöÀç ·ÎºñÃ¢À» º¸°íÀÖÁö ¾ÊÀº °æ¿ì && (ÇÏÆ® ÄÝ·ºÅÍ°¡ ÀÖ´Â °æ¿ì)
-    // ±¤°í Ç³¼± : ÇöÀç ·ÎºñÃ¢À» º¸°íÀÖÁö ¾ÊÀº °æ¿ì && (ÇÏÆ® ÄÝ·ºÅÍ°¡ ÀÖ´Â °æ¿ì) && (±¤°íÁ¦°Å¸¦ ±¸¸ÅÇÑ °æ¿ì)
-    // ÇÏÆ® ÄÝ·ºÅÍ°¡ ÀÖÀ¸¸é ¾Ë¾Æ¼­ ÅÍ¶ß·ÁÁÖ´Ï±î ¿©±â¼­ °í·ÁÇÒ ÇÊ¿ä´Â ¾ø°í ·ÎºñÃ¢À» º¸°í ÀÖÁö ¾ÊÀº °æ¿ì¸¦ ½Å°æ½áÁÖÀÚ.
+    // ï¿½ï¿½ï¿½ 2
+    // ï¿½Ï¹ï¿½ Ç³ï¿½ï¿½ : ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½Ã¢ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ && (ï¿½ï¿½Æ® ï¿½Ý·ï¿½ï¿½Í°ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½)
+    // ï¿½ï¿½ï¿½ï¿½ Ç³ï¿½ï¿½ : ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½Ã¢ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ && (ï¿½ï¿½Æ® ï¿½Ý·ï¿½ï¿½Í°ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½) && (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½)
+    // ï¿½ï¿½Æ® ï¿½Ý·ï¿½ï¿½Í°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ë¾Æ¼ï¿½ ï¿½Í¶ß·ï¿½ï¿½Ö´Ï±ï¿½ ï¿½ï¿½ï¿½â¼­ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½Ã¢ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ì¸¦ ï¿½Å°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½.
 
     public TextMeshProUGUI adBalloonTimerText;
 
@@ -54,10 +54,10 @@ public class HeartGenerator : MonoBehaviour
             }
         }
 
-        // ÇÏÆ® Ç³¼± ÅÍÄ¡ °¨Áö
+        // ï¿½ï¿½Æ® Ç³ï¿½ï¿½ ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½ï¿½
         if (Input.GetMouseButtonDown(0))
         {
-            // UI¸¦ ÅÍÄ¡ÁßÀÌ ¾Æ´Ò ¶§ °¡´É
+            // UIï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             if(!touchCam.IsPointerOverUIObject())
             { 
                 Vector2 rayPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -86,8 +86,8 @@ public class HeartGenerator : MonoBehaviour
                             }
                             else
                             { 
-                                // °ÔÀÓ ÀÏ½ÃÁ¤Áö(ÆË¾÷¿¡¼­ ÀÏ½ÃÁ¤Áö ½ÃÅ°ÀÚ)
-                                // ÆË¾÷ ¶ç¿ì±â
+                                // ï¿½ï¿½ï¿½ï¿½ ï¿½Ï½ï¿½ï¿½ï¿½ï¿½ï¿½(ï¿½Ë¾ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å°ï¿½ï¿½)
+                                // ï¿½Ë¾ï¿½ ï¿½ï¿½ï¿½ï¿½
                                 UIPopup popup = UIPopup.GetPopup("AdConfirm");
                                 
                                 if(popup != null)
@@ -108,11 +108,11 @@ public class HeartGenerator : MonoBehaviour
         if (adTimer > 0.0f)
             adTimer -= Time.deltaTime;
 
-        adBalloonTimerText.text = "µîÀå±îÁö: " + adTimer.ToString("F0") +"ÃÊ";
+        adBalloonTimerText.text = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: " + adTimer.ToString("F0") +"ï¿½ï¿½";
         if(adTimer <= 0)
         {
             adTimer = 180.0f;
-            // ±¤°í Ç³¼± µîÀå
+            // ï¿½ï¿½ï¿½ï¿½ Ç³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             GenerateAdBalloon();
         }
 
@@ -123,7 +123,7 @@ public class HeartGenerator : MonoBehaviour
         }
     }
 
-    // ±¤°í Ç³¼± »ý¼º
+    // ê´‘ê³  í’ì„  ìƒì„±
     public void GenerateAdBalloon()
     {
         GameObject balloonObj = Instantiate(adBalloonPrefab);
@@ -132,10 +132,10 @@ public class HeartGenerator : MonoBehaviour
         balloonObj.GetComponent<AdBalloonCtrl>().heartValue = 10;
     }
 
-    // ÇÏÆ® Ç³¼± »ý¼º
+    // ï¿½ï¿½Æ® Ç³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     public void GenerateBalloon()
     {
-        // </ Ç³¼º µîÀå È®·ü °è»ê
+        // </ Ç³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½ ï¿½ï¿½ï¿½
         float bonusValue = 0;
 
         for(int i =0; i< FriendManager.assignedList.Count; i++)
@@ -174,7 +174,7 @@ public class HeartGenerator : MonoBehaviour
                 }
             }
         }
-        // Ç³¼º µîÀå È®·ü °è»ê />
+        // Ç³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½ ï¿½ï¿½ï¿½ />
 
         float rand = Random.Range(1, 101);
         //Debug.Log(bonusValue);
@@ -241,7 +241,7 @@ public class HeartGenerator : MonoBehaviour
                 var N = JSON.Parse(sz);
                 GlobalValue.userData.heart = N["data"]["heart"].AsInt;
                 GlobalValue.userData.dailyGetHeart = N["data"]["dailyGetHeart"].AsInt;
-                // ÇÏÆ® ÅÍ¶ß¸®±â -> ÅÍÁö´Â Å¸ÀÌ¹Ö¿¡ ¸ÂÃç ÇÏÆ® ÀÌÆåÆ® Àç»ý
+                // ï¿½ï¿½Æ® ï¿½Í¶ß¸ï¿½ï¿½ï¿½ -> ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½Ì¹Ö¿ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½
                 balloon.GetComponent<Animator>().SetTrigger("Explosion");
             }
         }
@@ -271,27 +271,27 @@ public class HeartGenerator : MonoBehaviour
 
             if (sz.Contains("Success"))
             {
-                // ÇÏÆ® ÅÍ¶ß¸®±â -> ÅÍÁö´Â Å¸ÀÌ¹Ö¿¡ ¸ÂÃç ÇÏÆ® ÀÌÆåÆ® Àç»ý
+                // ï¿½ï¿½Æ® ï¿½Í¶ß¸ï¿½ï¿½ï¿½ -> ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½Ì¹Ö¿ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½
                 balloon.GetComponent<Animator>().SetTrigger("Explosion");
             }
         }
     }
 
-    // Ç³¼± ÅÍ¶ß¸®¸é µîÀåÇÏ´Â ÇÏÆ® ÀÌº¥Æ® ( ±¤°í Ç³¼±ÀÇ °æ¿ì ±¤°í°¡ ³¡³ª¸é È£Ãâ, ±¤°í ´Ù ¾Èº¼½Ã Ç³¼± ±×³É »ç¶óÁü )
+    // Ç³ï¿½ï¿½ ï¿½Í¶ß¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½Æ® ï¿½Ìºï¿½Æ® ( ï¿½ï¿½ï¿½ï¿½ Ç³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È£ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Èºï¿½ï¿½ï¿½ Ç³ï¿½ï¿½ ï¿½×³ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ )
     public void BalloonParticleEffect(HeartBallon balloon)
     {
-        // ·Îºñ³ª ¸ÞÀÎÀÌ ¾Æ´Ñ °æ¿ì ÀÌÆåÆ® »ý¼º ¾ÈÇÔ.
+        // ï¿½Îºï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
         if (isLobby == false)
         {
             StartCoroutine(IGetUserData());
         }
         else
         {
-            // ÇÏÆ® ÀÌÆåÆ® ¸ÕÀú -> ÀÌÆåÆ® ³¡³ª¸é À¯Àú Á¤º¸ °¡Á®¿À±â
+            // ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ -> ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             ParticleImage particle = Instantiate(heartEffectPrefab, GameObject.Find("MasterCanvas").transform).GetComponent<ParticleImage>();
             particle.SetBurst(0, 0, balloon.heartValue);
 
-            // Attract´Â ÄûÁî ÁßÀÎ°¡ ±×³É ·ÎºñÀÎ°¡¿¡ µû¶ó ´Þ¶óÁ®¾ßÇÔ.
+            // Attractï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Î°ï¿½ ï¿½×³ï¿½ ï¿½Îºï¿½ï¿½Î°ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Þ¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½.
             particle.emitterConstraintTransform = balloon.transform;
             if (gameManager.gameState == GameState.Ready)
                 particle.attractorTarget = lobbyTargetTr;
@@ -300,8 +300,8 @@ public class HeartGenerator : MonoBehaviour
 
             particle.Play();
 
-            // À¯Àú ÇÏÆ® Ä¿Á³´Ù ÀÛ¾ÆÁ³´Ù ÇÏ´Â°Å ¿¬Ãâ
-            // À¯Àú ÇÏÆ® ¼ýÀÚ ¿Ã¶ó°¡´Â ¿¬Ãâ
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® Ä¿ï¿½ï¿½ï¿½ï¿½ ï¿½Û¾ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï´Â°ï¿½ ï¿½ï¿½ï¿½ï¿½
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½Ã¶ó°¡´ï¿½ ï¿½ï¿½ï¿½ï¿½
             particle.onFirstParticleFinished.AddListener(() =>
             {
                 if (gameManager.gameState == GameState.Ready)
@@ -326,11 +326,11 @@ public class HeartGenerator : MonoBehaviour
                 }
             });
 
-            // ³¡³ª¸é ÇÏÆ® Ä¿Á³´Ù ÀÛ¾ÆÁ³´Ù ÇÏ´Â ¿¬Ãâ Á¤Áö
-            // ³¡³ª¸é À¯Àú ÇÏÆ® ¼ýÀÚ ÃÖÁ¾ ¾÷µ¥ÀÌÆ®
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® Ä¿ï¿½ï¿½ï¿½ï¿½ ï¿½Û¾ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®
             particle.onLastParticleFinished.AddListener(() =>
             {
-                // ³» Á¤º¸ °¡Á®¿À±â´Â ÀÌÆåÆ®°¡ ¸ðµÎ ³¡³ª¸é...
+                // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½...
                 StartCoroutine(IGetUserData());
 
                 if (gameManager.gameState == GameState.Ready)
@@ -352,18 +352,18 @@ public class HeartGenerator : MonoBehaviour
 
     public void AdBalloonParticleEffect(AdBalloonCtrl balloon)
     {
-        // ·Îºñ³ª ¸ÞÀÎÀÌ ¾Æ´Ñ °æ¿ì ÀÌÆåÆ® »ý¼º ¾ÈÇÔ.
+        // ï¿½Îºï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
         if (isLobby == false)
         {
             StartCoroutine(IGetUserData());
         }
         else
         { 
-            // ÇÏÆ® ÀÌÆåÆ® ¸ÕÀú -> ÀÌÆåÆ® ³¡³ª¸é À¯Àú Á¤º¸ °¡Á®¿À±â
+            // ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ -> ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             ParticleImage particle = Instantiate(heartEffectPrefab, GameObject.Find("MasterCanvas").transform).GetComponent<ParticleImage>();
             particle.SetBurst(0, 0, balloon.heartValue);
 
-            // Attract´Â ÄûÁî ÁßÀÎ°¡ ±×³É ·ÎºñÀÎ°¡¿¡ µû¶ó ´Þ¶óÁ®¾ßÇÔ.
+            // Attractï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Î°ï¿½ ï¿½×³ï¿½ ï¿½Îºï¿½ï¿½Î°ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Þ¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½.
             particle.emitterConstraintTransform = balloon.transform;
             if (gameManager.gameState == GameState.Ready)
                 particle.attractorTarget = lobbyTargetTr;
@@ -372,8 +372,8 @@ public class HeartGenerator : MonoBehaviour
 
             particle.Play();
 
-            // À¯Àú ÇÏÆ® Ä¿Á³´Ù ÀÛ¾ÆÁ³´Ù ÇÏ´Â°Å ¿¬Ãâ
-            // À¯Àú ÇÏÆ® ¼ýÀÚ ¿Ã¶ó°¡´Â ¿¬Ãâ
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® Ä¿ï¿½ï¿½ï¿½ï¿½ ï¿½Û¾ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï´Â°ï¿½ ï¿½ï¿½ï¿½ï¿½
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½Ã¶ó°¡´ï¿½ ï¿½ï¿½ï¿½ï¿½
             particle.onFirstParticleFinished.AddListener(() =>
             {
                 if (gameManager.gameState == GameState.Ready)
@@ -398,11 +398,11 @@ public class HeartGenerator : MonoBehaviour
                 }
             });
 
-            // ³¡³ª¸é ÇÏÆ® Ä¿Á³´Ù ÀÛ¾ÆÁ³´Ù ÇÏ´Â ¿¬Ãâ Á¤Áö
-            // ³¡³ª¸é À¯Àú ÇÏÆ® ¼ýÀÚ ÃÖÁ¾ ¾÷µ¥ÀÌÆ®
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® Ä¿ï¿½ï¿½ï¿½ï¿½ ï¿½Û¾ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®
             particle.onLastParticleFinished.AddListener(() =>
             {
-                // ³» Á¤º¸ °¡Á®¿À±â´Â ÀÌÆåÆ®°¡ ¸ðµÎ ³¡³ª¸é...
+                // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½...
                 StartCoroutine(IGetUserData());
 
                 if (gameManager.gameState == GameState.Ready)

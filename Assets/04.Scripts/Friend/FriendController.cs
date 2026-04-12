@@ -5,25 +5,25 @@ using UnityEngine.UI;
 using KoreanTyper;
 using TMPro;
 
-// ¼º°İ
+// ì„±ê²©
 public enum CharacType
 {
-    Careful,            // ½ÅÁßÇÔ       5ÆäÀÌÁî
-    Bold,               // ´ë´ãÇÔ       5ÆäÀÌÁî
-    Irresolution,       // ¿ìÀ¯ºÎ´Ü     6ÆäÀÌÁî
-    Detailed,           // ²Ä²ÄÇÔ       5ÆäÀÌÁî
-    Fast,               // ¼º±ŞÇÑ       4ÆäÀÌÁî(30ÆÛ¼¾Æ® È®·ü·Î µÎ ¹ø °è»ê)
-    Impromptu           // ÁïÈïÀûÀÎ     5ÆäÀÌÁî
+    Careful,            // ì‹ ì¤‘í•¨       5í˜ì´ì¦ˆ
+    Bold,               // ëŒ€ë‹´í•¨       5í˜ì´ì¦ˆ
+    Irresolution,       // ìš°ìœ ë¶€ë‹¨     6í˜ì´ì¦ˆ
+    Detailed,           // ê¼¼ê¼¼í•¨       5í˜ì´ì¦ˆ
+    Fast,               // ì„±ê¸‰í•œ       4í˜ì´ì¦ˆ(30í¼ì„¼íŠ¸ í™•ë¥ ë¡œ ë‘ ë²ˆ ê³„ì‚°)
+    Impromptu           // ì¦‰í¥ì ì¸     5í˜ì´ì¦ˆ
 }
 
 public enum CharacTypeKor
 {
-    ½ÅÁßÇÑ,            // ½ÅÁßÇÔ       5ÆäÀÌÁî
-    ´ë´ãÇÑ,            // ´ë´ãÇÔ       5ÆäÀÌÁî
-    ¿ìÀ¯ºÎ´Ü,          // ¿ìÀ¯ºÎ´Ü     6ÆäÀÌÁî
-    ²Ä²ÄÇÑ,            // ²Ä²ÄÇÔ       5ÆäÀÌÁî
-    ¼º±ŞÇÑ,            // ¼º±ŞÇÑ       4ÆäÀÌÁî(30ÆÛ¼¾Æ® È®·ü·Î µÎ ¹ø °è»ê)
-    ÁïÈïÀûÀÎ           // ÁïÈïÀûÀÎ     5ÆäÀÌÁî
+    ì‹ ì¤‘í•œ,            // ì‹ ì¤‘í•¨       5í˜ì´ì¦ˆ
+    ëŒ€ë‹´í•œ,            // ëŒ€ë‹´í•¨       5í˜ì´ì¦ˆ
+    ìš°ìœ ë¶€ë‹¨,          // ìš°ìœ ë¶€ë‹¨     6í˜ì´ì¦ˆ
+    ê¼¼ê¼¼í•œ,            // ê¼¼ê¼¼í•¨       5í˜ì´ì¦ˆ
+    ì„±ê¸‰í•œ,            // ì„±ê¸‰í•œ       4í˜ì´ì¦ˆ(30í¼ì„¼íŠ¸ í™•ë¥ ë¡œ ë‘ ë²ˆ ê³„ì‚°)
+    ì¦‰í¥ì ì¸           // ì¦‰í¥ì ì¸     5í˜ì´ì¦ˆ
 }
 
 public struct QuizScript
@@ -46,7 +46,7 @@ public abstract class FriendController : MonoBehaviour
     public Friend friend;
     public CharacType characType;
 
-    internal float thinkTimer = 0; // »ı°¢ ½Ã°£ (¼º°İ¿¡ µû¶ó ´Ş¶óÁú ¼ö ÀÖÀ½)
+    internal float thinkTimer = 0; // ìƒê° ì‹œê°„ (ì„±ê²©ì— ë”°ë¼ ë‹¬ë¼ì§ˆ ìˆ˜ ìˆìŒ)
     GameManager gameManager;
 
     internal int maxPhase;
@@ -61,43 +61,43 @@ public abstract class FriendController : MonoBehaviour
     
     internal TextMeshProUGUI myText;
 
-    // »óÈ²º° ´ë»ç ¸ğÀ½
-    // ÄûÁî ½ÃÀÛÇÒ ¶§ Ãâ·ÂÇÒ ´ë»ç (´É·ÂÄ¡ °ü·ÃÇØ¼­)
-    // Èï¹Ì(°ü½ÉÀÖ´Â ºĞ¾ß), ²Ä²Ä(Ç¬ Àû ÀÖ´Â ÄûÁî¿¡ ´ëÇÑ ´ë»ç)
-    // ¼º±Ş (µÎ ¹ø ¹ß»ı ÀÌº¥Æ®)
+    // ìƒí™©ë³„ ëŒ€ì‚¬ ëª¨ìŒ
+    // í€´ì¦ˆ ì‹œì‘í•  ë•Œ ì¶œë ¥í•  ëŒ€ì‚¬ (ëŠ¥ë ¥ì¹˜ ê´€ë ¨í•´ì„œ)
+    // í¥ë¯¸(ê´€ì‹¬ìˆëŠ” ë¶„ì•¼), ê¼¼ê¼¼(í‘¼ ì  ìˆëŠ” í€´ì¦ˆì— ëŒ€í•œ ëŒ€ì‚¬)
+    // ì„±ê¸‰ (ë‘ ë²ˆ ë°œìƒ ì´ë²¤íŠ¸)
 
-    internal string[] startScript;          // ÄûÁî ½ÃÀÛÇÒ ¶§ ³ª¿À´Â ´ë»ç
+    internal string[] startScript;          // í€´ì¦ˆ ì‹œì‘í•  ë•Œ ë‚˜ì˜¤ëŠ” ëŒ€ì‚¬
 
-    internal string[] quizIntroScript;      // °¢ ÄûÁî µîÀåÇÒ ¶§ ³ª¿À´Â ´ë»ç (ÀÚ½ÅÀÇ Æ¯Á¤ºĞ¾ß¿¡ ¸ÂÀ» ¶§, È¤Àº ¼º°İ¿¡ µû¶ó)
+    internal string[] quizIntroScript;      // ê° í€´ì¦ˆ ë“±ì¥í•  ë•Œ ë‚˜ì˜¤ëŠ” ëŒ€ì‚¬ (ìì‹ ì˜ íŠ¹ì •ë¶„ì•¼ì— ë§ì„ ë•Œ, í˜¹ì€ ì„±ê²©ì— ë”°ë¼)
 
-    internal string[] considerScript;       // ÄûÁî Çª´Â µ¿¾È ÃßÀÓ»õ
-                                                    // (Èì..., »ı°¢Áß..., À½..., ²ôÀû²ôÀû..., ¶°¿Ã·Á..., ÀÌ°Ç..., ÀÌ·¸°Ô ÇØ¼­..., °è»êÁß..., ±â¾ïÀÌ ³¯ µí ¸» µí, ½É¿ÀÇØ...)
+    internal string[] considerScript;       // í€´ì¦ˆ í‘¸ëŠ” ë™ì•ˆ ì¶”ì„ìƒˆ
+                                                    // (í ..., ìƒê°ì¤‘..., ìŒ..., ë„ì ë„ì ..., ë– ì˜¬ë ¤..., ì´ê±´..., ì´ë ‡ê²Œ í•´ì„œ..., ê³„ì‚°ì¤‘..., ê¸°ì–µì´ ë‚  ë“¯ ë§ ë“¯, ì‹¬ì˜¤í•´...)
 
-    internal string[] erasureFailScript;    // ¼Ò°Å ½ÇÆĞ
-                                                    // (¾î·Æ³×, Çò°¥·Á, °í¹ÎµÇ³×, ¾Ö¸ÅÇØ, À¸..., ¸ğ¸£°Ú¾î, ¸·È÷´Â°É, ±â¾ï ¾È ³ª, ±î¸Ô¾ú¾î, ¾Ñ ½Ç¼ö, ¾î¶±ÇÏÁö?)
-    internal string[] erasureSuccessScript; // ¼Ò°Å ¼º°ø
-                                                    // (ÀÌ°Ç°¡?, ¿À!?, ¿ØÁö ¾Ë °Í °°¾Æ, ¿ª½Ã!, Ã£¾Ò´Ù!, ÇÒ¸¸ÇØ, ÈÊ, È®½ÇÇØ, ¾îÂ¼¸é?, ¿ÀÈ£¶ó~, ÀÌ·± ±íÀº ¶æÀÌ?, )
+    internal string[] erasureFailScript;    // ì†Œê±° ì‹¤íŒ¨
+                                                    // (ì–´ë µë„¤, í—·ê°ˆë ¤, ê³ ë¯¼ë˜ë„¤, ì• ë§¤í•´, ìœ¼..., ëª¨ë¥´ê² ì–´, ë§‰íˆëŠ”ê±¸, ê¸°ì–µ ì•ˆ ë‚˜, ê¹Œë¨¹ì—ˆì–´, ì•— ì‹¤ìˆ˜, ì–´ë–¡í•˜ì§€?)
+    internal string[] erasureSuccessScript; // ì†Œê±° ì„±ê³µ
+                                                    // (ì´ê±´ê°€?, ì˜¤!?, ì™ ì§€ ì•Œ ê²ƒ ê°™ì•„, ì—­ì‹œ!, ì°¾ì•˜ë‹¤!, í• ë§Œí•´, í›—, í™•ì‹¤í•´, ì–´ì©Œë©´?, ì˜¤í˜¸ë¼~, ì´ëŸ° ê¹Šì€ ëœ»ì´?, )
 
-    internal string[] confidenceScript;     // È®½ÇÇÑ Á¤´äÀ» ¿ÜÄ¥¶§
-                                                    // (¹«Á¶°Ç ÀÌ°Å´Ù!, Á¤´äÀº!!, ÀÌ°Ç ¹Ù·Î, ÀÚ½Å ÀÖ¾î, ¹«Á¶°Ç ¸Â´Â´Ù!, È®½ÇÇØ!, ¿ª½Ã Á¤´äÀº!)
-    internal string[] uncertainScript;      // ºÒÈ®½ÇÇÑ Á¤´äÀ» ¿ÜÄ¥¶§
-                                                    // (ÀÚ½Å ¾ø´Âµ¥, ¾Ö¸ÅÇÑµ¥, ¾Æ¸¶µµ..., È®½ÇÇÏÁø ¾Ê¾Æ, ¸Â´Â°Å °°Àºµ¥..., ÀÌ°Å °°Àºµ¥..., ¹Ù²Ü±î?, È®·üÀº ¹İ¹İ, ½Ã°£ÀÌ »ìÂ¦ ºÎÁ·ÇØ... ) 
-    internal string[] randomScript;         // ÂïÀ» ¶§
-                                                    // (¿¡¶ó ¸ğ¸£°Ú´Ù!, Á¦¹ß!!, Âï´Â´Ù!, ¿î¿¡ ¸Ã±ä´Ù!, ½Ã°£ÀÌ ¸¹ÀÌ ºÎÁ·ÇÏ³×, ¸ğ¸£°Ú¾î, )
+    internal string[] confidenceScript;     // í™•ì‹¤í•œ ì •ë‹µì„ ì™¸ì¹ ë•Œ
+                                                    // (ë¬´ì¡°ê±´ ì´ê±°ë‹¤!, ì •ë‹µì€!!, ì´ê±´ ë°”ë¡œ, ìì‹  ìˆì–´, ë¬´ì¡°ê±´ ë§ëŠ”ë‹¤!, í™•ì‹¤í•´!, ì—­ì‹œ ì •ë‹µì€!)
+    internal string[] uncertainScript;      // ë¶ˆí™•ì‹¤í•œ ì •ë‹µì„ ì™¸ì¹ ë•Œ
+                                                    // (ìì‹  ì—†ëŠ”ë°, ì• ë§¤í•œë°, ì•„ë§ˆë„..., í™•ì‹¤í•˜ì§„ ì•Šì•„, ë§ëŠ”ê±° ê°™ì€ë°..., ì´ê±° ê°™ì€ë°..., ë°”ê¿€ê¹Œ?, í™•ë¥ ì€ ë°˜ë°˜, ì‹œê°„ì´ ì‚´ì§ ë¶€ì¡±í•´... ) 
+    internal string[] randomScript;         // ì°ì„ ë•Œ
+                                                    // (ì—ë¼ ëª¨ë¥´ê² ë‹¤!, ì œë°œ!!, ì°ëŠ”ë‹¤!, ìš´ì— ë§¡ê¸´ë‹¤!, ì‹œê°„ì´ ë§ì´ ë¶€ì¡±í•˜ë„¤, ëª¨ë¥´ê² ì–´, )
 
-    internal string[] correctScript;        // ¸ÂÃèÀ» ¶§
-                                                    // (¾Æ½Î, ½±³×, ÀÌ°ÅÁö!, ¿ª½Ã ³ª¾ß, Àç¹Õ¾î, ÁÁ¾Ò¾î, ÇÒ¸¸ÇÑµ¥?, ¿îÀÌ ÁÁ¾Ò¾î, ¾Æ´Â ¹®Á¦¿´¾î, ½ÄÀº Á× ¸Ô±â¿´¾î, )
-    internal string[] incorrectScript;      // Æ²·ÈÀ» ¶§
-                                            // (¾Æ±õ´Ù, ´ÙÀ½¿£ ²À, ¾Æ½¬¿ö, ÀÌ·±, ¿îÀÌ ¾ø¾ú¾î, ¾î·Á¿ü¾î, Ã³À½ º¸´Â ¹®Á¦¿´¾î, ¿øÅëÇÏ´Ù, ºĞÇÏ´Ù, ÀıÄ¡ºÎ½É ÇÏÀÚ )
+    internal string[] correctScript;        // ë§ì·„ì„ ë•Œ
+                                                    // (ì•„ì‹¸, ì‰½ë„¤, ì´ê±°ì§€!, ì—­ì‹œ ë‚˜ì•¼, ì¬ë°Œì–´, ì¢‹ì•˜ì–´, í• ë§Œí•œë°?, ìš´ì´ ì¢‹ì•˜ì–´, ì•„ëŠ” ë¬¸ì œì˜€ì–´, ì‹ì€ ì£½ ë¨¹ê¸°ì˜€ì–´, )
+    internal string[] incorrectScript;      // í‹€ë ¸ì„ ë•Œ
+                                            // (ì•„ê¹ë‹¤, ë‹¤ìŒì—” ê¼­, ì•„ì‰¬ì›Œ, ì´ëŸ°, ìš´ì´ ì—†ì—ˆì–´, ì–´ë ¤ì› ì–´, ì²˜ìŒ ë³´ëŠ” ë¬¸ì œì˜€ì–´, ì›í†µí•˜ë‹¤, ë¶„í•˜ë‹¤, ì ˆì¹˜ë¶€ì‹¬ í•˜ì )
 
-    internal string[] perfectScript;        // ÄûÁî ÆÛÆåÆ®½Ã
-    internal string[] successScript;        // ÄûÁî ÀÏ¹İ Åë°ú½Ã
-    internal string[] failScript;           // ÄûÁî ½ÇÆĞ½Ã
+    internal string[] perfectScript;        // í€´ì¦ˆ í¼í™íŠ¸ì‹œ
+    internal string[] successScript;        // í€´ì¦ˆ ì¼ë°˜ í†µê³¼ì‹œ
+    internal string[] failScript;           // í€´ì¦ˆ ì‹¤íŒ¨ì‹œ
 
-    internal List<string[]> interactScriptList;      // »óÈ£ÀÛ¿ë ´ë»ç ¸®½ºÆ®
+    internal List<string[]> interactScriptList;      // ìƒí˜¸ì‘ìš© ëŒ€ì‚¬ ë¦¬ìŠ¤íŠ¸
 
-    internal string[] dailyScript;         // ÀÏ»ó ´ë»ç
-    internal string[] hellowScript;         // À¯Àú Á¢¼Ó½Ã ´ë»ç
+    internal string[] dailyScript;         // ì¼ìƒ ëŒ€ì‚¬
+    internal string[] hellowScript;         // ìœ ì € ì ‘ì†ì‹œ ëŒ€ì‚¬
     Coroutine scriptCo;
     float offsetTime = 3.0f;
     int myAnswer = -1;
@@ -105,15 +105,15 @@ public abstract class FriendController : MonoBehaviour
     Coroutine interactCo;
     Coroutine dailyCo;
     float dailyTimer = 0.0f;
-    int minValue = 20; // ÀÏ»ó´ëÈ­ ÃÖ¼Ò ½Ã°£
-    int maxValue = 60; // ÀÏ»ó´ëÈ­ ÃÖ´ë ½Ã°£
+    int minValue = 20; // ì¼ìƒëŒ€í™” ìµœì†Œ ì‹œê°„
+    int maxValue = 60; // ì¼ìƒëŒ€í™” ìµœëŒ€ ì‹œê°„
 
-    bool usebuttinsky = false; // ÄûÁî´ç ÇÑ ¹ø ( È®·ü¿¡ ÀÇ°Å )
-    bool userHero     = false; // µµÀü´ç ÇÑ ¹ø
-    bool useThinEar   = false; // ÄûÁî´ç ÇÑ ¹ø ( È®·ü¿¡ ÀÇ°Å )
+    bool usebuttinsky = false; // í€´ì¦ˆë‹¹ í•œ ë²ˆ ( í™•ë¥ ì— ì˜ê±° )
+    bool userHero     = false; // ë„ì „ë‹¹ í•œ ë²ˆ
+    bool useThinEar   = false; // í€´ì¦ˆë‹¹ í•œ ë²ˆ ( í™•ë¥ ì— ì˜ê±° )
 
     int[] impromptuRandAbility;
-    bool isImpromptu = false; // ´É·ÂÄ¡¿¡ ÇØ´çÇÑ´Ù¸é
+    bool isImpromptu = false; // ëŠ¥ë ¥ì¹˜ì— í•´ë‹¹í•œë‹¤ë©´
     bool isDetail = false;
     string myAnswer_SA = "";
 
@@ -137,8 +137,8 @@ public abstract class FriendController : MonoBehaviour
         minValue = (int)(maxValue * 0.25f);
         dailyTimer = Random.Range(8, minValue);
 
-        // 3¸í Á¤µµ¸é ¹«Á¶°Ç ÀÎ»ç
-        // ÀÌ»óºÎÅÍ´Â È®·ü¿¡ ±â´ï.
+        // 3ëª… ì •ë„ë©´ ë¬´ì¡°ê±´ ì¸ì‚¬
+        // ì´ìƒë¶€í„°ëŠ” í™•ë¥ ì— ê¸°ëŒ.
         if (rand <= 3)
         {
             if(hellowScript != null)
@@ -150,7 +150,7 @@ public abstract class FriendController : MonoBehaviour
         }
     }
 
-    // »ı°¢À» ½ÃÀÛÇÏ°í °á´ÜÀ» ³»¸®´Â ½Ã°£ 3~27ÃÊ (24ÃÊ°£)
+    // ìƒê°ì„ ì‹œì‘í•˜ê³  ê²°ë‹¨ì„ ë‚´ë¦¬ëŠ” ì‹œê°„ 3~27ì´ˆ (24ì´ˆê°„)
 
     public void Update()
     {
@@ -159,7 +159,7 @@ public abstract class FriendController : MonoBehaviour
         else
             dialogueBox.SetActive(true);
 
-        // 40ÃÊ Å¸ÀÌ¸Ó°¡ ÀÛµ¿ÇÏ´Â µ¿¾È¸¸
+        // 40ì´ˆ íƒ€ì´ë¨¸ê°€ ì‘ë™í•˜ëŠ” ë™ì•ˆë§Œ
 
         if(gameManager.quizState == QuizState.Ongoing && gameManager.prevQuizState == gameManager.quizState)
         {
@@ -179,14 +179,14 @@ public abstract class FriendController : MonoBehaviour
                     }
                 }
 
-                // Å¸ÀÌ¸Ó°¡ 0º¸´Ù Å©¸é ÄûÁî Ç®±â
+                // íƒ€ì´ë¨¸ê°€ 0ë³´ë‹¤ í¬ë©´ í€´ì¦ˆ í’€ê¸°
                 ThinkTimer();
             }
         }
 
         OutputScript();
 
-        // ÀÏ»ó ´ëÈ­
+        // ì¼ìƒ ëŒ€í™”
         if(dailyTimer > 0 && gameManager.gameState == GameState.Ready)
         {
             dailyTimer -= Time.deltaTime;
@@ -197,7 +197,7 @@ public abstract class FriendController : MonoBehaviour
                 return;
             if (dailyScript.Length < 1)
                 return;
-            // ÀÏ»ó ´ëÈ­Ãâ·Â½ÃÅ°±â(±×³É ·£´ıÀ¸·Î)
+            // ì¼ìƒ ëŒ€í™”ì¶œë ¥ì‹œí‚¤ê¸°(ê·¸ëƒ¥ ëœë¤ìœ¼ë¡œ)
             int randIdx = Random.Range(0, dailyScript.Length);
             if(isTalking == false)
                 dailyCo = StartCoroutine(TypingTimerScript(dailyScript[randIdx], myText, 1.0f));
@@ -206,7 +206,7 @@ public abstract class FriendController : MonoBehaviour
         }
     }
 
-    // Æò¼Ò¿£ ´ë»çÄ¡±â & ÀÌÆåÆ®(¾Ö´Ï¸ŞÀÌ¼Ç), ÄûÁîÁß¿£ Æ¯¼ö´É·ÂÀ¸·Î...
+    // í‰ì†Œì—” ëŒ€ì‚¬ì¹˜ê¸° & ì´í™íŠ¸(ì• ë‹ˆë©”ì´ì…˜), í€´ì¦ˆì¤‘ì—” íŠ¹ìˆ˜ëŠ¥ë ¥ìœ¼ë¡œ...
     int interactIdx = 0;
     public void Interacting()
     {
@@ -216,7 +216,7 @@ public abstract class FriendController : MonoBehaviour
         //if (interactScript == null)
         //    return;
 
-        // »óÈ£ÀÛ¿ë ´ë»ç && ¸¸¾à ÀÏ»ó ´ë»ç ÁßÀÌ¾ú´Ù¸é ÀÏ»ó´ë»ç ÄÚ·çÆ¾ Á¤Áö½ÃÅ°±â.
+        // ìƒí˜¸ì‘ìš© ëŒ€ì‚¬ && ë§Œì•½ ì¼ìƒ ëŒ€ì‚¬ ì¤‘ì´ì—ˆë‹¤ë©´ ì¼ìƒëŒ€ì‚¬ ì½”ë£¨í‹´ ì •ì§€ì‹œí‚¤ê¸°.
         if (interactCo == null)
         {
             if(gameManager.gameState == GameState.Ready)
@@ -235,7 +235,7 @@ public abstract class FriendController : MonoBehaviour
                 if (interactIdx >= interactScriptList.Count)
                     interactIdx = 0;
 
-                // ÀÌÆåÆ® ÀÖ´Ù¸é ÀÌÆåÆ® µ¿ÀÛ½ÃÅ°±â
+                // ì´í™íŠ¸ ìˆë‹¤ë©´ ì´í™íŠ¸ ë™ì‘ì‹œí‚¤ê¸°
 
                 if (HeartGenerator.isLobby == true)
                 {
@@ -251,40 +251,40 @@ public abstract class FriendController : MonoBehaviour
 
                 ActiveSpecialAbility();
 
-                // ÀÌÆåÆ® ÀÖ´Ù¸é ÀÌÆåÆ® µ¿ÀÛ½ÃÅ°±â
+                // ì´í™íŠ¸ ìˆë‹¤ë©´ ì´í™íŠ¸ ë™ì‘ì‹œí‚¤ê¸°
             }
         }
         else
             return;
     }
 
-    // ÄûÁî¿¡ ´ëÇÑ ¾×Æ¼ºê Æ¯¼ö´É·Â
+    // í€´ì¦ˆì— ëŒ€í•œ ì•¡í‹°ë¸Œ íŠ¹ìˆ˜ëŠ¥ë ¥
     public void ActiveSpecialAbility()
     {
-        // ÄûÁî ÁßÀÌ ¾Æ´Ï¶ó¸é...
+        // í€´ì¦ˆ ì¤‘ì´ ì•„ë‹ˆë¼ë©´...
         if (gameManager.gameState != GameState.Playing)
             return;
 
-        // ÄûÁî Å¸ÀÌ¸Ó°¡ ÀÛµ¿ÁßÀÌ ¾Æ´Ï¶ó¸é (5ÃÊ´Â ÇÊ¿äÇÑ ÃÖ¼Ò½Ã°£)
+        // í€´ì¦ˆ íƒ€ì´ë¨¸ê°€ ì‘ë™ì¤‘ì´ ì•„ë‹ˆë¼ë©´ (5ì´ˆëŠ” í•„ìš”í•œ ìµœì†Œì‹œê°„)
         if (gameManager.quizTimer <= 5.0f)
             return;
 
-        // Æ¯¼ö ´É·ÂÀÌ ¾ø´Ù¸é...
+        // íŠ¹ìˆ˜ ëŠ¥ë ¥ì´ ì—†ë‹¤ë©´...
         if (friend.specialAbility == global::SpecialAbility.None)
             return;
 
         switch(friend.specialAbility)
         {
-            case global::SpecialAbility.Hero:       // ¿µ¿õ
-                Debug.Log("´É·Â¹ßµ¿!");
-                // ÄûÁî½Ã¿¡ ´Ü ÇÑ ¹ø¸¸
+            case global::SpecialAbility.Hero:       // ì˜ì›…
+                Debug.Log("ëŠ¥ë ¥ë°œë™!");
+                // í€´ì¦ˆì‹œì— ë‹¨ í•œ ë²ˆë§Œ
                 if (userHero)
                     return;
 
-                //if (userFriend.level != 10) // ¿µ¿õ ´É·ÂÀº ·¹º§ÀÌ 10¿¡ µµ´ŞÇßÀ» ¶§¸¸ ¹ßÇö°¡´É
+                //if (userFriend.level != 10) // ì˜ì›… ëŠ¥ë ¥ì€ ë ˆë²¨ì´ 10ì— ë„ë‹¬í–ˆì„ ë•Œë§Œ ë°œí˜„ê°€ëŠ¥
                 //    return;
 
-                // ¸ğµç ´ëÈ­ ÁßÁöÇÏ±â.
+                // ëª¨ë“  ëŒ€í™” ì¤‘ì§€í•˜ê¸°.
                 quizScript.Clear();
                 if (scriptCo != null)
                 {
@@ -292,13 +292,13 @@ public abstract class FriendController : MonoBehaviour
                     isTalking = false;
                 }
 
-                // µ¿ÀÛÁßÀÎ »ı°¢ÀÌ ÀÖ´Ù¸é °è»ê ¾ÈÇÔ. ÆäÀÌÁî ³¶ºñ°¡ ¾ø°Ô ÇÏ±â À§ÇØ ÆäÀÌÁî¸¦ ÇÏ³ª ÁÙ¿©ÁÜ.
+                // ë™ì‘ì¤‘ì¸ ìƒê°ì´ ìˆë‹¤ë©´ ê³„ì‚° ì•ˆí•¨. í˜ì´ì¦ˆ ë‚­ë¹„ê°€ ì—†ê²Œ í•˜ê¸° ìœ„í•´ í˜ì´ì¦ˆë¥¼ í•˜ë‚˜ ì¤„ì—¬ì¤Œ.
                 if (startThink)
                 {
                     startThink = false;
                 }
 
-                // »ı°¢ÇÏ°í ÀÖ´Â°Å ÀÖ´Ù¸é ¸ØÃß±â
+                // ìƒê°í•˜ê³  ìˆëŠ”ê±° ìˆë‹¤ë©´ ë©ˆì¶”ê¸°
 
                 userHero = true;
                 if(gameManager.curQuizList[gameManager.quizIndex].quizType == false)
@@ -311,43 +311,43 @@ public abstract class FriendController : MonoBehaviour
                     int randIdx = Random.Range(0, gameManager.curQuizList[gameManager.quizIndex].saAnswers.Length);
                     myAnswer_SA = gameManager.curQuizList[gameManager.quizIndex].saAnswers[randIdx];
                 }
-                string[] tempStr = new string[] { "ÁÁ¾Æ! ³ª¿¡°Ô ¸Ã°Ü!", "Èå¾Æ¾Æ¾Æ¾Ğ!!!", "Á¤´äÀº ¹Ù·Î!", myAnswer_SA + "¾ß!" };
+                string[] tempStr = new string[] { "ì¢‹ì•„! ë‚˜ì—ê²Œ ë§¡ê²¨!", "íì•„ì•„ì•„ì••!!!", "ì •ë‹µì€ ë°”ë¡œ!", myAnswer_SA + "ì•¼!" };
                 StartCoroutine(TypingScript(tempStr, myText, true));
-                // ´õ ÀÌ»ó ÆäÀÌÁî ÀÛµ¿ÇÏÁö ¾Ê°Ô ÇÏ±â.
+                // ë” ì´ìƒ í˜ì´ì¦ˆ ì‘ë™í•˜ì§€ ì•Šê²Œ í•˜ê¸°.
                 curPhase = maxPhase + 2;
                 break;
         }
     }
 
-    // ÄûÁî¿¡ ´ëÇÑ ÆĞ½Ãºê Æ¯¼ö´É·Â (2~3ÃÊ Á¤µµÀÇ ÁÖ±âÀûÀÎ È£Ãâ)
+    // í€´ì¦ˆì— ëŒ€í•œ íŒ¨ì‹œë¸Œ íŠ¹ìˆ˜ëŠ¥ë ¥ (2~3ì´ˆ ì •ë„ì˜ ì£¼ê¸°ì ì¸ í˜¸ì¶œ)
     public void PassiveSpecialAbilityQuiz_Periodic()
     {
-        // ÄûÁî ÁßÀÌ ¾Æ´Ï¶ó¸é...
+        // í€´ì¦ˆ ì¤‘ì´ ì•„ë‹ˆë¼ë©´...
         if (gameManager.gameState != GameState.Playing)
             return;
 
-        // ÄûÁî Å¸ÀÌ¸Ó°¡ ÀÛµ¿ÁßÀÌ ¾Æ´Ï¶ó¸é (5ÃÊ´Â ÇÊ¿äÇÑ ÃÖ¼Ò½Ã°£)
+        // í€´ì¦ˆ íƒ€ì´ë¨¸ê°€ ì‘ë™ì¤‘ì´ ì•„ë‹ˆë¼ë©´ (5ì´ˆëŠ” í•„ìš”í•œ ìµœì†Œì‹œê°„)
         if (gameManager.quizTimer <= 5.0f)
             return;
 
-        // Æ¯¼ö ´É·ÂÀÌ ¾ø´Ù¸é...
+        // íŠ¹ìˆ˜ ëŠ¥ë ¥ì´ ì—†ë‹¤ë©´...
         if (friend.specialAbility == SpecialAbility.None)
             return;
 
         switch (friend.specialAbility)
         {
-            case SpecialAbility.ThinEar:        // ÆÈ¶û±Í
+            case SpecialAbility.ThinEar:        // íŒ”ë‘ê·€
 
                 if (myAnswer == -1)
                     return;
                 if (useThinEar == true)
                     return;
 
-                // ÀÚ½ÅÀÇ ´äÀÌ °áÁ¤µÈ ÈÄ, °¨½Ã´ë»óÀÇ ´äÀÌ °áÁ¤µÆ´Ù¸é È£Ãâ
+                // ìì‹ ì˜ ë‹µì´ ê²°ì •ëœ í›„, ê°ì‹œëŒ€ìƒì˜ ë‹µì´ ê²°ì •ëë‹¤ë©´ í˜¸ì¶œ
 
-                // ÀÚ½ÅÀÇ ¼±ÅÃÁö°¡ 2°³ÀÎ °æ¿ì¿¡ 50% È®·ü·Î È£Ãâ (ÀÚ½ÅÀÌ ¸Â¾ÒÀ» ¼öµµ ÀÖÀ¸¹Ç·Î)
-                // °¨½Ã ´ë»ó°ú ÀÚ½ÅÀÇ ´äÀÌ °°Àº °æ¿ì¿£ Çàµ¿ÇÏÁö ¾ÊÀ½. (´Ù¸¥ °æ¿ì¿¡¸¸)
-                // ±³½Ç¿¡ ¹èÄ¡µÈ Ä£±¸µéÁß ÇöÀç ÄûÁî¿¡ ´ëÇÑ ´É·ÂÄ¡°¡ °¡Àå Å« Ä£±¸ÀÇ ´äÀ» µû¶óÇÔ.
+                // ìì‹ ì˜ ì„ íƒì§€ê°€ 2ê°œì¸ ê²½ìš°ì— 50% í™•ë¥ ë¡œ í˜¸ì¶œ (ìì‹ ì´ ë§ì•˜ì„ ìˆ˜ë„ ìˆìœ¼ë¯€ë¡œ)
+                // ê°ì‹œ ëŒ€ìƒê³¼ ìì‹ ì˜ ë‹µì´ ê°™ì€ ê²½ìš°ì—” í–‰ë™í•˜ì§€ ì•ŠìŒ. (ë‹¤ë¥¸ ê²½ìš°ì—ë§Œ)
+                // êµì‹¤ì— ë°°ì¹˜ëœ ì¹œêµ¬ë“¤ì¤‘ í˜„ì¬ í€´ì¦ˆì— ëŒ€í•œ ëŠ¥ë ¥ì¹˜ê°€ ê°€ì¥ í° ì¹œêµ¬ì˜ ë‹µì„ ë”°ë¼í•¨.
 
                 if (findAnswer > 2 && gameManager.curQuizList[gameManager.quizIndex].quizType == false)
                     return;
@@ -357,9 +357,9 @@ public abstract class FriendController : MonoBehaviour
 
                 float maxValue = 0;
 
-                FriendController monitored = null; // ÁÖ½Ã ´ë»óÀÚ(´É·ÂÄ¡ °¡Àå ³ôÀº Ä£±¸)
+                FriendController monitored = null; // ì£¼ì‹œ ëŒ€ìƒì(ëŠ¥ë ¥ì¹˜ ê°€ì¥ ë†’ì€ ì¹œêµ¬)
 
-                // 1. °¡Àå ´É·ÂÄ¡°¡ ³ôÀº Ä£±¸°¡ ´©±¸ÀÎÁö ¿ì¼± ÆÄ¾ÇÇÏ±â
+                // 1. ê°€ì¥ ëŠ¥ë ¥ì¹˜ê°€ ë†’ì€ ì¹œêµ¬ê°€ ëˆ„êµ¬ì¸ì§€ ìš°ì„  íŒŒì•…í•˜ê¸°
                 for (int i =0; i < FriendManager.assignedList.Count; i++)
                 {
                     FriendController node = FriendManager.assignedList[i];
@@ -381,33 +381,33 @@ public abstract class FriendController : MonoBehaviour
                 }
                 
                 //monitored = FriendManager.assignedList[3];
-                //Debug.Log(monitored.friend.name + " µû¶óÇÏ±â!!");
+                //Debug.Log(monitored.friend.name + " ë”°ë¼í•˜ê¸°!!");
 
                 if (monitored != null)
                 {
-                    if(monitored.myAnswer != -1) // ´ë»óÀÇ ´ä¾ÈÀÌ °áÁ¤µÆ´Ù¸é...
+                    if(monitored.myAnswer != -1) // ëŒ€ìƒì˜ ë‹µì•ˆì´ ê²°ì •ëë‹¤ë©´...
                     {
                         useThinEar = true;
 
                         if (monitored.myAnswer != myAnswer)
                         {
-                            // °¨½Ã´ë»ó°ú ÀÚ½ÅÀÇ °á·ĞÀÌ ´Ù¸£´Ù¸é 50%ÀÇ È®·ü·Î »ó´ëÀÇ ´ä¾ÈÀ» µû¶ó°£´Ù.
+                            // ê°ì‹œëŒ€ìƒê³¼ ìì‹ ì˜ ê²°ë¡ ì´ ë‹¤ë¥´ë‹¤ë©´ 50%ì˜ í™•ë¥ ë¡œ ìƒëŒ€ì˜ ë‹µì•ˆì„ ë”°ë¼ê°„ë‹¤.
                             int rand = Random.Range(0, 2);
                             if(rand == 1)
                             {
                                 myAnswer = monitored.myAnswer;
-                                string[] tempStr = new string[] { "ÂĞ±ß!", monitored.friend.name +"ÀÇ Á¤´äÀÌ ¸Â´Â°Å °°¾Æ!", gameManager.curQuizList[gameManager.quizIndex].objective[myAnswer-1] + " !!" };
+                                string[] tempStr = new string[] { "ì«‘ê¸‹!", monitored.friend.name +"ì˜ ì •ë‹µì´ ë§ëŠ”ê±° ê°™ì•„!", gameManager.curQuizList[gameManager.quizIndex].objective[myAnswer-1] + " !!" };
                                 QuizScript quizScript = new QuizScript(tempStr, true);
                                 AddQuizScriptQueue(quizScript);
                             }
                             else
                             {
-                                string[] tempStr = new string[] { "ÂĞ±ß!", "Èì... ³»°¡ ¸Â´Â°Å °°¾Æ.", gameManager.curQuizList[gameManager.quizIndex].objective[myAnswer - 1] + " !!" };
+                                string[] tempStr = new string[] { "ì«‘ê¸‹!", "í ... ë‚´ê°€ ë§ëŠ”ê±° ê°™ì•„.", gameManager.curQuizList[gameManager.quizIndex].objective[myAnswer - 1] + " !!" };
                                 QuizScript quizScript = new QuizScript(tempStr, true);
                                 AddQuizScriptQueue(quizScript);
                             }
                         }
-                        else // Á¤´äÀÌ °°Àº °æ¿ì¿£ º°´Ù¸¥ Á¶Ä¡¸¦ ÃëÇÏÁö ¾Ê´Â´Ù.
+                        else // ì •ë‹µì´ ê°™ì€ ê²½ìš°ì—” ë³„ë‹¤ë¥¸ ì¡°ì¹˜ë¥¼ ì·¨í•˜ì§€ ì•ŠëŠ”ë‹¤.
                             return;
                     }
                 }
@@ -418,34 +418,34 @@ public abstract class FriendController : MonoBehaviour
         }
     }
 
-    // ÀÚ½ÅÀÇ Á¤´äÀÌ ³ª¿Â ÈÄ ÇÑ ¹ø È£Ãâ
+    // ìì‹ ì˜ ì •ë‹µì´ ë‚˜ì˜¨ í›„ í•œ ë²ˆ í˜¸ì¶œ
     bool PassiveSpecialAbilityQuiz_GuessMaster()
     {
-        // ÄûÁî ÁßÀÌ ¾Æ´Ï¶ó¸é...
+        // í€´ì¦ˆ ì¤‘ì´ ì•„ë‹ˆë¼ë©´...
         if (gameManager.gameState != GameState.Playing)
             return false;
 
-        // ÄûÁî Å¸ÀÌ¸Ó°¡ ÀÛµ¿ÁßÀÌ ¾Æ´Ï¶ó¸é (5ÃÊ´Â ÇÊ¿äÇÑ ÃÖ¼Ò½Ã°£)
+        // í€´ì¦ˆ íƒ€ì´ë¨¸ê°€ ì‘ë™ì¤‘ì´ ì•„ë‹ˆë¼ë©´ (5ì´ˆëŠ” í•„ìš”í•œ ìµœì†Œì‹œê°„)
         if (gameManager.quizTimer <= 5.0f)
             return false;
 
-        // Æ¯¼ö ´É·ÂÀÌ ¾ø´Ù¸é...
+        // íŠ¹ìˆ˜ ëŠ¥ë ¥ì´ ì—†ë‹¤ë©´...
         if (friend.specialAbility == SpecialAbility.None)
             return false;
 
 
         switch (friend.specialAbility)
         {
-            case SpecialAbility.GuessMaster:    // Âï±â°í¼ö
-                // ¸ğµç ÆäÀÌÁî°¡ ³¡³ª°í ´äÀ» ¿ÜÄ¡±â Àü ¼±ÅÃÁö°¡ 4°³ ³²¾ÒÀ» °æ¿ì
-                // ÀÏÁ¤È®·ü·Î ¹ßµ¿µÇ¸ç 50%ÀÇ È®·ü·Î Á¤´äÀ» ¸ÂÃá´Ù.
+            case SpecialAbility.GuessMaster:    // ì°ê¸°ê³ ìˆ˜
+                // ëª¨ë“  í˜ì´ì¦ˆê°€ ëë‚˜ê³  ë‹µì„ ì™¸ì¹˜ê¸° ì „ ì„ íƒì§€ê°€ 4ê°œ ë‚¨ì•˜ì„ ê²½ìš°
+                // ì¼ì •í™•ë¥ ë¡œ ë°œë™ë˜ë©° 50%ì˜ í™•ë¥ ë¡œ ì •ë‹µì„ ë§ì¶˜ë‹¤.
 
-                // ¹ßµ¿µÉ È®·üÀº 10 * Level ÀÌ¸ç 10 ·¹º§À» ´Ş¼ºÇÑ ÈÄ ¹ßµ¿È®·üÀº 100% ´Ù.
+                // ë°œë™ë  í™•ë¥ ì€ 10 * Level ì´ë©° 10 ë ˆë²¨ì„ ë‹¬ì„±í•œ í›„ ë°œë™í™•ë¥ ì€ 100% ë‹¤.
 
-                // ÇöÀç ÀÛµ¿ÇÏ°í ÀÖ´Â ½ºÅ©¸³Æ®°¡ ÀÖ´Ù¸é ¾îÂ¿°ÇÁö?? -> ÀÌ°Íµµ ´ë±â¿­·Î Ãß°¡?(±Â)
-                // Á¤´ä ½ºÅ©¸³Æ®°¡ Ãß°¡µÉ °ÆÁ¤Àº ¤¤¤¤ ÀÌ ½ºÅ³ÀÌ ÀÛµ¿µÈ´Ù¸é return ½ÃÅ°´Â ¹æ½ÄÀ¸·Î ¤¡¤¡
+                // í˜„ì¬ ì‘ë™í•˜ê³  ìˆëŠ” ìŠ¤í¬ë¦½íŠ¸ê°€ ìˆë‹¤ë©´ ì–´ì©”ê±´ì§€?? -> ì´ê²ƒë„ ëŒ€ê¸°ì—´ë¡œ ì¶”ê°€?(êµ¿)
+                // ì •ë‹µ ìŠ¤í¬ë¦½íŠ¸ê°€ ì¶”ê°€ë  ê±±ì •ì€ ã„´ã„´ ì´ ìŠ¤í‚¬ì´ ì‘ë™ëœë‹¤ë©´ return ì‹œí‚¤ëŠ” ë°©ì‹ìœ¼ë¡œ ã„±ã„±
                 
-                if (findAnswer < 4 && gameManager.curQuizList[gameManager.quizIndex].quizType == false) // ´Ü´ä½Ä¿¡¼± ÀÌ°Åº¸´Ù ´õ Ä¿¾ßÇÔ
+                if (findAnswer < 4 && gameManager.curQuizList[gameManager.quizIndex].quizType == false) // ë‹¨ë‹µì‹ì—ì„  ì´ê±°ë³´ë‹¤ ë” ì»¤ì•¼í•¨
                     return false;
 
                 if (findAnswer < 6 && gameManager.curQuizList[gameManager.quizIndex].quizType == true)
@@ -456,17 +456,17 @@ public abstract class FriendController : MonoBehaviour
 
                 if(randValue <= chance) // randValue <= chance
                 {
-                    // ´É·Â¹ßµ¿
+                    // ëŠ¥ë ¥ë°œë™
                     int guessValue = Random.Range(1, 101);
 
                     if(guessValue <= 50)
                     {
-                        // Á¤´ä ¸ÂÃß±â
+                        // ì •ë‹µ ë§ì¶”ê¸°
                         myAnswer = gameManager.curQuizList[gameManager.quizIndex].answer;
                         string[] script = new string[4];
-                        script[0] = "¾î´À°ÍÀ» °í¸¦±î¿ä...";
-                        script[1] = "¿À ´À³¦ÀÌ ¿Ô¾î!";
-                        script[2] = "Á¤´äÀº ¹Ù·Î!!";
+                        script[0] = "ì–´ëŠê²ƒì„ ê³ ë¥¼ê¹Œìš”...";
+                        script[1] = "ì˜¤ ëŠë‚Œì´ ì™”ì–´!";
+                        script[2] = "ì •ë‹µì€ ë°”ë¡œ!!";
                         if(gameManager.curQuizList[gameManager.quizIndex].quizType == false)
                             script[3] = gameManager.curQuizList[gameManager.quizIndex].objective[myAnswer - 1] + " !!";
                         else
@@ -490,94 +490,94 @@ public abstract class FriendController : MonoBehaviour
         return false;
     }
 
-    // °´°ü½Ä ¹öÆ°À» ´©¸¦ ¶§ È£ÃâµÇ´Â ÆĞ½Ãºê Æ¯¼ö ´É·Â
+    // ê°ê´€ì‹ ë²„íŠ¼ì„ ëˆ„ë¥¼ ë•Œ í˜¸ì¶œë˜ëŠ” íŒ¨ì‹œë¸Œ íŠ¹ìˆ˜ ëŠ¥ë ¥
     public void PassiveSpecialAbility_ByObjectiveBtn()
     {
-        // ÄûÁî ÁßÀÌ ¾Æ´Ï¶ó¸é...
+        // í€´ì¦ˆ ì¤‘ì´ ì•„ë‹ˆë¼ë©´...
         if (gameManager.gameState != GameState.Playing)
             return;
 
-        // Æ¯¼ö ´É·ÂÀÌ ¾ø´Ù¸é...
+        // íŠ¹ìˆ˜ ëŠ¥ë ¥ì´ ì—†ë‹¤ë©´...
         if (friend.specialAbility == SpecialAbility.None)
             return;
 
         switch (friend.specialAbility)
         {
-            case SpecialAbility.Buttinsky:  // Âü°ßÀïÀÌ
+            case SpecialAbility.Buttinsky:  // ì°¸ê²¬ìŸì´
                 
                 if (usebuttinsky)
                     return;
 
                 usebuttinsky = true;
 
-                // ¹İÀÀ È®·ü = ·¹º§ * 1.5% (·¹º§ 10 µµ´Ş½Ã 15%)
+                // ë°˜ì‘ í™•ë¥  = ë ˆë²¨ * 1.5% (ë ˆë²¨ 10 ë„ë‹¬ì‹œ 15%)
                 float value = userFriend.level * 1.5f;
                 int randValue = Random.Range(0, 101);
 
                 if(randValue <= value) // randValue <= value
                 {
-                    // Á¤´ä ¹ßµ¿½Ã
+                    // ì •ë‹µ ë°œë™ì‹œ
                     if((gameManager.mySelAnswer != gameManager.curQuizList[gameManager.quizIndex].answer-1 && gameManager.curQuizList[gameManager.quizIndex].quizType == false))
                     {
-                        // ÇÏ´ø ´ëÈ­ Àá±ñ ¸ØÃß±â.
+                        // í•˜ë˜ ëŒ€í™” ì ê¹ ë©ˆì¶”ê¸°.
                         if (scriptCo != null)
                         {
                             StopCoroutine(scriptCo);
                             isTalking = false;
                         }
 
-                        // ¸¸¾à ´Ù¸£´Ù¸é Âü°ß (Á¤´äÀÌ¶ó¸é Âü°ß ¾ÈÇÔ)
-                        string[] tempStr = new string[] { "¾Ñ! ±×°Å ¾Æ´Ñ°Å °°Àºµ¥?" };
+                        // ë§Œì•½ ë‹¤ë¥´ë‹¤ë©´ ì°¸ê²¬ (ì •ë‹µì´ë¼ë©´ ì°¸ê²¬ ì•ˆí•¨)
+                        string[] tempStr = new string[] { "ì•—! ê·¸ê±° ì•„ë‹Œê±° ê°™ì€ë°?" };
                         StartCoroutine(TypingScript(tempStr, myText, false, 0.5f));
-                        // Âü°ß¿¡ ¼º°øÇÏ¸é ÇØ´ç Ä£±¸ ¶ÇÇÑ ÇÏ³ª ¼Ò°Å ¼º°ø
+                        // ì°¸ê²¬ì— ì„±ê³µí•˜ë©´ í•´ë‹¹ ì¹œêµ¬ ë˜í•œ í•˜ë‚˜ ì†Œê±° ì„±ê³µ
                         findAnswer--;
                         if (findAnswer < 1)
                             findAnswer = 1;
 
-                        // ¸¸¾à ÀÌ¹Ì Á¤´äÀ» ¸»ÇÑ »óÅÂ¿´´Ù¸é...??
+                        // ë§Œì•½ ì´ë¯¸ ì •ë‹µì„ ë§í•œ ìƒíƒœì˜€ë‹¤ë©´...??
                         if (curPhase > maxPhase)
                         {
-                            // µÎ ¹ø Á¤´ä ¸»ÇÒ ¼öµµ ÀÖÀ¸´Ï ½ºÅ©¸³Æ® Áö¿ì±â
+                            // ë‘ ë²ˆ ì •ë‹µ ë§í•  ìˆ˜ë„ ìˆìœ¼ë‹ˆ ìŠ¤í¬ë¦½íŠ¸ ì§€ìš°ê¸°
                             quizScript.Clear();
 
-                            // Á¤´ä¸¸ ´Ù½Ã µµÃâ
+                            // ì •ë‹µë§Œ ë‹¤ì‹œ ë„ì¶œ
                             GuessAnswer(curPhase);
                         }
                     }
                 }
-                // À¯Àú°¡ Á¤´ä ¹öÆ°À» ´©¸¦ ½Ã ¹İÀÀ
-                // ÇÑ µµÀü¿¡ ¸î ¹øÀÇ ±âÈ¸ ? (2~3¹ø?) Æ²·ÈÀ» ¶§¸¸
+                // ìœ ì €ê°€ ì •ë‹µ ë²„íŠ¼ì„ ëˆ„ë¥¼ ì‹œ ë°˜ì‘
+                // í•œ ë„ì „ì— ëª‡ ë²ˆì˜ ê¸°íšŒ ? (2~3ë²ˆ?) í‹€ë ¸ì„ ë•Œë§Œ
                 break;
         }
     }
 
-    // ÀÏ»ó ÆĞ½Ãºê Æ¯¼ö´É·Â
+    // ì¼ìƒ íŒ¨ì‹œë¸Œ íŠ¹ìˆ˜ëŠ¥ë ¥
     void PassiveSpecialAbility()
     {
-        // ÄûÁî ÁßÀÌ ¾Æ´Ï¶ó¸é...
+        // í€´ì¦ˆ ì¤‘ì´ ì•„ë‹ˆë¼ë©´...
         if (gameManager.gameState != GameState.Ready)
             return;
 
-        // Æ¯¼ö ´É·ÂÀÌ ¾ø´Ù¸é...
+        // íŠ¹ìˆ˜ ëŠ¥ë ¥ì´ ì—†ë‹¤ë©´...
         if (friend.specialAbility == global::SpecialAbility.None)
             return; 
 
         switch (friend.specialAbility)
         {
-            case global::SpecialAbility.HeartCollector:       // ÇÏÆ® ¼öÁı°¡
-                // ÀÌ°ÍÀº FriendManager.cs¿Í HeartBalloon¿¡¼­ ÇØ°áº½. (isHeartCollectorº¯¼ö¿¡ ÀÇÇØ ¿µÇâÀ» ¹ŞÀ½)
+            case global::SpecialAbility.HeartCollector:       // í•˜íŠ¸ ìˆ˜ì§‘ê°€
+                // ì´ê²ƒì€ FriendManager.csì™€ HeartBalloonì—ì„œ í•´ê²°ë´„. (isHeartCollectorë³€ìˆ˜ì— ì˜í•´ ì˜í–¥ì„ ë°›ìŒ)
                 break;
         }
     }
 
-    // ·£´ı Å¸ÀÌ¸Ó ¼³Á¤
+    // ëœë¤ íƒ€ì´ë¨¸ ì„¤ì •
     public void SetRandomTime()
     {
         float maxValue = (thinkItv / 3) * 2;
         thinkTimer = Random.Range(0.5f, maxValue);
     }
 
-    // ÄûÁî Ç® ¶§ ´ë»ç ÇÏ³ª¾¿ »©±â (Update¿¡¼­ È£Ãâ)
+    // í€´ì¦ˆ í’€ ë•Œ ëŒ€ì‚¬ í•˜ë‚˜ì”© ë¹¼ê¸° (Updateì—ì„œ í˜¸ì¶œ)
     public void OutputScript()
     {
         if (quizScript.Count > 0 && !isTalking)
@@ -587,7 +587,7 @@ public abstract class FriendController : MonoBehaviour
         }
     }
 
-    // ÄûÁî ¹®Á¦Ç®±â (Update¿¡¼­ È£Ãâ)
+    // í€´ì¦ˆ ë¬¸ì œí’€ê¸° (Updateì—ì„œ í˜¸ì¶œ)
     public void ThinkTimer()
     {
         if (startThink)
@@ -601,41 +601,41 @@ public abstract class FriendController : MonoBehaviour
         }
     }
 
-    // ´É·Â°ú È®·ü¿¡ µû¶ó ÄûÁî ¼Ò°ÅÇÏ±â (QuizThink¿¡¼­ È£Ãâ)
+    // ëŠ¥ë ¥ê³¼ í™•ë¥ ì— ë”°ë¼ í€´ì¦ˆ ì†Œê±°í•˜ê¸° (QuizThinkì—ì„œ í˜¸ì¶œ)
     public void StartPhase(Quiz quiz, int curPhase, bool isSkip = false)
     {
         int roulette = 0;
         float value = -1;
 
-        // ¼º°æÄûÁî ´É·ÂÀÌ ÀÖ´Ù¸é
+        // ì„±ê²½í€´ì¦ˆ ëŠ¥ë ¥ì´ ìˆë‹¤ë©´
         if (friend.bibleAbilitiy != null)
         {
-            // ¼º°æÄûÁî ´É·ÂÁß
+            // ì„±ê²½í€´ì¦ˆ ëŠ¥ë ¥ì¤‘
             for (int i = 0; i < friend.bibleAbilitiy.Length; i++)
             {
-                // ÇØ´ç ÄûÁî¿Í ºÎÇÕÇÏ´Â ¼º°æÄûÁî ´É·ÂÀÌ ÀÖ´Ù¸é
+                // í•´ë‹¹ í€´ì¦ˆì™€ ë¶€í•©í•˜ëŠ” ì„±ê²½í€´ì¦ˆ ëŠ¥ë ¥ì´ ìˆë‹¤ë©´
                 if (quiz.section == friend.bibleAbilitiy[i].sectionIdx)
                 {
                     value = friend.bibleAbilitiy[i].startValue + (((friend.bibleAbilitiy[i].endValue - friend.bibleAbilitiy[i].startValue) / 9) * (level - 1));
 
-                    // ²Ä²ÄÇÑ Ä£±¸µéÀº Ç®¾îº» °æÇèÀÌ ÀÖ´Ù¸é
+                    // ê¼¼ê¼¼í•œ ì¹œêµ¬ë“¤ì€ í’€ì–´ë³¸ ê²½í—˜ì´ ìˆë‹¤ë©´
                     if (characType == CharacType.Detailed && isDetail)
                     {
                         value *= 2;
                     }
 
-                    // ÁïÈïÀûÀÎ Ä£±¸µéÀº Èï¹Ì°¡ »ı±ä ºĞ¾ß¶ó¸é
+                    // ì¦‰í¥ì ì¸ ì¹œêµ¬ë“¤ì€ í¥ë¯¸ê°€ ìƒê¸´ ë¶„ì•¼ë¼ë©´
                     if (characType == CharacType.Impromptu && isImpromptu)
                     {
                         value *= 2;
                     }
                 }
-                else // ÇØ´ç ÄûÁî¿Í ºÎÇÕÇÏ´Â ´É·ÂÀÌ ¾ø´Ù¸é ±âº»´É·ÂÄ¡·Î
+                else // í•´ë‹¹ í€´ì¦ˆì™€ ë¶€í•©í•˜ëŠ” ëŠ¥ë ¥ì´ ì—†ë‹¤ë©´ ê¸°ë³¸ëŠ¥ë ¥ì¹˜ë¡œ
                 {
-                    value = 1 + (level - 1); // ÃÖ´ëÄ¡ 10
+                    value = 1 + (level - 1); // ìµœëŒ€ì¹˜ 10
                 }
 
-                // ÄûÁîÀÇ ³­ÀÌµµ¿¡ µû¶ó º¸Á¤ µé¾î°¨ [float]3.0f-(quiz.level-1)
+                // í€´ì¦ˆì˜ ë‚œì´ë„ì— ë”°ë¼ ë³´ì • ë“¤ì–´ê° [float]3.0f-(quiz.level-1)
                 if(quiz.level <= 5)
                 {
                     value *= 20f;
@@ -663,28 +663,28 @@ public abstract class FriendController : MonoBehaviour
             }
         }
 
-        // È®·ü »ı¼º
+        // í™•ë¥  ìƒì„±
         roulette = Random.Range(1, 101);
 
-        // »óÈ²¿¡ °ü·ÃµÈ ´ë»ç ¹è¿­ º¯¼ö ¼±¾ğÀº ¿©±â¼­ÇÏ°í ³»¿ë¹°µéÀº °¢ ÇÏÀ§ Å¬·¡½º¿¡¼­ ¼³Á¤
+        // ìƒí™©ì— ê´€ë ¨ëœ ëŒ€ì‚¬ ë°°ì—´ ë³€ìˆ˜ ì„ ì–¸ì€ ì—¬ê¸°ì„œí•˜ê³  ë‚´ìš©ë¬¼ë“¤ì€ ê° í•˜ìœ„ í´ë˜ìŠ¤ì—ì„œ ì„¤ì •
         if (roulette <= value)
         {
-            // ¼Ò°Å ¼º°ø
-            findAnswer--; // Á¤´ä ¹üÀ§ ÇÏ³ª ¼Ò°Å
+            // ì†Œê±° ì„±ê³µ
+            findAnswer--; // ì •ë‹µ ë²”ìœ„ í•˜ë‚˜ ì†Œê±°
 
-            if (characType == CharacType.Fast) // ¼º±ŞÇÑ Ä£±¸µéÀº 30%ÀÇ È®·ü·Î µÎ ¹ø ¼Ò°Å
+            if (characType == CharacType.Fast) // ì„±ê¸‰í•œ ì¹œêµ¬ë“¤ì€ 30%ì˜ í™•ë¥ ë¡œ ë‘ ë²ˆ ì†Œê±°
             {
                 int randChance = Random.Range(0, 3);
                 if(randChance == 1)
                 {
-                    findAnswer--; // Á¤´ä ¹üÀ§ ÇÏ³ª ¼Ò°Å
+                    findAnswer--; // ì •ë‹µ ë²”ìœ„ í•˜ë‚˜ ì†Œê±°
                 }
             }
 
-            // ´ë»ç Ãß°¡ (ÇöÀç ÆäÀÌÁî¿Í Ä³¸¯ÅÍ(¼º°İ¹İ¿µ)¿¡ µû¶ó ·£´ıÀ¸·Î...)
+            // ëŒ€ì‚¬ ì¶”ê°€ (í˜„ì¬ í˜ì´ì¦ˆì™€ ìºë¦­í„°(ì„±ê²©ë°˜ì˜)ì— ë”°ë¼ ëœë¤ìœ¼ë¡œ...)
             if (considerScript != null && erasureSuccessScript != null)
             {
-                if(characType == CharacType.Irresolution) // ¿ìÀ¯ºÎ´Ü Ä£±¸µéÀº ¼º°ø°ú ½ÇÆĞ¸¦ ¸»ÇÏÁö ¾ÊÀ½.
+                if(characType == CharacType.Irresolution) // ìš°ìœ ë¶€ë‹¨ ì¹œêµ¬ë“¤ì€ ì„±ê³µê³¼ ì‹¤íŒ¨ë¥¼ ë§í•˜ì§€ ì•ŠìŒ.
                 {
                     string[] script = new string[1];
                     script[0] = considerScript[Random.Range(0, considerScript.Length)];
@@ -695,14 +695,14 @@ public abstract class FriendController : MonoBehaviour
 
                     if (quiz.quizType == false)
                     {
-                        // °´°ü½ÄÀÇ °æ¿ì
+                        // ê°ê´€ì‹ì˜ ê²½ìš°
                         script[0] = considerScript[Random.Range(0, considerScript.Length)];
                         script[1] = "<color=blue>" + erasureSuccessScript[Random.Range(0, erasureSuccessScript.Length)] + "</color>";
                     }
                     else
                     {
 
-                        // ´Ü´ä½ÄÀÇ °æ¿ì
+                        // ë‹¨ë‹µì‹ì˜ ê²½ìš°
                         if (findAnswer > 4)
                         {
                             string[] strList = new string[quiz.saAnswers.Length + quiz.objective.Length];
@@ -730,7 +730,7 @@ public abstract class FriendController : MonoBehaviour
                             randStr = randStr.Trim();
 
                             script[1] = "<color=blue>" + randStr + "</color>...??";
-                            script[2] = "¾Æ´Ñ°¡...";
+                            script[2] = "ì•„ë‹Œê°€...";
                         }
                         else if(findAnswer > 2)
                         {
@@ -762,7 +762,7 @@ public abstract class FriendController : MonoBehaviour
                             script = new string[3];
                             script[0] = considerScript[Random.Range(0, considerScript.Length)];
                             script[1] = "<color=blue>" + randStr + "</color>...??";
-                            script[2] = "Çò°¥¸®³×...";
+                            script[2] = "í—·ê°ˆë¦¬ë„¤...";
                         }
                         else
                         {
@@ -786,7 +786,7 @@ public abstract class FriendController : MonoBehaviour
 
                             script = new string[3];
                             script[0] = considerScript[Random.Range(0, considerScript.Length)];
-                            script[1] = "¼³¸¶...";
+                            script[1] = "ì„¤ë§ˆ...";
                             script[2] = "<color=blue>" + strList[randIdx] + "</color>...??";
                         }
                     }
@@ -800,9 +800,9 @@ public abstract class FriendController : MonoBehaviour
         }
         else
         {
-            // ¼Ò°Å ½ÇÆĞ
+            // ì†Œê±° ì‹¤íŒ¨
 
-            // ´ë»ç Ãß°¡
+            // ëŒ€ì‚¬ ì¶”ê°€
             if (considerScript != null && erasureFailScript != null)
             {
                 string[] script = new string[2];
@@ -823,33 +823,33 @@ public abstract class FriendController : MonoBehaviour
     void GuessAnswer(int curPhase, bool isSkip = false)
     {
         Quiz quiz = gameManager.curQuizList[gameManager.quizIndex];
-        // Á¤´äÀ» Ã£¾Ò°Å³ª ¸¶Áö¸· ÆäÀÌÁî¶ó¸é...
+        // ì •ë‹µì„ ì°¾ì•˜ê±°ë‚˜ ë§ˆì§€ë§‰ í˜ì´ì¦ˆë¼ë©´...
         if (findAnswer == 1 || curPhase > maxPhase)
         {
-            // ¸¶Áö¸· ÆäÀÌÁîÀÌ¸ç Á¤´äÀ» ¿ÏÀüÈ÷ Ã£Áö ¸øÇÑ °æ¿ì
+            // ë§ˆì§€ë§‰ í˜ì´ì¦ˆì´ë©° ì •ë‹µì„ ì™„ì „íˆ ì°¾ì§€ ëª»í•œ ê²½ìš°
             if (findAnswer == 2)
             {
-                // ºÒÈ®½ÇÇÑ Á¤´ä ´ë»ç & Âï±â
-                if (characType == CharacType.Bold) // ´ë´ãÇÑ Ä£±¸µéÀº 50%È®·ü·Î ÀÚ½Å°¨ÀÖ´Â ´ë´ä
+                // ë¶ˆí™•ì‹¤í•œ ì •ë‹µ ëŒ€ì‚¬ & ì°ê¸°
+                if (characType == CharacType.Bold) // ëŒ€ë‹´í•œ ì¹œêµ¬ë“¤ì€ 50%í™•ë¥ ë¡œ ìì‹ ê°ìˆëŠ” ëŒ€ë‹µ
                 {
                     int rand = Random.Range(0, 2);
                     string[] script = new string[2];
 
                     if (rand == 0)
                     {
-                        // ÀÚ½Å°¨ ¾ø´Â ´ë´ä
+                        // ìì‹ ê° ì—†ëŠ” ëŒ€ë‹µ
                         script[0] = uncertainScript[Random.Range(0, uncertainScript.Length)];
                     }
                     else
                     {
-                        // ÀÚ½Å°¨ ÀÖ´Â ´ë´ä
+                        // ìì‹ ê° ìˆëŠ” ëŒ€ë‹µ
                         script[0] = confidenceScript[Random.Range(0, confidenceScript.Length)];
                     }
 
                     int randAnswer = Random.Range(0, 2);
                     if (randAnswer == 0)
                     {
-                        // Á¤´ä ¸»ÇÏ±â
+                        // ì •ë‹µ ë§í•˜ê¸°
                         if(quiz.quizType == false)
                         {
                             myAnswer = quiz.answer;
@@ -873,7 +873,7 @@ public abstract class FriendController : MonoBehaviour
                     }
                     else
                     {
-                        // ¿À´ä ¸»ÇÏ±â
+                        // ì˜¤ë‹µ ë§í•˜ê¸°
                         if(quiz.quizType == false)
                         {
                             int answerIdx = quiz.answer;
@@ -901,17 +901,17 @@ public abstract class FriendController : MonoBehaviour
                         }
                     }
                 }
-                else // ¼±ÅÃÁö°¡ 2°³ ³²¾ÆÀÖ´Â °æ¿ìÀÌ¸é¼­ ´ë´ãÇÑ Ä£±¸µéÀÌ ¾Æ´Ñ °æ¿ì
+                else // ì„ íƒì§€ê°€ 2ê°œ ë‚¨ì•„ìˆëŠ” ê²½ìš°ì´ë©´ì„œ ëŒ€ë‹´í•œ ì¹œêµ¬ë“¤ì´ ì•„ë‹Œ ê²½ìš°
                 {
                     string[] script = new string[2];
 
-                    // ÀÚ½Å°¨ ¾ø´Â ´ë´ä
+                    // ìì‹ ê° ì—†ëŠ” ëŒ€ë‹µ
                     script[0] = uncertainScript[Random.Range(0, uncertainScript.Length)];
 
                     int randAnswer = Random.Range(0, 2);
                     if (randAnswer == 0)
                     {
-                        // Á¤´ä ¸»ÇÏ±â
+                        // ì •ë‹µ ë§í•˜ê¸°
                         if(quiz.quizType == false)
                         {
                             myAnswer = quiz.answer;
@@ -935,7 +935,7 @@ public abstract class FriendController : MonoBehaviour
                     }
                     else
                     {
-                        // ¿À´ä ¸»ÇÏ±â
+                        // ì˜¤ë‹µ ë§í•˜ê¸°
                         if (quiz.quizType == false)
                         {
                             int answerIdx = quiz.answer;
@@ -964,7 +964,7 @@ public abstract class FriendController : MonoBehaviour
                     }
                 }
             }
-            // ¸¶Áö¸· ÆäÀÌÁîÀÌ¸ç ¾Æ¿¹ Á¤´ä¿¡ ±ÙÁ¢ÇÏÁö ¸øÇÑ °æ¿ì
+            // ë§ˆì§€ë§‰ í˜ì´ì¦ˆì´ë©° ì•„ì˜ˆ ì •ë‹µì— ê·¼ì ‘í•˜ì§€ ëª»í•œ ê²½ìš°
             else if (findAnswer > 2)
             {
                 if ((findAnswer == 4 && !isSkip && quiz.quizType== false) || 
@@ -976,7 +976,7 @@ public abstract class FriendController : MonoBehaviour
                     }
                 }
 
-                // Âï±â´ë»ç & Âï±â
+                // ì°ê¸°ëŒ€ì‚¬ & ì°ê¸°
                 string[] script = new string[2];
                 script[0] = randomScript[Random.Range(0, randomScript.Length)];
 
@@ -1024,25 +1024,25 @@ public abstract class FriendController : MonoBehaviour
                 }
             }
 
-            // Á¤´äÀ» ¸¶Áö¸· ÆäÀÌÁî¿¡ Ã£¾Ò´Ù¸é...
+            // ì •ë‹µì„ ë§ˆì§€ë§‰ í˜ì´ì¦ˆì— ì°¾ì•˜ë‹¤ë©´...
             if (findAnswer == 1 && curPhase > maxPhase)
             {
-                // ½ÅÁßÇÑ Ä£±¸µéÀº ¿©±â¼­ È®·ü¿¡ µû¶ó Á¶½É½º·´°Ô ¸»ÇÏ±â
+                // ì‹ ì¤‘í•œ ì¹œêµ¬ë“¤ì€ ì—¬ê¸°ì„œ í™•ë¥ ì— ë”°ë¼ ì¡°ì‹¬ìŠ¤ëŸ½ê²Œ ë§í•˜ê¸°
                 if (characType == CharacType.Careful)
                 {
                     int rand = Random.Range(0, 2);
                     string[] script = new string[2];
                     if (rand == 0)
                     {
-                        // ÀÚ½Å°¨ ¾ø´Â ´ë´ä
+                        // ìì‹ ê° ì—†ëŠ” ëŒ€ë‹µ
                         script[0] = uncertainScript[Random.Range(0, uncertainScript.Length)];
                     }
                     else
                     {
-                        // ÀÚ½Å°¨ ÀÖ´Â ´ë´ä
+                        // ìì‹ ê° ìˆëŠ” ëŒ€ë‹µ
                         script[0] = confidenceScript[Random.Range(0, confidenceScript.Length)];
                     }
-                    // Á¤´ä ¸»ÇÏ±â
+                    // ì •ë‹µ ë§í•˜ê¸°
                     if(quiz.quizType == false)
                     {
                         myAnswer = quiz.answer;
@@ -1063,11 +1063,11 @@ public abstract class FriendController : MonoBehaviour
                         StartCoroutine(TypingScript(new string[] { script[1] }, myText, true, delay));
                     }
                 }
-                else // ÀÚ½ÅÀÖ°Ô ´ë´äÇÏ´Â ¼º°İ À¯Çü
+                else // ìì‹ ìˆê²Œ ëŒ€ë‹µí•˜ëŠ” ì„±ê²© ìœ í˜•
                 {
                     string[] script = new string[2];
                     script[0] = confidenceScript[Random.Range(0, confidenceScript.Length)];
-                    // Á¤´ä ¿ÜÄ¡±â
+                    // ì •ë‹µ ì™¸ì¹˜ê¸°
                     if(quiz.quizType == false)
                     {
                         myAnswer = quiz.answer;
@@ -1087,16 +1087,16 @@ public abstract class FriendController : MonoBehaviour
                         float delay = Random.Range(0, 0.5f);
                         StartCoroutine(TypingScript(new string[] { script[1] }, myText, true, delay));
                     }
-                    // ¸ğµç scriptQueue Å¬¸®¾îÇÏ°í µ¿ÀÛÇÏ´ø script ÄÚ·çÆ¾ Á¤Áö
+                    // ëª¨ë“  scriptQueue í´ë¦¬ì–´í•˜ê³  ë™ì‘í•˜ë˜ script ì½”ë£¨í‹´ ì •ì§€
                 }
             }
-            // Á¤´äÀ» ÀÏÂï Ã£¾Ò´Ù¸é...
+            // ì •ë‹µì„ ì¼ì° ì°¾ì•˜ë‹¤ë©´...
             else if (findAnswer == 1 && curPhase <= maxPhase)
             {
                 string[] script = new string[2];
 
                 script[0] = uncertainScript[Random.Range(0, uncertainScript.Length)];
-                // Á¤´ä ¿ÜÄ¡±â
+                // ì •ë‹µ ì™¸ì¹˜ê¸°
                 if(quiz.quizType == false)
                 {
                     myAnswer = quiz.answer;
@@ -1125,7 +1125,7 @@ public abstract class FriendController : MonoBehaviour
         quizScript.Add(scripts);
     }
 
-    // ¸Æ½º ÆäÀÌÁî ¼³Á¤
+    // ë§¥ìŠ¤ í˜ì´ì¦ˆ ì„¤ì •
     public void InitMaxPhase()
     {
         if (characType == CharacType.Irresolution)
@@ -1138,10 +1138,10 @@ public abstract class FriendController : MonoBehaviour
         thinkItv = (gameManager.maxTime - 8 - offsetTime) / maxPhase;
     }
 
-    // À¯Àú°¡ ½ºÅµÀ» ´­·¶À» ¶§
+    // ìœ ì €ê°€ ìŠ¤í‚µì„ ëˆŒë €ì„ ë•Œ
     public void UserTimerSkip()
     {
-        // ¸ğµç ½ºÅ©¸³Æ® Á¦°Å
+        // ëª¨ë“  ìŠ¤í¬ë¦½íŠ¸ ì œê±°
         quizScript.Clear();
 
         if (scriptCo != null)
@@ -1155,7 +1155,7 @@ public abstract class FriendController : MonoBehaviour
 
         int a_CurPhase = curPhase;
 
-        // µ¿ÀÛÁßÀÎ »ı°¢ÀÌ ÀÖ´Ù¸é °è»ê ¾ÈÇÔ. ÆäÀÌÁî ³¶ºñ°¡ ¾ø°Ô ÇÏ±â À§ÇØ ÆäÀÌÁî¸¦ ÇÏ³ª ÁÙ¿©ÁÜ.
+        // ë™ì‘ì¤‘ì¸ ìƒê°ì´ ìˆë‹¤ë©´ ê³„ì‚° ì•ˆí•¨. í˜ì´ì¦ˆ ë‚­ë¹„ê°€ ì—†ê²Œ í•˜ê¸° ìœ„í•´ í˜ì´ì¦ˆë¥¼ í•˜ë‚˜ ì¤„ì—¬ì¤Œ.
         if(startThink)
         {
             a_CurPhase--;
@@ -1165,13 +1165,13 @@ public abstract class FriendController : MonoBehaviour
             startThink = false;
         }
 
-        // ³²Àº ÆäÀÌÁî ÀÚµ¿°è»ê(´Ü ¸»Àº ¾ÈÇÔ)
+        // ë‚¨ì€ í˜ì´ì¦ˆ ìë™ê³„ì‚°(ë‹¨ ë§ì€ ì•ˆí•¨)
         for (int i = a_CurPhase+1; i <= maxPhase+1; i++)
         {
             if (findAnswer == 1)
                 return;
 
-            //Debug.Log("½ºÅµÆäÀÌÁî : " + i);
+            //Debug.Log("ìŠ¤í‚µí˜ì´ì¦ˆ : " + i);
             StartPhase(gameManager.curQuizList[gameManager.quizIndex], i, true);
         }
     }
@@ -1180,7 +1180,7 @@ public abstract class FriendController : MonoBehaviour
     {
         if (gameManager.curQuizList[gameManager.quizIndex].quizType == false)
         {
-            // °´°ü½Ä Ã¤Á¡
+            // ê°ê´€ì‹ ì±„ì 
             if (myAnswer == gameManager.curQuizList[gameManager.quizIndex].answer)
             {
                 myText.color = new Color(2f / 255f, 149f / 255f, 89f / 255f);
@@ -1194,7 +1194,7 @@ public abstract class FriendController : MonoBehaviour
         else
         {
             bool isAnswer = false;
-            // ´Ü´ä½Ä Ã¤Á¡
+            // ë‹¨ë‹µì‹ ì±„ì 
             for (int i = 0; i < gameManager.curQuizList[gameManager.quizIndex].saAnswers.Length; i++)
             {
                 if (myAnswer_SA.Trim() == gameManager.curQuizList[gameManager.quizIndex].saAnswers[i].Trim())
@@ -1215,8 +1215,8 @@ public abstract class FriendController : MonoBehaviour
         }
     }
 
-    // Á¤´äÀÌ °ø°³µÆÀ» ¶§ Á¤´ä ¿©ºÎ¿¡ µû¶ó -> ¾Æ½Î, ¾ÆÀÌ°í && ÃÊ±âÈ­ ½ÃÄÑ¾ßÇÒ °Íµé ÃÊ±âÈ­
-    public int OpenAnswer() // Á¤´ä°ø°³
+    // ì •ë‹µì´ ê³µê°œëì„ ë•Œ ì •ë‹µ ì—¬ë¶€ì— ë”°ë¼ -> ì•„ì‹¸, ì•„ì´ê³  && ì´ˆê¸°í™” ì‹œì¼œì•¼í•  ê²ƒë“¤ ì´ˆê¸°í™”
+    public int OpenAnswer() // ì •ë‹µê³µê°œ
     {
         float randDelay = Random.Range(0, 0.7f);
         int reward = 0;
@@ -1224,7 +1224,7 @@ public abstract class FriendController : MonoBehaviour
         myText.fontStyle = FontStyles.Normal;
         if(gameManager.curQuizList[gameManager.quizIndex].quizType == false)
         {
-            // °´°ü½Ä Ã¤Á¡
+            // ê°ê´€ì‹ ì±„ì 
             if(myAnswer == gameManager.curQuizList[gameManager.quizIndex].answer)
             {
                 reward = 1;
@@ -1232,7 +1232,7 @@ public abstract class FriendController : MonoBehaviour
         }
         else
         {
-            // ´Ü´ä½Ä Ã¤Á¡
+            // ë‹¨ë‹µì‹ ì±„ì 
             for(int i =0; i < gameManager.curQuizList[gameManager.quizIndex].saAnswers.Length; i++)
             {
                 if(myAnswer_SA.Trim() == gameManager.curQuizList[gameManager.quizIndex].saAnswers[i].Trim())
@@ -1244,7 +1244,7 @@ public abstract class FriendController : MonoBehaviour
 
         if(reward == 1)
         {
-            // Á¤´ä´ë»ç
+            // ì •ë‹µëŒ€ì‚¬
             int randIdx = Random.Range(0, correctScript.Length);
             if (scriptCo != null)
             {
@@ -1255,7 +1255,7 @@ public abstract class FriendController : MonoBehaviour
         }
         else
         {
-            // ¿À´ä´ë»ç
+            // ì˜¤ë‹µëŒ€ì‚¬
             int randIdx = Random.Range(0, incorrectScript.Length);
             if (scriptCo != null)
             {
@@ -1270,7 +1270,7 @@ public abstract class FriendController : MonoBehaviour
         myAnswer   = -1;
         startThink = false;
         myAnswer_SA = "";
-        // ÄûÁî´ç ´É·Â »ç¿ë ÃÊ±âÈ­
+        // í€´ì¦ˆë‹¹ ëŠ¥ë ¥ ì‚¬ìš© ì´ˆê¸°í™”
         usebuttinsky = false;
         useThinEar = false;
 
@@ -1286,10 +1286,10 @@ public abstract class FriendController : MonoBehaviour
         myText.text = "";
     }
 
-    // ÄûÁî°¡ ¸ğµÎ ³¡³µÀ» ¶§ -> ¸¶¹«¸®¸àÆ® && ÃÊ±âÈ­ ½ÃÄÑ¾ßÇÒ °Íµé ÃÊ±âÈ­
-    public void EndQuiz(int isSuccess) // 0 : ÆÛÆåÆ®, 1 : Åë°ú, 2 : ½ÇÆĞ
+    // í€´ì¦ˆê°€ ëª¨ë‘ ëë‚¬ì„ ë•Œ -> ë§ˆë¬´ë¦¬ë©˜íŠ¸ && ì´ˆê¸°í™” ì‹œì¼œì•¼í•  ê²ƒë“¤ ì´ˆê¸°í™”
+    public void EndQuiz(int isSuccess) // 0 : í¼í™íŠ¸, 1 : í†µê³¼, 2 : ì‹¤íŒ¨
     {
-        // ´É·Â »ç¿ë ÃÊ±âÈ­
+        // ëŠ¥ë ¥ ì‚¬ìš© ì´ˆê¸°í™”
         userHero = false;
         usebuttinsky = false;
 
@@ -1322,7 +1322,7 @@ public abstract class FriendController : MonoBehaviour
         }
     }
 
-    // ´ë»ç ³»¹ñ±â (Á¤´ä ¸»ÇÏ´Â °Ç µû·Î [ÇØ´ç ÄûÁîÀÇ Å¸ÀÌ¸Ó°¡ Á¾·áµÉ ¶§±îÁö À¯ÁöµÇ¾î¾ß ÇÏ±â ¶§¹®¿¡])
+    // ëŒ€ì‚¬ ë‚´ë±‰ê¸° (ì •ë‹µ ë§í•˜ëŠ” ê±´ ë”°ë¡œ [í•´ë‹¹ í€´ì¦ˆì˜ íƒ€ì´ë¨¸ê°€ ì¢…ë£Œë  ë•Œê¹Œì§€ ìœ ì§€ë˜ì–´ì•¼ í•˜ê¸° ë•Œë¬¸ì—])
     public IEnumerator TypingScript(string[] strs, TextMeshProUGUI textUI, bool Remain = false, float delay = 0.0f)
     {
         isTalking = true;
@@ -1340,10 +1340,10 @@ public abstract class FriendController : MonoBehaviour
 
             textUI.text = "";
 
-            int lineLength = tempStr.Length; // ¾ÕÀ¸·Î ³²Àº ¹®ÀÚ¿­
-            int emptyIdx = 0;                // ÇöÀç ÁÙÀÇ ¾²ÀÎ ¹®ÀÚ¿­
+            int lineLength = tempStr.Length; // ì•ìœ¼ë¡œ ë‚¨ì€ ë¬¸ìì—´
+            int emptyIdx = 0;                // í˜„ì¬ ì¤„ì˜ ì“°ì¸ ë¬¸ìì—´
 
-            if(tempStr.Length > 17 && Remain) // ³Ê¹« ±ä °´°ü½Ä Á¤´ä ¿ÜÄ¥¶§´Â ÁÙÀÓ¸»À» ³Ö±â
+            if(tempStr.Length > 17 && Remain) // ë„ˆë¬´ ê¸´ ê°ê´€ì‹ ì •ë‹µ ì™¸ì¹ ë•ŒëŠ” ì¤„ì„ë§ì„ ë„£ê¸°
             {
                 for (int j =0; j< tempStr.Length; j++)
                 {
@@ -1364,8 +1364,8 @@ public abstract class FriendController : MonoBehaviour
                     { 
                         if(tempStr[j] == ' ')
                         {
-                            tempStr = tempStr.Remove(j, 1);     // ¶ç¾î¾²±â »èÁ¦
-                            tempStr = tempStr.Insert(j, "\n");  // ¶ç¾î¾²±â ´ë½Å ÁÙ³»¸²
+                            tempStr = tempStr.Remove(j, 1);     // ë„ì–´ì“°ê¸° ì‚­ì œ
+                            tempStr = tempStr.Insert(j, "\n");  // ë„ì–´ì“°ê¸° ëŒ€ì‹  ì¤„ë‚´ë¦¼
                             emptyIdx = 0;                       
                         }
                     }
@@ -1375,7 +1375,7 @@ public abstract class FriendController : MonoBehaviour
 
             bool isTag = false;
 
-            // ÅØ½ºÆ® ³Ö±â
+            // í…ìŠ¤íŠ¸ ë„£ê¸°
             for (int j = 0; j <= strTypingLength; j++)
             {
                 if (strs[i].Typing(j).Length > 0)
@@ -1405,7 +1405,7 @@ public abstract class FriendController : MonoBehaviour
             interactCo = null;
     }
 
-    // ÀÏÁ¤ Å¸ÀÌ¸Ó°¡ Áö³­ ÈÄ, ´ëÈ­»óÀÚ°¡ ºñ¿öÁö´Â ÇÔ¼ö
+    // ì¼ì • íƒ€ì´ë¨¸ê°€ ì§€ë‚œ í›„, ëŒ€í™”ìƒìê°€ ë¹„ì›Œì§€ëŠ” í•¨ìˆ˜
     public IEnumerator TypingTimerScript(string str, TextMeshProUGUI textUI, float timer, float delay = 0.0f)
     {
         isTalking = true;
@@ -1421,7 +1421,7 @@ public abstract class FriendController : MonoBehaviour
 
         string tempStr = str;
         int lineLength = tempStr.Length;
-        int emptyIdx = 0; // ÇöÀç ÁÙ¿¡¼­ Ãâ·ÂÇÑ ÅØ½ºÆ® ±æÀÌ
+        int emptyIdx = 0; // í˜„ì¬ ì¤„ì—ì„œ ì¶œë ¥í•œ í…ìŠ¤íŠ¸ ê¸¸ì´
 
         for (int j = 0; j < tempStr.Length; j++)
         {
@@ -1437,7 +1437,7 @@ public abstract class FriendController : MonoBehaviour
             emptyIdx++;
         }
 
-        // ÅØ½ºÆ® ³Ö±â
+        // í…ìŠ¤íŠ¸ ë„£ê¸°
         for (int j = 0; j <= strTypingLength; j++)
         {
             textUI.text = str.Typing(j);
@@ -1452,7 +1452,7 @@ public abstract class FriendController : MonoBehaviour
             interactCo = null;
     }
 
-    // ÄûÁî ½ÃÀÛ½Ã
+    // í€´ì¦ˆ ì‹œì‘ì‹œ
     public void StartQuiz()
     {
         isTalking = false;
@@ -1461,7 +1461,7 @@ public abstract class FriendController : MonoBehaviour
         
         if(randEvent == 0)
         {
-            // ´ë»ç Ãâ·Â
+            // ëŒ€ì‚¬ ì¶œë ¥
             if(startScript == null)
             {
                 Debug.LogWarning(friend.name);
@@ -1471,7 +1471,7 @@ public abstract class FriendController : MonoBehaviour
             StartCoroutine(TypingTimerScript(startScript[index], myText, 2.0f, randDelay));
         }
 
-        // ÁïÈïÀûÀÎ Ä£±¸´Â ÄûÁî¼öÀÇ 1/4¸¸Å­ ·£´ı ´É·Â »Ì±â
+        // ì¦‰í¥ì ì¸ ì¹œêµ¬ëŠ” í€´ì¦ˆìˆ˜ì˜ 1/4ë§Œí¼ ëœë¤ ëŠ¥ë ¥ ë½‘ê¸°
         if(characType == CharacType.Impromptu)
         {
             int count = gameManager.curQuizList.Count / 4;
@@ -1485,13 +1485,13 @@ public abstract class FriendController : MonoBehaviour
         }
     }
 
-    // ´É·Â°ú °ü·ÃµÈ ¹®Á¦ ¶Ç´Â ´É·ÂÄ¡(30ÀÌ»ó)°¡ ³ôÀº ¹®Á¦
+    // ëŠ¥ë ¥ê³¼ ê´€ë ¨ëœ ë¬¸ì œ ë˜ëŠ” ëŠ¥ë ¥ì¹˜(30ì´ìƒ)ê°€ ë†’ì€ ë¬¸ì œ
     public void QuizEvent(Quiz quiz)
     {
         isDetail = false;
         isImpromptu = false;
 
-        // ¼º°İ ¿ì¼± (²Ä²ÄÇÔ, ÁïÈïÀû)
+        // ì„±ê²© ìš°ì„  (ê¼¼ê¼¼í•¨, ì¦‰í¥ì )
         if (characType == CharacType.Detailed)
         {
             foreach (UserQuizData node in GlobalValue.userQuizDataList)
@@ -1500,7 +1500,7 @@ public abstract class FriendController : MonoBehaviour
                 {
                     for (int i = 0; i < node.quizIdArray.Length; i++)
                     {
-                        // ÀÌ¹Ì Ç®¾îº» ¹®Á¦¶ó¸é...
+                        // ì´ë¯¸ í’€ì–´ë³¸ ë¬¸ì œë¼ë©´...
                         if (quiz.id == node.quizIdArray[i])
                         {
                             int randIdx = Random.Range(0, quizIntroScript.Length);
@@ -1513,7 +1513,7 @@ public abstract class FriendController : MonoBehaviour
                 }
             }
         }
-        else if(characType == CharacType.Impromptu) // ·£´ıÀ¸·Î ÇÒ´ç¹ŞÀº ´É·ÂÄ¡¿¡ ÇØ´çÇÑ´Ù¸é
+        else if(characType == CharacType.Impromptu) // ëœë¤ìœ¼ë¡œ í• ë‹¹ë°›ì€ ëŠ¥ë ¥ì¹˜ì— í•´ë‹¹í•œë‹¤ë©´
         {
             for (int i =0; i < impromptuRandAbility.Length; i++)
             {
@@ -1528,7 +1528,7 @@ public abstract class FriendController : MonoBehaviour
             }
         }
 
-        // ÄûÁî ´É·Â (30ÀÌ»óÀÌ¶ó¸é)
+        // í€´ì¦ˆ ëŠ¥ë ¥ (30ì´ìƒì´ë¼ë©´)
         if(friend.bibleAbilitiy != null)
         { 
             for(int i =0; i< friend.bibleAbilitiy.Length; i++ )
@@ -1549,7 +1549,7 @@ public abstract class FriendController : MonoBehaviour
         }
     }
 
-    public void SetFindAnswer(bool isSA) // isSA°¡ true¸é ´Ü´ä½Ä false¸é °´°ü½Ä 
+    public void SetFindAnswer(bool isSA) // isSAê°€ trueë©´ ë‹¨ë‹µì‹ falseë©´ ê°ê´€ì‹ 
     {
         if(isSA == false)
         {
@@ -1560,58 +1560,58 @@ public abstract class FriendController : MonoBehaviour
             findAnswer = 6;
         }
     }
-    // ÀÏ»ó ´ëÈ­´Â Ä³¸¯ÅÍÀÇ °³¼º¿¡ ¸Â°Ô
+    // ì¼ìƒ ëŒ€í™”ëŠ” ìºë¦­í„°ì˜ ê°œì„±ì— ë§ê²Œ
 
-    // ¹®Á¦´Â °øÅëÀ¸·Î ÇÏ°í ½ÍÀºµ¥...
-    // ¸»Åõ°¡ ´Ù¸¥°Ç ¾î¶»°Ô??
-    // ¼º°İ¿¡ µû¶ó?? (¼Ò½ÉÇÑ »ç¶÷, È®½ÅÀ» °¡Áø »ç¶÷)
+    // ë¬¸ì œëŠ” ê³µí†µìœ¼ë¡œ í•˜ê³  ì‹¶ì€ë°...
+    // ë§íˆ¬ê°€ ë‹¤ë¥¸ê±´ ì–´ë–»ê²Œ??
+    // ì„±ê²©ì— ë”°ë¼?? (ì†Œì‹¬í•œ ì‚¬ëŒ, í™•ì‹ ì„ ê°€ì§„ ì‚¬ëŒ)
 
-    // ÀÏÁ¤ ½Ã°£ ¸¶´Ù ÇÔ¼ö ¹ß»ı
-    // ÀÏÁ¤ È®·ü·Î ÇÑ ¹ø¿¡ ¸ÂÃß±â
-    // È®·ü¿¡ µû¶ó ¼Ò°Å¹ıÀ¸·Î ¤¡
-    // ÇÑ ÄûÁî´ç ¸¹ÀÌ ÇÏ¸é 6¹ø?
+    // ì¼ì • ì‹œê°„ ë§ˆë‹¤ í•¨ìˆ˜ ë°œìƒ
+    // ì¼ì • í™•ë¥ ë¡œ í•œ ë²ˆì— ë§ì¶”ê¸°
+    // í™•ë¥ ì— ë”°ë¼ ì†Œê±°ë²•ìœ¼ë¡œ ã„±
+    // í•œ í€´ì¦ˆë‹¹ ë§ì´ í•˜ë©´ 6ë²ˆ?
 
 
-    // À¯Àú°¡ ½Ã°£ ½ºÅµÀ» ´­·¶À» ¶© ?
+    // ìœ ì €ê°€ ì‹œê°„ ìŠ¤í‚µì„ ëˆŒë €ì„ ë• ?
 
-    // ex) Ã¢¼¼±â°¡ ³ª¿Ô°í Ã¢¼¼±â ¹®Á¦¿¡ ´ëÇÑ ´É·ÂÀÌ 5%¶ó¸é...
-    // - 0~5ÃÊ, 5~10ÃÊ, 10~15ÃÊ, 15~20ÃÊ, 20~25ÃÊ ¸¶´Ù ¼Ò°Å¹ı ÀÌº¥Æ® ¹ß»ı
-    // - ¸ğµç ¼Ò°Å¸¦ ¼º°øÇÏ°í Á¤´ä¸¸ ³²¾Ò´Ù¸é ¹Ù·Î Á¤´äÀ» ¿ÜÄ£´Ù.
-    // - ¸¶Áö¸·¿¡ 2°³ÀÌ»ó ³²¾Ò´Ù¸é ±× Áß Âï´Â´Ù.
-    // - ¸¶Áö¸·¿¡ ³²´Â °³¼öº°·Î ¸»ÇÏ´Â ´ë»ç°¡ ´Ù¸£´Ù.
-    // - °³°³ÀÎÀÇ ¼º°İÀ¸·Î ÀÎÇØ Ä£±¸µéÀÌ ¸»ÇÑ Á¤´äÁß Çò°¥¸± ¼ö ÀÖµµ·Ï ÇÏ´Â ´ë»ç (´Ü, ÀüÁ¶ ´ë»ç·Î ¾Ë¾ÆÃ§ ¼ö ÀÖ°Ô ¸¸µé±â)
+    // ex) ì°½ì„¸ê¸°ê°€ ë‚˜ì™”ê³  ì°½ì„¸ê¸° ë¬¸ì œì— ëŒ€í•œ ëŠ¥ë ¥ì´ 5%ë¼ë©´...
+    // - 0~5ì´ˆ, 5~10ì´ˆ, 10~15ì´ˆ, 15~20ì´ˆ, 20~25ì´ˆ ë§ˆë‹¤ ì†Œê±°ë²• ì´ë²¤íŠ¸ ë°œìƒ
+    // - ëª¨ë“  ì†Œê±°ë¥¼ ì„±ê³µí•˜ê³  ì •ë‹µë§Œ ë‚¨ì•˜ë‹¤ë©´ ë°”ë¡œ ì •ë‹µì„ ì™¸ì¹œë‹¤.
+    // - ë§ˆì§€ë§‰ì— 2ê°œì´ìƒ ë‚¨ì•˜ë‹¤ë©´ ê·¸ ì¤‘ ì°ëŠ”ë‹¤.
+    // - ë§ˆì§€ë§‰ì— ë‚¨ëŠ” ê°œìˆ˜ë³„ë¡œ ë§í•˜ëŠ” ëŒ€ì‚¬ê°€ ë‹¤ë¥´ë‹¤.
+    // - ê°œê°œì¸ì˜ ì„±ê²©ìœ¼ë¡œ ì¸í•´ ì¹œêµ¬ë“¤ì´ ë§í•œ ì •ë‹µì¤‘ í—·ê°ˆë¦´ ìˆ˜ ìˆë„ë¡ í•˜ëŠ” ëŒ€ì‚¬ (ë‹¨, ì „ì¡° ëŒ€ì‚¬ë¡œ ì•Œì•„ì±Œ ìˆ˜ ìˆê²Œ ë§Œë“¤ê¸°)
 
-    // ¹®Á¦ ÀÌº¥Æ®
-    // 1°³ Á¤´äÀ» ¿ÜÄ§ ( ³²Àº ½Ã°£(20~25¿¡ ¼º°øÇÏ¸é...)°ú ¼º°İ¿¡ µû¶ó... 2°³ÀÏ ¶§¿Í ºñ½Á )
-    // 2°³ Çò°¥¸®´Â µíÇÑ ¸àÆ®
-    // 3°³ ¾î·Á¿öÇÏ´Â µíÇÑ ¸àÆ®
-    // 4°³ ¿¡¶ó ¸ğ¸£°Ú´Ù Âï±â½Å°ø!
+    // ë¬¸ì œ ì´ë²¤íŠ¸
+    // 1ê°œ ì •ë‹µì„ ì™¸ì¹¨ ( ë‚¨ì€ ì‹œê°„(20~25ì— ì„±ê³µí•˜ë©´...)ê³¼ ì„±ê²©ì— ë”°ë¼... 2ê°œì¼ ë•Œì™€ ë¹„ìŠ· )
+    // 2ê°œ í—·ê°ˆë¦¬ëŠ” ë“¯í•œ ë©˜íŠ¸
+    // 3ê°œ ì–´ë ¤ì›Œí•˜ëŠ” ë“¯í•œ ë©˜íŠ¸
+    // 4ê°œ ì—ë¼ ëª¨ë¥´ê² ë‹¤ ì°ê¸°ì‹ ê³µ!
 
-    // Æ¯¼ö´É·Â
-    // - ¿µ¿õ      : ¾Æ¹«µµ ¹®Á¦¸¦ ¸ÂÃßÁö ¸øÇß´Ù¸é 20%È®·ü·Î Á¤´äÀ» ¸ÂÃá´Ù. (ÄûÁî´ç 1È¸ ¹ßµ¿)
-    // - Âü°ßÀïÀÌ  : ÀÏÁ¤È®·ü·Î ÇÃ·¹ÀÌ¾î°¡ ¿À´äÀ» ´©¸¦ ¶§ ÈùÆ®¸¦ ÁØ´Ù.
-    // - ÆÈ¶û±Í    : ¼±ÅÃÁö°¡ 2°³ ³²¾ÒÀ» °æ¿ì, 50%ÀÇ È®·ü·Î ÇØ´ç ÄûÁî¿¡ ´ëÇÑ ´É·ÂÄ¡°¡ °¡Àå ³ôÀº Ä£±¸ÀÇ ´äÀ» µû¶óÇÔ. (º»ÀÎÀÌ ¸Â¾ÒÀ» ¼öµµ ÀÖÀ¸¹Ç·Î)
-    // - Âï±â°í¼ö  : ¸¶Áö¸· ÆäÀÌÁî¿¡ ¼±ÅÃÁö°¡ 4°³ ³²¾ÒÀ» ¶§ 40%ÀÇ È®·ü·Î Á¤´ä
+    // íŠ¹ìˆ˜ëŠ¥ë ¥
+    // - ì˜ì›…      : ì•„ë¬´ë„ ë¬¸ì œë¥¼ ë§ì¶”ì§€ ëª»í–ˆë‹¤ë©´ 20%í™•ë¥ ë¡œ ì •ë‹µì„ ë§ì¶˜ë‹¤. (í€´ì¦ˆë‹¹ 1íšŒ ë°œë™)
+    // - ì°¸ê²¬ìŸì´  : ì¼ì •í™•ë¥ ë¡œ í”Œë ˆì´ì–´ê°€ ì˜¤ë‹µì„ ëˆ„ë¥¼ ë•Œ íŒíŠ¸ë¥¼ ì¤€ë‹¤.
+    // - íŒ”ë‘ê·€    : ì„ íƒì§€ê°€ 2ê°œ ë‚¨ì•˜ì„ ê²½ìš°, 50%ì˜ í™•ë¥ ë¡œ í•´ë‹¹ í€´ì¦ˆì— ëŒ€í•œ ëŠ¥ë ¥ì¹˜ê°€ ê°€ì¥ ë†’ì€ ì¹œêµ¬ì˜ ë‹µì„ ë”°ë¼í•¨. (ë³¸ì¸ì´ ë§ì•˜ì„ ìˆ˜ë„ ìˆìœ¼ë¯€ë¡œ)
+    // - ì°ê¸°ê³ ìˆ˜  : ë§ˆì§€ë§‰ í˜ì´ì¦ˆì— ì„ íƒì§€ê°€ 4ê°œ ë‚¨ì•˜ì„ ë•Œ 40%ì˜ í™•ë¥ ë¡œ ì •ë‹µ
 
-    //   ¼º°İ
+    //   ì„±ê²©
 
-    // - ½ÅÁßÇÔ (¸¶Áö¸· ÆäÀÌÁî¿¡ Á¤´äÀ» ¸ÂÃß¸é ÀÏÁ¤ È®·ü·Î ÀÚ½Å¾ø¾î ÇÔ) *             ¸¶Áö¸· Àü ÆäÀÌÁî È®½ÅÀº 100% Á¤´ä (¸¶Áö¸· ÆäÀÌÁî¿¡ Á¤´äÀ» ¸ÂÃçµµ ºÒÈ®½Å ´ë»ç Ãâ·Â, ±× Àü±îÁö ¸ÂÃß¸é È®½Å ´ë»ç Ãâ·Â)
-    //              "½ÅÁßÇÔÀº ¶§·Î ¼Ò½ÉÇÔÀÌ µÇ¾î ÀÚ½Å¾ø´Â ´ë´äÀ» ÇÒ ¶§µµ ÀÖ½À´Ï´Ù. ÇÏÁö¸¸ ³¡±îÁö ½ÅÁßÇÑ ¸¸Å­ ±×µéÀÇ ÀÚ½ÅÀÖ´Â ´ë´äÀº ½Å·ÚÇÒ¸¸ ÇÕ´Ï´Ù."
+    // - ì‹ ì¤‘í•¨ (ë§ˆì§€ë§‰ í˜ì´ì¦ˆì— ì •ë‹µì„ ë§ì¶”ë©´ ì¼ì • í™•ë¥ ë¡œ ìì‹ ì—†ì–´ í•¨) *             ë§ˆì§€ë§‰ ì „ í˜ì´ì¦ˆ í™•ì‹ ì€ 100% ì •ë‹µ (ë§ˆì§€ë§‰ í˜ì´ì¦ˆì— ì •ë‹µì„ ë§ì¶°ë„ ë¶ˆí™•ì‹  ëŒ€ì‚¬ ì¶œë ¥, ê·¸ ì „ê¹Œì§€ ë§ì¶”ë©´ í™•ì‹  ëŒ€ì‚¬ ì¶œë ¥)
+    //              "ì‹ ì¤‘í•¨ì€ ë•Œë¡œ ì†Œì‹¬í•¨ì´ ë˜ì–´ ìì‹ ì—†ëŠ” ëŒ€ë‹µì„ í•  ë•Œë„ ìˆìŠµë‹ˆë‹¤. í•˜ì§€ë§Œ ëê¹Œì§€ ì‹ ì¤‘í•œ ë§Œí¼ ê·¸ë“¤ì˜ ìì‹ ìˆëŠ” ëŒ€ë‹µì€ ì‹ ë¢°í• ë§Œ í•©ë‹ˆë‹¤."
 
-    // - ´ë´ãÇÔ (¸¶Áö¸· ÆäÀÌÁî¿¡ µÎ °³ ³²À¸¸é ÀÏÁ¤È®·ü·Î ¸¶Ä¡ Á¤´äÀÎ¾ç ¸»ÇÔ) *          
-    //              "°¡²ûÀº °úµµÇÑ ÀÚ½Å°¨À¸·Î ÀÎÇØ È®½ÅÀÌ ¾ø¾îµµ Á¤´äÀÎ¾ç ¸»ÇÏ°ï ÇÕ´Ï´Ù."
+    // - ëŒ€ë‹´í•¨ (ë§ˆì§€ë§‰ í˜ì´ì¦ˆì— ë‘ ê°œ ë‚¨ìœ¼ë©´ ì¼ì •í™•ë¥ ë¡œ ë§ˆì¹˜ ì •ë‹µì¸ì–‘ ë§í•¨) *          
+    //              "ê°€ë”ì€ ê³¼ë„í•œ ìì‹ ê°ìœ¼ë¡œ ì¸í•´ í™•ì‹ ì´ ì—†ì–´ë„ ì •ë‹µì¸ì–‘ ë§í•˜ê³¤ í•©ë‹ˆë‹¤."
 
-    // - ¿ìÀ¯ºÎ´Ü (³¡±îÁö ¸» ¾ÈÇÏ´Ù°¡ ¸¶Áö¸·¿¡ ¸»ÇÔ [ÆäÀÌÁî°¡ ´õ ¸¹À½]) **                   
-    //              "±×µéÀº ½±°Ô °áÁ¤ÇÏÁö ¸øÇÏ´Â ¼º°İÀ¸·Î ÀÎÇØ ÀÚ½ÅÀÇ »ı°¢À» Àß Ç¥ÇöÇÏÁö ¾ÊÁö¸¸ ±×µéÀÌ ³»¸° °áÁ¤Àº ´Ù¸¥ Ä£±¸µéº¸´Ù ´õ ¸¹Àº °úÁ¤À» °ÅÄ£ °á°úÀÔ´Ï´Ù."              
+    // - ìš°ìœ ë¶€ë‹¨ (ëê¹Œì§€ ë§ ì•ˆí•˜ë‹¤ê°€ ë§ˆì§€ë§‰ì— ë§í•¨ [í˜ì´ì¦ˆê°€ ë” ë§ìŒ]) **                   
+    //              "ê·¸ë“¤ì€ ì‰½ê²Œ ê²°ì •í•˜ì§€ ëª»í•˜ëŠ” ì„±ê²©ìœ¼ë¡œ ì¸í•´ ìì‹ ì˜ ìƒê°ì„ ì˜ í‘œí˜„í•˜ì§€ ì•Šì§€ë§Œ ê·¸ë“¤ì´ ë‚´ë¦° ê²°ì •ì€ ë‹¤ë¥¸ ì¹œêµ¬ë“¤ë³´ë‹¤ ë” ë§ì€ ê³¼ì •ì„ ê±°ì¹œ ê²°ê³¼ì…ë‹ˆë‹¤."              
 
-    // - ²Ä²ÄÇÔ (ÇÃ·¹ÀÌ¾î°¡ Ç®¾ú´ø ¹®Á¦µéÀº º¸Á¤È¿°ú¸¦ ¹ŞÀ½) ***
-    //              "ÀÌ Ä£±¸µéÀº ´ç½ÅÀÌ Ç®¾ú´ø ¹®Á¦µéÀ» ±â·ÏÇÏ´Â ½À°üÀÌ ÀÖ½À´Ï´Ù. ÀÌ¹Ì Ç®¾ú´ø ¹®Á¦¿¡¼­ ÀÌ Ä£±¸µéÀº Å« µµ¿òÀÌ µÉ °ÍÀÔ´Ï´Ù."
+    // - ê¼¼ê¼¼í•¨ (í”Œë ˆì´ì–´ê°€ í’€ì—ˆë˜ ë¬¸ì œë“¤ì€ ë³´ì •íš¨ê³¼ë¥¼ ë°›ìŒ) ***
+    //              "ì´ ì¹œêµ¬ë“¤ì€ ë‹¹ì‹ ì´ í’€ì—ˆë˜ ë¬¸ì œë“¤ì„ ê¸°ë¡í•˜ëŠ” ìŠµê´€ì´ ìˆìŠµë‹ˆë‹¤. ì´ë¯¸ í’€ì—ˆë˜ ë¬¸ì œì—ì„œ ì´ ì¹œêµ¬ë“¤ì€ í° ë„ì›€ì´ ë  ê²ƒì…ë‹ˆë‹¤."
 
-    // - ¼º±ŞÇÑ (ÀÏÁ¤È®·ü(30%)·Î 2¹ø¾¿ °è»êÇÔ) **
-    //              "ÀÌ Ä£±¸µéÀº µÎ³úÈ¸ÀüÀÌ ±²ÀåÈ÷ ºü¸¨´Ï´Ù. ´©±¸º¸´Ù ºü¸£°Ô °á·Ğ¿¡ µµ´ŞÇÒ °¡´É¼ºÀÌ Å©ÁÒ!"
+    // - ì„±ê¸‰í•œ (ì¼ì •í™•ë¥ (30%)ë¡œ 2ë²ˆì”© ê³„ì‚°í•¨) **
+    //              "ì´ ì¹œêµ¬ë“¤ì€ ë‘ë‡ŒíšŒì „ì´ êµ‰ì¥íˆ ë¹ ë¦…ë‹ˆë‹¤. ëˆ„êµ¬ë³´ë‹¤ ë¹ ë¥´ê²Œ ê²°ë¡ ì— ë„ë‹¬í•  ê°€ëŠ¥ì„±ì´ í¬ì£ !"
 
-    // - ÁïÈïÀû (ÄûÁî¸¶´Ù ·£´ıÀ¸·Î ÁöÁ¤µÈ ºĞ¾ßÀÇ ´É·ÂÄ¡°¡ µÎ¹è°¡ µÊ) **
-    //              "ÀÚÁÖ ±âºĞÀÌ º¯È­ÇÏ´Â ÀÌ Ä£±¸µéÀº ±âºĞ¿¡ µû¶ó Èï¹Ìµµ º¯ÇÕ´Ï´Ù. Èï¹Ì°¡ »ı±ä ¹®Á¦´Â Æò¼Òº¸´Ù Àß Ç®Áöµµ??"
+    // - ì¦‰í¥ì  (í€´ì¦ˆë§ˆë‹¤ ëœë¤ìœ¼ë¡œ ì§€ì •ëœ ë¶„ì•¼ì˜ ëŠ¥ë ¥ì¹˜ê°€ ë‘ë°°ê°€ ë¨) **
+    //              "ìì£¼ ê¸°ë¶„ì´ ë³€í™”í•˜ëŠ” ì´ ì¹œêµ¬ë“¤ì€ ê¸°ë¶„ì— ë”°ë¼ í¥ë¯¸ë„ ë³€í•©ë‹ˆë‹¤. í¥ë¯¸ê°€ ìƒê¸´ ë¬¸ì œëŠ” í‰ì†Œë³´ë‹¤ ì˜ í’€ì§€ë„??"
 
-    // ´ıº¡´ï, °ÌÀïÀÌ, ½Ç¼öÀïÀÌ, Ä¥Ä¥¸ÂÀ½, 
+    // ë¤ë²™ëŒ, ê²ìŸì´, ì‹¤ìˆ˜ìŸì´, ì¹ ì¹ ë§ìŒ, 
 }

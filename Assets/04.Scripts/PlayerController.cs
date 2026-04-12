@@ -2,38 +2,39 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 using TMPro;
 using KoreanTyper;
 
 public struct ScriptDialogue
 {
-    public string scriptTitle; // ´ë»ç Á¦¸ñ
-    public int percentage;   // ÀÌ ´ë»ç°¡ µîÀåÇÒ ¼ö ÀÖ´Â °¡ÁßÄ¡ (³ôÀ» ¼ö·Ï ¿ì¼±)
+    public string scriptTitle; // ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+    public int percentage;   // ï¿½ï¿½ ï¿½ï¿½ç°¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½Ä¡ (ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ì¼±)
     public string[] scripts;
 
-    // Æ¯Á¤ ·¹º§ ±¸°£¿¡¼­¸¸ µîÀå
+    // Æ¯ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     public int levelMinLimit; 
     public int levelMaxLimit;
 
-    // Æ¯Á¤ Ã¥»ó °³¼ö ÀÌÇÏ¿¡¼­ µîÀå
+    // Æ¯ï¿½ï¿½ Ã¥ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     public int deskCount;
 
-    // Æ¯Á¤ ÀÇ»ó °³¼ö ÀÌÇÏ¿¡¼­ µîÀå
+    // Æ¯ï¿½ï¿½ ï¿½Ç»ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     public int clothCount;
 
-    // Æ¯Á¤ Å×¸¶ÀÏ ¶§ µîÀå
+    // Æ¯ï¿½ï¿½ ï¿½×¸ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     public int themeId;
 }
 
 public class PlayerController : MonoBehaviour
 {
-    // ´ë»ç ÄðÅ¸ÀÓ
+    // ï¿½ï¿½ï¿½ ï¿½ï¿½Å¸ï¿½ï¿½
     float coolTime = 0.0f;
     float minCoolTime = 30;
     float maxCoolTime = 60;
     Coroutine dialogueCo;
-    // ´ë»ç ¸ðÀ½Áý
+    // ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     List<ScriptDialogue> scriptList = new List<ScriptDialogue>();
 
     GameManager gameManager;
@@ -110,9 +111,9 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         if(dialogueCo == null)
-            dialogueCo = StartCoroutine(ScriptTypingText(new string[] { "¾È³ç! ¿À´Ãµµ Àß ºÎÅ¹ÇØ!" }));
+            dialogueCo = StartCoroutine(ScriptTypingText(new string[] { "ï¿½È³ï¿½! ï¿½ï¿½ï¿½Ãµï¿½ ï¿½ï¿½ ï¿½ï¿½Å¹ï¿½ï¿½!" }));
         SetPlayerScript();
-        gameManager = FindObjectOfType<GameManager>();
+        gameManager = GameManager.Instance;
     }
 
     private void Update()
@@ -162,7 +163,7 @@ public class PlayerController : MonoBehaviour
         PlayerDialogue();
     }
 
-    public void SetAvatar() // Skni & Cloth Avatar ( ·Î±×ÀÎÃ¢ºÎÅÍ ½ÃÀÛÇØ¾ß ½ÃÀÛÇÒ ¶§ ÇÇºÎ»ö Àû¿ëµÊ )
+    public void SetAvatar() // Skni & Cloth Avatar ( ï¿½Î±ï¿½ï¿½ï¿½Ã¢ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ø¾ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ÇºÎ»ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ )
     {
         int skinColor = GlobalValue.userData.skinColor;
         bool gender = GlobalValue.userData.gender;
@@ -233,6 +234,7 @@ public class PlayerController : MonoBehaviour
                     typePath = "Hair";
                     Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_H_" + itemPath + ".png").Completed += (spr) =>
                     {
+                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                         if (hairStandCloth.sprite != null)
                             Addressables.Release(hairStandCloth.sprite);
 
@@ -249,6 +251,7 @@ public class PlayerController : MonoBehaviour
                     typePath = "Shirt";
                     Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_S_" + itemPath + ".png").Completed += (spr) =>
                     {
+                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                         if (shirtStandCloth.sprite != null)
                             Addressables.Release(shirtStandCloth.sprite);
 
@@ -269,6 +272,7 @@ public class PlayerController : MonoBehaviour
 
                     Addressables.LoadAssetAsync<Sprite>(GlobalValue.charSitPath + typePath + "/T_S_" + itemPath + ".png").Completed += (spr) =>
                     {
+                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                         if (shirtSitCloth.sprite != null)
                             Addressables.Release(shirtSitCloth.sprite);
 
@@ -283,6 +287,7 @@ public class PlayerController : MonoBehaviour
                     typePath = "Pants";
                     Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_P_" + itemPath + ".png").Completed += (spr) =>
                     {
+                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                         if (pantsStandCloth.sprite != null)
                             Addressables.Release(pantsStandCloth.sprite);
 
@@ -294,6 +299,7 @@ public class PlayerController : MonoBehaviour
                     typePath = "Shoes";
                     Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_O_" + itemPath + ".png").Completed += (spr) =>
                     {
+                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                         if (shoesStandCloth.sprite != null)
                             Addressables.Release(shoesStandCloth.sprite);
 
@@ -305,6 +311,7 @@ public class PlayerController : MonoBehaviour
                     typePath = "Accessory";
                     Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_G_" + itemPath + ".png").Completed += (spr) =>
                     {
+                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                         if (glassesStandCloth.sprite != null)
                             Addressables.Release(glassesStandCloth.sprite);
 
@@ -320,6 +327,7 @@ public class PlayerController : MonoBehaviour
                     typePath = "Accessory";
                     Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_E_" + itemPath + ".png").Completed += (spr) =>
                     {
+                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                         if (earingStandCloth.sprite != null)
                             Addressables.Release(earingStandCloth.sprite);
 
@@ -335,6 +343,7 @@ public class PlayerController : MonoBehaviour
                     typePath = "Accessory";
                     Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/S_A_" + itemPath + ".png").Completed += (spr) =>
                     {
+                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                         if (paintingStandCloth.sprite != null)
                             Addressables.Release(paintingStandCloth.sprite);
 
@@ -355,16 +364,19 @@ public class PlayerController : MonoBehaviour
                     {
                         Addressables.LoadResourceLocationsAsync(effectPrefab).Completed += (handle) =>
                         {
+                            if (handle.Status != AsyncOperationStatus.Succeeded || handle.Result.Count == 0) return;
                             string key = handle.Result[0].PrimaryKey;
                             if (key.Contains(itemPath))
                             {
                                 Addressables.InstantiateAsync(key, effectStandCloth).Completed += (obj) =>
                                 {
+                                    if (obj.Status != AsyncOperationStatus.Succeeded) return;
                                     GameObject standEffect = obj.Result;
                                     standEffect.name = standEffect.name + "_Stand";
 
                                     Addressables.InstantiateAsync(key, effectSitCloth).Completed += (obj2) =>
                                     {
+                                        if (obj2.Status != AsyncOperationStatus.Succeeded) return;
                                         GameObject sitEffect = obj2.Result;
                                         sitEffect.name = sitEffect.name + "_Sit";
 
@@ -428,6 +440,7 @@ public class PlayerController : MonoBehaviour
                     typePath = "Eye";
                     Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/" + itemPath + "/" + itemPath + "_" + GlobalValue.userData.eyeColor + ".png").Completed += (spr) =>
                     {
+                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                         if (eyeStand.sprite != null)
                             Addressables.Release(eyeStand.sprite);
 
@@ -441,6 +454,7 @@ public class PlayerController : MonoBehaviour
                     typePath = "Lip";
                     Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + typePath + "/" + itemPath + "/" + itemPath + "_" + GlobalValue.userData.lipColor + ".png").Completed += (spr) =>
                     {
+                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                         if (lipStand.sprite != null)
                             Addressables.Release(lipStand.sprite);
 
@@ -455,6 +469,7 @@ public class PlayerController : MonoBehaviour
 
         Addressables.LoadAssetAsync<Sprite>("Skin/Stand/Head/Head_" + skinColor + ".png").Completed += (spr) =>
         {
+            if (spr.Status != AsyncOperationStatus.Succeeded) return;
             // Stand
             if (headStand.sprite != null)
             {
@@ -467,6 +482,7 @@ public class PlayerController : MonoBehaviour
 
         Addressables.LoadAssetAsync<Sprite>("Skin/Stand/" + genderPath + "/Body/Body_" + skinColor + ".png").Completed += (spr) =>
         {
+            if (spr.Status != AsyncOperationStatus.Succeeded) return;
             if (bodyStand.sprite != null)
             {
                 Addressables.Release(bodyStand.sprite);
@@ -478,6 +494,7 @@ public class PlayerController : MonoBehaviour
 
         Addressables.LoadAssetAsync<Sprite>("Skin/Stand/" + genderPath + "/Leg/Leg_" + skinColor + ".png").Completed += (spr) =>
         {
+            if (spr.Status != AsyncOperationStatus.Succeeded) return;
             if (legStand.sprite != null)
             {
                 Addressables.Release(legStand.sprite);
@@ -488,6 +505,7 @@ public class PlayerController : MonoBehaviour
 
         Addressables.LoadAssetAsync<Sprite>("Skin/Sit/Head/Head_" + skinColor + ".png").Completed += (spr) =>
         {
+            if (spr.Status != AsyncOperationStatus.Succeeded) return;
             // Sit
             if (headSit.sprite != null)
                 Addressables.Release(headSit.sprite);
@@ -497,6 +515,7 @@ public class PlayerController : MonoBehaviour
 
         Addressables.LoadAssetAsync<Sprite>("Skin/Sit/" + genderPath + "/Body/Body_" + skinColor + ".png").Completed += (spr) =>
         {
+            if (spr.Status != AsyncOperationStatus.Succeeded) return;
             if (bodySit.sprite != null)
                 Addressables.Release(bodySit.sprite);
 
@@ -530,7 +549,7 @@ public class PlayerController : MonoBehaviour
         else if (type == ItemType.lip)
             lipImg.sprite = sprite;
 
-        // ¿ÊÀåÀÇ ÇÁ·ÎÇÊµµ °°ÀÌ ¼³Á¤ÇØÁÖ±â.
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö±ï¿½.
         
         if(closet != null)
         {
@@ -587,7 +606,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // ¿ÊÀåÀÇ ÇÁ·ÎÇÊ ¼³Á¤
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     public void SetProfileSkin(Sprite sprite, bool isBody) // isBody : true = Body, false = Head 
     {
         if (!isBody)
@@ -604,7 +623,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // ¼­ÀÖ´Â ¾Æ¹ÙÅ¸ or ¾É¾ÆÀÖ´Â ¾Æ¹ÙÅ¸ ÀüÈ¯
+    // ï¿½ï¿½ï¿½Ö´ï¿½ ï¿½Æ¹ï¿½Å¸ or ï¿½É¾ï¿½ï¿½Ö´ï¿½ ï¿½Æ¹ï¿½Å¸ ï¿½ï¿½È¯
     public IEnumerator AvatarMode(bool isStand)
     {
         float standAlpha = 0;
@@ -613,13 +632,13 @@ public class PlayerController : MonoBehaviour
 
         if(isStand)
         {
-            // ¾ÉÀ½ -> ¼¶
+            // ï¿½ï¿½ï¿½ï¿½ -> ï¿½ï¿½
             standAlpha = 0;
             sitAlpha = 1.0f;
         }
         else
         {
-            // ¼¶ -> ¾ÉÀ½
+            // ï¿½ï¿½ -> ï¿½ï¿½ï¿½ï¿½
             standAlpha = 1.0f;
             sitAlpha = 0;
         }
@@ -666,7 +685,7 @@ public class PlayerController : MonoBehaviour
             if(isStand)
             {
                 Color fadeInColor       = new Color(1.0f, 1.0f, 1.0f, standAlpha);
-                // ¼­ÀÖ´Â ÀÚ¼¼ FadeIn
+                // ï¿½ï¿½ï¿½Ö´ï¿½ ï¿½Ú¼ï¿½ FadeIn
                 headStand.color         = fadeInColor;
                 bodyStand.color         = fadeInColor;
                 legStand.color          = fadeInColor;
@@ -717,7 +736,7 @@ public class PlayerController : MonoBehaviour
             else
             {
                 Color fadeInColor       = new Color(1.0f, 1.0f, 1.0f, standAlpha);
-                // ¼­ÀÖ´Â ÀÚ¼¼ FadeIn
+                // ï¿½ï¿½ï¿½Ö´ï¿½ ï¿½Ú¼ï¿½ FadeIn
                 headStand.color         = fadeInColor;
                 bodyStand.color         = fadeInColor;
                 legStand.color          = fadeInColor;
@@ -768,12 +787,12 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // ÇÃ·¹ÀÌ¾î ´ë»ç ¸ðÀ½ º¯¼ö
+    // ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
-    // ´ë±âÁß¿¡ ÇÃ·¹ÀÌ¾î Ä³¸¯ÅÍ°¡ ³»¹ñ´Â ´ë»ç.
-    // ÄðÅ¸ÀÓÀÌ ÀÖÀ» °Í. (ÃÖ¼Ò 30ÃÊÀÌ»ó ~ ÃÖ´ë 1ºÐ) -> Ä£±¸°¡ ¸¹¾ÆÁú ¼ö·Ï ÄðÅ¸ÀÓÀÌ ±æ¾îÁ®¼­ ÃÖ´ëÇÑ ´ë»ç ¾È°ãÄ¡°í ³Ê¹« ¸¹Àº ÅØ½ºÆ®°¡ Áö¼ÓÀûÀ¸·Î Ãâ·ÂµÇÁö ¾Êµµ·Ï ÇØ¾ßÇÔ.
-    // ¿©·¯ ¼±ÅÃÁö Áß¿¡ °¢°¢ ´ë»ç°¡ °¡Áø È®·ü¿¡ µû¶ó Ãâ·Â
-    // Æ¯Á¤ÇÑ Á¶°Ç¿¡¼­¸¸ ³»¹ñ´Â ´ë»ç°¡ ÀÖÀ½.
+    // ï¿½ï¿½ï¿½ï¿½ß¿ï¿½ ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ Ä³ï¿½ï¿½ï¿½Í°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½.
+    // ï¿½ï¿½Å¸ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½. (ï¿½Ö¼ï¿½ 30ï¿½ï¿½ï¿½Ì»ï¿½ ~ ï¿½Ö´ï¿½ 1ï¿½ï¿½) -> Ä£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å¸ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½È°ï¿½Ä¡ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Âµï¿½ï¿½ï¿½ ï¿½Êµï¿½ï¿½ï¿½ ï¿½Ø¾ï¿½ï¿½ï¿½.
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ç°¡ ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
+    // Æ¯ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ç¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ç°¡ ï¿½ï¿½ï¿½ï¿½.
     public void PlayerDialogue()
     {
         if (gameManager.gameState != GameState.Ready)
@@ -783,8 +802,8 @@ public class PlayerController : MonoBehaviour
 
         if(coolTime < 0 && dialogueCo == null)
         {
-            // Á¶°Ç¿¡ ¸Â´Â °Í Áß¿¡¼­ °¡Àå ³ôÀº °¡ÁßÄ¡ÀÇ ÅØ½ºÆ®µéÁß ·£´ýÀ¸·Î
-            // »ÌÈù °¡ÁßÄ¡´Â °¡ÁßÄ¡°¡ °¨¼Ò(ÀüÃ¼ ÅØ½ºÆ® ¼ö + 1 ¸¸Å­)ÇÏ¸ç »ÌÈ÷Áö ¾ÊÀº ´Ù¸¥ ¸ðµç ÅØ½ºÆ®µéÀº °¡ÁßÄ¡°¡ Áõ°¡ÇÑ´Ù.
+            // ï¿½ï¿½ï¿½Ç¿ï¿½ ï¿½Â´ï¿½ ï¿½ï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½Ø½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½Ã¼ ï¿½Ø½ï¿½Æ® ï¿½ï¿½ + 1 ï¿½ï¿½Å­)ï¿½Ï¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
             int index = 0;
             int maxPercentage = -10;
             
@@ -842,7 +861,7 @@ public class PlayerController : MonoBehaviour
     void SetPlayerScript()
     {
         ScriptDialogue node = new ScriptDialogue();
-        node.scripts = new string[] { "¼ºÀå¿¡¼­ ±³½ÇÀÇ ·¹º§À» ¿Ã¸®¸é ´Ù¾çÇÑ ¼ÒÇ°ÀÌ »ý±ä´ë!" };
+        node.scripts = new string[] { "ï¿½ï¿½ï¿½å¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ã¸ï¿½ï¿½ï¿½ ï¿½Ù¾ï¿½ï¿½ï¿½ ï¿½ï¿½Ç°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½!" };
         node.percentage = Random.Range(0, 30);
         node.levelMinLimit = 0;
         node.levelMaxLimit = 30;
@@ -852,7 +871,7 @@ public class PlayerController : MonoBehaviour
         scriptList.Add(node);
 
         node = new ScriptDialogue();
-        node.scripts = new string[] { "¾ó¸¥ Ä£±¸µéÀÌ ¸¹¾ÆÁ³À¸¸é ÁÁ°Ú´Ù..." };
+        node.scripts = new string[] { "ï¿½ï¿½ Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ú´ï¿½..." };
         node.percentage = Random.Range(0, 30);
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
@@ -862,7 +881,7 @@ public class PlayerController : MonoBehaviour
         scriptList.Add(node);
 
         node = new ScriptDialogue();
-        node.scripts = new string[] {"»õ·Î¿î ÀÇ»óÀ» ÀÔ¾îº¸°í ½ÍÀº°É?"};
+        node.scripts = new string[] {"ï¿½ï¿½ï¿½Î¿ï¿½ ï¿½Ç»ï¿½ï¿½ï¿½ ï¿½Ô¾îº¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½?"};
         node.percentage = Random.Range(0, 30);
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
@@ -872,7 +891,7 @@ public class PlayerController : MonoBehaviour
         scriptList.Add(node);
 
         node = new ScriptDialogue();
-        node.scripts = new string[] {"³» ·¹º§ÀÌ ¿À¸£¸é ¼ºÀå¿¡¼­ Ä£±¸µéÀÌ ¾ÉÀ» Ã¥»óÀ» ±¸¸ÅÇÒ ¼ö ÀÖ¾î!"};
+        node.scripts = new string[] {"ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½å¿¡ï¿½ï¿½ Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã¥ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö¾ï¿½!"};
         node.percentage = Random.Range(0, 30);
         node.levelMinLimit = 0;
         node.levelMaxLimit = 20;
@@ -882,7 +901,7 @@ public class PlayerController : MonoBehaviour
         scriptList.Add(node);
 
         node = new ScriptDialogue();
-        node.scripts = new string[] {"»õ·Î¿î °ø°£¿¡¼­ °øºÎÇÏ´Â ´À³¦Àº ¾î¶³±î?"};
+        node.scripts = new string[] {"ï¿½ï¿½ï¿½Î¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½î¶³ï¿½ï¿½?"};
         node.percentage = Random.Range(0, 30);
         node.levelMinLimit = 0;
         node.levelMaxLimit = 40;
@@ -893,7 +912,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "µµÀü°úÁ¦¸¦ ¼öÇàÇÏ¸é ÁÁÀº º¸»óÀ» ¾òÀ» ¼ö ÀÖÀ»Áöµµ ¸ô¶ó" };
+        node.scripts = new string[] { "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½" };
         node.levelMinLimit = 0;
         node.levelMaxLimit = 50;
         node.deskCount = -1;
@@ -901,10 +920,10 @@ public class PlayerController : MonoBehaviour
         node.themeId = -1;
         scriptList.Add(node);
 
-        // ÀÏ¹Ý ´ë»ç
+        // ï¿½Ï¹ï¿½ ï¿½ï¿½ï¿½
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "¿À´Ãµµ ¿­½ÉÈ÷ ÄûÁî¸¦ Ç®¾îº¼±î?" };
+        node.scripts = new string[] { "ï¿½ï¿½ï¿½Ãµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î¸¦ Ç®ï¿½îº¼ï¿½ï¿½?" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -914,7 +933,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "¿­½ÉÈ÷ ÇÏ´Ùº¸¸é ³ªµµ ¾ðÁ¨°¡ ¼øÀ§¿¡ ¿À¸¦ ¼ö ÀÖ°ÚÁö?" };
+        node.scripts = new string[] { "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï´Ùºï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö°ï¿½ï¿½ï¿½?" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -924,7 +943,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "ÁÁ¾Ò¾î!" };
+        node.scripts = new string[] { "ï¿½ï¿½ï¿½Ò¾ï¿½!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -934,7 +953,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "¿À´Ãµµ ÁÁÀº ÇÏ·ç!" };
+        node.scripts = new string[] { "ï¿½ï¿½ï¿½Ãµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -944,7 +963,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "¾ðÁ¦³ª Èû³»!" };
+        node.scripts = new string[] { "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -954,7 +973,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "(²ôÀû ²ôÀû...)" };
+        node.scripts = new string[] { "(ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½...)" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -964,7 +983,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "ÆÄÀÌÆÃ!!" };
+        node.scripts = new string[] { "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½!!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -974,7 +993,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "¿À´ÃÀº ¾î¶² ÀÏÀÌ ÀÖÀ»±î? ±â´ëµÅ!" };
+        node.scripts = new string[] { "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½î¶² ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½? ï¿½ï¿½ï¿½ï¿½!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -984,7 +1003,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "¿ì¸° ÇÒ ¼ö ÀÖ¾î!" };
+        node.scripts = new string[] { "ï¿½ì¸° ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö¾ï¿½!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -994,7 +1013,7 @@ public class PlayerController : MonoBehaviour
 
         for(int i =0; i < scriptList.Count; i++)
         {
-            // ·¹º§°Ë»ç
+            // ï¿½ï¿½ï¿½ï¿½ï¿½Ë»ï¿½
             if(scriptList[i].levelMinLimit >= 0 && scriptList[i].levelMaxLimit >= 0)
             { 
                 if(scriptList[i].levelMinLimit > GlobalValue.userData.level || scriptList[i].levelMaxLimit > GlobalValue.userData.level)
@@ -1003,7 +1022,7 @@ public class PlayerController : MonoBehaviour
                 }
             }
 
-            // Ã¥»ó¼ö °Ë»ç
+            // Ã¥ï¿½ï¿½ï¿½ ï¿½Ë»ï¿½
             if (scriptList[i].deskCount >= 0)
             { 
                 if(GlobalValue.userData.deskCount > scriptList[i].deskCount)
@@ -1012,7 +1031,7 @@ public class PlayerController : MonoBehaviour
                 }
             }
 
-            // ÀÇ»ó¼ö °Ë»ç
+            // ï¿½Ç»ï¿½ï¿½ ï¿½Ë»ï¿½
             if (scriptList[i].clothCount >= 0)
             { 
                 if(GlobalValue.userItemList.Count > scriptList[i].clothCount)
@@ -1021,7 +1040,7 @@ public class PlayerController : MonoBehaviour
                 }
             }
 
-            // Å×¸¶ °Ë»ç
+            // ï¿½×¸ï¿½ ï¿½Ë»ï¿½
             if (scriptList[i].themeId >= 0)
             { 
                 for(int j =0; j < GlobalValue.userThemeList.Count; j++)

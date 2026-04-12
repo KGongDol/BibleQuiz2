@@ -237,7 +237,7 @@ public class Store : MonoBehaviour
             else
                 IGetUserData();
 
-            FindObjectOfType<GameManager>().UpdateUserMoney();
+            GlobalValue.NotifyCurrencyUpdated();
         }
         else
             IGetUserData();

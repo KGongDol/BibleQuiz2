@@ -205,7 +205,7 @@ public class CommunityInfo : MonoBehaviour
                 GlobalValue.userData.church = community.name;
                 GlobalValue.userData.churchNo = no;
                 // 메인화면 상단 정보 바꾸기
-                FindObjectOfType<GameManager>().churchTxt.text = GlobalValue.userData.church;
+                GameManager.Instance.churchTxt.text = GlobalValue.userData.church;
 
                 // 이거 닫고 MyCommunityView 띄우기
                 GetComponent<UIPopup>().Hide();

@@ -6,12 +6,14 @@ using UnityEngine.Audio;
 using UnityEngine.UI;
 using Doozy.Engine.UI;
 using TMPro;
+#if UNITY_ANDROID
 using GooglePlayGames;
+#endif
 using SimpleJSON;
 
 public class Settings : MonoBehaviour
 {
-    [Header("Ä«Å×°í¸® ¹öÆ°")]
+    [Header("Ä«ï¿½×°ï¿½ï¿½ï¿½ ï¿½ï¿½Æ°")]
     public UIButton gameSettingBtn;
     public UIButton accountSettingBtn;
     public Sprite selectedSpr;
@@ -19,7 +21,7 @@ public class Settings : MonoBehaviour
     public GameObject gameSettingObj;
     public GameObject accountSettingObj;
 
-    [Header("°ÔÀÓ ¼³Á¤ ºÎºÐ")]
+    [Header("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½")]
     public UIButton muteToggle;
     public GameObject muteCheckMark;
 
@@ -45,7 +47,7 @@ public class Settings : MonoBehaviour
 
     public GameObject fontSizeGroup;
 
-    [Header("°èÁ¤ ¼³Á¤ ºÎºÐ")]
+    [Header("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½")]
     public TextMeshProUGUI userCodeText;
     public UIButton userCodeCopyBtn;
     public UIButton logoutBtn;
@@ -54,10 +56,10 @@ public class Settings : MonoBehaviour
     public TMP_InputField couponIF;
     public UIButton couponSubmitBtn;
 
-    public UIButton helpBtn;        // µµ¿ò¸»
-    public UIButton inquiryBtn;     // ¹®ÀÇ»çÇ×
-    public UIButton privacyBtn;     // °³ÀÎÁ¤º¸Ã³¸®¹æÄ§
-    public UIButton serviceTermBtn; // ¼­ºñ½ºÀÌ¿ë¾à°ü
+    public UIButton helpBtn;        // ï¿½ï¿½ï¿½ï¿½
+    public UIButton inquiryBtn;     // ï¿½ï¿½ï¿½Ç»ï¿½ï¿½ï¿½
+    public UIButton privacyBtn;     // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã³ï¿½ï¿½ï¿½ï¿½Ä§
+    public UIButton serviceTermBtn; // ï¿½ï¿½ï¿½ï¿½ï¿½Ì¿ï¿½ï¿½ï¿½
 
     public GameObject msgPanel;
 
@@ -72,7 +74,7 @@ public class Settings : MonoBehaviour
 
     private void Start()
     {
-        // ÃÊ±âÈ­
+        // ï¿½Ê±ï¿½È­
         gameSettingObj.SetActive(true);
         accountSettingObj.SetActive(false);
         gameSettingBtn.GetComponent<Image>().sprite = selectedSpr;
@@ -80,7 +82,7 @@ public class Settings : MonoBehaviour
         gameSettingBtn.TextMeshProLabel.color = Color.white;
         accountSettingBtn.TextMeshProLabel.color = new Color(45/255.0f, 45/255.0f, 48/255.0f);
 
-        userCodeText.text = "À¯ÀúÄÚµå: " + GlobalValue.userData.id;
+        userCodeText.text = "ï¿½ï¿½ï¿½ï¿½ï¿½Úµï¿½: " + GlobalValue.userData.id;
 
         helpBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
@@ -186,18 +188,26 @@ public class Settings : MonoBehaviour
         {
             GoogleAdmob.Instance.DestroyBannerAd();
 
-            // ·Î±×¾Æ¿ô
+            // ë¡œê·¸ì•„ì›ƒ
+#if UNITY_ANDROID
             ((PlayGamesPlatform)Social.Active).SignOut();
             PlayGamesPlatform.Instance.SignOut();
+#elif UNITY_IOS
+            AppleSignInManager.Instance?.Logout();
+#endif
 
-            // id º¯¼ö ºñ¿ì±â
+            // id ì´ˆê¸°í™”
             TitleManager titleManager = FindObjectOfType<TitleManager>();
-            if(titleManager != null)
+            if (titleManager != null)
             {
                 titleManager.id = string.Empty;
                 titleManager.isLogin = false;
                 titleManager.acType = AccountType.None;
-                titleManager.signGoogleBtn.gameObject.SetActive(true);
+#if UNITY_IOS
+                titleManager.signAppleBtn?.gameObject.SetActive(true);
+#else
+                titleManager.signGoogleBtn?.gameObject.SetActive(true);
+#endif
             }
             else
                 UnityEngine.SceneManagement.SceneManager.LoadScene("02.Title");
@@ -217,13 +227,13 @@ public class Settings : MonoBehaviour
         {
             if (!GlobalValue.g_MuteAudio)
             {
-                // À½¼Ò°Å
+                // ï¿½ï¿½ï¿½Ò°ï¿½
                 GlobalValue.g_MuteAudio = true;
                 muteCheckMark.SetActive(true);
             }
             else
             {
-                // À½¼Ò°Å ÇØÁ¦
+                // ï¿½ï¿½ï¿½Ò°ï¿½ ï¿½ï¿½ï¿½ï¿½
                 GlobalValue.g_MuteAudio = false;
                 muteCheckMark.SetActive(false);
             }
@@ -254,7 +264,7 @@ public class Settings : MonoBehaviour
 
             SetVolume();
 
-            // BGMÀÇ BGM ÁÙÀÌ±â
+            // BGMï¿½ï¿½ BGM ï¿½ï¿½ï¿½Ì±ï¿½
             PlayerPrefs.SetFloat("BgmVolume", GlobalValue.g_BgmVolume);
         });
 
@@ -307,10 +317,10 @@ public class Settings : MonoBehaviour
 
         vibrationBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // Áøµ¿ÀÌ ÄÑÁ®ÀÖ´Ù¸é...
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ö´Ù¸ï¿½...
             if(GlobalValue.g_Vibration)
             {
-                // Áøµ¿²ô±â
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                 vibrationHandle.anchoredPosition = new Vector2(-69, vibrationHandle.anchoredPosition.y);
                 vibrationFilled.SetActive(false);
                 GlobalValue.g_Vibration = false;
@@ -318,7 +328,7 @@ public class Settings : MonoBehaviour
             }
             else
             {
-                // Áøµ¿ÄÑ±â
+                // ï¿½ï¿½ï¿½ï¿½ï¿½Ñ±ï¿½
                 vibrationHandle.anchoredPosition = new Vector2(69, vibrationHandle.anchoredPosition.y);
                 vibrationFilled.SetActive(true);
                 GlobalValue.g_Vibration = true;
@@ -390,7 +400,7 @@ public class Settings : MonoBehaviour
         {
             if(globalValue != null)
             {
-                // ¸¶½ºÅÍ º¼·ý
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 globalValue.bcMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
                 globalValue.doozyMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
                 // BGM
@@ -401,7 +411,7 @@ public class Settings : MonoBehaviour
             }
             else
             {
-                // ¸¶½ºÅÍ º¼·ý
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 bcMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
                 doozyMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
                 // BGM
@@ -415,7 +425,7 @@ public class Settings : MonoBehaviour
         {
             if(globalValue != null)
             {
-                // ¸¶½ºÅÍ º¼·ý
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 globalValue.bcMixer.SetFloat("Master", -80.0f);
                 globalValue.doozyMixer.SetFloat("Master", -80.0f);
                 // BGM
@@ -426,7 +436,7 @@ public class Settings : MonoBehaviour
             }
             else
             {
-                // ¸¶½ºÅÍ º¼·ý
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 bcMixer.SetFloat("Master", -80.0f);
                 doozyMixer.SetFloat("Master", -80.0f);
                 // BGM
@@ -459,52 +469,52 @@ public class Settings : MonoBehaviour
 
             if(sz.Contains("RemoveAd"))
             {
-                // ±¤°íÁ¦°ÅÀÇ °æ¿ì
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
                 couponIF.text = "";
 
-                // ±¤°íÁ¦°Å°¡ ¿Ï·áµÇ¾úÀ¸¸ç Å¸ÀÌÆ² È­¸éÀ¸·Î °¡±â
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å°ï¿½ ï¿½Ï·ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½ï¿½Æ² È­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 UIPopup popup = UIPopup.GetPopup("RemoveAdConfirm");
                 if(popup != null)
                 {
                     popup.Show();
                     RemoveAdConfirm confirm = popup.GetComponent<RemoveAdConfirm>();
-                    confirm.titleText.text = "±¤°íÁ¦°Å ¿Ï·á!";
-                    confirm.guideText.text = "±¤°íÁ¦°Å°¡ ¿Ï·áµÇ¾ú½À´Ï´Ù.\nÀÌÁ¦ºÎÅÍ ¸ðµç ±¤°í°¡ Á¦°ÅµË´Ï´Ù.\nÈ®ÀÎ¹öÆ°À» ´©¸£¸é °èÁ¤ ¾÷µ¥ÀÌÆ®¸¦ À§ÇØ Å¸ÀÌÆ² È­¸éÀ¸·Î ÀÌµ¿ÇÕ´Ï´Ù.";
+                    confirm.titleText.text = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½!";
+                    confirm.guideText.text = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å°ï¿½ ï¿½Ï·ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.\nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ÅµË´Ï´ï¿½.\nÈ®ï¿½Î¹ï¿½Æ°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½ï¿½Æ² È­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ìµï¿½ï¿½Õ´Ï´ï¿½.";
                 }
             }
             else if(sz.Contains("Success"))
             {
-                // ÀÏ¹Ý º¸»ó
+                // ï¿½Ï¹ï¿½ ï¿½ï¿½ï¿½ï¿½
                 couponIF.text = "";
 
-                // ÆÄÆ¼Å¬ ÀÌÆåÆ® & À¯Àú Á¤º¸ °»½Å(ÀÇ»ó, Ä£±¸)
+                // ï¿½ï¿½Æ¼Å¬ ï¿½ï¿½ï¿½ï¿½Æ® & ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½(ï¿½Ç»ï¿½, Ä£ï¿½ï¿½)
                 StartCoroutine(IGetUserData());
                 WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-                wm.message = "ÄíÆù º¸»óÀÌ Áö±ÞµÇ¾ú½À´Ï´Ù.";
+                wm.message = "ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ÞµÇ¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.";
             }
             else if(sz.Contains("Alreay Removed"))
             {
-                // ±¤°í Á¦°Å°¡ ÀÌ¹Ì µÈ »óÅÂ
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Å°ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-                wm.message = "ÀÌ¹Ì ±¤°í°¡ Á¦°ÅµÈ °èÁ¤ÀÌ¹Ç·Î ÄíÆù »ç¿ëÀÌ Ãë¼ÒµÇ¾ú½À´Ï´Ù.";
+                wm.message = "ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Åµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ì¹Ç·ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ÒµÇ¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.";
             }
             else if(sz.Contains("Wrong Serial"))
             {
-                // Àß¸øµÈ ½Ã¸®¾ó ³Ñ¹ö
+                // ï¿½ß¸ï¿½ï¿½ï¿½ ï¿½Ã¸ï¿½ï¿½ï¿½ ï¿½Ñ¹ï¿½
                 WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-                wm.message = "Àß¸øµÈ ÄíÆùÄÚµå ÀÔ´Ï´Ù.";
+                wm.message = "ï¿½ß¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Úµï¿½ ï¿½Ô´Ï´ï¿½.";
             }
             else if(sz.Contains("Expired Coupon"))
             {
-                // ÄíÆùÀÌ ¸ðµÎ ¼ÒÁøµÈ »óÅÂ
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-                wm.message = "¸¸·áµÈ ÄíÆùÀÔ´Ï´Ù.";
+                wm.message = "ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.";
             }
             else if(sz.Contains("Already Used"))
             {
-                // ÄíÆùÀÌ ¸ðµÎ ¼ÒÁøµÈ »óÅÂ
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-                wm.message = "ÀÌ¹Ì µî·ÏÇÑ ÄíÆùÀÔ´Ï´Ù.";
+                wm.message = "ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.";
             }
         }
     }
@@ -530,7 +540,7 @@ public class Settings : MonoBehaviour
                 GlobalValue.userData.talent = N["data"]["talent"];
                 GlobalValue.userData.heart = N["data"]["heart"];
 
-                FindObjectOfType<GameManager>().UpdateUserMoney();
+                GlobalValue.NotifyCurrencyUpdated();
 
                 StartCoroutine(IGetUserItem());
             }

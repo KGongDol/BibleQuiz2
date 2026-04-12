@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 using Doozy.Engine.UI;
 using TMPro;
@@ -28,7 +29,7 @@ public class Closet : MonoBehaviour
     public UIButton shirtBtn;
     public UIButton pantsBtn;
     public UIButton shoesBtn;
-    public UIButton applyBtn; // ¿Ê ¹Ù²Û°Å Àû¿ëÇÏ´Â ¹öÆ°
+    public UIButton applyBtn; // ï¿½ï¿½ ï¿½Ù²Û°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½Æ°
     public UIButton accessoryBtn;
     public UIButton effectBtn;
 
@@ -74,10 +75,10 @@ public class Closet : MonoBehaviour
     public Sprite[] friendOnOffSprites;
     public Sprite[] profileOnOffSprites;
 
-    [Header("±³Ã¼ ¹öÆ° ½ºÇÁ¶óÀÌÆ®")]
+    [Header("ï¿½ï¿½Ã¼ ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®")]
     public Sprite[] changeButtonSprites;
 
-    [Header("Dummy ¿Ê Image")]
+    [Header("Dummy ï¿½ï¿½ Image")]
     public Image eyeImage;
     public Image lipImage;
     public Image hairImage;
@@ -92,7 +93,7 @@ public class Closet : MonoBehaviour
 
     public RectTransform bodyRect;
 
-    [Header("ÇÇºÎ Image")]
+    [Header("ï¿½Çºï¿½ Image")]
     public Image headImage;
     public Image bodyImage;
     public Image legImage;
@@ -118,7 +119,7 @@ public class Closet : MonoBehaviour
     public Image eyeColorBtnImg;
     public Image lipColorBtnImg;
 
-    [Header("À¯Àú Á¤º¸")]
+    [Header("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½")]
     public TextMeshProUGUI nickName;
     public Image expGague;
     public TextMeshProUGUI levelText;
@@ -126,7 +127,7 @@ public class Closet : MonoBehaviour
     public TextMeshProUGUI talentText;
     public TextMeshProUGUI commuText;
 
-    [Header("ÇÁ·ÎÇÊ ÀÌ¹ÌÁö")]
+    [Header("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ï¿½ï¿½")]
     public Image headSkinImg;
     public Image bodySkinImg;
 
@@ -139,25 +140,25 @@ public class Closet : MonoBehaviour
     public Image eyeProfileImg;
     public Image lipProfileImg;
 
-    // ÇÇºÎ»ö
+    // ï¿½ÇºÎ»ï¿½
     int skinColor = 1;
-    // È«Ã¤»ö
+    // È«Ã¤ï¿½ï¿½
     int eyeColor = 1;
-    // ÀÔ¼ú»ö
+    // ï¿½Ô¼ï¿½ï¿½ï¿½
     int lipColor = 1;
 
-    [Header("±âÅ¸")]
+    [Header("ï¿½ï¿½Å¸")]
     public GameObject characterCardPrefab;
     public RectTransform itemContent;
 
-    // DummyÀÇ »çÀÌÁî Á¶ÀýÀ» À§ÇÑ °Å¸®±¸ÇÏ±â
-    public RectTransform clothViewBackRect; // ÀÇ·ù ¸®½ºÆ® ¹è°æÀÇ Rect
-    public RectTransform skinColorListRect; // ÇÇºÎ¼±ÅÃ ½ºÅ©·ÑÀÇ Rect
+    // Dummyï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Å¸ï¿½ï¿½ï¿½ï¿½Ï±ï¿½
+    public RectTransform clothViewBackRect; // ï¿½Ç·ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ Rect
+    public RectTransform skinColorListRect; // ï¿½ÇºÎ¼ï¿½ï¿½ï¿½ ï¿½ï¿½Å©ï¿½ï¿½ï¿½ï¿½ Rect
     public RectTransform dummyTr;
     internal List<UserItem> selectedItemList = new List<UserItem>();
-    internal List<int> releasedItemList = new List<int>();  // ´Ù¸¥ ¼ºº°ÀÇ »óÀÇ, ÇÏÀÇ´Â Âø¿ë ±×´ë·Î À¯ÁöÇÏ±â.
+    internal List<int> releasedItemList = new List<int>();  // ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½Ç´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½×´ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½.
 
-    bool isFirstEnt = true; // Closet ÃÖÃÊÁøÀÔ
+    bool isFirstEnt = true; // Closet ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
     ItemType selType = ItemType.hair;
 
@@ -165,7 +166,7 @@ public class Closet : MonoBehaviour
 
     public GameAbilityText abt;
 
-    bool selGender = GlobalValue.userData.gender; // ¼±ÅÃÇÑ ÀÇ»ó ¼ºº° (true¸é ³²ÀÚ, false¸é ¿©ÀÚ) Ã³À½ ½ÃÀÛ½Ã¿¡´Â Âø¿ëÇÑ ÀÇ»ó¼³Á¤
+    bool selGender = GlobalValue.userData.gender; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ç»ï¿½ ï¿½ï¿½ï¿½ï¿½ (trueï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, falseï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½) Ã³ï¿½ï¿½ ï¿½ï¿½ï¿½Û½Ã¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ç»ï¿½ï¿½ï¿½
 
     List<GameObject> effectList = new List<GameObject>();
 
@@ -173,7 +174,7 @@ public class Closet : MonoBehaviour
     {
         DummySizeInit();
 
-        selGender = GlobalValue.userData.gender; // ¼±ÅÃÇÑ ÀÇ»ó ¼ºº° (true¸é ³²ÀÚ, false¸é ¿©ÀÚ) Ã³À½ ½ÃÀÛ½Ã¿¡´Â Âø¿ëÇÑ ÀÇ»ó¼³Á¤
+        selGender = GlobalValue.userData.gender; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ç»ï¿½ ï¿½ï¿½ï¿½ï¿½ (trueï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, falseï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½) Ã³ï¿½ï¿½ ï¿½ï¿½ï¿½Û½Ã¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ç»ï¿½ï¿½ï¿½
 
         RefreshUserMoney();
         ProfileInit();
@@ -189,7 +190,7 @@ public class Closet : MonoBehaviour
         selectedItemList = new List<UserItem>();
         RefreshItemList();
 
-        // ÁøÀÔ½Ã Á¨´õ¼³Á¤
+        // ï¿½ï¿½ï¿½Ô½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         skinColor = GlobalValue.userData.skinColor;
         ChangeSkinColor(GlobalValue.userData.skinColor, selGender);
 
@@ -207,7 +208,7 @@ public class Closet : MonoBehaviour
             transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
     }
 
-    // »óÀÇ¸¦ ¼±ÅÃÇÏ°í ÇÏÀÇ Ä«Å×°í¸®·Î ³Ñ¾î°¬´Âµ¥ »óÀÇ ¹Ì¸®º¸±â°¡ Ãë¼ÒµÇ´Â °æ¿ì
+    // ï¿½ï¿½ï¿½Ç¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ¾î°¬ï¿½Âµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ï¿½â°¡ ï¿½ï¿½ÒµÇ´ï¿½ ï¿½ï¿½ï¿½
 
     private void Start()
     {
@@ -251,7 +252,7 @@ public class Closet : MonoBehaviour
             }
         });
 
-        #region ¹öÆ° ´ë±âÇÔ¼ö
+        #region ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½
         skinBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             skinOnOffImg.sprite = skinOnOffSprites[1];
@@ -350,8 +351,8 @@ public class Closet : MonoBehaviour
                 itemList[i] = selectedItemList[i].no;
             }
 
-            // selGender·Î ¾Æ¹ÙÅ¸ ¼³Á¤ÇÏ±â.
-            // »óÀÇ¿Í ÇÏÀÇ´Â ÇöÀç ¼±ÅÃÁßÀÌ ¾Æ´Ñ ¼ºº°ÀÇ Âø¿ëÁßÀÎ ¾ÆÀÌÅÛÀ» ³Ñ±â±â
+            // selGenderï¿½ï¿½ ï¿½Æ¹ï¿½Å¸ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½.
+            // ï¿½ï¿½ï¿½Ç¿ï¿½ ï¿½ï¿½ï¿½Ç´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ±ï¿½ï¿½
 
             applyBtn.gameObject.SetActive(false);
             StartCoroutine(IUpdateEquipCloth(itemList, releasedItemList));
@@ -465,11 +466,11 @@ public class Closet : MonoBehaviour
     //    }
     //}
 
-    // È­¸é Å©±â¿¡ ¸ÂÃß¾î ´õ¹Ì »çÀÌÁî Á¶Àý
+    // È­ï¿½ï¿½ Å©ï¿½â¿¡ ï¿½ï¿½ï¿½ß¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     void DummySizeInit()
     {
-        // ÇÏ´ÜÀÇ ÀÇ·ù¸ñ·Ï ¹è°æÀÇ »ó´ÜÀ¸·ÎºÎÅÍ ÇÇºÎ »ö±ò¸®½ºÆ® ÇÏ´Ü±îÁöÀÇ °Å¸®
-        //float factor = Screen.height / 1920; // MasterCanvasÀÇ CanvasScaler Ref Resolution ±âÁØ°ªÀÌ FHD ÀÌ¹Ç·Î ÇöÀç ÇØ»óµµ¿¡ ¸Â°Ô °è¼ö°ªÀ» ±¸ÇÔ
+        // ï¿½Ï´ï¿½ï¿½ï¿½ ï¿½Ç·ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îºï¿½ï¿½ï¿½ ï¿½Çºï¿½ ï¿½ï¿½ï¿½ò¸®½ï¿½Æ® ï¿½Ï´Ü±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Å¸ï¿½
+        //float factor = Screen.height / 1920; // MasterCanvasï¿½ï¿½ CanvasScaler Ref Resolution ï¿½ï¿½ï¿½Ø°ï¿½ï¿½ï¿½ FHD ï¿½Ì¹Ç·ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ø»óµµ¿ï¿½ ï¿½Â°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         float canvasHeight = GameObject.Find("MasterCanvas").GetComponent<RectTransform>().sizeDelta.y;
         float dist = (canvasHeight + skinColorListRect.anchoredPosition.y - clothViewBackRect.rect.yMax);
         float size = dist * 0.7f;
@@ -484,17 +485,17 @@ public class Closet : MonoBehaviour
         commuText.text = GlobalValue.userData.church;
     }
 
-    #region Ä«Å×°í¸® ¹öÆ° ±×·ì ½ºÇÁ¶óÀÌÆ® ½ºÀ§Ä¡ ÇÔ¼öµé
-    // ÇÇºÎ »ö»ó°ª ¹öÆ° ±×·ìÀÇ ½ºÇÁ¶óÀÌÆ® ½ºÀ§Ä¡.
+    #region Ä«ï¿½×°ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½×·ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½Ä¡ ï¿½Ô¼ï¿½ï¿½ï¿½
+    // ï¿½Çºï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½×·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½Ä¡.
     void SkinColorBtnsSpriteSwitch(ItemType itemType)
     {
         // Skin Color Set
         if (itemType == ItemType.hair)
         {
-            // ¹öÆ° Ç¥½Ã On/Off
+            // ï¿½ï¿½Æ° Ç¥ï¿½ï¿½ On/Off
             skinColorBtnImg.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
 
-            // ºÎÀ§ Ç¥½Ã On/Off
+            // ï¿½ï¿½ï¿½ï¿½ Ç¥ï¿½ï¿½ On/Off
             skinColorImg.sprite = hairSprs[1];
         }
         else
@@ -506,10 +507,10 @@ public class Closet : MonoBehaviour
         // Eye Color Set
         if (itemType == ItemType.eye)
         {
-            // ¹öÆ° Ç¥½Ã On/Off
+            // ï¿½ï¿½Æ° Ç¥ï¿½ï¿½ On/Off
             eyeColorBtnImg.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
 
-            // ºÎÀ§ Ç¥½Ã On/Off
+            // ï¿½ï¿½ï¿½ï¿½ Ç¥ï¿½ï¿½ On/Off
             eyeColorImg.sprite = eyeSprs[1];
         }
         else
@@ -521,10 +522,10 @@ public class Closet : MonoBehaviour
         // Lip Color Set
         if (itemType == ItemType.lip)
         {
-            // ¹öÆ° Ç¥½Ã On/Off
+            // ï¿½ï¿½Æ° Ç¥ï¿½ï¿½ On/Off
             lipColorBtnImg.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
 
-            // ºÎÀ§ Ç¥½Ã On/Off
+            // ï¿½ï¿½ï¿½ï¿½ Ç¥ï¿½ï¿½ On/Off
             lipColorImg.sprite = lipSprs[1];
         }
         else
@@ -534,15 +535,15 @@ public class Closet : MonoBehaviour
         }
     }
 
-    // ÀÇ·ù Ä«Å×°í¸® ¹öÆ° ±×·ìÀÇ ½ºÇÁ¶óÀÌÆ®¸¦ ½ºÀ§Ä¡ÇÏ±â.
+    // ï¿½Ç·ï¿½ Ä«ï¿½×°ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½×·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ä¡ï¿½Ï±ï¿½.
     void BtnsSpriteSwitch(ItemType itemType)
     {
         if(itemType == ItemType.eye)
         {
-            // ¹öÆ° Ç¥½Ã On/Off
+            // ï¿½ï¿½Æ° Ç¥ï¿½ï¿½ On/Off
             eyeBtnImg.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
 
-            // ºÎÀ§ Ç¥½Ã On/Off
+            // ï¿½ï¿½ï¿½ï¿½ Ç¥ï¿½ï¿½ On/Off
             eyeImg.sprite = eyeSprs[1];
         }
         else
@@ -630,7 +631,7 @@ public class Closet : MonoBehaviour
     }
     #endregion
 
-    #region ÇÇºÎ/´«/ÀÔ¼ú »ö±ò º¯°æ ÇÔ¼ö
+    #region ï¿½Çºï¿½/ï¿½ï¿½/ï¿½Ô¼ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½
     void ChangeSkinColor(int skinColor, bool gender)
     {
         string genderPath = "Male";
@@ -638,34 +639,37 @@ public class Closet : MonoBehaviour
 
         if (gender == true)
         {
-            // ³²ÀÚÀÏ°æ¿ì
+            // ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ï¿½
             genderPath = "Male";
         }
         else
             genderPath = "Female";
 
-        // ¸Ó¸® ¼³Á¤
+        // ï¿½Ó¸ï¿½ ï¿½ï¿½ï¿½ï¿½
         bodyPath = "Skin/Stand/Head/Head_" + skinColor + ".png";
         Addressables.LoadAssetAsync<Sprite>(bodyPath).Completed += (spr) =>
         {
+            if (spr.Status != AsyncOperationStatus.Succeeded) return;
             if (headImage.sprite != null)
                 Addressables.Release(headImage.sprite);
             headImage.sprite = spr.Result;
         };
 
-        // »óÃ¼ ¼³Á¤
+        // ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½
         bodyPath = "Skin/Stand/" + genderPath + "/Body/Body_" + skinColor + ".png";
         Addressables.LoadAssetAsync<Sprite>(bodyPath).Completed += (spr) =>
         {
+            if (spr.Status != AsyncOperationStatus.Succeeded) return;
             if (bodyImage.sprite != null)
                 Addressables.Release(bodyImage.sprite);
             bodyImage.sprite = spr.Result;
         };
 
-        // ÇÏÃ¼ ¼³Á¤
+        // ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½
         bodyPath = "Skin/Stand/" + genderPath + "/Leg/Leg_" + skinColor + ".png";
         Addressables.LoadAssetAsync<Sprite>(bodyPath).Completed += (spr) =>
         {
+            if (spr.Status != AsyncOperationStatus.Succeeded) return;
             if (legImage.sprite != null)
                 Addressables.Release(legImage.sprite);
             legImage.sprite = spr.Result;
@@ -698,6 +702,7 @@ public class Closet : MonoBehaviour
             eyePath = GlobalValue.charStandPath + "Eye/" + itemPath + "/" + itemPath + "_" + eyeColor + ".png";
             Addressables.LoadAssetAsync<Sprite>(eyePath).Completed += (spr) =>
             {
+                if (spr.Status != AsyncOperationStatus.Succeeded) return;
                 if (eyeImage.sprite != null)
                     Addressables.Release(eyeImage.sprite);
                 eyeImage.sprite = spr.Result;
@@ -731,6 +736,7 @@ public class Closet : MonoBehaviour
             lipPath = GlobalValue.charStandPath + "Lip/" + itemPath + "/" + itemPath + "_" + lipColor + ".png";
             Addressables.LoadAssetAsync<Sprite>(lipPath).Completed += (spr) =>
             {
+                if (spr.Status != AsyncOperationStatus.Succeeded) return;
                 if (lipImage.sprite != null)
                     Addressables.Release(lipImage.sprite);
 
@@ -758,7 +764,7 @@ public class Closet : MonoBehaviour
 
         int child = itemContent.childCount;
         releasedItemList.Clear();
-        // ÀÎº¥Åä¸® ÃÊ±âÈ­
+        // ï¿½Îºï¿½ï¿½ä¸® ï¿½Ê±ï¿½È­
         for(int i =0; i < child; i++)
         {
             Destroy(itemContent.GetChild(i).gameObject);
@@ -770,29 +776,29 @@ public class Closet : MonoBehaviour
 
             ItemCardNode node = null;
 
-            // ¾ÆÀÌÅÛ Ä«µå´Â ¼±ÅÃÇÑ Ä«Å×°í¸®¿Í ÀÏÄ¡ÇÒ ¶§¸¸...
-            if (userItem.itemType == selType || (selType == ItemType.shirt && userItem.itemType == ItemType.tightShirt)) // ¿©±â¼­´Â ¾Ç¼¼»ç¸® Á¦¿Ü
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½...
+            if (userItem.itemType == selType || (selType == ItemType.shirt && userItem.itemType == ItemType.tightShirt)) // ï¿½ï¿½ï¿½â¼­ï¿½ï¿½ ï¿½Ç¼ï¿½ï¿½ç¸® ï¿½ï¿½ï¿½ï¿½
             {
-                // »óÀÇ¿Í ÇÏÀÇÀÇ °æ¿ì¿¡´Â...
+                // ï¿½ï¿½ï¿½Ç¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ì¿¡ï¿½ï¿½...
                 if(selType == ItemType.shirt || selType == ItemType.pants)
                 {
-                    // ¼ºº°À» ±¸ºÐÇÏ¿© ÀÎ½ºÅÏ½Ì
+                    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ ï¿½Î½ï¿½ï¿½Ï½ï¿½
                     if (GlobalValue.userItemList[i].gender == selGender)
                     {
-                        // ¾ÆÀÌÅÛ Ä«µå ÀÎ½ºÅÏ½º
+                        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½ï¿½ ï¿½Î½ï¿½ï¿½Ï½ï¿½
                         node = Instantiate(characterCardPrefab, itemContent).GetComponent<ItemCardNode>();
                         node.userItem = userItem;
                     }
                 }
-                else // ³ª¸ÓÁöÀÇ °æ¿ì ¼ºº°À» ±¸ºÐÇÏÁö ¾Ê°í ÀÎ½ºÅÏ½º
+                else // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ ï¿½Î½ï¿½ï¿½Ï½ï¿½
                 {
-                    // ¾ÆÀÌÅÛ Ä«µå ÀÎ½ºÅÏ½º (ÀÌÆåÆ®µµ ¿©±â¿¡ Æ÷ÇÔ)
+                    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½ï¿½ ï¿½Î½ï¿½ï¿½Ï½ï¿½ (ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½â¿¡ ï¿½ï¿½ï¿½ï¿½)
                     node = Instantiate(characterCardPrefab, itemContent).GetComponent<ItemCardNode>();
 
                     node.userItem = userItem;
                 }
 
-                // ÀåÂø ¿©ºÎ
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 if(node != null)
                 {
                     if(node.userItem.isEquip)
@@ -802,14 +808,14 @@ public class Closet : MonoBehaviour
                 }
             }
 
-            // ¾Ç¼¼¼­¸® ¹üÀ§
+            // ï¿½Ç¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             if (selType == ItemType.accessory && ((int)userItem.itemType > 10 && (int)userItem.itemType < 20))
             {
-                // ¾ÆÀÌÅÛ Ä«µå ÀÎ½ºÅÏ½º
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½ï¿½ ï¿½Î½ï¿½ï¿½Ï½ï¿½
                 node = Instantiate(characterCardPrefab, itemContent).GetComponent<ItemCardNode>();
                 node.userItem = userItem;
 
-                // ÀåÂø ¿©ºÎ
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 if (node.userItem.isEquip)
                     node.equipmentText.gameObject.SetActive(true);
                 else
@@ -818,7 +824,7 @@ public class Closet : MonoBehaviour
 
             Item matchingItem = new Item();
 
-            // À¯Àú¾ÆÀÌÅÛ¿¡ ÇØ´çÇÏ´Â "¾ÆÀÌÅÛ Á¤º¸" Ã£±â
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Û¿ï¿½ ï¿½Ø´ï¿½ï¿½Ï´ï¿½ "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½" Ã£ï¿½ï¿½
             for (int j =0; j < GlobalValue.productList.Count; j++)
             {
                 if(userItem.itemId == GlobalValue.productList[j].no)
@@ -836,7 +842,7 @@ public class Closet : MonoBehaviour
                 }
             }
 
-            // ¸®¼Ò½º °¡Á®¿Ã °æ·Î Á¤ÇÏ±â
+            // ï¿½ï¿½ï¿½Ò½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï±ï¿½
             string typePath = "";
             Image tempImg = null;
 
@@ -891,7 +897,7 @@ public class Closet : MonoBehaviour
                 tempImg = lipImage;
             }
 
-            // ½ºÇÁ¶óÀÌÆ® ¸®¼Ò½º °¡Á®¿À±â
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½Ò½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             string itemPath = GlobalValue.charStandPath + typePath + matchingItem.path;
 
             if(matchingItem.itemType == ItemType.eye)
@@ -903,13 +909,14 @@ public class Closet : MonoBehaviour
                 itemPath += "_" + lipColor;
             }
 
-            // ¾ÆÀÌÅÛ Ä«µå
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½ï¿½
             if (node != null)
             {
                 if(matchingItem.itemType != ItemType.effect)
                 {
                     Addressables.LoadAssetAsync<Sprite>(itemPath + ".png").Completed += (spr) =>
                     {
+                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                         if (node.itemImage.sprite != null)
                             Addressables.Release(node.itemImage.sprite);
                         node.itemImage.sprite = spr.Result;
@@ -920,14 +927,15 @@ public class Closet : MonoBehaviour
                     node.headImg.SetActive(false);
                     node.bodyImg.SetActive(false);
                     node.legImg.SetActive(false);
-                    // ÀÌÆåÆ®ÀÏ °æ¿ì
+                    // ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½
                     GlobalValue globalValue = FindObjectOfType<GlobalValue>();
-                    node.itemImage.gameObject.SetActive(false); // ±âÁ¸ ÀÌ¹ÌÁö ²ô±â
+                    node.itemImage.gameObject.SetActive(false); // ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
                     foreach (AssetReferenceGameObject effect in globalValue.effectUI_Front_Prefabs_Ref)
                     {
                         Addressables.LoadResourceLocationsAsync(effect).Completed += (handle) =>
                         {
+                            if (handle.Status != AsyncOperationStatus.Succeeded) { Addressables.Release(handle); return; }
                             for (int i = 0; i < handle.Result.Count; i++)
                             {
                                 string key = handle.Result[i].PrimaryKey;
@@ -936,6 +944,7 @@ public class Closet : MonoBehaviour
                                 {
                                     Addressables.InstantiateAsync(key, node.productTr).Completed += (obj) =>
                                     {
+                                        if (obj.Status != AsyncOperationStatus.Succeeded) return;
                                         GameObject effectImg = obj.Result;
                                         effectImg.transform.localPosition = new Vector2(3, -1);
                                         RectTransform imgRect = effectImg.GetComponent<RectTransform>();
@@ -958,6 +967,7 @@ public class Closet : MonoBehaviour
                     {
                         Addressables.LoadResourceLocationsAsync(effect).Completed += (handle) =>
                         {
+                            if (handle.Status != AsyncOperationStatus.Succeeded) { Addressables.Release(handle); return; }
                             for (int i = 0; i < handle.Result.Count; i++)
                             {
                                 string key = handle.Result[i].PrimaryKey;
@@ -966,6 +976,7 @@ public class Closet : MonoBehaviour
                                 {
                                     Addressables.InstantiateAsync(key, node.productTr).Completed += (obj) =>
                                     {
+                                        if (obj.Status != AsyncOperationStatus.Succeeded) return;
                                         GameObject effectImg = obj.Result;
                                         effectImg.transform.localPosition = new Vector2(3, -1);
                                         RectTransform imgRect = effectImg.GetComponent<RectTransform>();
@@ -989,14 +1000,14 @@ public class Closet : MonoBehaviour
                 node.type = matchingItem.itemType;
             }
 
-            // ÀÔ°íÀÖ´ø ¿ÊÀ¸·Î ¾Æ¹ÙÅ¸ ¼³Á¤
-            // But!! ÀÌ¹Ì selectedItemList¿¡ °°Àº À¯ÇüÀÇ ¾ÆÀÌÅÛÀÌ ÀÖ´Ù¸é Ãß°¡ÇÏÁö ¾Ê´Â´Ù.
+            // ï¿½Ô°ï¿½ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ¹ï¿½Å¸ ï¿½ï¿½ï¿½ï¿½
+            // But!! ï¿½Ì¹ï¿½ selectedItemListï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´Ù¸ï¿½ ï¿½ß°ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´Â´ï¿½.
             if (userItem.isEquip)
             {
-                bool isDo = true;    // ¼¿·ºÆ¼µå¿¡ ÀÌ¹Ì °°Àº À¯ÇüÀÇ Ç×¸ñÀÌ ÀÖ´ÂÁö
-                bool isExist = false; // ¼¿·ºÆ¼µå¿¡ ÀÌ¹Ì ÇØ´ç Ç×¸ñÀÌ ÀÖ´ÂÁö
+                bool isDo = true;    // ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½å¿¡ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½×¸ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ï¿½ï¿½
+                bool isExist = false; // ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½å¿¡ ï¿½Ì¹ï¿½ ï¿½Ø´ï¿½ ï¿½×¸ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ï¿½ï¿½
 
-                // ÀÌ¹Ì °°Àº À¯ÇüÀÎµ¥ ´Ù¸¥ ¾ÆÀÌÅÛÀÌ ¼±ÅÃµÇ¾î ÀÖ´ÂÁö °Ë»ç
+                // ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Îµï¿½ ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ÃµÇ¾ï¿½ ï¿½Ö´ï¿½ï¿½ï¿½ ï¿½Ë»ï¿½
                 for (int j =0; j<selectedItemList.Count; j++)
                 {
                     if(selectedItemList[j].itemType == userItem.itemType || (selectedItemList[j].itemType == ItemType.shirt && userItem.itemType == ItemType.tightShirt)
@@ -1004,7 +1015,7 @@ public class Closet : MonoBehaviour
                     {
                         if(userItem.no != selectedItemList[j].no)
                         {
-                            isDo = false; // false¶ó¸é ¾Æ¹ÙÅ¸¸¦ ÀÌ ¾ÆÀÌÅÛÀ¸·Î ¹Ù²ãÁÖ°Å³ª ¼±ÅÃµÆ´Ù´Â Å×µÎ¸® Ç¥½Ã¸¦ ¾ÈÄÑµµ µÈ´Ù.
+                            isDo = false; // falseï¿½ï¿½ï¿½ ï¿½Æ¹ï¿½Å¸ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù²ï¿½ï¿½Ö°Å³ï¿½ ï¿½ï¿½ï¿½ÃµÆ´Ù´ï¿½ ï¿½×µÎ¸ï¿½ Ç¥ï¿½Ã¸ï¿½ ï¿½ï¿½ï¿½Ñµï¿½ ï¿½È´ï¿½.
                         }
 
                         isExist = true;
@@ -1013,31 +1024,32 @@ public class Closet : MonoBehaviour
 
                 if (tempImg != null || matchingItem.itemType == ItemType.effect)
                 {
-                    // »óÀÇ¿Í ÇÏÀÇÀÎ °æ¿ì ¼ºº° ±¸ºÐÇØ¼­ ÀÔ±â.
+                    // ï¿½ï¿½ï¿½Ç¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½ ï¿½Ô±ï¿½.
                     if (userItem.itemType == ItemType.shirt || userItem.itemType == ItemType.tightShirt || userItem.itemType == ItemType.pants)
                     {
                         if(selGender == userItem.gender && isDo)
                         {
                             Addressables.LoadAssetAsync<Sprite>(itemPath + ".png").Completed += (spr) =>
                             {
+                                if (spr.Status != AsyncOperationStatus.Succeeded) return;
                                 if (tempImg.sprite != null)
                                     Addressables.Release(tempImg.sprite);
                                 tempImg.sprite = spr.Result;
                             };
                         }
-                        // ´Ù¸¥ ¼ºº°ÀÇ »óÀÇ ÇÏÀÇ´Â ÀåÂøÀ» À¯ÁöÇÏ±â À§ÇÔ.
+                        // ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ç´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ ï¿½ï¿½ï¿½ï¿½.
                         else if(selGender != userItem.gender)
                         {
                             releasedItemList.Add(userItem.no);
                         }
 
-                        // Å¸ÀÌÆ® ¼ÅÃ÷°¡ ¹ÙÁöº¸´Ù À§·Î ¿Ã¶ó¿Í¾ß ÇÔ.
+                        // Å¸ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ã¶ï¿½Í¾ï¿½ ï¿½ï¿½.
                         if (userItem.itemType == ItemType.tightShirt && userItem.isEquip && selGender == userItem.gender && isDo)
                         {
                             bodyRect.SetSiblingIndex(2);
                         }
 
-                        // ±×³É ¼ÅÃ÷°¡ ¹ÙÁöº¸´Ù ¾Æ·¡·Î ³»·Á°¡¾ß ÇÔ.
+                        // ï¿½×³ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½.
                         if (userItem.itemType == ItemType.shirt && userItem.isEquip && selGender == userItem.gender && isDo)
                         {
                             bodyRect.SetSiblingIndex(3);
@@ -1045,7 +1057,7 @@ public class Closet : MonoBehaviour
                     }
                     else
                     { 
-                        // ¾ÆÀÌÅÛ ¸ñ·Ï ³ëµå¿¡ ½ºÇÁ¶óÀÌÆ® ³Ö±â
+                        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½Ö±ï¿½
                         if (isDo)
                         {
                             if ((int)userItem.itemType >= 10 && (int)userItem.itemType < 20)
@@ -1054,6 +1066,7 @@ public class Closet : MonoBehaviour
                                 {
                                     Addressables.LoadAssetAsync<Sprite>(itemPath + ".png").Completed += (spr) =>
                                     {
+                                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                                         if (tempImg.sprite != null)
                                             Addressables.Release(tempImg.sprite);
                                         tempImg.sprite = spr.Result;
@@ -1073,6 +1086,7 @@ public class Closet : MonoBehaviour
                                 {
                                     Addressables.LoadAssetAsync<Sprite>(itemPath + ".png").Completed += (spr) =>
                                     {
+                                        if (spr.Status != AsyncOperationStatus.Succeeded) return;
                                         if (tempImg.sprite != null)
                                             Addressables.Release(tempImg.sprite);
                                         tempImg.sprite = spr.Result;
@@ -1085,14 +1099,16 @@ public class Closet : MonoBehaviour
                                     {
                                         Addressables.LoadResourceLocationsAsync(prefab).Completed += (handle) =>
                                         {
+                                            if (handle.Status != AsyncOperationStatus.Succeeded) { Addressables.Release(handle); return; }
                                             for(int i=0; i<handle.Result.Count; i++)
                                             {
                                                 string key = handle.Result[i].PrimaryKey;
 
                                                 if(key.Contains(matchingItem.path + "_Front"))
-                                                { 
+                                                {
                                                     Addressables.InstantiateAsync(key, effectFront).Completed += (obj) =>
                                                     {
+                                                        if (obj.Status != AsyncOperationStatus.Succeeded) return;
                                                         GameObject effect = obj.Result;
                                                         EffectData effectData = effect.GetComponent<EffectData>();
 
@@ -1128,6 +1144,7 @@ public class Closet : MonoBehaviour
                                     {
                                         Addressables.LoadResourceLocationsAsync(prefab).Completed += (handle) =>
                                         {
+                                            if (handle.Status != AsyncOperationStatus.Succeeded) { Addressables.Release(handle); return; }
                                             for(int i =0; i<handle.Result.Count; i++)
                                             {
                                                 string key = handle.Result[i].PrimaryKey;
@@ -1136,6 +1153,7 @@ public class Closet : MonoBehaviour
                                                 {
                                                     Addressables.InstantiateAsync(key, effectBack).Completed += (obj) =>
                                                     {
+                                                        if (obj.Status != AsyncOperationStatus.Succeeded) return;
                                                         GameObject effect = obj.Result;
                                                         EffectData effectData = effect.GetComponent<EffectData>();
 
@@ -1172,13 +1190,13 @@ public class Closet : MonoBehaviour
                     }
                 }
 
-                // ÀåÂøµÈ Àåºñ¸¦ ¼¿·ºÆ¼µå¿¡ ÀÚµ¿À¸·Î ³Ö¾îÁÖ´Â °æ¿ì.
-                // - Ã³À½ ¿ÊÀå¿¡ ÁøÀÔÇÑ °æ¿ì.
-                // - ¼ºº°À» ¹Ù²Û°æ¿ì.
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½å¿¡ ï¿½Úµï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö¾ï¿½ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½.
+                // - Ã³ï¿½ï¿½ ï¿½ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½.
+                // - ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù²Û°ï¿½ï¿½.
                 if(isExist == false)
                 {
-                    // ¾×¼¼¼­¸®, ÀÌÆåÆ®¸¦ Á¦¿ÜÇÑ ÀåÂøÁßÀÎ ÀÇ»óÀº ¼ø¼­´ë·Î ¼±ÅÃ¸ñ·Ï¿¡ ³Ö±â ( 0=Çì¾î, 1=»óÀÇ, 2=ÇÏÀÇ, 3=½Å¹ß )
-                    // But!! ÀÌ¹Ì selectedItemList¿¡ °°Àº À¯ÇüÀÇ ¾ÆÀÌÅÛÀÌ ÀÖ´Ù¸é Ãß°¡ÇÏÁö ¾Ê´Â´Ù.
+                    // ï¿½×¼ï¿½ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ç»ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ã¸ï¿½Ï¿ï¿½ ï¿½Ö±ï¿½ ( 0=ï¿½ï¿½ï¿½, 1=ï¿½ï¿½ï¿½ï¿½, 2=ï¿½ï¿½ï¿½ï¿½, 3=ï¿½Å¹ï¿½ )
+                    // But!! ï¿½Ì¹ï¿½ selectedItemListï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´Ù¸ï¿½ ï¿½ß°ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´Â´ï¿½.
                     if ((selectedItemList.Count > (int)userItem.itemType || (userItem.itemType == ItemType.tightShirt && selectedItemList.Count > 1)) && userItem.itemType != ItemType.accessory 
                         && userItem.itemType != ItemType.glasses && userItem.itemType != ItemType.earing && userItem.itemType != ItemType.painting &&
                         userItem.itemType != ItemType.lip && userItem.itemType != ItemType.eye
@@ -1214,7 +1232,7 @@ public class Closet : MonoBehaviour
                         else
                         {
                             if(isFirstEnt)
-                                selectedItemList.Add(userItem); // ¾×¼¼¼­¸®´Â ±×³É ³ÖÀÚ ...
+                                selectedItemList.Add(userItem); // ï¿½×¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½×³ï¿½ ï¿½ï¿½ï¿½ï¿½ ...
                         }
                     }
 
@@ -1239,7 +1257,7 @@ public class Closet : MonoBehaviour
         isFirstEnt = false;
     }
 
-    // ¾ÆÀÌÅÛ Ä«µå ¼±ÅÃÇÒ °æ¿ì Å×µÎ¸® º¯°æ°ú ¸®½ºÆ® º¯°æ
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½×µÎ¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
     public bool ModifySelectedItemList(ItemCardNode cardNode)
     {
         bool isFind = false;
@@ -1254,14 +1272,14 @@ public class Closet : MonoBehaviour
 
         for (int i = 0; i < selectedItemList.Count; i++)
         {
-            // ÀÌ¹Ì ¼±ÅÃÇÑ ¾×¼¼¼­¸®³ª È¿°ú¸¦ ´Ù½Ã ´­·¶À» ¶§´Â Âø¿ë ÇØÁ¦ÇÏ±â
+            // ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½×¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È¿ï¿½ï¿½ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½
             if(selectedItemList[i] == cardNode.userItem && (int)cardNode.userItem.itemType > 10)
             {
-                // ¾ÆÀÌÅÛ Å×µÎ¸® ²ô±â
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½×µÎ¸ï¿½ ï¿½ï¿½ï¿½ï¿½
                 cardNode.selectedBorder.SetActive(false);
                 selectedItemList.RemoveAt(i);
 
-                // ¾Ç¼¼¼­¸® ¹× È¿°ú ¿ÀºêÁ§Æ® ²ô±â
+                // ï¿½Ç¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ È¿ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
                 if (cardNode.userItem.itemType == ItemType.glasses)
                 {
                     glassesImage.sprite = null;
@@ -1294,12 +1312,12 @@ public class Closet : MonoBehaviour
                 return true;
             }
 
-            // °°Àº Á¾·ùÀÇ ¾ÆÀÌÅÛ Ã£±â
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½
             if (selectedItemList[i].itemType == cardNode.userItem.itemType ||
                 ((int)selectedItemList[i].itemType == 1 && (int)cardNode.userItem.itemType == 4) ||
                 ((int)selectedItemList[i].itemType == 4 && (int)cardNode.userItem.itemType == 1))
             {
-                // Ã£¾Ò´Ù¸é ±âÁ¸ ¼±ÅÃµÈ ¾ÆÀÌÅÛ Å×µÎ¸® ²ô±â
+                // Ã£ï¿½Ò´Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ãµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½×µÎ¸ï¿½ ï¿½ï¿½ï¿½ï¿½
                 int cardCount = itemContent.childCount;
 
                 for (int j = 0; j < cardCount; j++)
@@ -1308,37 +1326,39 @@ public class Closet : MonoBehaviour
                     node.selectedBorder.SetActive(false);
                 }
 
-                // ¼±ÅÃÇÑ ¾ÆÀÌÅÛ Å×µÎ¸® ÄÑ±â
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½×µÎ¸ï¿½ ï¿½Ñ±ï¿½
                 cardNode.selectedBorder.SetActive(true);
                 isFind = true;
 
-                // ¸®½ºÆ® º¯°æ
+                // ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
                 selectedItemList[i] = cardNode.userItem;
             }
         }
-        // »óÃ¼ ¼³Á¤
+        // ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½
         bodyPath = "Skin/Stand/" + genderPath + "/Body/Body_" + skinColor + ".png";
         Addressables.LoadAssetAsync<Sprite>(bodyPath).Completed += (spr) =>
         {
+            if (spr.Status != AsyncOperationStatus.Succeeded) return;
             if (bodyImage.sprite != null)
                 Addressables.Release(bodyImage.sprite);
             bodyImage.sprite = spr.Result;
         };
-        // ÇÏÃ¼ ¼³Á¤
+        // ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½
         bodyPath = "Skin/Stand/" + genderPath + "/Leg/Leg_" + skinColor + ".png";
         Addressables.LoadAssetAsync<Sprite>(bodyPath).Completed += (spr) =>
         {
+            if (spr.Status != AsyncOperationStatus.Succeeded) return;
             if (legImage.sprite != null)
                 Addressables.Release(legImage.sprite);
             legImage.sprite = spr.Result;
         };
 
-        // ¸¸¾à Âø¿ëÁßÀÎ ¾ÆÀÌÅÛÀÌ ¾ø¾î¼­ ¸®½ºÆ®¿¡¼­ Ä«Å×°í¸®¸¦ Ã£Áö ¸øÇß´Ù¸é »õ·Î Ãß°¡ÇÏ±â
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î¼­ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ï¿½ß´Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ß°ï¿½ï¿½Ï±ï¿½
         if (!isFind)
         {
             selectedItemList.Add(cardNode.userItem);
 
-            // Å×µÎ¸® ÄÑ±â
+            // ï¿½×µÎ¸ï¿½ ï¿½Ñ±ï¿½
             cardNode.selectedBorder.SetActive(true);
         }
 
@@ -1347,16 +1367,16 @@ public class Closet : MonoBehaviour
         return false;
     }
 
-    // ¼±ÅÃÇÑ ¿Ê Áß º¯°æ»çÇ× ÀÖÀ» °æ¿ì Àû¿ë ¹öÆ° È°¼ºÈ­
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° È°ï¿½ï¿½È­
     public void CheckChanges()
     {
         bool existChanges = false;
 
-        // Ä³¸¯ÅÍÀÇ ¼ºº°À» º¯°æÇß´Ù¸é...
+        // Ä³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß´Ù¸ï¿½...
         if (GlobalValue.userData.gender != selGender)
             existChanges = true;
 
-        // ¸¸¾à ¼±ÅÃÇÑ ¾ÆÀÌÅÛ ¸ñ·ÏÁß ÀåÂøÁßÀÌÁö ¾ÊÀº ¾ÆÀÌÅÛÀÌ ÀÖ´Ù¸é Àû¿ë ¹öÆ° È°¼ºÈ­
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° È°ï¿½ï¿½È­
         foreach (UserItem node in selectedItemList)
         {
             if(!node.isEquip)
@@ -1366,15 +1386,15 @@ public class Closet : MonoBehaviour
             }
         }
 
-        // È¤Àº ÀåÂøÁßÀÎ ¾ÆÀÌÅÛÀÌ ¼±ÅÃ¸ñ·Ï¿¡ ¾ø´Ù¸é Àû¿ë ¹öÆ° È°¼ºÈ­
+        // È¤ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ã¸ï¿½Ï¿ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° È°ï¿½ï¿½È­
         foreach(UserItem node in GlobalValue.userItemList)
         {
-            // ÀåÂø ÁßÀÎ ¾ÆÀÌÅÛÀÌ
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             if (node.isEquip)
             {
                 bool isExist = false;
 
-                // ¼±ÅÃ¸ñ·Ï Áß
+                // ï¿½ï¿½ï¿½Ã¸ï¿½ï¿½ ï¿½ï¿½
                 for (int i =0; i< selectedItemList.Count; i++)
                 {
                     if(node.no == selectedItemList[i].no)
@@ -1391,7 +1411,7 @@ public class Closet : MonoBehaviour
                     }
                 }
 
-                // ¾ø´Ù¸é
+                // ï¿½ï¿½ï¿½Ù¸ï¿½
                 if(isExist == false)
                 {
                     existChanges = true;
@@ -1470,6 +1490,7 @@ public class Closet : MonoBehaviour
         {
             Addressables.LoadResourceLocationsAsync(prefab).Completed += (handle) =>
             {
+                if (handle.Status != AsyncOperationStatus.Succeeded) { Addressables.Release(handle); return; }
                 for(int i =0; i< handle.Result.Count; i++)
                 {
                     string key = handle.Result[i].PrimaryKey;
@@ -1478,6 +1499,7 @@ public class Closet : MonoBehaviour
                     {
                         Addressables.InstantiateAsync(key, effectFront).Completed += (obj) =>
                         {
+                            if (obj.Status != AsyncOperationStatus.Succeeded) return;
                             GameObject effect = obj.Result;
                             EffectData effectData = effect.GetComponent<EffectData>();
 
@@ -1515,6 +1537,7 @@ public class Closet : MonoBehaviour
         {
             Addressables.LoadResourceLocationsAsync(prefab).Completed += (handle) =>
             {
+                if (handle.Status != AsyncOperationStatus.Succeeded) { Addressables.Release(handle); return; }
                 for(int i =0; i< handle.Result.Count; i++)
                 {
                     string key = handle.Result[i].PrimaryKey;
@@ -1523,6 +1546,7 @@ public class Closet : MonoBehaviour
                     {
                         Addressables.InstantiateAsync(key, effectBack).Completed += (obj) =>
                         {
+                            if (obj.Status != AsyncOperationStatus.Succeeded) return;
                             GameObject effect = obj.Result;
                             EffectData effectData = effect.GetComponent<EffectData>();
                             effect.GetComponent<RectTransform>().sizeDelta = hairImage.rectTransform.sizeDelta;
@@ -1556,22 +1580,22 @@ public class Closet : MonoBehaviour
         }
     }
 
-    // À¯Àú Âø¿ë ÀÇ»ó ¾÷µ¥ÀÌÆ® ÇÏ±â ( ÇöÀç Àû¿ëÇÒ ¾ÆÀÌÅÛ ¾ÆÀÌµð ¸ðµÎ °¡Á®¿À±â )
-    public IEnumerator IUpdateEquipCloth(int[] itemId, List<int> released) // released´Â ÇöÀç ¼±ÅÃÇÑ ¼ºº° ¹Ý´ëÂÊÀÇ »óÀÇ, ÇÏÀÇ´Ù. ÀüÃ¼ Âø¿ë ÇØÁ¦ÇÏ°í ´Ù½Ã Âø¿ëÇÏ´Â ¿ø¸®.
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ç»ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½Ï±ï¿½ ( ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ìµï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ )
+    public IEnumerator IUpdateEquipCloth(int[] itemId, List<int> released) // releasedï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ý´ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½Ç´ï¿½. ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½Ù½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½.
     {
 
         WWWForm form = new WWWForm();
-        // À¯Àú Identity
+        // ï¿½ï¿½ï¿½ï¿½ Identity
         form.AddField("Input_userNo", GlobalValue.userData.no);
         form.AddField("Input_count", itemId.Length);
         form.AddField("Input_eyeColor", eyeColor);
         form.AddField("Input_lipColor", lipColor);
         form.AddField("Input_skinColor", skinColor);
 
-        // false¸é ¿©ÀÚ -> 1
+        // falseï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ -> 1
         if (selGender == false)
             form.AddField("Input_SelGender", 1);
-        else // true¸é ³²ÀÚ -> 0
+        else // trueï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ -> 0
             form.AddField("Input_SelGender", 0);
 
         for (int i =0; i<itemId.Length; i++)
@@ -1582,16 +1606,16 @@ public class Closet : MonoBehaviour
         }
 
         form.AddField("Input_releaseCount", released.Count);
-        // ÇØÁ¦ÇÒ ¾ÆÀÌÅÛ
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         for(int i =0; i < released.Count; i++)
         {
             string tempFieldStr = "Input_released_" + i;
             form.AddField(tempFieldStr, released[i]);
         }
 
-        // À¯Àú ¾ÆÀÌÅÛ Áß Ä³¸¯ÅÍ ¾ÆÀÌÅÛÀÇ isEquipÀ» ¸ðµÎ ÇØÁ¦ (0)
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ isEquipï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (0)
 
-        // ÇØ´ç ¾ÆÀÌÅÛÀÇ isEquipÀ» 1·Î ¼³Á¤
+        // ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ isEquipï¿½ï¿½ 1ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.UpdateEquipClothUrl, form);
 
@@ -1626,7 +1650,7 @@ public class Closet : MonoBehaviour
                 }
 
                 RefreshItemList();
-                // ½ºÇÁ¶óÀÌÆ® ±³Ã¼
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½Ã¼
                 //GlobalValue.myCharName = spriteName;
                 //GameObject.Find("GameManager").GetComponent<GameManager>().SetCharacterSprite();
                 GlobalValue.userData.eyeColor = eyeColor;

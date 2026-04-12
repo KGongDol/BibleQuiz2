@@ -1505,7 +1505,7 @@ public class ShelfView : MonoBehaviour
 
             // 재화, 레벨, 경험치 새로고침
             FindObjectOfType<Store>().RefreshUI();
-            FindObjectOfType<GameManager>().UpdateUserMoney();
+            GlobalValue.NotifyCurrencyUpdated();
         }
     }
 }

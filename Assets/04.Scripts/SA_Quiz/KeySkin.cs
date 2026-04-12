@@ -174,14 +174,14 @@ public class KeySkin : MonoBehaviour
     {
         myRect.anchoredPosition = new Vector2(myRect.anchoredPosition.x, -myRect.sizeDelta.y);
         keyboardOnOffBtn.RectTransform.anchoredPosition = new Vector2(0, myRect.sizeDelta.y);
-        FindObjectOfType<GameManager>().ReturnGUIs();
+        GameManager.Instance.ReturnGUIs();
     }
 
     public void UpVirtualKeyboard() // 가상 키보드 상단으로 꺼내기
     {
         myRect.anchoredPosition = new Vector2(myRect.anchoredPosition.x, 0);
         keyboardOnOffBtn.RectTransform.anchoredPosition = new Vector2(0, 0);
-        FindObjectOfType<GameManager>().TakeGUIs();
+        GameManager.Instance.TakeGUIs();
     }
 
     IEnumerator PurchaseKeySkin()
@@ -244,7 +244,7 @@ public class KeySkin : MonoBehaviour
                 var N = JSON.Parse(sz);
                 GlobalValue.userData.talent = N["data"]["talent"];
                 GlobalValue.userData.heart = N["data"]["heart"];
-                FindObjectOfType<GameManager>().UpdateUserMoney();
+                GlobalValue.NotifyCurrencyUpdated();
                 isNetwork = false;
             }
             else

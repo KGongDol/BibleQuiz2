@@ -12,22 +12,22 @@ public enum GameAbilityType
 
 public enum SpecialAbility
 {
-    None,           // ¾øÀ½
-    Hero,           // ¿µ¿õ
-    Buttinsky,      // Âü°ßÀïÀÌ
-    ThinEar,        // ÆÈ¶û±Í
-    GuessMaster,    // Âï±â°í¼ö
-    HeartCollector, // ÇÏÆ® ÀÚµ¿ ¼öÁı
+    None,           // ì—†ìŒ
+    Hero,           // ì˜ì›…
+    Buttinsky,      // ì°¸ê²¬ìŸì´
+    ThinEar,        // íŒ”ë‘ê·€
+    GuessMaster,    // ì°ê¸°ê³ ìˆ˜
+    HeartCollector, // í•˜íŠ¸ ìë™ ìˆ˜ì§‘
 }
 
 public enum SpecialAbilityKor
 {
-    ¾øÀ½,           // ¾øÀ½
-    ¿µ¿õ,           // ¿µ¿õ
-    Âü°ßÀïÀÌ,       // Âü°ßÀïÀÌ
-    ÆÈ¶û±Í,         // ÆÈ¶û±Í
-    Âï±â°í¼ö,       // Âï±â°í¼ö
-    ÇÏÆ®¼öÁı°¡,     // ÇÏÆ® ÀÚµ¿ ¼öÁı
+    ì—†ìŒ,           // ì—†ìŒ
+    ì˜ì›…,           // ì˜ì›…
+    ì°¸ê²¬ìŸì´,       // ì°¸ê²¬ìŸì´
+    íŒ”ë‘ê·€,         // íŒ”ë‘ê·€
+    ì°ê¸°ê³ ìˆ˜,       // ì°ê¸°ê³ ìˆ˜
+    í•˜íŠ¸ìˆ˜ì§‘ê°€,     // í•˜íŠ¸ ìë™ ìˆ˜ì§‘
 }
 
 public struct GameAbility

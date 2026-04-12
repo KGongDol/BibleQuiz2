@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class FriendManager : MonoBehaviour
 {
@@ -10,15 +11,15 @@ public class FriendManager : MonoBehaviour
     //public GameObject[] friendPrefabs;
     public static List<FriendController> assignedList = new List<FriendController>();
 
-    public static bool isHeartCollector; // ÇÏÆ® ÄÝ·ºÅÍ°¡ ÀÖ´ÂÁö
+    public static bool isHeartCollector; // ï¿½ï¿½Æ® ï¿½Ý·ï¿½ï¿½Í°ï¿½ ï¿½Ö´ï¿½ï¿½ï¿½
 
-    // 1. Å×¸¶°¡ º¯°æµÇ¾úÀ» ¶§
-    // 1-1. deskTrÀ» »õ·Î ÇÒ´ç¹Þ¾Æ¾ß ÇÑ´Ù.
-    // 1-2. ±âÁ¸ÀÇ Ä£±¸ Sprite¸¦ ¸ðµÎ Á¦°ÅÇÏ°í ´Ù½Ã ¹èÄ¡ÇØ¾ß ÇÑ´Ù.
+    // 1. ï¿½×¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ ï¿½ï¿½
+    // 1-1. deskTrï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ò´ï¿½Þ¾Æ¾ï¿½ ï¿½Ñ´ï¿½.
+    // 1-2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä£ï¿½ï¿½ Spriteï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½Ù½ï¿½ ï¿½ï¿½Ä¡ï¿½Ø¾ï¿½ ï¿½Ñ´ï¿½.
 
-    // 2. Ä£±¸¹èÄ¡¸¦ º¯°æÇßÀ» ¶§
-    // 2-1. deskTrÀ» »õ·Î ÇÒ´ç¹ÞÀ» ÇÊ¿ä´Â ¾ø´Ù.
-    // 2-2. ±âÁ¸ÀÇ Ä£±¸ Sprite¸¦ ¸ðµÎ Á¦°ÅÇÏ°í ´Ù½Ã ¹èÄ¡ÇØ¾ß ÇÑ´Ù.
+    // 2. Ä£ï¿½ï¿½ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+    // 2-1. deskTrï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ò´ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
+    // 2-2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä£ï¿½ï¿½ Spriteï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½Ù½ï¿½ ï¿½ï¿½Ä¡ï¿½Ø¾ï¿½ ï¿½Ñ´ï¿½.
 
     private void Update()
     {
@@ -37,7 +38,7 @@ public class FriendManager : MonoBehaviour
         }
     }
 
-    public static void ClearFriendsByChangeTheme() // Àû¿ëµÈ Å×¸¶°¡ ¹Ù²ð ¶§ Ä£±¸µé ÃÊ±âÈ­
+    public static void ClearFriendsByChangeTheme() // ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½×¸ï¿½ï¿½ï¿½ ï¿½Ù²ï¿½ ï¿½ï¿½ Ä£ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
     {
         for (int i =0; i< deskTr.Count; i++)
         {
@@ -52,7 +53,7 @@ public class FriendManager : MonoBehaviour
         deskTr.Clear();
     }
 
-    // Ä£±¸ ¹èÄ¡ ¿äÃ»ÇßÀ» ¶§, Ä£±¸ ¹èÄ¡ Á¦°Å ¿äÃ»ÇßÀ» ¶§, Ä£±¸ ·¹º§¾÷ ÇßÀ» ¶§, ThemeDirector.cs¿¡¼­ SetTheme() È£ÃâµÆÀ» ¶§
+    // Ä£ï¿½ï¿½ ï¿½ï¿½Ä¡ ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½, Ä£ï¿½ï¿½ ï¿½ï¿½Ä¡ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½, Ä£ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½, ThemeDirector.csï¿½ï¿½ï¿½ï¿½ SetTheme() È£ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
     public void InitFriend()
     {
         isHeartCollector = false;
@@ -78,6 +79,11 @@ public class FriendManager : MonoBehaviour
                 UserFriend node = GlobalValue.userFriendList[i];
                 Addressables.InstantiateAsync(node.friend.path, deskTr[node.deskIndex - 1]).Completed += (obj) =>
                 {
+                    if (obj.Status != AsyncOperationStatus.Succeeded)
+                    {
+                        Debug.LogError("[FriendManager] ì¹œêµ¬ í”„ë¦¬íŒ¹ ë¡œë“œ ì‹¤íŒ¨: " + node.friend.path + " / " + obj.OperationException);
+                        return;
+                    }
                     GameObject friendObj = obj.Result;
                     FriendController nodeCtrl = friendObj.GetComponent<FriendController>();
                     nodeCtrl.userFriend = node;

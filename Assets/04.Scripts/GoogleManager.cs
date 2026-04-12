@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
+#if UNITY_ANDROID
 using GooglePlayGames;
 using GooglePlayGames.BasicApi;
+#endif
 using TMPro;
 
 public class GoogleManager : MonoBehaviour
@@ -15,7 +17,7 @@ public class GoogleManager : MonoBehaviour
     public string Error;
     void Start()
     {
-        //Initialize PlayGamesPlatform
+#if UNITY_ANDROID
         InitializePlayGamesLogin();
         LoginGooglePlayGames();
 
@@ -23,27 +25,30 @@ public class GoogleManager : MonoBehaviour
         {
             PrintTokens();
         });
+#endif
     }
 
     void InitializePlayGamesLogin()
     {
+#if UNITY_ANDROID
         PlayGamesPlatform.DebugLogEnabled = true;
         PlayGamesPlatform.Activate();
 
         var config = new PlayGamesClientConfiguration.Builder().RequestIdToken()
-        //.EnableSavedGames() // °ÔÀÓ ÁøÇà »óÈ²À» ÀúÀåÇÒ ¼ö ÀÖ°Ô ÇÔ
-        //.WithInvitationDelegate(< callback method >) // °ÔÀÓÀÌ ²¨Á® ÀÖÀ» ¶§, °ÔÀÓ ÃÊ´ë ¼ö½ÅÀ» À§ÇÑ Äİ¹é
-        //.WithMatchDelegate(< callback method >) // °ÔÀÓÀÌ ²¨Á® ÀÖÀ» ¶§, ÅÏ ±â¹İ ¸ÅÄ¡ ¾Ë¸²À» ¼ö½ÅÀ» À§ÇÑ Äİ¹é
-        //.RequestEmail() // ÇÃ·¹ÀÌ¾îÀÇ ÀÌ¸ŞÀÏ ÁÖ¼Ò¸¦ »ç¿ëÇÒ ¼ö ÀÖµµ·Ï ¿äÃ» + µ¿ÀÇ¸¦ ¿äÃ»ÇÏ´Â ¸Ş½ÃÁö¸¦ ¶ç¿ò
-        .RequestServerAuthCode(false) // ¿¬°áµÈ ¹é¿£µå ¼­¹ö ¾ÖÇÃ¸®ÄÉÀÌ¼Ç¿¡ Àü´ŞµÇ°í OAuth ÅäÅ«À¸·Î ±³È¯µÉ ¼ö ÀÖµµ·Ï ¼­¹ö ÀÎÁõ ÄÚµå¸¦ »ı¼ºÇÏµµ·Ï ¿äÃ»
-        .RequestIdToken() // ID ÅäÅ« »ı¼ºÀ» ¿äÃ»(Firebase¿¡¼­ ÇÃ·¹ÀÌ¾î¸¦ ½Äº°ÇÏ´Â µ¥ »ç¿ë)
+        //.EnableSavedGames() // ê²Œì„ ì§„í–‰ ìƒí™©ì„ ì €ì¥í•  ìˆ˜ ìˆê²Œ í•¨
+        //.WithInvitationDelegate(< callback method >) // ê²Œì„ì´ êº¼ì ¸ ìˆì„ ë•Œ, ê²Œì„ ì´ˆëŒ€ ìˆ˜ì‹ ì„ ìœ„í•œ ì½œë°±
+        //.WithMatchDelegate(< callback method >) // ê²Œì„ì´ êº¼ì ¸ ìˆì„ ë•Œ, í„´ ê¸°ë°˜ ë§¤ì¹˜ ì•Œë¦¼ì„ ìˆ˜ì‹ ì„ ìœ„í•œ ì½œë°±
+        //.RequestEmail() // í”Œë ˆì´ì–´ì˜ ì´ë©”ì¼ ì£¼ì†Œë¥¼ ì‚¬ìš©í•  ìˆ˜ ìˆë„ë¡ ìš”ì²­ + ë™ì˜ë¥¼ ìš”ì²­í•˜ëŠ” ë©”ì‹œì§€ë¥¼ ë„ì›€
+        .RequestServerAuthCode(false) // ì—°ê²°ëœ ë°±ì—”ë“œ ì„œë²„ ì• í”Œë¦¬ì¼€ì´ì…˜ì— ì „ë‹¬ë˜ê³  OAuth í† í°ìœ¼ë¡œ êµí™˜ë  ìˆ˜ ìˆë„ë¡ ì„œë²„ ì¸ì¦ ì½”ë“œë¥¼ ìƒì„±í•˜ë„ë¡ ìš”ì²­
+        .RequestIdToken() // ID í† í° ìƒì„±ì„ ìš”ì²­(Firebaseì—ì„œ í”Œë ˆì´ì–´ë¥¼ ì‹ë³„í•˜ëŠ” ë° ì‚¬ìš©)
         .Build();
         PlayGamesPlatform.InitializeInstance(config);
-
+#endif
     }
 
     public void LoginGooglePlayGames()
     {
+#if UNITY_ANDROID
         PlayGamesPlatform.Instance.Authenticate(SignInInteractivity.CanPromptOnce, (result) => {
 
             if (result == SignInStatus.Success)
@@ -54,19 +59,17 @@ public class GoogleManager : MonoBehaviour
                 string _authCode = PlayGamesPlatform.Instance.GetServerAuthCode();
 
                 string token = ((PlayGamesLocalUser)PlayGamesPlatform.Instance.localUser).GetIdToken();
-                //string token = ((PlayGamesLocalUser)Social.localUser).GetIdToken();
 
-                Debug.Log("----------!! Token : " + token); 
+                Debug.Log("----------!! Token : " + token);
                 logText.text = "name : " + name + "\nid : " + id + "\ntoken : " + token;
-                //logText.text = "authCode : " + _authCode;
                 StartCoroutine(IGetRefreshToken(_authCode));
-                //StartCoroutine(IGoogleAuthTest(token));
             }
             else
             {
                 logText.text = "Failed ";
             }
         });
+#endif
     }
 
     IEnumerator IGetRefreshToken(string code)
@@ -115,36 +118,33 @@ public class GoogleManager : MonoBehaviour
 
             if(sz.Contains("Token is Valid"))
             {
-                logText.text = "À¯È¿ÇÑ ÅäÅ« È®ÀÎ!";
+                logText.text = "ìœ íš¨í•œ í† í° í™•ì¸!";
             }
             else
             {
-                logText.text = "ÅäÅ«ÀÌ À¯È¿ÇÏÁö ¾ÊÀ½!";
+                logText.text = "í† í°ì´ ìœ íš¨í•˜ì§€ ì•ŠìŒ!";
             }
         }
     }
 
     public void PrintTokens()
     {
+#if UNITY_ANDROID
         if (PlayGamesPlatform.Instance.localUser.authenticated)
         {
-            //À¯Àú ÅäÅ« ¹Ş±â Ã¹¹øÂ° ¹æ¹ı
-            //string _IDtoken = PlayGamesPlatform.Instance.GetIdToken();
-            //µÎ¹øÂ° ¹æ¹ı
             string _IDtoken = ((PlayGamesLocalUser)Social.localUser).GetIdToken();
-
-            //ÀÎÁõÄÚµå ¹Ş±â
             string _authCode = PlayGamesPlatform.Instance.GetServerAuthCode();
             logText.text += "\nauthcode : " + _authCode + "\nidtoken : " + _IDtoken;
             Debug.Log("authcode : " + _authCode + " / " + "idtoken : " + _IDtoken);
         }
         else
         {
-            Debug.Log("Á¢¼ÓµÇ¾îÀÖÁö ¾Ê½À´Ï´Ù. PlayGamesPlatform.Instance.localUser.authenticated :  fail");
-            logText.text += "\nÁ¢¼ÓµÇ¾îÀÖÁö ¾Ê½À´Ï´Ù. PlayGamesPlatform.Instance.localUser.authenticated :  fail";
+            Debug.Log("ì ‘ì†ë˜ì–´ìˆì§€ ì•ŠìŠµë‹ˆë‹¤. PlayGamesPlatform.Instance.localUser.authenticated :  fail");
+            logText.text += "\nì ‘ì†ë˜ì–´ìˆì§€ ì•ŠìŠµë‹ˆë‹¤. PlayGamesPlatform.Instance.localUser.authenticated :  fail";
         }
+#endif
     }
-    // ¾ÆÀÌµğ Á¶È¸ÇØ¼­ 
+    // ì•„ì´ë”” ì¡°íšŒí•´ì„œ 
 
 
 }

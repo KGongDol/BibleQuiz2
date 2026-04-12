@@ -282,9 +282,8 @@ public class CreateCommunity : MonoBehaviour
             }
 
             // 내 공동체 & 메인메뉴 재화 업데이트
-            GameManager gameManager = FindObjectOfType<GameManager>();
-            gameManager.churchTxt.text = GlobalValue.userData.church;
-            gameManager.heartText.text = GlobalValue.userData.heart.ToString("#,##0");
+            GameManager.Instance.churchTxt.text = GlobalValue.userData.church;
+            GlobalValue.NotifyCurrencyUpdated();
 
             // 내 커뮤니티로 넘어가기
             CommunityView tempView = FindObjectOfType<CommunityView>();

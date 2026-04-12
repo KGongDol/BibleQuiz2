@@ -174,7 +174,7 @@ public class MyCommunity : MonoBehaviour
                 GlobalValue.userData.churchNo = N["data"]["churchNo"].AsInt;
             }
             
-            FindObjectOfType<GameManager>().churchTxt.text = GlobalValue.userData.church;
+            GameManager.Instance.churchTxt.text = GlobalValue.userData.church;
 
             // 찾기로 넘어가기
             CommunityView tempView = FindObjectOfType<CommunityView>();

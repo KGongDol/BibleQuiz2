@@ -117,7 +117,7 @@ public class Achievement : MonoBehaviour
 
     private void OnDisable()
     {
-        FindObjectOfType<GameManager>().NewAlarmConfirm();
+        GameManager.Instance.NewAlarmConfirm();
     }
 
     private void Start()
@@ -181,12 +181,7 @@ public class Achievement : MonoBehaviour
             Destroy(contentTr.GetChild(i).gameObject);
         }
 
-        // 같은 계열의 도전과제들은 가장 가까운 목표 한 개만 보여주기 위해서...
         bool[] isExist = new bool[System.Enum.GetValues(typeof(AchieveType)).Length];
-        for (int j = 0; j < isExist.Length; j++)
-        {
-            isExist[j] = false;
-        }
 
         for (int i =0; i < GlobalValue.achieveDataList.Count; i++)
         {
@@ -209,19 +204,9 @@ public class Achievement : MonoBehaviour
                 }
             }
 
-            bool isDailyComplete = false; // 일일도전과제는 그냥 바로 확인할 수 있게
-            if(data.isDaily)
-            {
-                foreach(KeyValuePair<int, bool> dailyDict in GlobalValue.dailyAchievementIdList)
-                {
-                    if(dailyDict.Key == data.no)
-                    {
-                        // 이미 완료한 일일과제라면 넘기기
-                        if (dailyDict.Value)
-                            isDailyComplete = true;
-                    }
-                }
-            }
+            bool isDailyComplete = data.isDaily
+                && GlobalValue.dailyAchievementIdList.TryGetValue(data.no, out bool dailyDone)
+                && dailyDone;
 
             if (isDone)
                 continue;
@@ -240,59 +225,10 @@ public class Achievement : MonoBehaviour
             node.contentText.text = data.content;
 
 
-            float progressValue = 0;
-
             if (data.isDaily)
                 node.isDaily = true;
 
-            switch (data.achievetype)
-            {
-                case AchieveType.Level:
-                    progressValue = GlobalValue.userData.level;
-                    break;
-                case AchieveType.Desk:
-                    progressValue = GlobalValue.userData.deskCount;
-                    break;
-                case AchieveType.Theme:
-                    progressValue = GlobalValue.userThemeList.Count;
-                    break;
-                case AchieveType.Friend:
-                    progressValue = GlobalValue.userFriendList.Count;
-                    break;
-                case AchieveType.Cloth:
-                    progressValue = GlobalValue.userItemList.Count;
-                    break;
-                case AchieveType.Quiz:
-                    progressValue = GlobalValue.userData.totalQuizNum;
-                    break;
-                case AchieveType.DailyPlayTime:
-                    float playTimeValue = GlobalValue.playTime / 60;
-                    if (playTimeValue > data.achieveGoal)
-                        playTimeValue = data.achieveGoal;
-                    progressValue = playTimeValue;
-                    break;
-                case AchieveType.DailyPass:
-                    float dailyPassValue = (float)GlobalValue.dailyPass;
-                    if (dailyPassValue > data.achieveGoal)
-                        dailyPassValue = data.achieveGoal;
-                    progressValue = dailyPassValue;
-                    break;
-                case AchieveType.DailyQuiz:
-                    float dailyQuizValue = (float)GlobalValue.userData.dailyQuizNum;
-                    if (dailyQuizValue > data.achieveGoal)
-                        dailyQuizValue = data.achieveGoal;
-                    progressValue = dailyQuizValue;
-                    break;
-                case AchieveType.Community:
-                    if (GlobalValue.userData.churchNo > 1)
-                        progressValue = 1;
-                    else
-                        progressValue = 0;
-                    break;
-                case AchieveType.MCL:
-                    progressValue = GlobalValue.userData.MCL;
-                    break;
-            }
+            float progressValue = GetProgressValue(data);
 
             node.goalCount = data.achieveGoal;
             node.progressValue = progressValue;
@@ -306,179 +242,7 @@ public class Achievement : MonoBehaviour
                 node.transform.SetAsFirstSibling();
             }
 
-            #region Reward Switch
-            string path = "";
-            string rewardName = "";
-
-            switch (data.rewardType)
-            {
-                case RewardType.Talent:
-                    node.rewardImg.sprite = rewardSprites[0];
-                    node.rewardCount.text = "x " + data.rewardCount.ToString("#,##0");
-                    break;
-                case RewardType.Heart:
-                    node.rewardImg.sprite = rewardSprites[1];
-                    node.rewardCount.text = "x " + data.rewardCount.ToString("#,##0");
-                    break;
-                case RewardType.Desk:
-                    node.rewardImg.sprite = rewardSprites[2];
-                    node.rewardCount.text = "책상";
-                    break;
-                
-                case RewardType.Hair:
-                    for (int j = 0; j < GlobalValue.productList.Count; j++)
-                    {
-                        if (GlobalValue.productList[j].no == data.rewardId)
-                        {
-                            path = GlobalValue.productList[j].path;
-                            rewardName = GlobalValue.productList[j].name;
-                        }
-                    }
-                    //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Hair/S_H_" + path);
-                    node.rewardImg.sprite = rewardSprites[3];
-                    node.rewardCount.text = rewardName;
-                    node.rewardId = data.rewardId;
-                    break;
-                case RewardType.Shirt:
-                    for (int j = 0; j < GlobalValue.productList.Count; j++)
-                    {
-                        if (GlobalValue.productList[j].no == data.rewardId)
-                        {
-                            path = GlobalValue.productList[j].path;
-                            rewardName = GlobalValue.productList[j].name;
-                        }
-                    }
-                    //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Shirt/S_S_" + path);
-                    node.rewardImg.sprite = rewardSprites[3];
-                    node.rewardCount.text = rewardName;
-                    node.rewardId = data.rewardId;
-                    break;
-                case RewardType.Pants:
-                    for (int j = 0; j < GlobalValue.productList.Count; j++)
-                    {
-                        if (GlobalValue.productList[j].no == data.rewardId)
-                        {
-                            path = GlobalValue.productList[j].path;
-                            rewardName = GlobalValue.productList[j].name;
-                        }
-                    }
-                    //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Pants/S_P_" + path);
-                    node.rewardImg.sprite = rewardSprites[3];
-                    node.rewardCount.text = rewardName;
-                    node.rewardId = data.rewardId;
-                    break;
-                case RewardType.Shoes:
-                    for (int j = 0; j < GlobalValue.productList.Count; j++)
-                    {
-                        if (GlobalValue.productList[j].no == data.rewardId)
-                        {
-                            path = GlobalValue.productList[j].path;
-                            rewardName = GlobalValue.productList[j].name;
-                        }
-                    }
-                    //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Shoes/S_O_" + path);
-                    node.rewardImg.sprite = rewardSprites[3];
-                    node.rewardCount.text = rewardName;
-                    node.rewardId = data.rewardId;
-                    break;
-                case RewardType.Glasses:
-                    for (int j = 0; j < GlobalValue.productList.Count; j++)
-                    {
-                        if (GlobalValue.productList[j].no == data.rewardId)
-                        {
-                            path = GlobalValue.productList[j].path;
-                            rewardName = GlobalValue.productList[j].name;
-                        }
-                    }
-                    //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Accessory/S_G_" + path);
-                    node.rewardImg.sprite = rewardSprites[3];
-                    node.rewardCount.text = rewardName;
-                    node.rewardId = data.rewardId;
-                    break;
-                case RewardType.Earing:
-                    for (int j = 0; j < GlobalValue.productList.Count; j++)
-                    {
-                        if (GlobalValue.productList[j].no == data.rewardId)
-                        {
-                            path = GlobalValue.productList[j].path;
-                            rewardName = GlobalValue.productList[j].name;
-                        }
-                    }
-                    //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Accessory/S_E_" + path);
-                    node.rewardImg.sprite = rewardSprites[3];
-                    node.rewardCount.text = rewardName;
-                    node.rewardId = data.rewardId;
-                    break;
-                case RewardType.Painting:
-                    for (int j = 0; j < GlobalValue.productList.Count; j++)
-                    {
-                        if (GlobalValue.productList[j].no == data.rewardId)
-                        {
-                            path = GlobalValue.productList[j].path;
-                            rewardName = GlobalValue.productList[j].name;
-                        }
-                    }
-                    //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Accessory/S_A_" + path);
-                    node.rewardImg.sprite = rewardSprites[3];
-                    node.rewardCount.text = rewardName;
-                    node.rewardId = data.rewardId;
-                    break;
-                
-                case RewardType.Eye:
-                    for (int j = 0; j < GlobalValue.productList.Count; j++)
-                    {
-                        if (GlobalValue.productList[j].no == data.rewardId)
-                        {
-                            path = GlobalValue.productList[j].path;
-                            rewardName = GlobalValue.productList[j].name;
-                        }
-                    }
-                    //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Eye/" + path + "_1" + path);
-                    node.rewardImg.sprite = rewardSprites[3];
-                    node.rewardCount.text = rewardName;
-                    node.rewardId = data.rewardId;
-                    break;
-                case RewardType.Lip:
-                    for (int j = 0; j < GlobalValue.productList.Count; j++)
-                    {
-                        if (GlobalValue.productList[j].no == data.rewardId)
-                        {
-                            path = GlobalValue.productList[j].path;
-                            rewardName = GlobalValue.productList[j].name;
-                        }
-                    }
-                    //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Lip/" + path + "_1" + path);
-                    node.rewardImg.sprite = rewardSprites[3];
-                    node.rewardCount.text = rewardName;
-                    node.rewardId = data.rewardId;
-                    break;
-
-                case RewardType.Theme:
-                    for(int j =0; j< GlobalValue.themeList.Count; j++)
-                    {
-                        if(GlobalValue.themeList[j].no == data.rewardId)
-                        {
-                            rewardName = GlobalValue.themeList[j].korName;
-                        }
-                    }
-                    node.rewardImg.sprite = rewardSprites[4];
-                    node.rewardCount.text = rewardName;
-                    node.rewardId = data.rewardId;
-                    break;
-                case RewardType.Friend:
-                    for(int j =0; j < GlobalValue.friendList.Count; j++)
-                    {
-                        if(GlobalValue.friendList[j].no == data.rewardId)
-                        {
-                            rewardName = GlobalValue.friendList[j].name;
-                        }
-                    }
-                    node.rewardImg.sprite = rewardSprites[5];
-                    node.rewardCount.text = rewardName;
-                    node.rewardId = data.rewardId;
-                    break;
-            }
-            #endregion
+            ApplyRewardVisual(node, data);
         }
     }
 
@@ -503,47 +267,7 @@ public class Achievement : MonoBehaviour
                     node.rewardCount.text = data.achieveGoal.ToString("#,##0");
                     node.getBtn.gameObject.SetActive(false);
                     node.isComplete = true;
-                    float progressValue = 0;
-
-                    switch (data.achievetype)
-                    {
-                        case AchieveType.Level:
-                            progressValue = GlobalValue.userData.level;
-                            break;
-                        case AchieveType.Desk:
-                            progressValue = GlobalValue.userData.deskCount;
-                            break;
-                        case AchieveType.Theme:
-                            progressValue = GlobalValue.userThemeList.Count;
-                            break;
-                        case AchieveType.Friend:
-                            progressValue = GlobalValue.userFriendList.Count;
-                            break;
-                        case AchieveType.Cloth:
-                            progressValue = GlobalValue.userItemList.Count;
-                            break;
-                        case AchieveType.Quiz:
-                            progressValue = GlobalValue.userData.totalQuizNum;
-                            break;
-                        case AchieveType.DailyPlayTime:
-                            float playTimeValue = GlobalValue.playTime / 60;
-                            if (playTimeValue > data.achieveGoal)
-                                playTimeValue = data.achieveGoal;
-                            progressValue = playTimeValue;
-                            break;
-                        case AchieveType.DailyPass:
-                            float dailyPassValue = (float)GlobalValue.dailyPass;
-                            if (dailyPassValue > data.achieveGoal)
-                                dailyPassValue = data.achieveGoal;
-                            progressValue = dailyPassValue;
-                            break;
-                        case AchieveType.DailyQuiz:
-                            float dailyQuizValue = (float)GlobalValue.userData.dailyQuizNum;
-                            if (dailyQuizValue > data.achieveGoal)
-                                dailyQuizValue = data.achieveGoal;
-                            progressValue = dailyQuizValue;
-                            break;
-                    }
+                    float progressValue = GetProgressValue(data);
 
                     node.goalCount = data.achieveGoal;
                     node.progressValue = progressValue;
@@ -551,180 +275,97 @@ public class Achievement : MonoBehaviour
                     node.rewardType = data.rewardType;
                     node.rewardCountValue = data.rewardCount;
 
-                    #region Reward Switch
-                    string path = "";
-                    string rewardName = "";
-                    switch (data.rewardType)
-                    {
-                        case RewardType.Talent:
-                            node.rewardImg.sprite = rewardSprites[0];
-                            node.rewardCount.text = "x " + data.rewardCount.ToString("#,##0");
-                            break;
-                        case RewardType.Heart:
-                            node.rewardImg.sprite = rewardSprites[1];
-                            node.rewardCount.text = "x " + data.rewardCount.ToString("#,##0");
-                            break;
-                        case RewardType.Desk:
-                            node.rewardImg.sprite = rewardSprites[2];
-                            node.rewardCount.text = "책상";
-                            break;
-
-                        case RewardType.Hair:
-                            for (int j = 0; j < GlobalValue.productList.Count; j++)
-                            {
-                                if (GlobalValue.productList[j].no == data.rewardId)
-                                {
-                                    path = GlobalValue.productList[j].path;
-                                    rewardName = GlobalValue.productList[j].name;
-                                }
-                            }
-                            //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Hair/S_H_" + path);
-                            node.rewardImg.sprite = rewardSprites[3];
-                            node.rewardCount.text = rewardName;
-                            node.rewardId = data.rewardId;
-                            break;
-                        case RewardType.Shirt:
-                            for (int j = 0; j < GlobalValue.productList.Count; j++)
-                            {
-                                if (GlobalValue.productList[j].no == data.rewardId)
-                                {
-                                    path = GlobalValue.productList[j].path;
-                                    rewardName = GlobalValue.productList[j].name;
-                                }
-                            }
-                            //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Shirt/S_S_" + path);
-                            node.rewardImg.sprite = rewardSprites[3];
-                            node.rewardCount.text = rewardName;
-                            node.rewardId = data.rewardId;
-                            break;
-                        case RewardType.Pants:
-                            for (int j = 0; j < GlobalValue.productList.Count; j++)
-                            {
-                                if (GlobalValue.productList[j].no == data.rewardId)
-                                {
-                                    path = GlobalValue.productList[j].path;
-                                    rewardName = GlobalValue.productList[j].name;
-                                }
-                            }
-                            //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Pants/S_P_" + path);
-                            node.rewardImg.sprite = rewardSprites[3];
-                            node.rewardCount.text = rewardName;
-                            node.rewardId = data.rewardId;
-                            break;
-                        case RewardType.Shoes:
-                            for (int j = 0; j < GlobalValue.productList.Count; j++)
-                            {
-                                if (GlobalValue.productList[j].no == data.rewardId)
-                                {
-                                    path = GlobalValue.productList[j].path;
-                                    rewardName = GlobalValue.productList[j].name;
-                                }
-                            }
-                            //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Shoes/S_O_" + path);
-                            node.rewardImg.sprite = rewardSprites[3];
-                            node.rewardCount.text = rewardName;
-                            node.rewardId = data.rewardId;
-                            break;
-                        case RewardType.Glasses:
-                            for (int j = 0; j < GlobalValue.productList.Count; j++)
-                            {
-                                if (GlobalValue.productList[j].no == data.rewardId)
-                                {
-                                    path = GlobalValue.productList[j].path;
-                                    rewardName = GlobalValue.productList[j].name;
-                                }
-                            }
-                            //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Accessory/S_G_" + path);
-                            node.rewardImg.sprite = rewardSprites[3];
-                            node.rewardCount.text = rewardName;
-                            node.rewardId = data.rewardId;
-                            break;
-                        case RewardType.Earing:
-                            for (int j = 0; j < GlobalValue.productList.Count; j++)
-                            {
-                                if (GlobalValue.productList[j].no == data.rewardId)
-                                {
-                                    path = GlobalValue.productList[j].path;
-                                    rewardName = GlobalValue.productList[j].name;
-                                }
-                            }
-                            //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Accessory/S_E_" + path);
-                            node.rewardImg.sprite = rewardSprites[3];
-                            node.rewardCount.text = rewardName;
-                            node.rewardId = data.rewardId;
-                            break;
-                        case RewardType.Painting:
-                            for (int j = 0; j < GlobalValue.productList.Count; j++)
-                            {
-                                if (GlobalValue.productList[j].no == data.rewardId)
-                                {
-                                    path = GlobalValue.productList[j].path;
-                                    rewardName = GlobalValue.productList[j].name;
-                                }
-                            }
-                            //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Accessory/S_A_" + path);
-                            node.rewardImg.sprite = rewardSprites[3];
-                            node.rewardCount.text = rewardName;
-                            node.rewardId = data.rewardId;
-                            break;
-
-                        case RewardType.Eye:
-                            for (int j = 0; j < GlobalValue.productList.Count; j++)
-                            {
-                                if (GlobalValue.productList[j].no == data.rewardId)
-                                {
-                                    path = GlobalValue.productList[j].path;
-                                    rewardName = GlobalValue.productList[j].name;
-                                }
-                            }
-                            //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Eye/" + path + "_1" + path);
-                            node.rewardImg.sprite = rewardSprites[3];
-                            node.rewardCount.text = rewardName;
-                            node.rewardId = data.rewardId;
-                            break;
-                        case RewardType.Lip:
-                            for (int j = 0; j < GlobalValue.productList.Count; j++)
-                            {
-                                if (GlobalValue.productList[j].no == data.rewardId)
-                                {
-                                    path = GlobalValue.productList[j].path;
-                                    rewardName = GlobalValue.productList[j].name;
-                                }
-                            }
-                            //node.rewardImg.sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + "Lip/" + path + "_1" + path);
-                            node.rewardImg.sprite = rewardSprites[3];
-                            node.rewardCount.text = rewardName;
-                            node.rewardId = data.rewardId;
-                            break;
-
-                        case RewardType.Theme:
-                            for (int j = 0; j < GlobalValue.themeList.Count; j++)
-                            {
-                                if (GlobalValue.themeList[j].no == data.rewardId)
-                                {
-                                    rewardName = GlobalValue.themeList[j].korName;
-                                }
-                            }
-                            node.rewardImg.sprite = rewardSprites[4];
-                            node.rewardCount.text = rewardName;
-                            node.rewardId = data.rewardId;
-                            break;
-                        case RewardType.Friend:
-                            for (int j = 0; j < GlobalValue.friendList.Count; j++)
-                            {
-                                if (GlobalValue.friendList[j].no == data.rewardId)
-                                {
-                                    rewardName = GlobalValue.friendList[j].name;
-                                }
-                            }
-                            node.rewardImg.sprite = rewardSprites[5];
-                            node.rewardCount.text = rewardName;
-                            node.rewardId = data.rewardId;
-                            break;
-                    }
-                    #endregion
+                    ApplyRewardVisual(node, data);
                 }
             }
+        }
+    }
+
+    // ---------- helpers ----------
+
+    float GetProgressValue(AchieveData data)
+    {
+        switch (data.achievetype)
+        {
+            case AchieveType.Level:         return GlobalValue.userData.level;
+            case AchieveType.Desk:          return GlobalValue.userData.deskCount;
+            case AchieveType.Theme:         return GlobalValue.userThemeList.Count;
+            case AchieveType.Friend:        return GlobalValue.userFriendList.Count;
+            case AchieveType.Cloth:         return GlobalValue.userItemList.Count;
+            case AchieveType.Quiz:          return GlobalValue.userData.totalQuizNum;
+            case AchieveType.MCL:           return GlobalValue.userData.MCL;
+            case AchieveType.Community:     return GlobalValue.userData.churchNo > 1 ? 1f : 0f;
+            case AchieveType.DailyPlayTime: return Mathf.Min(GlobalValue.playTime / 60f, data.achieveGoal);
+            case AchieveType.DailyPass:     return Mathf.Min((float)GlobalValue.dailyPass,          data.achieveGoal);
+            case AchieveType.DailyQuiz:     return Mathf.Min((float)GlobalValue.userData.dailyQuizNum, data.achieveGoal);
+            default:                        return 0f;
+        }
+    }
+
+    void ApplyRewardVisual(AchieveNode node, AchieveData data)
+    {
+        string rewardName = "";
+        switch (data.rewardType)
+        {
+            case RewardType.Talent:
+                node.rewardImg.sprite = rewardSprites[0];
+                node.rewardCount.text = "x " + data.rewardCount.ToString("#,##0");
+                break;
+            case RewardType.Heart:
+                node.rewardImg.sprite = rewardSprites[1];
+                node.rewardCount.text = "x " + data.rewardCount.ToString("#,##0");
+                break;
+            case RewardType.Desk:
+                node.rewardImg.sprite = rewardSprites[2];
+                node.rewardCount.text = "큄占쏙옙";
+                break;
+            case RewardType.Hair:
+            case RewardType.Shirt:
+            case RewardType.Pants:
+            case RewardType.Shoes:
+            case RewardType.Glasses:
+            case RewardType.Earing:
+            case RewardType.Painting:
+            case RewardType.Eye:
+            case RewardType.Lip:
+                for (int j = 0; j < GlobalValue.productList.Count; j++)
+                {
+                    if (GlobalValue.productList[j].no == data.rewardId)
+                    {
+                        rewardName = GlobalValue.productList[j].name;
+                        break;
+                    }
+                }
+                node.rewardImg.sprite = rewardSprites[3];
+                node.rewardCount.text = rewardName;
+                node.rewardId = data.rewardId;
+                break;
+            case RewardType.Theme:
+                for (int j = 0; j < GlobalValue.themeList.Count; j++)
+                {
+                    if (GlobalValue.themeList[j].no == data.rewardId)
+                    {
+                        rewardName = GlobalValue.themeList[j].korName;
+                        break;
+                    }
+                }
+                node.rewardImg.sprite = rewardSprites[4];
+                node.rewardCount.text = rewardName;
+                node.rewardId = data.rewardId;
+                break;
+            case RewardType.Friend:
+                for (int j = 0; j < GlobalValue.friendList.Count; j++)
+                {
+                    if (GlobalValue.friendList[j].no == data.rewardId)
+                    {
+                        rewardName = GlobalValue.friendList[j].name;
+                        break;
+                    }
+                }
+                node.rewardImg.sprite = rewardSprites[5];
+                node.rewardCount.text = rewardName;
+                node.rewardId = data.rewardId;
+                break;
         }
     }
 
@@ -903,10 +544,10 @@ public class Achievement : MonoBehaviour
 
                 talentText.text = GlobalValue.userData.talent.ToString("#,##0");
                 heartText.text = GlobalValue.userData.heart.ToString("#,##0");
-                FindObjectOfType<GameManager>().UpdateUserMoney();
+                GlobalValue.NotifyCurrencyUpdated();
                 isNetworking = false;
 
-                FindObjectOfType<GameManager>().NewAlarmConfirm();
+                GameManager.Instance.NewAlarmConfirm();
             }
             else
                 isNetworking = false;

@@ -339,7 +339,7 @@ public class FriendInfoPopup : MonoBehaviour
 
             // 재화, 레벨, 경험치 새로고침
             FindObjectOfType<Store>().RefreshUI();
-            FindObjectOfType<GameManager>().UpdateUserMoney();
+            GlobalValue.NotifyCurrencyUpdated();
             // 유저 프렌드 리프레시
             StartCoroutine(IGetUserFriend());
         }

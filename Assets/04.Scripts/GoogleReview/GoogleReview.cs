@@ -1,6 +1,8 @@
 using UnityEngine;
-using Google.Play.Review;
 using System.Collections;
+#if UNITY_ANDROID
+using Google.Play.Review;
+#endif
 public class GoogleReview : MonoBehaviour
 {
     public static GoogleReview instance = null;
@@ -32,9 +34,12 @@ public class GoogleReview : MonoBehaviour
 
     public void GooglePlayReview()
     {
+#if UNITY_ANDROID
         StartCoroutine(StartGooglePlayReview());
+#endif
     }
 
+#if UNITY_ANDROID
     IEnumerator StartGooglePlayReview()
     {
         var reviewManager = new ReviewManager();
@@ -59,5 +64,6 @@ public class GoogleReview : MonoBehaviour
             yield break;
         }
     }
+#endif
 
 }

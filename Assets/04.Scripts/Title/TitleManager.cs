@@ -49,6 +49,7 @@ public class TitleManager : MonoBehaviour
     public UIButton aboutBtn;
 
     public Button signGoogleBtn;
+    public Button signAppleBtn;
 
     //[Header("로그인 패널")]
     //public GameObject       loginPanelObj;
@@ -236,10 +237,15 @@ public class TitleManager : MonoBehaviour
 
         startBtn.gameObject.SetActive(false);
 
+#if UNITY_ANDROID
         signGoogleBtn.onClick.AddListener(() =>
         {
             LoginGooglePlayGames();
         });
+#elif UNITY_IOS
+        if (signAppleBtn != null)
+            signAppleBtn.onClick.AddListener(() => { AppleSignInManager.Instance?.Login(); });
+#endif
 
         agreeBtn.onClick.AddListener(() =>
         {
@@ -286,9 +292,8 @@ public class TitleManager : MonoBehaviour
 #if UNITY_ANDROID
             // 구글 로그아웃
             GoogleLogout();
-#endif
-#if UNITY_IPHONE
-            // IOS 로그아웃
+#elif UNITY_IOS
+            AppleLogout();
 #endif
         });
 
@@ -494,6 +499,52 @@ public class TitleManager : MonoBehaviour
         }
 
         Caching.ClearCache();
+        StartCoroutine(CheckUpdateFiles());
+    }
+
+    // Checks remote catalog hash and downloads updates before asset size check.
+    // CheckForCatalogUpdates -> UpdateCatalogs -> CheckUpdateFiles
+    IEnumerator RefreshCatalogsThenCheck()
+    {
+        dlcDownloadStatePanel.SetActive(true);
+        downloadPercentageText.text = "업데이트 확인 중...";
+        downloadGaugeImg.fillAmount = 0f;
+
+        // 1. 서버 카탈로그 해시 변경 여부 확인
+        var checkHandle = Addressables.CheckForCatalogUpdates(false);
+        yield return checkHandle;
+
+        if (checkHandle.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded
+            && checkHandle.Result != null && checkHandle.Result.Count > 0)
+        {
+            Debug.Log($"[Addressable] 카탈로그 {checkHandle.Result.Count}개 변경 감지 → 업데이트");
+            downloadPercentageText.text = "콘텐츠 업데이트 중...";
+
+            // 2. 변경된 카탈로그만 내려받아 적용 (에셋 번들 자체는 아직 X)
+            var updateHandle = Addressables.UpdateCatalogs(checkHandle.Result, false);
+            yield return updateHandle;
+
+            if (updateHandle.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
+                Debug.Log("[Addressable] 카탈로그 업데이트 완료");
+            else
+                Debug.LogWarning("[Addressable] 카탈로그 업데이트 실패: " + updateHandle.OperationException);
+
+            Addressables.Release(updateHandle);
+        }
+        else if (checkHandle.Status != UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
+        {
+            // 네트워크 오류 등 → 기존 캐시 그대로 유지
+            Debug.LogWarning("[Addressable] 카탈로그 확인 실패 (네트워크 문제 가능성) — 기존 캐시 유지");
+        }
+        else
+        {
+            Debug.Log("[Addressable] 카탈로그 최신 상태");
+        }
+
+        Addressables.Release(checkHandle);
+
+        // 3. 에셋 다운로드 크기 확인으로 이동
+        dlcDownloadStatePanel.SetActive(false);
         StartCoroutine(CheckUpdateFiles());
     }
 
@@ -720,10 +771,14 @@ public class TitleManager : MonoBehaviour
     void InitLoginSystem()
     {
         Debug.LogWarning("로그인 설정중...");
-
+#if UNITY_IOS
+        InitializeAppleLogin();
+#else
         InitializePlayGamesLogin();
+#endif
     }
 
+#if UNITY_ANDROID
 #region Google 로그인
     void InitializePlayGamesLogin()
     {
@@ -846,82 +901,6 @@ public class TitleManager : MonoBehaviour
             Instantiate(accessErrorInfo, canvasTr);
     }
 
-    IEnumerator IAccountCheck(string id, AccountType acType) // 기존에 등록된 계정인지 확인
-    {
-        WWWForm form = new WWWForm();
-
-        form.AddField("Input_Id", id);
-        form.AddField("Input_AcType", (int)acType);
-        UnityWebRequest www = UnityWebRequest.Post(GlobalValue.AccountCheckUrl, form);
-
-        yield return www.SendWebRequest();
-
-        if(www.error == null)
-        {
-            System.Text.Encoding enc = System.Text.Encoding.UTF8;
-
-            string sz = enc.GetString(www.downloadHandler.data);
-
-            if(sz.Contains("Exist Account"))
-            {
-                Debug.LogWarning("기존에 등록된 계정인지 체크중...");
-
-                // 이미 등록된 유저 -> 로그인 절차로 이동
-                signGoogleBtn.gameObject.SetActive(false);
-                Debug.LogWarning("signGoogleBtn false");
-
-                // 닉네임 가져오기
-                var N                           = JSON.Parse(sz);
-                GlobalValue.userData.nickName   = N["data"]["nickname"];
-                GlobalValue.userData.no         = N["data"]["no"];
-                string getNick = N["data"]["nickname"];
-                // 닉네임 설정이 안되어 있을경우
-                if (string.IsNullOrWhiteSpace(N["data"]["nickname"]) || getNick.Contains("임시닉네임_"))
-                {
-                    Debug.LogWarning("nickname panel open");
-                    ModifyNickname modify = Instantiate(modifyNicknamePopup, canvasTr).GetComponentInChildren<ModifyNickname>();
-                    modify.userId = N["data"]["id"];
-                    modify.userNo = N["data"]["no"];
-                    startBtn.gameObject.SetActive(false);
-                }
-                else
-                {
-                    Debug.LogWarning("startBtn true");
-                    startBtn.gameObject.SetActive(true);
-                }
-            }
-            else if(sz.Contains("UnRegistered"))
-            {
-                // 등록되지 않은 유저 -> 이용약관 동의 절차
-                termPanel.SetActive(true);
-
-                Debug.LogWarning("signGoogleBtn false");
-                signGoogleBtn.gameObject.SetActive(false);
-            }
-            else if(sz.Contains("Delete Requested"))
-            {
-                // 계정삭제가 요청된 계정
-                UIPopup popup = UIPopup.GetPopup("RestoreAccount");
-
-                if(popup != null)
-                {
-                    popup.Show();
-
-                    var N = JSON.Parse(sz);
-
-                    RestoreAccount restoreAccount = popup.GetComponent<RestoreAccount>();
-                    restoreAccount.userNo = N["data"]["no"];
-                    restoreAccount.id = N["data"]["id"];
-                    restoreAccount.nickname = N["data"]["nickname"];
-                }
-            }
-            else
-                Instantiate(accessErrorInfo, canvasTr);
-        }
-        else
-            Instantiate(accessErrorInfo, canvasTr);
-    }
-
     public void PrintTokens()
     {
         if (PlayGamesPlatform.Instance.localUser.authenticated)
@@ -960,6 +939,168 @@ public class TitleManager : MonoBehaviour
         nickNamePanel.SetActive(false);
     }
 #endregion
+#endif // UNITY_ANDROID
+
+#if UNITY_IOS
+#region Apple 로그인
+    void InitializeAppleLogin()
+    {
+        AppleSignInManager.Instance?.Initialize();
+
+        AppleSignInManager.Instance.OnLoginSuccess = (userId, identityToken) =>
+        {
+            StartCoroutine(IAppleAuthTest(identityToken));
+        };
+        AppleSignInManager.Instance.OnLoginFailed = (err) =>
+        {
+            Debug.LogError("[Apple] 로그인 실패: " + err);
+        };
+
+        string savedId = PlayerPrefs.GetString("AppleUserId", "");
+        if (!string.IsNullOrEmpty(savedId) && PlayerPrefs.GetInt("AutoLogin", 0) == 1)
+        {
+            AppleSignInManager.Instance.TryQuickLogin(
+                savedId,
+                onSuccess: () => { if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(false); },
+                onFail: () => { if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(true); }
+            );
+        }
+        else
+        {
+            if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(true);
+            if (signGoogleBtn != null) signGoogleBtn.gameObject.SetActive(false);
+        }
+    }
+
+    IEnumerator IAppleAuthTest(string identityToken)
+    {
+        WWWForm form = new WWWForm();
+        form.AddField("identity_token", identityToken);
+
+        UnityWebRequest www = UnityWebRequest.Post(GlobalValue.AppleAuthTestUrl, form);
+        Debug.Log("[Apple] 토큰 검사 중...");
+        yield return www.SendWebRequest();
+
+        if (www.error == null)
+        {
+            System.Text.Encoding enc = System.Text.Encoding.UTF8;
+            string sz = enc.GetString(www.downloadHandler.data);
+            Debug.Log("[Apple] 서버 응답: " + sz);
+
+            if (sz.Contains("Success"))
+            {
+                var N = SimpleJSON.JSON.Parse(sz);
+                id    = N["data"]["id"];
+                email = N["data"]["email"];
+                StartCoroutine(IAccountCheck(id, AccountType.Apple));
+            }
+            else
+            {
+                Debug.LogError("[Apple] 토큰 검증 실패");
+                if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(true);
+            }
+        }
+        else
+        {
+            Debug.LogError("[Apple] 네트워크 오류: " + www.error);
+            if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(true);
+        }
+    }
+
+    internal void AppleLogout()
+    {
+        AppleSignInManager.Instance?.Logout();
+        id = string.Empty;
+        isLogin = false;
+        acType = AccountType.None;
+        if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(true);
+        startBtn.gameObject.SetActive(false);
+        termPanel.SetActive(false);
+        nickNamePanel.SetActive(false);
+    }
+#endregion
+#endif // UNITY_IOS
+
+    IEnumerator IAccountCheck(string id, AccountType acType) // 기존에 등록된 계정인지 확인
+    {
+        WWWForm form = new WWWForm();
+
+        form.AddField("Input_Id", id);
+        form.AddField("Input_AcType", (int)acType);
+        UnityWebRequest www = UnityWebRequest.Post(GlobalValue.AccountCheckUrl, form);
+
+        yield return www.SendWebRequest();
+
+        if(www.error == null)
+        {
+            System.Text.Encoding enc = System.Text.Encoding.UTF8;
+
+            string sz = enc.GetString(www.downloadHandler.data);
+
+            if(sz.Contains("Exist Account"))
+            {
+                Debug.LogWarning("기존에 등록된 계정인지 체크중...");
+
+#if UNITY_IOS
+                if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(false);
+#else
+                signGoogleBtn.gameObject.SetActive(false);
+#endif
+
+                // 닉네임 가져오기
+                var N                           = JSON.Parse(sz);
+                GlobalValue.userData.nickName   = N["data"]["nickname"];
+                GlobalValue.userData.no         = N["data"]["no"];
+                string getNick = N["data"]["nickname"];
+                // 닉네임 설정이 안되어 있을경우
+                if (string.IsNullOrWhiteSpace(N["data"]["nickname"]) || getNick.Contains("임시닉네임_"))
+                {
+                    Debug.LogWarning("nickname panel open");
+                    ModifyNickname modify = Instantiate(modifyNicknamePopup, canvasTr).GetComponentInChildren<ModifyNickname>();
+                    modify.userId = N["data"]["id"];
+                    modify.userNo = N["data"]["no"];
+                    startBtn.gameObject.SetActive(false);
+                }
+                else
+                {
+                    Debug.LogWarning("startBtn true");
+                    startBtn.gameObject.SetActive(true);
+                }
+            }
+            else if(sz.Contains("UnRegistered"))
+            {
+                // 등록되지 않은 유저 -> 이용약관 동의 절차
+                termPanel.SetActive(true);
+
+#if UNITY_IOS
+                if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(false);
+#else
+                signGoogleBtn.gameObject.SetActive(false);
+#endif
+            }
+            else if(sz.Contains("Delete Requested"))
+            {
+                // 계정삭제가 요청된 계정
+                UIPopup popup = UIPopup.GetPopup("RestoreAccount");
+
+                if(popup != null)
+                {
+                    popup.Show();
+
+                    var N = JSON.Parse(sz);
+
+                    RestoreAccount restoreAccount = popup.GetComponent<RestoreAccount>();
+                    restoreAccount.userNo = N["data"]["no"];
+                    restoreAccount.id = N["data"]["id"];
+                    restoreAccount.nickname = N["data"]["nickname"];
+                }
+            }
+            else
+                Instantiate(accessErrorInfo, canvasTr);
+        }
+        else
+            Instantiate(accessErrorInfo, canvasTr);
+    }
 
 #region 로그인
     //IEnumerator ILoginSubmit()

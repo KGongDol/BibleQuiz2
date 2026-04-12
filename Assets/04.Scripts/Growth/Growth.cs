@@ -433,7 +433,7 @@ public class Growth : MonoBehaviour
             // 재화, 레벨, 경험치 새로고침
             userTalentText.text = GlobalValue.userData.talent.ToString("#,##0");
             userHeartText.text = GlobalValue.userData.heart.ToString("#,##0");
-            FindObjectOfType<GameManager>().UpdateUserMoney();
+            GlobalValue.NotifyCurrencyUpdated();
             ThemeUpgradeInit();
             DeskInit();
             ThemeRefresh();

@@ -764,7 +764,7 @@ public class FriendInfo : MonoBehaviour
             Closet closet = FindObjectOfType<Closet>();
             closet.talentText.text = GlobalValue.userData.talent.ToString("#,##0");
             closet.heartText.text = GlobalValue.userData.heart.ToString("#,##0");
-            FindObjectOfType<GameManager>().UpdateUserMoney();
+            GlobalValue.NotifyCurrencyUpdated();
 
             // 친구 목록 다시 받아오기
             StartCoroutine(IGetUserFriend(false));

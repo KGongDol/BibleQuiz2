@@ -3,10 +3,10 @@ using UnityEngine;
 using Unity.Notifications;
 #if UNITY_ANDROID
 using Unity.Notifications.Android;
+using UnityEngine.Android;
 #elif UNITY_IOS
 using Unity.Notifications.iOS;
 #endif
-using UnityEngine.Android;
 
 public class PushAlarmManager : MonoBehaviour
 {
@@ -25,7 +25,7 @@ public class PushAlarmManager : MonoBehaviour
 
     private void Awake()
     {
-        if(instance != null)
+        if (instance != null)
         {
             Destroy(this.gameObject);
         }
@@ -41,35 +41,44 @@ public class PushAlarmManager : MonoBehaviour
         RegisterAndroidChannel();
         RegisterRegularAlarm();
 #elif UNITY_IOS
+        StartCoroutine(RequestiOSPermission());
+        RegisterRegularAlarm();
 #endif
     }
 
+#if UNITY_IOS
+    System.Collections.IEnumerator RequestiOSPermission()
+    {
+        using (var req = new AuthorizationRequest(AuthorizationOption.Alert | AuthorizationOption.Sound, true))
+        {
+            while (!req.IsFinished)
+                yield return null;
+        }
+    }
+#endif
 
     public void SendNotification(string title, string explain, DateTime time)
     {
 #if UNITY_ANDROID
-#elif UNITY_IOS
-
-#endif
         try
         {
             var notification = new AndroidNotification();
             notification.Title = title;
             notification.Text = explain;
             notification.FireTime = time;
-
             notification.SmallIcon = "icon_1";
             notification.LargeIcon = "icon_0";
-
             notification.ShowInForeground = false;
             string channelId = "my_channel_id";
-            
             AndroidNotificationCenter.SendNotification(notification, channelId);
         }
         catch (Exception e)
         {
             Debug.LogError(e.ToString());
         }
+#elif UNITY_IOS
+        SchedulePushNotification(title, explain, time);
+#endif
     }
 
     public void CancelAllNotifications()
@@ -77,23 +86,25 @@ public class PushAlarmManager : MonoBehaviour
 #if UNITY_ANDROID
         AndroidNotificationCenter.CancelAllNotifications();
 #elif UNITY_IOS
-        //iOSNotificationCenter.RemoveAllScheduledNotifications();
+        iOSNotificationCenter.RemoveAllScheduledNotifications();
 #endif
     }
 
     public static void RequestNotificationPermission()
     {
 #if UNITY_ANDROID
-        // Android 13(API 33) ¿ÃªÛø°º≠¥¬ POST_NOTIFICATIONS ±««— ø‰√ª
+        // Android 13(API 33) Ïù¥ÏÉÅÏóêÏÑú POST_NOTIFICATIONS Í∂åÌïú ÏöîÏ≤≠
         if (!Permission.HasUserAuthorizedPermission("android.permission.POST_NOTIFICATIONS"))
         {
             Permission.RequestUserPermission("android.permission.POST_NOTIFICATIONS");
         }
 #endif
+        // iOS Í∂åÌïúÏùÄ Start()Ïùò RequestiOSPermission ÏΩîÎ£®Ìã¥ÏóêÏÑú Ï≤òÎ¶¨
     }
 
+#if UNITY_ANDROID
     /// <summary>
-    /// Android æÀ∏≤ √§≥Œ µÓ∑œ (æ€ Ω««‡ Ω√ «— π¯∏∏ »£√‚)
+    /// Android ÏïåÎ¶º Ï±ÑÎÑê Îì±Î°ù (Ïï± ÏãúÏûë Ïãú Ìïú Î≤àÎßå Ìò∏Ï∂ú)
     /// </summary>
     void RegisterAndroidChannel()
     {
@@ -106,46 +117,68 @@ public class PushAlarmManager : MonoBehaviour
         };
         AndroidNotificationCenter.RegisterNotificationChannel(channel);
     }
+#endif
 
     public void SchedulePushNotification(string title, string message, DateTime scheduleTime)
     {
-        // øπæ‡ Ω√∞£¿Ã «ˆ¿Á∫∏¥Ÿ πÃ∑°¿Œ¡ˆ »Æ¿Œ
         if (scheduleTime <= DateTime.Now)
         {
-            Debug.Log("øπæ‡ Ω√∞£¿Ã «ˆ¿Á Ω√∞£∫∏¥Ÿ ¿Ã∏£∞≈≥™ ∞∞Ω¿¥œ¥Ÿ. ø√πŸ∏• πÃ∑° Ω√∞£¿ª ¿‘∑¬«œººø‰.");
+            Debug.Log("ÏòàÏïΩ ÏãúÍ∞ÑÏù¥ ÌòÑÏû¨ ÏãúÍ∞ÑÎ≥¥Îã§ Ïù¥Î•¥Í±∞ÎÇò Í∞ôÏäµÎãàÎã§. Ïò¨Î∞îÎ•∏ ÏòàÏïΩ ÏãúÍ∞ÑÏùÑ ÏûÖÎ†•ÌïòÏÑ∏Ïöî.");
             return;
         }
 
+#if UNITY_ANDROID
         try
         {
-            // Android: æÀ∏≤ ∞¥√º ª˝º∫ π◊ º≥¡§
             var notification = new AndroidNotification();
             notification.Title = title;
             notification.Text = message;
             notification.FireTime = scheduleTime;
             notification.LargeIcon = "icon_0";
             notification.ShowInForeground = false;
-            string channelId = "my_channel_id"; // πÃ∏Æ µÓ∑œµ» √§≥Œ ID ªÁøÎ
-
+            string channelId = "my_channel_id";
             AndroidNotificationCenter.SendNotification(notification, channelId);
         }
         catch (Exception e)
         {
-            Debug.Log("«™Ω√æÀ∂˜ øπæ‡ ¡ﬂ ø¿∑˘ πﬂª˝: " + e.ToString());
+            Debug.Log("Ìë∏ÏãúÏïåÎûå ÏòàÏïΩ Ï§ë Ïò§Î•ò Î∞úÏÉù: " + e.ToString());
         }
+#elif UNITY_IOS
+        try
+        {
+            var notification = new iOSNotification();
+            notification.Identifier = "_notification_" + Guid.NewGuid().ToString();
+            notification.Title = title;
+            notification.Body = message;
+            notification.ShowInForeground = false;
+            notification.ForegroundPresentationOption = PresentationOption.Alert | PresentationOption.Sound;
+
+            var timeTrigger = new iOSNotificationTimeIntervalTrigger()
+            {
+                TimeInterval = scheduleTime - DateTime.Now,
+                Repeats = false
+            };
+            notification.Trigger = timeTrigger;
+            iOSNotificationCenter.ScheduleNotification(notification);
+        }
+        catch (Exception e)
+        {
+            Debug.Log("Ìë∏ÏãúÏïåÎûå ÏòàÏïΩ Ï§ë Ïò§Î•ò Î∞úÏÉù: " + e.ToString());
+        }
+#endif
     }
 
-    public void RegisterRegularAlarm() // ¡§±‚¿˚ «™Ω¨æÀ∂˜ µÓ∑œ (±›¿œ ¡¶ø‹ 2¡÷ƒ°)
+    public void RegisterRegularAlarm() // Ï†ïÍ∏∞Ï†Å Ìë∏ÏãúÏïåÎûå Îì±Î°ù (Îß§Ïùº Ï†ÄÎÖÅ 7Ïãú 30Î∂Ñ)
     {
         CancelAllNotifications();
 
         DateTime time = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 19, 30, 0);
 
-        for (int i =1; i < 13; i++)
+        for (int i = 1; i < 13; i++)
         {
             DateTime fireTime = time.AddDays(i);
-            string title = "∏ªæ∏¿ª «‚«— «— ∞…¿Ω";
-            string message = "«œ∑Áø° «— π¯ º∫∞Êƒ˚¡Ó µµ¿¸!";
+            string title = "Ïò§ÎäòÏùò ÎßêÏîÄ ÌÄ¥Ï¶à ÎèÑÏ†Ñ";
+            string message = "ÌïòÎ£®Ïóê Ìïú Î≤à ÎßêÏîÄÌÄ¥Ï¶àÏóê ÎèÑÏ†Ñ!";
             SchedulePushNotification(title, message, fireTime);
         }
     }
@@ -158,8 +191,8 @@ public class PushAlarmManager : MonoBehaviour
         for (int i = 1; i < 13; i++)
         {
             DateTime fireTime = time.AddSeconds(i * 10);
-            string title = "∏ªæ∏¿ª «‚«— «— ∞…¿Ω";
-            string message = "«œ∑Áø° «— π¯ º∫∞Êƒ˚¡Ó µµ¿¸!";
+            string title = "Ïò§ÎäòÏùò ÎßêÏîÄ ÌÄ¥Ï¶à ÎèÑÏ†Ñ";
+            string message = "ÌïòÎ£®Ïóê Ìïú Î≤à ÎßêÏîÄÌÄ¥Ï¶àÏóê ÎèÑÏ†Ñ!";
             SchedulePushNotification(title, message, fireTime);
         }
     }

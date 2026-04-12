@@ -41,33 +41,18 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
         }
     }
 
-    public const string productIDConsumable = "consumable";
-    public const string productIDNonConsumable = "nonconsumable";
-    public const string productIDSubscription = "subscription";
-
-    //Android »óÇ° ID
-    private const string _Android_ConsumableId = "com.studio.app.consumable.android";
-    private const string _Android_NonconsumableId = "com.studio.app.nonconsumable.android";
-    private const string _Android_SubscriptionId = "com.studio.app.subscription.android";
-
-
     private const string _Android_Heartx100 = "heartx100";
     private const string _Android_Heartx300 = "heartx300";
     private const string _Android_Heartx500 = "heartx500";
     private const string _Android_RemoveAd  = "remove_ad";
     private const string _Android_ChangeNickname  = "change_nickname";
 
-    //iOS »óÇ° ID
-    private const string _IOS_ConsumableId = "com.studio.app.consumable.ios";
-    private const string _IOS_NonconsumableId = "com.studio.app.nonconsumable.ios";
-    private const string _IOS_SubscriptionId = "com.studio.app.subscription.ios";
-
     private static IStoreController m_StoreController;          // The Unity Purchasing system.
     private static IExtensionProvider m_StoreExtensionProvider; // The store-specific Purchasing subsystems.
 
     public GameObject msgPanel;
 
-    UIPopup closePopup; // ±¸¸Å°¡ ¿Ï·áµÇ¸é ´İ¾ÆÁÙ ÆË¾÷
+    UIPopup closePopup; // ï¿½ï¿½ï¿½Å°ï¿½ ï¿½Ï·ï¿½Ç¸ï¿½ ï¿½İ¾ï¿½ï¿½ï¿½ ï¿½Ë¾ï¿½
 
     private void Awake()
     {
@@ -132,18 +117,24 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
     public void OnInitializeFailed(InitializationFailureReason error)
     {
+        Debug.LogError("[IAP] Init failed: " + error);
     }
 
     public void OnInitializeFailed(InitializationFailureReason error, string message)
     {
+        Debug.LogError("[IAP] Init failed: " + error + " / " + message);
     }
 
     public void OnPurchaseFailed(Product product, PurchaseFailureDescription failureDescription)
     {
+        Debug.LogError("[IAP] Purchase failed: " + product.definition.id + " / " + failureDescription.message);
+        ShowPurchaseFailedMessage();
     }
 
     public void OnPurchaseFailed(Product product, PurchaseFailureReason failureReason)
     {
+        Debug.LogError("[IAP] Purchase failed: " + product.definition.id + " / " + failureReason);
+        ShowPurchaseFailedMessage();
     }
 
     public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs purchaseEvent)
@@ -168,9 +159,9 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
             ProductId productType = (ProductId)Enum.Parse(typeof(ProductId), purchaseEvent.purchasedProduct.definition.id);
 
-            string productId = ""; // »óÇ° id
-            string receiptCode = ""; // »óÇ° ÄÚµå
-            int price = -1; // »óÇ° °¡°İ
+            string productId = ""; // ï¿½ï¿½Ç° id
+            string receiptCode = ""; // ï¿½ï¿½Ç° ï¿½Úµï¿½
+            int price = -1; // ï¿½ï¿½Ç° ï¿½ï¿½ï¿½ï¿½
             int platform = -1;
             foreach (IPurchaseReceipt productReceipt in result)
             {
@@ -219,8 +210,9 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
         }
         catch (IAPSecurityException)
         {
-            Debug.Log("Invalid receipt, not unlocking content");
+            Debug.LogError("[IAP] Invalid receipt - purchase rejected");
             validPurchase = false;
+            ShowPurchaseFailedMessage();
         }
 #endif
 
@@ -238,9 +230,9 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
         if(GlobalValue.userData.paymentAmount >= GlobalValue.paymentLimit)
         {
-            // ÄíÆùÀÌ ¸ğµÎ ¼ÒÁøµÈ »óÅÂ
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-            wm.message = "°áÁ¦ÇÑµµ ÃÊ°ú [¿ù 10¸¸¿ø]";
+            wm.message = "ï¿½ï¿½ï¿½ï¿½ï¿½Ñµï¿½ ï¿½Ê°ï¿½ [ï¿½ï¿½ 10ï¿½ï¿½ï¿½ï¿½]";
             return;
         }
         
@@ -250,7 +242,7 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
             if (product != null && product.availableToPurchase)
             {
-                // ½ºÅä¾î °áÁ¦Ã¢ ¶ç¿ì±â
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ã¢ ï¿½ï¿½ï¿½ï¿½
                 m_StoreController.InitiatePurchase(product);
             }
         }
@@ -262,7 +254,7 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
     }
 
     string targetNickname;
-    // ´Ğ³×ÀÓ º¯°æ ±¸¸Å, ´Ğ³×ÀÓ Áßº¹È®ÀÎ ¸ÕÀú
+    // ï¿½Ğ³ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, ï¿½Ğ³ï¿½ï¿½ï¿½ ï¿½ßºï¿½È®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     public void PurchaseChangeNickname(string targetNickname)
     {
         this.targetNickname = targetNickname.Trim();
@@ -272,31 +264,31 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
             if(product != null && product.availableToPurchase)
             {
-                // ½ºÅä¾î °áÁ¦Ã¢ ¶ç¿ì±â
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ã¢ ï¿½ï¿½ï¿½ï¿½
                 m_StoreController.InitiatePurchase(product);
             }
         }
     }
 
-    #region ±¸¸Å ¿Ï·á½Ã È£ÃâÇÔ¼ö
+    #region ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½ï¿½ È£ï¿½ï¿½ï¿½Ô¼ï¿½
 
-    public void OnPurchase_Heart100_Success(string productId, int price, string receiptCode, int platform) // ÇÏÆ® 100°³ ±¸ÀÔÀ» ¼º°øÇßÀ» ¶§ È£ÃâµÇ´Â ÇÔ¼ö.
+    public void OnPurchase_Heart100_Success(string productId, int price, string receiptCode, int platform) // ï¿½ï¿½Æ® 100ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ È£ï¿½ï¿½Ç´ï¿½ ï¿½Ô¼ï¿½.
     {
-        // ±¸¸Å ¿Ï·á ÈÄ ÇÏÆ® ÀÌÆåÆ® ¹ß»ı
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½ ï¿½ï¿½ ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ß»ï¿½
         StartCoroutine(IPurchaseHeart(100));
         StartCoroutine(IRegist_Receipt(productId, price, receiptCode, platform));
     }
 
-    public void OnPurchase_Heart300_Success(string productId, int price, string receiptCode, int platform) // ÇÏÆ® 100°³ ±¸ÀÔÀ» ¼º°øÇßÀ» ¶§ È£ÃâµÇ´Â ÇÔ¼ö.
+    public void OnPurchase_Heart300_Success(string productId, int price, string receiptCode, int platform) // ï¿½ï¿½Æ® 100ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ È£ï¿½ï¿½Ç´ï¿½ ï¿½Ô¼ï¿½.
     {
-        // ±¸¸Å ¿Ï·á ÈÄ ÇÏÆ® ÀÌÆåÆ® ¹ß»ı
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½ ï¿½ï¿½ ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ß»ï¿½
         StartCoroutine(IPurchaseHeart(350));
         StartCoroutine(IRegist_Receipt(productId, price, receiptCode, platform));
     }
 
-    public void OnPurchase_Heart500_Success(string productId, int price, string receiptCode, int platform) // ÇÏÆ® 100°³ ±¸ÀÔÀ» ¼º°øÇßÀ» ¶§ È£ÃâµÇ´Â ÇÔ¼ö.
+    public void OnPurchase_Heart500_Success(string productId, int price, string receiptCode, int platform) // ï¿½ï¿½Æ® 100ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ È£ï¿½ï¿½Ç´ï¿½ ï¿½Ô¼ï¿½.
     {
-        // ±¸¸Å ¿Ï·á ÈÄ ÇÏÆ® ÀÌÆåÆ® ¹ß»ı
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½ ï¿½ï¿½ ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ß»ï¿½
         StartCoroutine(IPurchaseHeart(600));
         StartCoroutine(IRegist_Receipt(productId, price, receiptCode, platform));
     }
@@ -308,8 +300,8 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
     }
 
 
-    // ±¸ÀÔÇÑ ÇÏÆ® DB¾÷µ¥ÀÌÆ®
-    IEnumerator IPurchaseHeart(int heartValue)
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ® DBï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®
+    IEnumerator IPurchaseHeart(int heartValue, int retry = 0)
     {
         WWWForm form = new WWWForm();
         form.AddField("Input_Id", GlobalValue.userData.id);
@@ -317,69 +309,84 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
         form.AddField("Input_Heart", heartValue);
 
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.PurchaseHeartUrl, form);
-
         yield return www.SendWebRequest();
 
         if (www.error == null)
         {
             System.Text.Encoding enc = System.Text.Encoding.UTF8;
-
             string sz = enc.GetString(www.downloadHandler.data);
 
             if (sz.Contains("Success"))
             {
                 FindObjectOfType<Store>().AdBalloonParticleEffect(heartValue);
-                // ±¸¸Å¿Ï·á ¹× Å¸ÀÌÆ² È­¸é¿¡¼­ºÎÅÍ ´Ù½Ã ½ÃÀÛ ÆË¾÷ ¶ç¿ì±â
-                //GetComponent<UIPopup>().Hide();
+            }
+            else if (retry < 3)
+            {
+                yield return new WaitForSeconds(2f);
+                StartCoroutine(IPurchaseHeart(heartValue, retry + 1));
             }
             else
             {
-                StartCoroutine(IPurchaseHeart(heartValue));
+                Debug.LogError("[IAP] Heart grant failed after max retries");
+                ShowPurchaseFailedMessage();
             }
+        }
+        else if (retry < 3)
+        {
+            yield return new WaitForSeconds(2f);
+            StartCoroutine(IPurchaseHeart(heartValue, retry + 1));
         }
         else
         {
-            StartCoroutine(IPurchaseHeart(heartValue));
+            Debug.LogError("[IAP] Heart grant network error after max retries: " + www.error);
+            ShowPurchaseFailedMessage();
         }
     }
 
-    // ±¤°í Á¦°Å DB¾÷µ¥ÀÌÆ®
-    IEnumerator IPurchaseRemoveAd()
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ DBï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®
+    IEnumerator IPurchaseRemoveAd(int retry = 0)
     {
         WWWForm form = new WWWForm();
-
         form.AddField("Input_Id", GlobalValue.userData.id);
         form.AddField("Input_No", GlobalValue.userData.no);
 
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.PurchaseRemoveAdUrl, form);
-
         yield return www.SendWebRequest();
 
         if (www.error == null)
         {
             System.Text.Encoding enc = System.Text.Encoding.UTF8;
-
             string sz = enc.GetString(www.downloadHandler.data);
 
             if (sz.Contains("Success"))
             {
-                // ±¸¸Å¿Ï·á ¹× Å¸ÀÌÆ² È­¸é¿¡¼­ºÎÅÍ ´Ù½Ã ½ÃÀÛ ÆË¾÷ ¶ç¿ì±â
                 UIPopup popup = UIPopup.GetPopup("RemoveAdConfirm");
                 popup.Show();
-                //GetComponent<UIPopup>().Hide();
+            }
+            else if (retry < 3)
+            {
+                yield return new WaitForSeconds(2f);
+                StartCoroutine(IPurchaseRemoveAd(retry + 1));
             }
             else
             {
-                StartCoroutine(IPurchaseRemoveAd());
+                Debug.LogError("[IAP] RemoveAd grant failed after max retries");
+                ShowPurchaseFailedMessage();
             }
+        }
+        else if (retry < 3)
+        {
+            yield return new WaitForSeconds(2f);
+            StartCoroutine(IPurchaseRemoveAd(retry + 1));
         }
         else
         {
-            StartCoroutine(IPurchaseRemoveAd());
+            Debug.LogError("[IAP] RemoveAd network error after max retries: " + www.error);
+            ShowPurchaseFailedMessage();
         }
     }
 
-    // ´Ğ³×ÀÓ Áßº¹°Ë»ç
+    // ï¿½Ğ³ï¿½ï¿½ï¿½ ï¿½ßºï¿½ï¿½Ë»ï¿½
     IEnumerator ICheckOverlapNickname(string nick)
     {
         WWWForm form = new WWWForm();
@@ -395,13 +402,13 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
             if (sz.Contains("NickName already exist"))
             {
-                // Áßº¹µÇ´Â ´Ğ³×ÀÓÀÏ °æ¿ì
+                // ï¿½ßºï¿½ï¿½Ç´ï¿½ ï¿½Ğ³ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
 
                 yield break;
             }
             else if (sz.Contains("It is usable NickName"))
             {
-                // »ç¿ë°¡´ÉÇÑ ´Ğ³×ÀÓÀÏ °æ¿ì
+                // ï¿½ï¿½ë°¡ï¿½ï¿½ï¿½ï¿½ ï¿½Ğ³ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
                 PurchaseChangeNickname(nick);
                 yield break;
             }
@@ -413,7 +420,7 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
         yield break;
     }
 
-    //// ´Ğ³×ÀÓ º¯°æ
+    //// ï¿½Ğ³ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     IEnumerator IPurchaseChangeNickname(string targetNickname)
     {
         WWWForm form = new WWWForm();
@@ -434,49 +441,88 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
             if(sz.Contains("Success"))
             {
-                // ´Ğ³×ÀÓ º¯°æ¿¡ ¼º°ø, Å¸ÀÌÆ² È­¸éÀ¸·Î µ¹¾Æ°¡¼­ Á¤º¸ ´Ù½Ã ¹Ş¾Æ¿À±â.
+                // ï¿½Ğ³ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½æ¿¡ ï¿½ï¿½ï¿½ï¿½, Å¸ï¿½ï¿½Æ² È­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Æ°ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½Ş¾Æ¿ï¿½ï¿½ï¿½.
                 UIPopup popup = UIPopup.GetPopup("ChangeNickname_Success");
                 popup.Show();
             }
             else
             {
-                // ´Ğ³×ÀÓÀÌ Áßº¹µÇ¾î ´Ğ³×ÀÓ º¯°æ ½ÇÆĞ, Å¸ÀÌÆ² È­¸éÀ¸·Î µ¹¾Æ°¡ ´Ğ³×ÀÓ Àç¼³Á¤ÇÏ±â.
+                // ï¿½Ğ³ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ßºï¿½ï¿½Ç¾ï¿½ ï¿½Ğ³ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, Å¸ï¿½ï¿½Æ² È­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Æ°ï¿½ ï¿½Ğ³ï¿½ï¿½ï¿½ ï¿½ç¼³ï¿½ï¿½ï¿½Ï±ï¿½.
                 UIPopup popup = UIPopup.GetPopup("ChangeNickname_Failed");
                 popup.Show();
             }
         }
     }
 
-    IEnumerator IRegist_Receipt(string productId, int price, string receiptCode, int platform)
+    // iOS ì „ìš© êµ¬ë§¤ ë³µì› (App Store ì •ì±… í•„ìˆ˜)
+    public void RestorePurchases()
+    {
+#if UNITY_IOS
+        if (!IsInitialized())
+        {
+            Debug.LogWarning("[IAP] RestorePurchases: ì´ˆê¸°í™”ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤.");
+            return;
+        }
+
+        var appleExtensions = m_StoreExtensionProvider.GetExtension<UnityEngine.Purchasing.IAppleExtensions>();
+        appleExtensions.RestoreTransactions((result, error) =>
+        {
+            if (result)
+                Debug.Log("[IAP] êµ¬ë§¤ ë³µì› ì™„ë£Œ");
+            else
+                Debug.LogWarning("[IAP] êµ¬ë§¤ ë³µì› ì‹¤íŒ¨: " + error);
+        });
+#endif
+    }
+
+    IEnumerator IRegist_Receipt(string productId, int price, string receiptCode, int platform, int retry = 0)
     {
         WWWForm form = new WWWForm();
-
         form.AddField("Input_UserNo", GlobalValue.userData.no);
-
         form.AddField("Input_ProductId", productId);
         form.AddField("Input_Price", price);
         form.AddField("Input_ReceiptCode", receiptCode);
         form.AddField("Input_Platform", platform);
-        UnityWebRequest www = UnityWebRequest.Post(GlobalValue.RegistReceiptUrl, form);
 
+        UnityWebRequest www = UnityWebRequest.Post(GlobalValue.RegistReceiptUrl, form);
         yield return www.SendWebRequest();
 
-        if(www.error == null)
+        if (www.error == null)
         {
             System.Text.Encoding enc = System.Text.Encoding.UTF8;
-
             string sz = enc.GetString(www.downloadHandler.data);
-            if(sz.Contains("Success"))
+            if (sz.Contains("Success"))
             {
-
+                // receipt registered
+            }
+            else if (retry < 3)
+            {
+                yield return new WaitForSeconds(2f);
+                StartCoroutine(IRegist_Receipt(productId, price, receiptCode, platform, retry + 1));
             }
             else
             {
-                StartCoroutine(IRegist_Receipt(productId, price, receiptCode, platform));
+                Debug.LogError("[IAP] Receipt registration failed after max retries: " + productId);
             }
         }
+        else if (retry < 3)
+        {
+            yield return new WaitForSeconds(2f);
+            StartCoroutine(IRegist_Receipt(productId, price, receiptCode, platform, retry + 1));
+        }
         else
-            StartCoroutine(IRegist_Receipt(productId, price, receiptCode, platform));
+        {
+            Debug.LogError("[IAP] Receipt registration network error after max retries: " + www.error);
+        }
+    }
+
+    void ShowPurchaseFailedMessage()
+    {
+        if (msgPanel != null)
+        {
+            WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
+            wm.message = "Purchase failed. Please try again.";
+        }
     }
     #endregion
 }

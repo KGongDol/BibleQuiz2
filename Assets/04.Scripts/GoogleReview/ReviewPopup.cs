@@ -21,19 +21,20 @@ public class ReviewPopup : MonoBehaviour
             GlobalValue.HapticVibration();
 
 #if UNITY_ANDROID
-            Application.OpenURL("https://play.google.com/store/apps/details?id=com.Soonta.BibleQuizChallenge");
+            GoogleReview.Instance?.GooglePlayReview();
+#elif UNITY_IOS
+            Application.OpenURL("https://apps.apple.com/app/id<YOUR_APP_ID>");
 #endif
 
-            GameManager gameManager = FindObjectOfType<GameManager>();
-            string prevVal = gameManager.heartText.text;
+            string prevVal = GameManager.Instance.heartText.text;
             prevVal = prevVal.Replace(",", "");
 
             if (int.TryParse(prevVal, out int result))
             {
-                gameManager.GetQuizHeart(50, gameManager.lobbyHeartImg.transform, gameManager.heartText, result, gameManager.quizTalentEmitterPos);
+                GameManager.Instance.GetQuizHeart(50, GameManager.Instance.lobbyHeartImg.transform, GameManager.Instance.heartText, result, GameManager.Instance.quizTalentEmitterPos);
             }
 
-            // ±â·Ï
+            // ï¿½ï¿½ï¿½
             PlayerPrefs.SetInt("Review", 1);
 
             popup.Hide();
