@@ -96,6 +96,8 @@ public class GoogleAdmob : MonoBehaviour
                 //requestConfiguration.TestDeviceIds.Add("5c420ddde25152c9");
                 MobileAds.SetRequestConfiguration(requestConfiguration);
 
+                Debug.LogWarning($"[Admob] removeAd={GlobalValue.userData.removeAd} | isTestMode={isTestMode}");
+
                 if (!GlobalValue.userData.removeAd)
                     InitBannerAd();
                 else
@@ -106,7 +108,7 @@ public class GoogleAdmob : MonoBehaviour
 
                 foreach (var status in statusMap)
                 {
-                    Debug.Log($"{status.Key} : {status.Value}");
+                    Debug.LogWarning($"[Admob] Adapter: {status.Key} | State={status.Value.InitializationState} | Desc={status.Value.Description}");
                 }
             }
         );
@@ -120,6 +122,7 @@ public class GoogleAdmob : MonoBehaviour
     {
         bannerRetryCount = 0;
         string id = isTestMode ? test_unitID : unitID;
+        Debug.LogWarning($"[Admob] InitBannerAd | id={id}");
 
         if (banner != null)
         {
