@@ -118,7 +118,7 @@ public class ShelfView : MonoBehaviour
     bool selGender;
     List<Image> indicatorList;
 
-    public int pagePerProduct = 6; // ÆäÀÌÁöº° »óÇ°¼ö
+    public int pagePerProduct = 6; // í˜ì´ì§€ë³„ ìƒí’ˆìˆ˜
 
     public List<Item> clothCart = new List<Item>();
     ItemType curClothCategory = ItemType.hair;
@@ -149,16 +149,16 @@ public class ShelfView : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        // ¼ºº° ¹öÆ°À» ´©¸£¸é
-        //  - ÇÁ¸®ºä Ä³¸¯ÅÍÀÇ ¼ºº°ÀÌ ¹Ù²ñ
-        //  - ÀÔ°í ÀÖ´ø »óÇÏÀÇ°¡ ÃÊ±âÈ­. (ÇØ´ç ¼ºº°¿¡ ¸Â°Ô)
-        //  - Ä«Æ®¿¡¼­ »óÇÏÀÇ°¡ ÃÊ±âÈ­.
-        //  - »óÇÏÀÇ ÀÇ·ù´Â ¼ºº°¿¡ ¸Â´Â ÀÇ·ù¸¸ Ç¥Ãâ
+        // ì„±ë³„ ë²„íŠ¼ì„ ëˆ„ë¥´ë©´
+        //  - í”„ë¦¬ë·° ìºë¦­í„°ì˜ ì„±ë³„ì´ ë°”ë€œ
+        //  - ì…ê³  ìˆë˜ ìƒí•˜ì˜ê°€ ì´ˆê¸°í™”. (í•´ë‹¹ ì„±ë³„ì— ë§ê²Œ)
+        //  - ì¹´íŠ¸ì—ì„œ ìƒí•˜ì˜ê°€ ì´ˆê¸°í™”.
+        //  - ìƒí•˜ì˜ ì˜ë¥˜ëŠ” ì„±ë³„ì— ë§ëŠ” ì˜ë¥˜ë§Œ í‘œì¶œ
 
-        // - Ä«Æ®¸¦ ºñ¿ï ¶§...
-        //      - List¿¡¼­ ÇØ´ç Á¤º¸ Áö¿ì±â. (DeleteCartList(Item))
-        //      - Ä«Æ®¿¡¼­ ÇØ´ç ¿ÀºêÁ§Æ® ÆÄ±«ÇÏ±â.
-        //      - Ä«Æ®¿¡ ´ã±ä »óÇ° ÃÑ¾× Àç°è»êÇÏ±â.
+        // - ì¹´íŠ¸ë¥¼ ë¹„ìš¸ ë•Œ...
+        //      - Listì—ì„œ í•´ë‹¹ ì •ë³´ ì§€ìš°ê¸°. (DeleteCartList(Item))
+        //      - ì¹´íŠ¸ì—ì„œ í•´ë‹¹ ì˜¤ë¸Œì íŠ¸ íŒŒê´´í•˜ê¸°.
+        //      - ì¹´íŠ¸ì— ë‹´ê¸´ ìƒí’ˆ ì´ì•¡ ì¬ê³„ì‚°í•˜ê¸°.
         if(maleBtn != null)
         { 
             maleBtn.OnClick.OnTrigger.Event.AddListener(() =>
@@ -213,7 +213,7 @@ public class ShelfView : MonoBehaviour
             });
         }
 
-        #region ¹öÆ° ´ë±âÇÔ¼ö
+        #region ë²„íŠ¼ ëŒ€ê¸°í•¨ìˆ˜
         previousBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             ShowPrevPage();
@@ -333,10 +333,10 @@ public class ShelfView : MonoBehaviour
 
     public void RefreshClothPreviewImage() 
     {
-        // 1. Ã³À½ ShelfView¿¡ ÁøÀÔÇßÀ» ¶§ È£Ãâ (»óÁ¡¿¡ µé¾î°£ Á÷ÈÄ ¶Ç´Â »óÁ¡¿¡¼­ ÀÇ·ù Ä«Å×°í¸®¸¦ Å¬¸¯ÇßÀ» ¶§)
-        // 2. ÀÇ·ù »óÇ°À» Å¬¸¯ÇØ ¹Ì¸®º¸±â¸¦ ÇßÀ» ¶§ È£Ãâ
-        // 3. Ä«Æ®¿¡ ´ã±ä »óÇ°À» Å¬¸¯ÇØ Ä«Æ®¿¡¼­ »°À» ¶§ È£Ãâ
-        // 4. ¼ºº°¹öÆ°À» Å¬¸¯ÇØ ¹Ì¸®º¸±âÀÇ ½ÅÃ¼¸¦ º¯°æÇßÀ» ¶§ È£Ãâ
+        // 1. ì²˜ìŒ ShelfViewì— ì§„ì…í–ˆì„ ë•Œ í˜¸ì¶œ (ìƒì ì— ë“¤ì–´ê°„ ì§í›„ ë˜ëŠ” ìƒì ì—ì„œ ì˜ë¥˜ ì¹´í…Œê³ ë¦¬ë¥¼ í´ë¦­í–ˆì„ ë•Œ)
+        // 2. ì˜ë¥˜ ìƒí’ˆì„ í´ë¦­í•´ ë¯¸ë¦¬ë³´ê¸°ë¥¼ í–ˆì„ ë•Œ í˜¸ì¶œ
+        // 3. ì¹´íŠ¸ì— ë‹´ê¸´ ìƒí’ˆì„ í´ë¦­í•´ ì¹´íŠ¸ì—ì„œ ëºì„ ë•Œ í˜¸ì¶œ
+        // 4. ì„±ë³„ë²„íŠ¼ì„ í´ë¦­í•´ ë¯¸ë¦¬ë³´ê¸°ì˜ ì‹ ì²´ë¥¼ ë³€ê²½í–ˆì„ ë•Œ í˜¸ì¶œ
 
         if (headImg == null || bodyImg == null || legImg == null || hairImg == null || shirtImg == null || pantsImg == null || shoesImg == null || eyeImg == null || lipImg == null)
             return;
@@ -374,7 +374,7 @@ public class ShelfView : MonoBehaviour
             paintingImg.sprite = null;
         }
 
-        #region ±âÁ¸ ÀÔ°í ÀÖ´ø ÀÇ»ó º¸¿©ÁÖ±â
+        #region ê¸°ì¡´ ì…ê³  ìˆë˜ ì˜ìƒ ë³´ì—¬ì£¼ê¸°
         for (int i =0; i < GlobalValue.userItemList.Count; i++)
         {
             UserItem userItem = GlobalValue.userItemList[i];
@@ -412,7 +412,7 @@ public class ShelfView : MonoBehaviour
                     isExist = true;
             }
 
-            // ÀÌ¹Ì Ä«Æ®¿¡ ÀÖ´Â Å¸ÀÔÀÇ ÀÇ·ù¶ó¸é ±»ÀÌ ±âÁ¸²¨ ¾Èº¸¿©ÁÖ±â.
+            // ì´ë¯¸ ì¹´íŠ¸ì— ìˆëŠ” íƒ€ì…ì˜ ì˜ë¥˜ë¼ë©´ êµ³ì´ ê¸°ì¡´êº¼ ì•ˆë³´ì—¬ì£¼ê¸°.
             if (isExist)
                 continue;
 
@@ -679,7 +679,7 @@ public class ShelfView : MonoBehaviour
         }
         #endregion
 
-        #region Ä«Æ®¿¡ ´ã¾Æ³õÀº ÀÇ»ó º¸¿©ÁÖ±â
+        #region ì¹´íŠ¸ì— ë‹´ì•„ë†“ì€ ì˜ìƒ ë³´ì—¬ì£¼ê¸°
         foreach (Item item in clothCart)
         {
             if (!item.gender)
@@ -1063,7 +1063,7 @@ public class ShelfView : MonoBehaviour
         }
 
         ThemePreview preview = Instantiate(themePreviewPrefab, themePreviewTr).GetComponent<ThemePreview>();
-        preview.themeNameText.text = "Å×¸¶ : " + theme.korName;
+        preview.themeNameText.text = LocalizationTable.Get("store.theme_label_fmt", theme.korName);
         preview.paymentImg.sprite = paymentSprites[(int)theme.payment];
         preview.priceText.text = theme.price.ToString("#,##0");
         preview.theme = theme;
@@ -1079,20 +1079,20 @@ public class ShelfView : MonoBehaviour
         rect.sizeDelta = new Vector2(650, 600);
     }
 
-    // Å×¸¶ »óÇ° ÃÊ±âÈ­
+    // í…Œë§ˆ ìƒí’ˆ ì´ˆê¸°í™”
     public void InitThemeProduct()
     {
-        // Å×¸¶´Â ¹Ì¸® ¼¼ÆÃµÇ¾î ÀÖ´Â °ü°è·Î
-        // ÆäÀÌÁö º°·Î ¹öÆ° À§Ä¡ ¼¼ÆÃ (ÀÌ°Ç ThemeShelfPageNode¿¡¼­ ÇÏ±â·Î...)
-        // ¿©±â¼­´Â ÀÎµğÄÉÀÌÅÍ ¼¼ÆÃ ¹× ÆäÀÌÁö ¿Ô´Ù¸® °¬´Ù¸® ±¸Çö ( ÆäÀÌÁö ¼ö´Â ¸¶½ºÅ· ÇÏÀ§¿¡ ShelfNode°¡ ¸î °³ ÀÖ´ÂÁö ¾Ë¾Æ³»¸é µÊ )
-        // ¹öÆ°À» ´­·¶À» ¶§ Á¤º¸ ÆË¾÷°ú ¹Ì¸®º¸±â ¶ç¿ì±â( ÇÑ°³¸¸ )
-        // ´Ù¸¥ ¹öÆ°À» ´­·¶À» ¶§ ÀÌ¹Ì ÆË¾÷°ú ¹Ì¸®º¸±â°¡ ¶ç¿öÁ® ÀÖ´Ù¸é »èÁ¦ÇÏ±â
+        // í…Œë§ˆëŠ” ë¯¸ë¦¬ ì„¸íŒ…ë˜ì–´ ìˆëŠ” ê´€ê³„ë¡œ
+        // í˜ì´ì§€ ë³„ë¡œ ë²„íŠ¼ ìœ„ì¹˜ ì„¸íŒ… (ì´ê±´ ThemeShelfPageNodeì—ì„œ í•˜ê¸°ë¡œ...)
+        // ì—¬ê¸°ì„œëŠ” ì¸ë””ì¼€ì´í„° ì„¸íŒ… ë° í˜ì´ì§€ ì™”ë‹¤ë¦¬ ê°”ë‹¤ë¦¬ êµ¬í˜„ ( í˜ì´ì§€ ìˆ˜ëŠ” ë§ˆìŠ¤í‚¹ í•˜ìœ„ì— ShelfNodeê°€ ëª‡ ê°œ ìˆëŠ”ì§€ ì•Œì•„ë‚´ë©´ ë¨ )
+        // ë²„íŠ¼ì„ ëˆŒë €ì„ ë•Œ ì •ë³´ íŒì—…ê³¼ ë¯¸ë¦¬ë³´ê¸° ë„ìš°ê¸°( í•œê°œë§Œ )
+        // ë‹¤ë¥¸ ë²„íŠ¼ì„ ëˆŒë €ì„ ë•Œ ì´ë¯¸ íŒì—…ê³¼ ë¯¸ë¦¬ë³´ê¸°ê°€ ë„ì›Œì ¸ ìˆë‹¤ë©´ ì‚­ì œí•˜ê¸°
 
-        int spacing = 50; // ÆäÀÌÁö ÀÎµğÄÉÀÌÅÍ °£°İ
+        int spacing = 50; // í˜ì´ì§€ ì¸ë””ì¼€ì´í„° ê°„ê²©
         indicatorList = new List<Image>();
         //products = new List<Item>();
         
-        // ÃÑ ÆäÀÌÁö ¼³Á¤
+        // ì´ í˜ì´ì§€ ì„¤ì •
         totalPage = maskingObj.childCount;
 
         for(int i =0; i < totalPage; i++)
@@ -1100,7 +1100,7 @@ public class ShelfView : MonoBehaviour
             UIView view = maskingObj.GetChild(i).GetComponent<UIView>();
             themeShelfViewList.Add(view);
 
-            // ÃÑ ÆäÀÌÁö ¼ö°¡ Â¦¼öÀÇ °æ¿ì
+            // ì´ í˜ì´ì§€ ìˆ˜ê°€ ì§ìˆ˜ì˜ ê²½ìš°
             if (totalPage % 2 == 0)
             {
                 int pos = (spacing / 2) - ((totalPage / 2) * spacing) + (spacing * i);
@@ -1111,7 +1111,7 @@ public class ShelfView : MonoBehaviour
                 if (i == 0)
                     rect.GetComponent<Image>().sprite = indicatorSprites[1];
             }
-            // ÃÑ ÆäÀÌÁö ¼ö°¡ È¦¼öÀÇ °æ¿ì
+            // ì´ í˜ì´ì§€ ìˆ˜ê°€ í™€ìˆ˜ì˜ ê²½ìš°
             else
             {
                 int pos = ((totalPage - 1) / (-2) * spacing) + (spacing * i);
@@ -1129,7 +1129,7 @@ public class ShelfView : MonoBehaviour
     }
 
     List<Friend> friendProductList;
-    // Ä£±¸ »óÇ° ÃÊ±âÈ­
+    // ì¹œêµ¬ ìƒí’ˆ ì´ˆê¸°í™”
     public void InitFriendProduct()
     {
         int spacing = 50;
@@ -1160,9 +1160,9 @@ public class ShelfView : MonoBehaviour
             UIView nodeView = Instantiate(friendShelfPrefab, maskingObj).GetComponent<UIView>();
             friendShelfViewList.Add(nodeView);
 
-            // ÆäÀÌÁöº° ¼±¹İ ³ëµå ¼³Á¤
+            // í˜ì´ì§€ë³„ ì„ ë°˜ ë…¸ë“œ ì„¤ì •
             FriendShelfPageNode shelfNode = nodeView.GetComponent<FriendShelfPageNode>();
-            int index = 0; // ÆäÀÌÁö »óÇ° ¼ö (¸¶Áö¸· ÆäÀÌÁö´Â »óÇ°¼ö°¡ ´Ù¸¦ ¼ö ÀÖ±â ¶§¹®¿¡)
+            int index = 0; // í˜ì´ì§€ ìƒí’ˆ ìˆ˜ (ë§ˆì§€ë§‰ í˜ì´ì§€ëŠ” ìƒí’ˆìˆ˜ê°€ ë‹¤ë¥¼ ìˆ˜ ìˆê¸° ë•Œë¬¸ì—)
 
 
             for (int j = 0; j < pagePerProduct; j++)
@@ -1172,7 +1172,7 @@ public class ShelfView : MonoBehaviour
                 index++;
             }
 
-            // »óÇ° Á¤º¸ ¼³Á¤
+            // ìƒí’ˆ ì •ë³´ ì„¤ì •
             shelfNode.products = new Friend[index];
             for (int j = 0; j < index; j++)
             {
@@ -1183,7 +1183,7 @@ public class ShelfView : MonoBehaviour
             shelfNode.InitProduct();
             nodeView.Hide();
 
-            // Â¦¼öÀÇ °æ¿ì
+            // ì§ìˆ˜ì˜ ê²½ìš°
             if (totalPage % 2 == 0)
             {
                 int pos = (spacing / 2) - ((totalPage / 2) * spacing) + (spacing * i);
@@ -1194,7 +1194,7 @@ public class ShelfView : MonoBehaviour
                 if (i == 0)
                     rect.GetComponent<Image>().sprite = indicatorSprites[1];
             }
-            // È¦¼öÀÇ °æ¿ì
+            // í™€ìˆ˜ì˜ ê²½ìš°
             else
             {
                 int pos = ((totalPage - 1) / (-2) * spacing) + (spacing * i);
@@ -1211,10 +1211,10 @@ public class ShelfView : MonoBehaviour
             friendShelfViewList[0].Show();
     }
 
-    // ÀÇ»ó »óÇ° ÃÊ±âÈ­
+    // ì˜ìƒ ìƒí’ˆ ì´ˆê¸°í™”
     public void InitClothProduct(int smallCategory)
     {
-        int spacing = 50; // ÆäÀÌÁö ÀÎµğÄÉÀÌÅÍ °£°İ
+        int spacing = 50; // í˜ì´ì§€ ì¸ë””ì¼€ì´í„° ê°„ê²©
         indicatorList = new List<Image>();
         products = new List<Item>();
 
@@ -1232,7 +1232,7 @@ public class ShelfView : MonoBehaviour
 
         clothShelfViewList.Clear();
 
-        // »óÇ° ¸®½ºÆ® ¼³Á¤
+        // ìƒí’ˆ ë¦¬ìŠ¤íŠ¸ ì„¤ì •
         foreach (Item node in GlobalValue.productList)
         {
             if (node.store == true)
@@ -1254,42 +1254,42 @@ public class ShelfView : MonoBehaviour
             }
         }
 
-        // ÃÑ ÆäÀÌÁö ¼³Á¤
+        // ì´ í˜ì´ì§€ ì„¤ì •
         totalPage = products.Count / pagePerProduct;
         if ((products.Count % pagePerProduct) != 0)
         {
             totalPage++;
         }
 
-        // ÆäÀÌÁöº° »óÇ° ¼³Á¤
+        // í˜ì´ì§€ë³„ ìƒí’ˆ ì„¤ì •
         for (int i = 0; i < totalPage; i++)
         {
             UIView nodeView = Instantiate(clothShelfPrefab, maskingObj).GetComponent<UIView>();
             clothShelfViewList.Add(nodeView);
 
-            // ÆäÀÌÁöº° ¼±¹İ ³ëµå ¼³Á¤
+            // í˜ì´ì§€ë³„ ì„ ë°˜ ë…¸ë“œ ì„¤ì •
             ClothShelfPageNode shelfNode = nodeView.GetComponent<ClothShelfPageNode>();
 
-            int index = 0; // ÆäÀÌÁö »óÇ° ¼ö (¸¶Áö¸· ÆäÀÌÁö´Â »óÇ°¼ö°¡ ´Ù¸¦ ¼ö ÀÖ±â ¶§¹®¿¡)
+            int index = 0; // í˜ì´ì§€ ìƒí’ˆ ìˆ˜ (ë§ˆì§€ë§‰ í˜ì´ì§€ëŠ” ìƒí’ˆìˆ˜ê°€ ë‹¤ë¥¼ ìˆ˜ ìˆê¸° ë•Œë¬¸ì—)
 
             for (int j = 0; j < pagePerProduct; j++)
             {
                 if (products.Count <= ((i * pagePerProduct) + j))
                     break;
 
-                // »óÇ° ÀÌ¹ÌÁö ¼³Á¤
+                // ìƒí’ˆ ì´ë¯¸ì§€ ì„¤ì •
                 //shelfNode.characterImages[j].sprite = Resources.Load<Sprite>(GlobalValue.charStandPath + products[(i * pagePerProduct) + j].path);
 
-                // »óÇ° ÀçÈ­ ÀÌ¹ÌÁö ¼³Á¤
+                // ìƒí’ˆ ì¬í™” ì´ë¯¸ì§€ ì„¤ì •
                 //shelfNode.paymentImages[j].sprite = paymentSprites[(int)products[(i * pagePerProduct) + j].payment];
 
-                // »óÇ° °¡°İ ÅØ½ºÆ® ¼³Á¤
+                // ìƒí’ˆ ê°€ê²© í…ìŠ¤íŠ¸ ì„¤ì •
                 //shelfNode.priceTexts[j].text = products[(i * pagePerProduct) + j].price.ToString("#,##0");
 
                 index++;
             }
 
-            // »óÇ° Á¤º¸ ¼³Á¤
+            // ìƒí’ˆ ì •ë³´ ì„¤ì •
             shelfNode.products = new Item[index];
             for (int j = 0; j < index; j++)
             {
@@ -1301,7 +1301,7 @@ public class ShelfView : MonoBehaviour
 
             nodeView.Hide();
 
-            // Â¦¼öÀÇ °æ¿ì
+            // ì§ìˆ˜ì˜ ê²½ìš°
             if (totalPage % 2 == 0)
             {
                 int pos = (spacing / 2) - ((totalPage / 2) * spacing) + (spacing * i);
@@ -1312,7 +1312,7 @@ public class ShelfView : MonoBehaviour
                 if (i == 0)
                     rect.GetComponent<Image>().sprite = indicatorSprites[1];
             }
-            // È¦¼öÀÇ °æ¿ì
+            // í™€ìˆ˜ì˜ ê²½ìš°
             else
             {
                 int pos = ((totalPage - 1) / (-2) * spacing) + (spacing * i);
@@ -1372,13 +1372,13 @@ public class ShelfView : MonoBehaviour
         heartTotalText.text = cartHeartTotal.ToString("#,##0");
     }
 
-    // ¼­¹ö¿¡ ÀÇ·ù ¾ÆÀÌÅÛ ±¸¸Å ¿äÃ»
+    // ì„œë²„ì— ì˜ë¥˜ ì•„ì´í…œ êµ¬ë§¤ ìš”ì²­
     IEnumerator IRequestBuyClothItem()
     {
         int talent = GlobalValue.userData.talent;
         int heart = GlobalValue.userData.heart;
 
-        // À¯Àú¿¡°Ô ÃæºĞÇÑ ÀçÈ­°¡ ÀÖ´ÂÁö...
+        // ìœ ì €ì—ê²Œ ì¶©ë¶„í•œ ì¬í™”ê°€ ìˆëŠ”ì§€...
         if (talent < cartTalentTotal)
             yield break;
         if (heart < cartHeartTotal)
@@ -1406,7 +1406,7 @@ public class ShelfView : MonoBehaviour
 
             if (sz.Contains("Success"))
             {
-                // ±¸¸Å ±×·ì & Ä«Æ® ºñ¿ì±â
+                // êµ¬ë§¤ ê·¸ë£¹ & ì¹´íŠ¸ ë¹„ìš°ê¸°
                 for(int i =0; i<clothCart.Count; i++)
                 {
                     DeleteCartList(clothCart[i]);
@@ -1414,7 +1414,7 @@ public class ShelfView : MonoBehaviour
                 clothCart.Clear();
 
                 //StartCoroutine(payGroup.IPlayAnimOff());
-                // ±¸¸Å¿Ï·á & ±¸¸Å¿¬Ãâ
+                // êµ¬ë§¤ì™„ë£Œ & êµ¬ë§¤ì—°ì¶œ
                 StartCoroutine(IGetUserItem());
             }
         }
@@ -1422,7 +1422,7 @@ public class ShelfView : MonoBehaviour
         yield break;
     }
 
-    // ¾ÆÀÌÅÛ ±¸¸ÅÈÄ À¯ÀúÀçÈ­ Á¤»êÇÏ°í soldoutÇ¥±âÇÏ±â À§ÇØ
+    // ì•„ì´í…œ êµ¬ë§¤í›„ ìœ ì €ì¬í™” ì •ì‚°í•˜ê³  soldoutí‘œê¸°í•˜ê¸° ìœ„í•´
     IEnumerator IGetUserItem()
     {
         WWWForm form = new WWWForm();
@@ -1503,7 +1503,7 @@ public class ShelfView : MonoBehaviour
                 GlobalValue.userData.church = N["data"]["church"];
             }
 
-            // ÀçÈ­, ·¹º§, °æÇèÄ¡ »õ·Î°íÄ§
+            // ì¬í™”, ë ˆë²¨, ê²½í—˜ì¹˜ ìƒˆë¡œê³ ì¹¨
             FindObjectOfType<Store>().RefreshUI();
             GlobalValue.NotifyCurrencyUpdated();
         }

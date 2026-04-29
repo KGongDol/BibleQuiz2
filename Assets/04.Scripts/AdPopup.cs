@@ -35,16 +35,16 @@ public class AdPopup : MonoBehaviour
         guideText.gameObject.SetActive(false);
         remainTimeText.gameObject.SetActive(false);
 
-        // ÀÏ½ÃÁ¤Áö
+        // ì¼ì‹œì •ì§€
         GameManager.isPause = true;
 
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             okBtn.Interactable = false;
-            // ¸®¿öµå ±¤°í º¸±â
+            // ë¦¬ì›Œë“œ ê´‘ê³  ë³´ê¸°
             //LoadRewardedAd();
 
-            // º¸»óÇü Àü¸é ±¤°í º¸±â
+            // ë³´ìƒí˜• ì „ë©´ ê´‘ê³  ë³´ê¸°
             LoadRewardedInterstitialAd();
             loading.SetActive(true);
             timerStart = true;
@@ -55,7 +55,7 @@ public class AdPopup : MonoBehaviour
         cancelBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             cancelBtn.Interactable = false;
-            // ´İ±â
+            // ë‹«ê¸°
             GetComponent<UIPopup>().Hide();
         });
     }
@@ -70,7 +70,7 @@ public class AdPopup : MonoBehaviour
         if(timerStart && !isLoadSuccess)
         { 
             remainTimer -= Time.unscaledDeltaTime;
-            remainTimeText.text = ((int)remainTimer).ToString() + "ÃÊ";
+            remainTimeText.text = ((int)remainTimer).ToString() + "ì´ˆ";
         }
 
         if (remainTimer <= 0)
@@ -91,7 +91,7 @@ public class AdPopup : MonoBehaviour
             }
         }
 
-        // ±¤°í ´İ±â
+        // ê´‘ê³  ë‹«ê¸°
         GetComponent<UIPopup>().Hide();
     }
 
@@ -115,7 +115,8 @@ public class AdPopup : MonoBehaviour
         var adRequest = new AdRequest();
 
         // send the request to load the ad.
-        RewardedAd.Load(GoogleAdmob.reward_unitID, adRequest, (RewardedAd ad, LoadAdError error) =>
+        string rewardId = GoogleAdmob.Instance.isTestMode ? GoogleAdmob.test_reward_unitID : GoogleAdmob.reward_unitID;
+        RewardedAd.Load(rewardId, adRequest, (RewardedAd ad, LoadAdError error) =>
         {
             // if error is not null, the load request failed.
             if (error != null || ad == null)
@@ -134,7 +135,7 @@ public class AdPopup : MonoBehaviour
         });
     }
 
-    // ¸®¿öµå Äİ¹éÀ¸·Î º¸»óÇü ±¤°í Ç¥½Ã
+    // ë¦¬ì›Œë“œ ì½œë°±ìœ¼ë¡œ ë³´ìƒí˜• ê´‘ê³  í‘œì‹œ
     public void ShowRewardedAd()
     {
         const string rewardMsg = "Rewarded ad rewarded the user. Type:{0}, amount:{1}.";
@@ -145,7 +146,7 @@ public class AdPopup : MonoBehaviour
             {
                 // Todo : reward the user.
                 Debug.Log(string.Format(rewardMsg, reward.Type, reward.Amount));
-                Debug.Log("¿©±â¿¡ Ç³¼± ÅÍ¶ß¸®°í ÇÏÆ®ÁÖ±â");
+                Debug.Log("ì—¬ê¸°ì— í’ì„  í„°ëœ¨ë¦¬ê³  í•˜íŠ¸ì£¼ê¸°");
                 if(adBalloon != null)
                 {
                     if (adBalloon.isNetworking == false)
@@ -155,7 +156,7 @@ public class AdPopup : MonoBehaviour
                     }
                 }
                 
-                // ±¤°í ´İ±â
+                // ê´‘ê³  ë‹«ê¸°
                 GetComponent<UIPopup>().Hide();
             });
         }
@@ -170,7 +171,7 @@ public class AdPopup : MonoBehaviour
                 adValue.Value,
                 adValue.CurrencyCode));
         };
-        // Raised when an impression is recorded for an ad. (±¤°í ³ëÃâ½Ã)
+        // Raised when an impression is recorded for an ad. (ê´‘ê³  ë…¸ì¶œì‹œ)
         ad.OnAdImpressionRecorded += () =>
         {
             Debug.Log("Rewarded ad recorded an impression.");
@@ -215,7 +216,8 @@ public class AdPopup : MonoBehaviour
         adRequest.Keywords.Add("unity-admob-sample");
 
         // send the request to load the ad.
-        RewardedInterstitialAd.Load(GoogleAdmob.rewardFull_unitID, adRequest,
+        string rewardFullId = GoogleAdmob.Instance.isTestMode ? GoogleAdmob.test_reward_unitID : GoogleAdmob.rewardFull_unitID;
+        RewardedInterstitialAd.Load(rewardFullId, adRequest,
             (RewardedInterstitialAd ad, LoadAdError error) =>
             {
                 // if error is not null, the load request failed.
@@ -257,7 +259,7 @@ public class AdPopup : MonoBehaviour
             {
                 // TODO: Reward the user.
                 Debug.Log(String.Format(rewardMsg, reward.Type, reward.Amount));
-                Debug.Log("¿©±â¿¡ Ç³¼± ÅÍ¶ß¸®°í ÇÏÆ®ÁÖ±â");
+                Debug.Log("ì—¬ê¸°ì— í’ì„  í„°ëœ¨ë¦¬ê³  í•˜íŠ¸ì£¼ê¸°");
                 if (adBalloon != null)
                 {
                     if (adBalloon.isNetworking == false)
@@ -267,7 +269,7 @@ public class AdPopup : MonoBehaviour
                     }
                 }
 
-                // ±¤°í ´İ±â
+                // ê´‘ê³  ë‹«ê¸°
                 GetComponent<UIPopup>().Hide();
             });
         }

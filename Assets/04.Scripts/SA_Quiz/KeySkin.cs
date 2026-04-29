@@ -16,7 +16,7 @@ public class KeySkin : MonoBehaviour
     public GameObject skinSelectionPrefab;
 
     internal KeyboardObj keyboardObj = null;
-    bool isKeyboardDown = false;    // ±âº»Àº »ó´ÜÀ¸·Î º¸ÀÌ°Ô (¹öÆ°À¸·Î Å°º¸µå ³»¸®±â/¿Ã¸®±â)
+    bool isKeyboardDown = false;    // ê¸°ë³¸ì€ ìƒë‹¨ìœ¼ë¡œ ë³´ì´ê²Œ (ë²„íŠ¼ìœ¼ë¡œ í‚¤ë³´ë“œ ë‚´ë¦¬ê¸°/ì˜¬ë¦¬ê¸°)
     
     RectTransform myRect;
 
@@ -39,13 +39,13 @@ public class KeySkin : MonoBehaviour
         myRect = GetComponent<RectTransform>();
         keyboardOnOffBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // Å°º¸µå°¡ º¸ÀÌ´Â »óÅÂ
+            // í‚¤ë³´ë“œê°€ ë³´ì´ëŠ” ìƒíƒœ
             if (isKeyboardDown == false)
             {
                 isKeyboardDown = true;
                 DownVirtualKeyboard();
             }
-            // Å°º¸µå°¡ ¾Èº¸ÀÌ´Â »óÅÂ
+            // í‚¤ë³´ë“œê°€ ì•ˆë³´ì´ëŠ” ìƒíƒœ
             else
             {
                 isKeyboardDown = false;
@@ -150,11 +150,11 @@ public class KeySkin : MonoBehaviour
             idx = i;
             UIButton selBtn = Instantiate(skinSelectionPrefab, skinSelSVTr).GetComponent<UIButton>();
             selBtnList.Add(selBtn);
-            // ½ºÇÁ¶óÀÌÆ® ¼¼ÆÃÇØÁÖ±â.
+            // ìŠ¤í”„ë¼ì´íŠ¸ ì„¸íŒ…í•´ì£¼ê¸°.
             selBtn.GetComponent<Image>().sprite = keyboardObj.selectIcon[i];
             selBtn.transform.Find("Selected").gameObject.SetActive(false);
 
-            // ¼¿·ºÆ® ¾ÆÀÌÄÜ ¼³Á¤ÇÏ±â.
+            // ì…€ë ‰íŠ¸ ì•„ì´ì½˜ ì„¤ì •í•˜ê¸°.
             if(skinId == i)
             {
                 selBtn.transform.Find("Selected").gameObject.SetActive(true);
@@ -170,14 +170,14 @@ public class KeySkin : MonoBehaviour
         priceText.text = price.ToString("#,##0");
     }
 
-    public void DownVirtualKeyboard() // °¡»ó Å°º¸µå ÇÏ´ÜÀ¸·Î ¼û±â±â
+    public void DownVirtualKeyboard() // ê°€ìƒ í‚¤ë³´ë“œ í•˜ë‹¨ìœ¼ë¡œ ìˆ¨ê¸°ê¸°
     {
         myRect.anchoredPosition = new Vector2(myRect.anchoredPosition.x, -myRect.sizeDelta.y);
         keyboardOnOffBtn.RectTransform.anchoredPosition = new Vector2(0, myRect.sizeDelta.y);
         GameManager.Instance.ReturnGUIs();
     }
 
-    public void UpVirtualKeyboard() // °¡»ó Å°º¸µå »ó´ÜÀ¸·Î ²¨³»±â
+    public void UpVirtualKeyboard() // ê°€ìƒ í‚¤ë³´ë“œ ìƒë‹¨ìœ¼ë¡œ êº¼ë‚´ê¸°
     {
         myRect.anchoredPosition = new Vector2(myRect.anchoredPosition.x, 0);
         keyboardOnOffBtn.RectTransform.anchoredPosition = new Vector2(0, 0);

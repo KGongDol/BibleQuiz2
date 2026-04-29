@@ -70,8 +70,7 @@ public class AppleSignInManager : MonoBehaviour
                 switch (state)
                 {
                     case AppleAuth.Enums.CredentialState.Authorized:
-                        Debug.Log("[AppleSignIn] 자격증명 유효 → 자동로그인 시도");
-                        Login(onSuccess: null, onFail: null);
+                        Debug.Log("[AppleSignIn] 자격증명 유효 → 자동로그인 완료 (UI 없이)");
                         onSuccess?.Invoke();
                         break;
                     case AppleAuth.Enums.CredentialState.Revoked:

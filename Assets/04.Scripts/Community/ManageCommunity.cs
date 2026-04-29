@@ -77,11 +77,11 @@ public class ManageCommunity : MonoBehaviour
         markImg.sprite = markSprites[markIdx];
         if (conditionType == true)
         {
-            conditionTypeText.text = "¡ÔΩ√ ∞°¿‘";
+            conditionTypeText.text = LocalizationTable.Get("community.join.immediate");
         }
         else
         {
-            conditionTypeText.text = "Ω¬¿Œ ∞°¿‘";
+            conditionTypeText.text = LocalizationTable.Get("community.join.approval");
         }
 
         typeText.text = typeKor.ToString();
@@ -161,11 +161,11 @@ public class ManageCommunity : MonoBehaviour
             conditionType = !conditionType;
             if (conditionType == true)
             {
-                conditionTypeText.text = "¡ÔΩ√ ∞°¿‘";
+                conditionTypeText.text = LocalizationTable.Get("community.join.immediate");
             }
             else
             {
-                conditionTypeText.text = "Ω¬¿Œ ∞°¿‘";
+                conditionTypeText.text = LocalizationTable.Get("community.join.approval");
             }
         });
 
@@ -174,11 +174,11 @@ public class ManageCommunity : MonoBehaviour
             conditionType = !conditionType;
             if (conditionType == true)
             {
-                conditionTypeText.text = "¡ÔΩ√ ∞°¿‘";
+                conditionTypeText.text = LocalizationTable.Get("community.join.immediate");
             }
             else
             {
-                conditionTypeText.text = "Ω¬¿Œ ∞°¿‘";
+                conditionTypeText.text = LocalizationTable.Get("community.join.approval");
             }
         });
 
@@ -206,12 +206,12 @@ public class ManageCommunity : MonoBehaviour
         WWWForm form = new WWWForm();
 
         form.AddField("Input_CommuNo", myCommunity.no);
-        // ∏∂≈© ∫Ø∞Ê
+        // ÎßàÌÅ¨ Î≥ÄÍ≤Ω
         form.AddField("Input_MarkNo", markIdx);
-        // ≈∏¿‘ ∫Ø∞Ê
+        // ÌÉÄÏûÖ Î≥ÄÍ≤Ω
         form.AddField("Input_CommuType", ((CommuType)typeKor).ToString());
 
-        // ∞°¿‘ ¿Ø«¸ ∫Ø∞Ê
+        // Í∞ÄÏûÖ Ïú†Ìòï Î≥ÄÍ≤Ω
         int conditionIdx = 0;
         if (conditionType)
             conditionIdx = 1;
@@ -220,10 +220,10 @@ public class ManageCommunity : MonoBehaviour
 
         form.AddField("Input_ConditionType", conditionIdx);
 
-        // º“∞≥ ∫Ø∞Ê
+        // ÏÜåÍ∞ú Î≥ÄÍ≤Ω
         form.AddField("Input_Introduce", introduceText.text);
 
-        // ∞¯¡ˆ ∫Ø∞Ê
+        // Í≥µÏßÄ Î≥ÄÍ≤Ω
         form.AddField("Input_Notice", noticeText.text);
 
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.UpdateCommunityUrl, form);
@@ -293,7 +293,7 @@ public class ManageCommunity : MonoBehaviour
                     DateTime today = DateTime.Now;
                     TimeSpan dayDif = today - lastAccess;
 
-                    node.lastAccessText.text = dayDif.Days + "¿œ ¿¸";
+                    node.lastAccessText.text = dayDif.Days + "Ïùº Ï†Ñ";
 
                     node.userNo = n.Value["no"];
                     node.commuNo = myCommunity.no;

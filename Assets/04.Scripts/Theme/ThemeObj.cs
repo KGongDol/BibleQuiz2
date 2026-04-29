@@ -8,8 +8,8 @@ public class ThemeObj : MonoBehaviour
     public   int maxLevel = 5;
 
     public ThemeKind themeKind;
-    public GameObject[] levelObject; // ·¹º§¿¡ µû¶ó ÇØ±İµÇ´Â ¿ÀºêÁ§Æ®
-    public Transform[] byDeskObject; // Ã¥»ó¿¡ µû¶ó ÇØ±İµÇ´Â ¿ÀºêÁ§Æ® (»óÀ§ ¿ÀºêÁ§Æ®ÀÎ ·¹º§ ¿ÀºêÁ§Æ®¿¡ ¿µÇâÀ» ¹ŞÀ½ )
+    public GameObject[] levelObject; // ë ˆë²¨ì— ë”°ë¼ í•´ê¸ˆë˜ëŠ” ì˜¤ë¸Œì íŠ¸
+    public Transform[] byDeskObject; // ì±…ìƒì— ë”°ë¼ í•´ê¸ˆë˜ëŠ” ì˜¤ë¸Œì íŠ¸ (ìƒìœ„ ì˜¤ë¸Œì íŠ¸ì¸ ë ˆë²¨ ì˜¤ë¸Œì íŠ¸ì— ì˜í–¥ì„ ë°›ìŒ )
 
     void Start()
     {

@@ -20,16 +20,16 @@ public class Note : MonoBehaviour
 
     void Start()
     {
-        quizNumText.text = InitNoteQuiz(GlobalValue.userData.CBL) + " ¹®Ç×";
+        quizNumText.text = InitNoteQuiz(GlobalValue.userData.CBL) + " ë¬¸í•­";
         RefreshQuizNode();
     }
     
     int InitNoteQuiz(int p_CL)
     {
-        // 1. µµÀü·¹º§°ú °°Àº ·¹º§¹®Á¦ °¡Á®¿À±â.
-        // 2. »ç¿ëÀÚ·¹º§ÀÌ ³ô¾ÆÁú¼ö·Ï µµÀü·¹º§º¸´Ù ³ôÀº ¹®Á¦ °¡Á®¿À±â.
+        // 1. ë„ì „ë ˆë²¨ê³¼ ê°™ì€ ë ˆë²¨ë¬¸ì œ ê°€ì ¸ì˜¤ê¸°.
+        // 2. ì‚¬ìš©ìë ˆë²¨ì´ ë†’ì•„ì§ˆìˆ˜ë¡ ë„ì „ë ˆë²¨ë³´ë‹¤ ë†’ì€ ë¬¸ì œ ê°€ì ¸ì˜¤ê¸°.
 
-        // ** ¹®Á¦ ¼ö => µµÀü·¹º§ + 9 **
+        // ** ë¬¸ì œ ìˆ˜ => ë„ì „ë ˆë²¨ + 9 **
         //      ex) Lv1 : 10
         //          Lv2 : 11
         //          Lv3 : 12
@@ -37,20 +37,20 @@ public class Note : MonoBehaviour
         //              :
         //              :
 
-        int minLv = p_CL;  // ¹®Á¦ ÃÖ¼Ò ³­ÀÌµµ
-        int maxLv = p_CL;  // ¹®Á¦ ÃÖ´ë ³­ÀÌµµ
-        // int num = GlobalValue.userData.CBL + 9;  // ¹®Ç× ÃâÁ¦ ¼ö
+        int minLv = p_CL;  // ë¬¸ì œ ìµœì†Œ ë‚œì´ë„
+        int maxLv = p_CL;  // ë¬¸ì œ ìµœëŒ€ ë‚œì´ë„
+        // int num = GlobalValue.userData.CBL + 9;  // ë¬¸í•­ ì¶œì œ ìˆ˜
         maxLv += (int)(GlobalValue.userData.level / 100.0f);
 
         if (minLv > 30)
             minLv = 30;
-        if (maxLv > 30) // ÃÖ´ë ³­ÀÌµµ Á¦ÇÑ
+        if (maxLv > 30) // ìµœëŒ€ ë‚œì´ë„ ì œí•œ
             maxLv = 30;
 
         quizList = new List<Quiz>();
 
-        int minIndex = -1;   // ÃÖ¼Ò ³­ÀÌµµ Ã¹¹øÂ° ÄûÁîÀÇ ÀÎµ¦½º
-        int count = 0;       // ³­ÀÌµµ ¹üÀ§ ¾ÈÀÇ ÄûÁî °³¼ö
+        int minIndex = -1;   // ìµœì†Œ ë‚œì´ë„ ì²«ë²ˆì§¸ í€´ì¦ˆì˜ ì¸ë±ìŠ¤
+        int count = 0;       // ë‚œì´ë„ ë²”ìœ„ ì•ˆì˜ í€´ì¦ˆ ê°œìˆ˜
         int index = 0;
 
         foreach (Quiz node in GlobalValue.bibleQuizList)
@@ -71,7 +71,7 @@ public class Note : MonoBehaviour
             index++;
         }
 
-        int length = GlobalValue.bibleQuizList.Count; // ÃÑ ¹®Á¦ÀÇ ¼ö
+        int length = GlobalValue.bibleQuizList.Count; // ì´ ë¬¸ì œì˜ ìˆ˜
 
         if (length - minIndex < count)
             return -1;
@@ -79,7 +79,7 @@ public class Note : MonoBehaviour
         if (minIndex < 0)
             return -1;
 
-        quizList = GlobalValue.bibleQuizList.GetRange(minIndex, count); // Àß¶ó³½ ¹®Á¦
+        quizList = GlobalValue.bibleQuizList.GetRange(minIndex, count); // ì˜ë¼ë‚¸ ë¬¸ì œ
         return quizList.Count;
     }
 

@@ -23,23 +23,23 @@ public class TextAutoScroll : MonoBehaviour
     public TextMeshProUGUI scrollText;
 
     [Header("If true, Text will go back to front immediately")]
-    public bool scrollToFrontImmediately; // trueÀÏ °æ¿ì end¿¡¼­ front±îÁö ºÎµå·´°Ô ÀÌµ¿ÇÏ´Â °ÍÀÌ ¾Æ´Ï¶ó ÇÑ ¹ø¿¡ ÀÌµ¿
+    public bool scrollToFrontImmediately; // trueì¼ ê²½ìš° endì—ì„œ frontê¹Œì§€ ë¶€ë“œëŸ½ê²Œ ì´ë™í•˜ëŠ” ê²ƒì´ ì•„ë‹ˆë¼ í•œ ë²ˆì— ì´ë™
 
     [Header("How much will text go back to front?"), Range(0.001f, 1f)]
-    public float scrollToFrontSpeed = 0.01f; // startpoint·Î ÇâÇÏ´Â ½½¶óÀÌµå ¼Óµµ
+    public float scrollToFrontSpeed = 0.01f; // startpointë¡œ í–¥í•˜ëŠ” ìŠ¬ë¼ì´ë“œ ì†ë„
 
     [Header("How much will text move to end each update"), Range(0.001f, 1f)]
-    public float scrollToEndSpeed = 0.01f; // endpoint·Î ÇâÇÏ´Â ½½¶óÀÌµå ¼Óµµ
+    public float scrollToEndSpeed = 0.01f; // endpointë¡œ í–¥í•˜ëŠ” ìŠ¬ë¼ì´ë“œ ì†ë„
 
-    [Header("How long to pause at the end of the text?")] // end Æ÷ÀÎÆ®¿¡ µµ´Ş ÈÄ ¾ó¸¶³ª ¸ØÃçÀÖÀ» °ÇÁö
+    [Header("How long to pause at the end of the text?")] // end í¬ì¸íŠ¸ì— ë„ë‹¬ í›„ ì–¼ë§ˆë‚˜ ë©ˆì¶°ìˆì„ ê±´ì§€
     public float endStopTime = 0.5f;
-    private float currentEndStopTime = 0.0f; // ¸ØÃçÀÖ´Â µ¿¾È Å¸ÀÌ¸Ó
+    private float currentEndStopTime = 0.0f; // ë©ˆì¶°ìˆëŠ” ë™ì•ˆ íƒ€ì´ë¨¸
 
-    [Header("How long to pause at the front of the text?")] // start Æ÷ÀÎÆ®¿¡ µµ´Ş ÈÄ ¾ó¸¶³ª ¸ØÃçÀÖÀ» °ÇÁö
+    [Header("How long to pause at the front of the text?")] // start í¬ì¸íŠ¸ì— ë„ë‹¬ í›„ ì–¼ë§ˆë‚˜ ë©ˆì¶°ìˆì„ ê±´ì§€
     public float frontStopTime = 0.5f;
-    private float currentFrontStopTime = 0.0f; // ¸ØÃçÀÖ´Â µ¿¾È Å¸ÀÌ¸Ó
+    private float currentFrontStopTime = 0.0f; // ë©ˆì¶°ìˆëŠ” ë™ì•ˆ íƒ€ì´ë¨¸
 
-    private ScrollMoveDirection direction = ScrollMoveDirection.ToEnd; // ÇöÀç ¹æÇâ
+    private ScrollMoveDirection direction = ScrollMoveDirection.ToEnd; // í˜„ì¬ ë°©í–¥
     private Color maskImageColor = new Color(1f, 1f, 1f, 0.01f);
     private float position = 0.0f;
 
@@ -67,7 +67,7 @@ public class TextAutoScroll : MonoBehaviour
         scrollText.maskable = true;
     }
 
-    private void OnValidate() // Inspector¿¡¼­ °ªÀ» ¼öÁ¤ÇÒ ¶§¸¶´Ù È£Ãâ
+    private void OnValidate() // Inspectorì—ì„œ ê°’ì„ ìˆ˜ì •í•  ë•Œë§ˆë‹¤ í˜¸ì¶œ
     {
         if (!scrollRect)
         {

@@ -65,7 +65,7 @@ public class CommuApplyList : MonoBehaviour
                 }
 
                 var N = JSON.Parse(sz);
-                countText.text = "Ç×¸ñ¼ö : " + N["data"].Count.ToString("#,##0");
+                countText.text = "í•­ëª©ìˆ˜ : " + N["data"].Count.ToString("#,##0");
                 foreach (var n in N["data"])
                 {
                     CommuApplyNode node = Instantiate(nodePrefab, contentTr).GetComponent<CommuApplyNode>();
@@ -92,7 +92,7 @@ public class CommuApplyList : MonoBehaviour
                             genderPath = "Female";
                         }
 
-                        // ½ÅÃ¼
+                        // ì‹ ì²´
                         Sprite headSpr = Resources.Load<Sprite>("Skin/Stand/Head/Head_" + skinColor);
                         Sprite bodySpr = Resources.Load<Sprite>("Skin/Stand/" + genderPath + "/Body/Body_" + skinColor);
                         Sprite legSpr = Resources.Load<Sprite>("Skin/Stand/" + genderPath + "/Leg/Leg_" + skinColor);

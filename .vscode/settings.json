@@ -56,5 +56,7 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "BibleQuiz2.sln"
+    "dotnet.defaultSolution": "BibleQuiz2.slnx",
+    "files.autoGuessEncoding": true,
+    "git.ignoreLimitWarning": true
 }

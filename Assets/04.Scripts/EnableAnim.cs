@@ -11,10 +11,10 @@ public class EnableAnim : MonoBehaviour
     
     Coroutine myCo;
     
-    public bool isPosUP = false; // À§·Î ¿Ã¶ó°¡°Ô ÇÒ °ÍÀÎ°¡ ¸» °ÍÀÎ°¡
+    public bool isPosUP = false; // ìœ„ë¡œ ì˜¬ë¼ê°€ê²Œ í•  ê²ƒì¸ê°€ ë§ ê²ƒì¸ê°€
     RectTransform rect;
 
-    // À§·Î ¿Ã¶ó°¡´Â È¿°ú
+    // ìœ„ë¡œ ì˜¬ë¼ê°€ëŠ” íš¨ê³¼
     float moveSpeed = 100.0f;
     public AnimationCurve speedCurve;
     float timer = 0.0f;
@@ -39,7 +39,7 @@ public class EnableAnim : MonoBehaviour
         if (isPosUP)
         {
             rect.anchoredPosition += new Vector2(0, moveSpeed * speedCurve.Evaluate(timer)) * Time.deltaTime;
-            // »ç¶óÁö´Â ¸Ş¼¼Áö
+            // ì‚¬ë¼ì§€ëŠ” ë©”ì„¸ì§€
             Color myColor = myImg.color;
             myColor.a -= fadeSpeed * speedCurve.Evaluate(timer) * Time.deltaTime;
             myImg.color = myColor;

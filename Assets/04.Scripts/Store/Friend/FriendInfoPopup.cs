@@ -84,39 +84,33 @@ public class FriendInfoPopup : MonoBehaviour
             if (popup != null)
             {
                 SpecialAbilityInfoPopup infoNode = popup.GetComponent<SpecialAbilityInfoPopup>();
-                infoNode.saNameText.text = ((CharacTypeKor)characType).ToString();
+                infoNode.saNameText.text = LocalizationTable.Get("friend.type." + characType.ToString().ToLower());
 
                 switch (characType)
                 {
                     case CharacType.Bold:
-                        // ´ë´ãÇÑ
-                        infoNode.saDespText.text = "°¡²ûÀº °úµµÇÑ ÀÚ½Å°¨À¸·Î ÀÎÇØ È®½ÅÀÌ ¾ø¾îµµ Á¤´äÀÎ¾ç ¸»ÇÏ°ï ÇÕ´Ï´Ù.";
+                        infoNode.saDespText.text = LocalizationTable.Get("friend.type.bold.desp");
                         break;
                     case CharacType.Careful:
-                        // ½ÅÁßÇÑ
-                        infoNode.saDespText.text = "½ÅÁßÇÔÀº ¶§·Î ¼Ò½ÉÇÔÀÌ µÇ¾î ÀÚ½Å¾ø´Â ´ë´äÀ» ÇÒ ¶§µµ ÀÖ½À´Ï´Ù. ÇÏÁö¸¸ ³¡±îÁö ½ÅÁßÇÑ ¸¸Å­ ±×µéÀÇ ÀÚ½ÅÀÖ´Â ´ë´äÀº ½Å·ÚÇÒ¸¸ ÇÕ´Ï´Ù.";
+                        infoNode.saDespText.text = LocalizationTable.Get("friend.type.careful.desp");
                         break;
                     case CharacType.Detailed:
-                        // ²Ä²ÄÇÑ
-                        infoNode.saDespText.text = "ÀÌ Ä£±¸µéÀº ´ç½ÅÀÌ Ç®¾ú´ø ¹®Á¦µéÀ» ±â·ÏÇÏ´Â ½À°üÀÌ ÀÖ½À´Ï´Ù. ÀÌ¹Ì Ç®¾ú´ø ¹®Á¦¿¡¼­ ÀÌ Ä£±¸µéÀº Å« µµ¿òÀÌ µÉ °ÍÀÔ´Ï´Ù.";
+                        infoNode.saDespText.text = LocalizationTable.Get("friend.type.detailed.desp");
                         break;
                     case CharacType.Fast:
-                        // ¼º±ŞÇÑ
-                        infoNode.saDespText.text = "ÀÌ Ä£±¸µéÀº µÎ³úÈ¸ÀüÀÌ ±²ÀåÈ÷ ºü¸¨´Ï´Ù. ´©±¸º¸´Ù ºü¸£°Ô °á·Ğ¿¡ µµ´ŞÇÒ °¡´É¼ºÀÌ Å©ÁÒ!";
+                        infoNode.saDespText.text = LocalizationTable.Get("friend.type.fast.desp");
                         break;
                     case CharacType.Impromptu:
-                        // ÁïÈïÀûÀÎ
-                        infoNode.saDespText.text = "ÀÚÁÖ ±âºĞÀÌ º¯È­ÇÏ´Â ÀÌ Ä£±¸µéÀº ±âºĞ¿¡ µû¶ó Èï¹Ìµµ º¯ÇÕ´Ï´Ù. Èï¹Ì°¡ »ı±ä ¹®Á¦´Â Æò¼Òº¸´Ù Àß Ç®Áöµµ?";
+                        infoNode.saDespText.text = LocalizationTable.Get("friend.type.impromptu.desp");
                         break;
                     case CharacType.Irresolution:
-                        // ¿ìÀ¯ºÎ´Ü
-                        infoNode.saDespText.text = "±×µéÀº ½±°Ô °áÁ¤ÇÏÁö ¸øÇÏ´Â ¼º°İÀ¸·Î ÀÎÇØ ÀÚ½ÅÀÇ »ı°¢À» Àß Ç¥ÇöÇÏÁö ¾ÊÁö¸¸ ±×µéÀÌ ³»¸° °áÁ¤Àº ´Ù¸¥ Ä£±¸µéº¸´Ù ´õ ¸¹Àº °úÁ¤À» °ÅÄ£ °á°úÀÔ´Ï´Ù.";
+                        infoNode.saDespText.text = LocalizationTable.Get("friend.type.irresolution.desp");
                         break;
                 }
 
                 RectTransform rect = typeQuestionBtn.GetComponent<RectTransform>();
 
-                // ³ëµå °¡¿îµ¥ Æ÷Áö¼Ç ±¸ÇÏ±â
+                // ë…¸ë“œ ê°€ìš´ë° í¬ì§€ì…˜ êµ¬í•˜ê¸°
                 float posX = rect.position.x;
                 float posY = rect.position.y;
 
@@ -133,39 +127,33 @@ public class FriendInfoPopup : MonoBehaviour
             {
                 SpecialAbilityInfoPopup infoNode = popup.GetComponent<SpecialAbilityInfoPopup>();
                 infoNode.saNameText.text = ((SpecialAbilityKor)sa).ToString();
-                
+
                 switch(sa)
                 {
                     case SpecialAbility.Hero:
-                        // ¿µ¿õ
-                        infoNode.saDespText.text = "Ä£±¸¸¦ ÅÇÇÒ °æ¿ì <color=#509c80>µµÀü´ç ÇÑ ¹ø</color> Á¤´äÀ» ¾Ë¾Æ³À´Ï´Ù.\n(Ä£±¸ Lv 10 µµ´Ş½Ã »ç¿ë°¡´É)";
+                        infoNode.saDespText.text = LocalizationTable.Get("friend.sa.hero.desp");
                         break;
 
                     case SpecialAbility.Buttinsky:
-                        // Âü°ßÀïÀÌ
-                        infoNode.saDespText.text = "¹®Á¦¸¶´Ù ÇÃ·¹ÀÌ¾î°¡ <color=#509c80>Ã³À½À¸·Î ¼±ÅÃÇÑ ´ä</color>ÀÌ ¿À´äÀÏ °æ¿ì <color=#509c80>ÀÏÁ¤ È®·ü</color>·Î ¿À´äÀÓÀ» ¾Ë·ÁÁİ´Ï´Ù.(Ä£±¸ Lv10 ±âÁØ 15%)";
+                        infoNode.saDespText.text = LocalizationTable.Get("friend.sa.alert.desp");
                         break;
 
                     case SpecialAbility.ThinEar:
-                        // ÆÈ¶û±Í
-                        infoNode.saDespText.text = "¸ğµç °è»êÀÌ ³¡³­ ÈÄ ÀÚ½ÅÀÇ <color=#509c80>Á¤´ä È®·üÀÌ 50%</color>ÀÏ °æ¿ì, <color=#509c80>50%ÀÇ È®·ü</color>·Î ±³½Ç¿¡¼­ °¡Àå ´É·ÂÄ¡°¡ ³ôÀº Ä£±¸ÀÇ ´ä¾ÈÀ» µû¶óÇÕ´Ï´Ù.";
+                        infoNode.saDespText.text = LocalizationTable.Get("friend.sa.copycat.desp");
                         break;
 
                     case SpecialAbility.GuessMaster:
-                        // Âï±â°í¼ö
-                        infoNode.saDespText.text = "¸ğµç °è»êÀÌ ³¡³­ ÈÄ ÀÚ½ÅÀÇ <color=#509c80>Á¤´ä È®·üÀÌ 25%</color>ÀÏ °æ¿ì, <color=#509c80>ÀÏÁ¤ È®·ü·Î ¹ßµ¿</color>µÇ¸ç <color=#509c80>40%ÀÇ È®·ü·Î Á¤´ä</color>À» ¸ÂÃá´Ù." +
-                        "\n(Ä£±¸ Lv10 ±âÁØ 100%)";
+                        infoNode.saDespText.text = LocalizationTable.Get("friend.sa.gambler.desp");
                         break;
 
                     case SpecialAbility.HeartCollector:
-                        // ÇÏÆ®¼öÁı°¡
-                        infoNode.saDespText.text = "±³½Ç¿¡ µîÀåÇÏ´Â ÇÏÆ®Ç³¼±À» ÀÚµ¿À¸·Î ¼öÁıÇÕ´Ï´Ù.";
+                        infoNode.saDespText.text = LocalizationTable.Get("friend.sa.collector.desp");
                         break;
                 }
 
                 RectTransform rect = saQuestionBtn.GetComponent<RectTransform>();
 
-                // ³ëµå °¡¿îµ¥ Æ÷Áö¼Ç ±¸ÇÏ±â
+                // ë…¸ë“œ ê°€ìš´ë° í¬ì§€ì…˜ êµ¬í•˜ê¸°
                 float posX = rect.position.x;
                 float posY = rect.position.y;
 
@@ -202,7 +190,7 @@ public class FriendInfoPopup : MonoBehaviour
             }
         }
 
-        // ÀÌ¹Ì ÇØ´ç »óÇ°À» °¡Áö°í ÀÖ´Â °æ¿ì
+        // ì´ë¯¸ í•´ë‹¹ ìƒí’ˆì„ ê°€ì§€ê³  ìˆëŠ” ê²½ìš°
         for(int i =0; i < GlobalValue.userFriendList.Count; i++)
         {
             if(GlobalValue.userFriendList[i].friendId == friend.no)
@@ -232,7 +220,7 @@ public class FriendInfoPopup : MonoBehaviour
             if(sz.Contains("Success"))
             {
                 StartCoroutine(IGetUserData());
-                //Debug.Log("Ä³¸¯ÅÍ ±¸¸Å ¼º°ø");
+                //Debug.Log("ìºë¦­í„° êµ¬ë§¤ ì„±ê³µ");
             }
             else
                 isNetworking = false;
@@ -255,19 +243,19 @@ public class FriendInfoPopup : MonoBehaviour
                 switch (friend.gameAbility[i].type)
                 {
                     case GameAbilityType.ExpBonus:
-                        node.abilityText.text = "°æÇèÄ¡ Ãß°¡ È¹µæ";
+                        node.abilityText.text = LocalizationTable.Get("friend.ability.exp_name");
                         node.abilityImg.sprite = expSpr;
                         break;
                     case GameAbilityType.TalentBonus:
-                        node.abilityText.text = "´Ş¶õÆ® Ãß°¡ È¹µæ";
+                        node.abilityText.text = LocalizationTable.Get("friend.ability.talent_name");
                         node.abilityImg.sprite = talentSpr;
                         break;
                     case GameAbilityType.HeartBonus:
-                        node.abilityText.text = "ÇÏÆ®Ç³¼± ÃâÇö ºóµµ Áõ°¡";
+                        node.abilityText.text = LocalizationTable.Get("friend.ability.balloon_name");
                         node.abilityImg.sprite = heartSpr;
                         break;
                     case GameAbilityType.ScoreBonus:
-                        node.abilityText.text = "ÄûÁî Á¡¼ö Ãß°¡ È¹µæ";
+                        node.abilityText.text = LocalizationTable.Get("friend.ability.score_name");
                         node.abilityImg.sprite = scoreSpr;
                         break;
                 }
@@ -332,15 +320,15 @@ public class FriendInfoPopup : MonoBehaviour
                 var N = SimpleJSON.JSON.Parse(sz);
                 GlobalValue.userData.talent = N["data"]["talent"];
                 GlobalValue.userData.heart = N["data"]["heart"];
-                //Debug.Log("À¯Àú µ¥ÀÌÅÍ °¡Á®¿À±â ¼º°ø");
+                //Debug.Log("ìœ ì € ë°ì´í„° ê°€ì ¸ì˜¤ê¸° ì„±ê³µ");
             }
             else
                 isNetworking = false;
 
-            // ÀçÈ­, ·¹º§, °æÇèÄ¡ »õ·Î°íÄ§
+            // ì¬í™”, ë ˆë²¨, ê²½í—˜ì¹˜ ìƒˆë¡œê³ ì¹¨
             FindObjectOfType<Store>().RefreshUI();
             GlobalValue.NotifyCurrencyUpdated();
-            // À¯Àú ÇÁ·»µå ¸®ÇÁ·¹½Ã
+            // ìœ ì € í”„ë Œë“œ ë¦¬í”„ë ˆì‹œ
             StartCoroutine(IGetUserFriend());
         }
         else
@@ -386,12 +374,12 @@ public class FriendInfoPopup : MonoBehaviour
 
                     GlobalValue.userFriendList.Add(userFriend);
                 }
-                //Debug.Log("À¯Àú Ä£±¸ µ¥ÀÌÅÍ °¡Á®¿À±â ¼º°ø");
+                //Debug.Log("ìœ ì € ì¹œêµ¬ ë°ì´í„° ê°€ì ¸ì˜¤ê¸° ì„±ê³µ");
             }
             else
                 isNetworking = false;
 
-            // »óÇ° ¸®ÇÁ·¹½Ã
+            // ìƒí’ˆ ë¦¬í”„ë ˆì‹œ
             pageNode.InitProduct();
             GetComponent<UIPopup>().Hide();
         }

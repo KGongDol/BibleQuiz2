@@ -3474,6 +3474,7 @@ GameObject:
   - component: {fileID: 3288039635798713527}
   - component: {fileID: 3288039635798713525}
   - component: {fileID: 3288039635798713526}
+  - component: {fileID: 5359867479007154745}
   m_Layer: 0
   m_Name: Message
   m_TagString: Untagged
@@ -3567,6 +3568,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 30
   m_lineSpacingMax: 0
@@ -3600,6 +3602,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5359867479007154745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3288039635798713520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a17e3d79302bd474d96e7f793838106e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  _key: popup.quizstop.message
 --- !u!1 &3288039636351907127
 GameObject:
   m_ObjectHideFlags: 0
@@ -6026,6 +6041,7 @@ GameObject:
   - component: {fileID: 3288039636430824052}
   - component: {fileID: 3288039636430824058}
   - component: {fileID: 3288039636430824059}
+  - component: {fileID: 5335896167449371570}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -6118,6 +6134,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -6151,6 +6168,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5335896167449371570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3288039636430824053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a17e3d79302bd474d96e7f793838106e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  _key: popup.quizstop.ok
 --- !u!1 &3288039636704092867
 GameObject:
   m_ObjectHideFlags: 0
@@ -6162,6 +6192,7 @@ GameObject:
   - component: {fileID: 3288039636704092866}
   - component: {fileID: 3288039636704092864}
   - component: {fileID: 3288039636704092865}
+  - component: {fileID: 3575390022731621934}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -6254,6 +6285,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -6287,6 +6319,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3575390022731621934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3288039636704092867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a17e3d79302bd474d96e7f793838106e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  _key: popup.quizstop.title
 --- !u!1 &3288039636708167242
 GameObject:
   m_ObjectHideFlags: 0
@@ -6298,6 +6343,7 @@ GameObject:
   - component: {fileID: 3288039636708167241}
   - component: {fileID: 3288039636708167247}
   - component: {fileID: 3288039636708167240}
+  - component: {fileID: 8759596161506324829}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -6390,6 +6436,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -6423,3 +6470,16 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8759596161506324829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3288039636708167242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a17e3d79302bd474d96e7f793838106e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  _key: popup.quizstop.cancel

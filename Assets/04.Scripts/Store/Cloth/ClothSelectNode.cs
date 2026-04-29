@@ -35,7 +35,7 @@ public class ClothSelectNode : MonoBehaviour
             //if (view.clothCart.Count <= 0)
             //    StartCoroutine(view.payGroup.IPlayAnimOff());
 
-            // ÇÁ¸®ºä&ÆÄÆ®³ëµå »õ·Î°íÄ§
+            // í”„ë¦¬ë·°&íŒŒíŠ¸ë…¸ë“œ ìƒˆë¡œê³ ì¹¨
             //if (item.itemType == ItemType.hair)
             //{
             //    PartNode partNode = view.hairNodeObj.GetComponent<PartNode>();

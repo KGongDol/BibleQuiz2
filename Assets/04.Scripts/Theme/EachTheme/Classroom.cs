@@ -8,8 +8,8 @@ public class Classroom : MonoBehaviour
     TouchCamera touchCam;
     bool isPossibleNonsense = false;
 
-    // ±İÀÏ ¹Ì¼ÇÀ» ¾ÆÁ÷ ¼öÇàÇÏÁö ¾Ê¾Ò´Ù¸é...   -> ´À³¦Ç¥
-    // ±İÀÏ ¹Ì¼ÇÀ» ÀÌ¹Ì ¼öÇàÇß´Ù¸é...          -> ¹°À½Ç¥
+    // ê¸ˆì¼ ë¯¸ì…˜ì„ ì•„ì§ ìˆ˜í–‰í•˜ì§€ ì•Šì•˜ë‹¤ë©´...   -> ëŠë‚Œí‘œ
+    // ê¸ˆì¼ ë¯¸ì…˜ì„ ì´ë¯¸ ìˆ˜í–‰í–ˆë‹¤ë©´...          -> ë¬¼ìŒí‘œ
     public SpriteRenderer doneInfoSprite;
     public Sprite[] doneSpr;
 
@@ -34,12 +34,12 @@ public class Classroom : MonoBehaviour
 
         if(GlobalValue.userData.isNonsense)
         {
-            // ±İÀÏ ÀÌ¹Ì ³Í¼¾½º ÄûÁî¸¦ ¼öÇàÇÔ
+            // ê¸ˆì¼ ì´ë¯¸ ë„Œì„¼ìŠ¤ í€´ì¦ˆë¥¼ ìˆ˜í–‰í•¨
             doneInfoSprite.sprite = doneSpr[1];
         }
         else
         {
-            // ±İÀÏ ¾ÆÁ÷ ³Í¼¾½º ÄûÁî¸¦ ¼öÇàÇÏÁö ¾ÊÀ½.
+            // ê¸ˆì¼ ì•„ì§ ë„Œì„¼ìŠ¤ í€´ì¦ˆë¥¼ ìˆ˜í–‰í•˜ì§€ ì•ŠìŒ.
             doneInfoSprite.sprite = doneSpr[0];
         }
 

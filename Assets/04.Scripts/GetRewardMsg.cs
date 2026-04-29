@@ -26,10 +26,10 @@ public class GetRewardMsg : MonoBehaviour
     {
         timer += Time.deltaTime * timerSpeed;
 
-        // ¿Ã¶ó°¡´Â ¸Ş¼¼Áö
+        // ì˜¬ë¼ê°€ëŠ” ë©”ì„¸ì§€
         rect.anchoredPosition += new Vector2(0, moveSpeed * speedCurve.Evaluate(timer)) * Time.deltaTime;
 
-        // »ç¶óÁö´Â ¸Ş¼¼Áö
+        // ì‚¬ë¼ì§€ëŠ” ë©”ì„¸ì§€
         Color myColor = getValueText.color;
         myColor.a -= fadeSpeed * fadeCurve.Evaluate(timer);
         getValueText.color = myColor;

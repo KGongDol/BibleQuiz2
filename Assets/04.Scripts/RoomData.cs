@@ -13,7 +13,7 @@
 
 //    public TextMeshProUGUI textRoomName;
 
-//    // ·ë Á¢¼ÓÀÚ ¼ö¿Í ÃÖ´ë Á¢¼ÓÀÚ ¼ö¸¦ Ç¥½ÃÇÒ Text UI Ç×¸ñ
+//    // ë£¸ ì ‘ì†ì ìˆ˜ì™€ ìµœëŒ€ ì ‘ì†ì ìˆ˜ë¥¼ í‘œì‹œí•  Text UI í•­ëª©
 //    public TextMeshProUGUI textConnectInfo;
 
 //    internal string readyPlayer = "";

@@ -25,7 +25,7 @@ public class FriendProduct : MonoBehaviour
         
         myBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // ƒ£±∏ ¡§∫∏ ∆Àæ˜√¢ ∂ÁøÏ±‚
+            // ÏπúÍµ¨ Ï†ïÎ≥¥ ÌåùÏóÖÏ∞Ω ÎùÑÏö∞Í∏∞
             UIPopup popup = UIPopup.GetPopup("FriendProductInfo");
             if(popup != null)
             {
@@ -47,17 +47,17 @@ public class FriendProduct : MonoBehaviour
                     friendInfo.specialAbilityGroup.SetActive(false);
 
                 if (friend.characType == CharacType.Careful)
-                    friendInfo.characTypeText.text = "Ω≈¡ﬂ«—";
+                    friendInfo.characTypeText.text = LocalizationTable.Get("friend.type.careful");
                 else if(friend.characType == CharacType.Bold)
-                    friendInfo.characTypeText.text = "¥Î¥„«—";
+                    friendInfo.characTypeText.text = LocalizationTable.Get("friend.type.bold");
                 else if (friend.characType == CharacType.Detailed)
-                    friendInfo.characTypeText.text = "≤ƒ≤ƒ«—";
+                    friendInfo.characTypeText.text = LocalizationTable.Get("friend.type.detailed");
                 else if (friend.characType == CharacType.Fast)
-                    friendInfo.characTypeText.text = "º∫±ﬁ«—";
+                    friendInfo.characTypeText.text = LocalizationTable.Get("friend.type.fast");
                 else if (friend.characType == CharacType.Impromptu)
-                    friendInfo.characTypeText.text = "¡Ô»Ô¿˚¿Œ";
+                    friendInfo.characTypeText.text = LocalizationTable.Get("friend.type.impromptu");
                 else if (friend.characType == CharacType.Irresolution)
-                    friendInfo.characTypeText.text = "øÏ¿Ø∫Œ¥‹";
+                    friendInfo.characTypeText.text = LocalizationTable.Get("friend.type.irresolution");
 
                 //friendInfo.friendDescription.text = "";
                 friendInfo.pageNode = pageNode;

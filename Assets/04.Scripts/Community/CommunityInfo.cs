@@ -81,7 +81,7 @@ public class CommunityInfo : MonoBehaviour
 
         applyBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // Áï½Ã°¡ÀÔ
+            // ì¦‰ì‹œê°€ì…
             if(community.condition)
             {
                 StartCoroutine(IDirectJoinCommunity());
@@ -107,7 +107,7 @@ public class CommunityInfo : MonoBehaviour
             {
                 IntroduceYourself yourself = popup.GetComponent<IntroduceYourself>();
                 
-                if(yourself.introduceText.text != "ÀÚ±â¼Ò°³¸¦ Àû¾îÁÖ¼¼¿ä. (30ÀÚ ÀÌ³»)")
+                if(yourself.introduceText.text != LocalizationTable.Get("community.introduce_yourself_placeholder"))
                     yourself.introduceText.text = introduceYourselfTxt.text;
 
                 yourself.commuInfo = this;
@@ -120,7 +120,7 @@ public class CommunityInfo : MonoBehaviour
 
         if(community.condition)
         {
-            // Áï½Ã°¡ÀÔÀÌ´Ï±î ÀÚ±â¼Ò°³ ÇÊ¿ä x
+            // ì¦‰ì‹œê°€ì…ì´ë‹ˆê¹Œ ìê¸°ì†Œê°œ í•„ìš” x
             introduceYourselfGroup.SetActive(false);
             //introduceYourselfBtn.gameObject.SetActive(false);
             //introduceYourselfLabel.SetActive(false);
@@ -204,18 +204,18 @@ public class CommunityInfo : MonoBehaviour
             {
                 GlobalValue.userData.church = community.name;
                 GlobalValue.userData.churchNo = no;
-                // ¸ŞÀÎÈ­¸é »ó´Ü Á¤º¸ ¹Ù²Ù±â
+                // ë©”ì¸í™”ë©´ ìƒë‹¨ ì •ë³´ ë°”ê¾¸ê¸°
                 GameManager.Instance.churchTxt.text = GlobalValue.userData.church;
 
-                // ÀÌ°Å ´İ°í MyCommunityView ¶ç¿ì±â
+                // ì´ê±° ë‹«ê³  MyCommunityView ë„ìš°ê¸°
                 GetComponent<UIPopup>().Hide();
                 CommunityView commuView = FindObjectOfType<CommunityView>();
                 commuView.searchView.Hide();
                 commuView.myCommunityView.Show();
 
-                // °øµ¿Ã¼ ¸®´õ¿¡°Ô ¸ŞÀÏ º¸³»±â
-                string title = "°øµ¿Ã¼ ½Å±ÔÀÎ¿ø °¡ÀÔ ¾Ë¸²";
-                string content = GlobalValue.userData.nickName + "´Ô²²¼­ " + community.name + "°øµ¿Ã¼ÀÇ »õ·Î¿î °¡Á·ÀÌ µÇ¾ú½À´Ï´Ù!";
+                // ê³µë™ì²´ ë¦¬ë”ì—ê²Œ ë©”ì¼ ë³´ë‚´ê¸°
+                string title = "ê³µë™ì²´ ì‹ ê·œì¸ì› ê°€ì… ì•Œë¦¼";
+                string content = GlobalValue.userData.nickName + "ë‹˜ê»˜ì„œ " + community.name + "ê³µë™ì²´ì˜ ìƒˆë¡œìš´ ê°€ì¡±ì´ ë˜ì—ˆìŠµë‹ˆë‹¤!";
                 int sender = GlobalValue.userData.no;
                 int[] receiver = new int[1];
                 receiver[0] = community.leaderNo;
@@ -229,23 +229,23 @@ public class CommunityInfo : MonoBehaviour
             isNetworking = false;
     }
 
-    // ½ÅÃ»ÇÏ±â
+    // ì‹ ì²­í•˜ê¸°
     IEnumerator IApplyCommunity()
     {
         isNetworking = true;
 
         WWWForm form = new WWWForm();
 
-        // ´©°¡Áö¿ø? ´Ğ³×ÀÓµµ °°ÀÌ
+        // ëˆ„ê°€ì§€ì›? ë‹‰ë„¤ì„ë„ ê°™ì´
         form.AddField("Input_UserNo", GlobalValue.userData.no);
         form.AddField("Input_Nickname", GlobalValue.userData.nickName);
-        // ¾î¶² Ä¿¹Â´ÏÆ¼ Áö¿ø?
+        // ì–´ë–¤ ì»¤ë®¤ë‹ˆí‹° ì§€ì›?
         form.AddField("Input_CommuNo", no);
 
-        // ÀÚ±â¼Ò°³´Â ¾î¶»°Ô ÇÒ°Å?
-        if(introduceYourselfTxt.text == "ÀÚ±â¼Ò°³¸¦ Àû¾îÁÖ¼¼¿ä. (30ÀÚ ÀÌ³»)")
+        // ìê¸°ì†Œê°œëŠ” ì–´ë–»ê²Œ í• ê±°?
+        if(introduceYourselfTxt.text == LocalizationTable.Get("community.introduce_yourself_placeholder"))
         {
-            introduceYourselfTxt.text = "Àß ºÎÅ¹µå¸³´Ï´Ù.";
+            introduceYourselfTxt.text = LocalizationTable.Get("community.introduce_default");
         }
 
         form.AddField("Input_Introduce", introduceYourselfTxt.text);
@@ -271,7 +271,7 @@ public class CommunityInfo : MonoBehaviour
             isNetworking = false;
     }
 
-    // ¸â¹ö¸®½ºÆ® ¹Ş±â
+    // ë©¤ë²„ë¦¬ìŠ¤íŠ¸ ë°›ê¸°
     IEnumerator IGetCommunityMemberData()
     {
         WWWForm form = new WWWForm();
@@ -320,7 +320,7 @@ public class CommunityInfo : MonoBehaviour
                     {
                         bool itemGender = !System.Convert.ToBoolean(n.Value["item"][i]["item_gender"].AsInt);
 
-                        // ½ÅÃ¼
+                        // ì‹ ì²´
                         Addressables.LoadAssetAsync<Sprite>("Skin/Stand/Head/Head_" + skinColor + ".png").Completed += (spr) =>
                         {
                             node.headSkinClothImg.sprite = spr.Result;
@@ -334,7 +334,7 @@ public class CommunityInfo : MonoBehaviour
                             node.legSkinClothImg.sprite = spr.Result;
                         };
 
-                        // ½ÅÃ¼
+                        // ì‹ ì²´
                         //Sprite headSpr = Resources.Load<Sprite>("Skin/Stand/Head/Head_" + skinColor);
                         //Sprite bodySpr = Resources.Load<Sprite>("Skin/Stand/" + genderPath + "/Body/Body_" + skinColor);
                         //Sprite legSpr = Resources.Load<Sprite>("Skin/Stand/" + genderPath + "/Leg/Leg_" + skinColor);
@@ -421,7 +421,7 @@ public class CommunityInfo : MonoBehaviour
         }
     }
 
-    // Áö¿øÇÑ ±â·Ï ÀÖ´ÂÁö ¾Ë¾Æº¸±â
+    // ì§€ì›í•œ ê¸°ë¡ ìˆëŠ”ì§€ ì•Œì•„ë³´ê¸°
     IEnumerator IGetApplyLog()
     {
         isNetworking = true;
@@ -454,10 +454,10 @@ public class CommunityInfo : MonoBehaviour
                     apply.nickname = N["data"]["apply_nickname"];
                     apply.introduce = N["data"]["apply_introduce"];
 
-                    // Á¤º¸³Ö±â
+                    // ì •ë³´ë„£ê¸°
                     introduceYourselfTxt.color = Color.black;
                     introduceYourselfTxt.text = apply.introduce;
-                    applyBtn.TextMeshProLabel.text = "½ÅÃ»Ãë¼Ò";
+                    applyBtn.TextMeshProLabel.text = LocalizationTable.Get("community.cancel_apply");
                     isApply = true;
                 }
                 StartCoroutine(IGetApplyCount());
@@ -465,8 +465,8 @@ public class CommunityInfo : MonoBehaviour
             else if(sz.Contains("None"))
             {
                 introduceYourselfTxt.color = Color.gray;
-                introduceYourselfTxt.text = "ÀÚ±â¼Ò°³¸¦ Àû¾îÁÖ¼¼¿ä. (30ÀÚ ÀÌ³»)";
-                applyBtn.TextMeshProLabel.text = "°¡ÀÔ½ÅÃ»";
+                introduceYourselfTxt.text = LocalizationTable.Get("community.introduce_yourself_placeholder");
+                applyBtn.TextMeshProLabel.text = LocalizationTable.Get("community.apply_btn");
                 isApply = false;
                 StartCoroutine(IGetApplyCount());
 

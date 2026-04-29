@@ -57,12 +57,12 @@ public class RankNodePrefab : MonoBehaviour
     public TextMeshProUGUI churchText;
     public TextMeshProUGUI scoreText;
 
-    [Header("°øµ¿Ã¼ ·©Å© º¯¼ö")]
+    [Header("ê³µë™ì²´ ëž­í¬ ë³€ìˆ˜")]
     public TextMeshProUGUI commuNameText;
     public TextMeshProUGUI commuMemberText;
     public TextMeshProUGUI commuScoreText;
 
-    [Header("1,2,3µî ½ºÇÁ¶óÀÌÆ® ÀÌ¹ÌÁö")]
+    [Header("1,2,3ë“± ìŠ¤í”„ë¼ì´íŠ¸ ì´ë¯¸ì§€")]
     public Sprite[] prizeSprites;
 
     internal int rank;
@@ -113,29 +113,26 @@ public class RankNodePrefab : MonoBehaviour
         if (mode == RankMode.total)
         {
             nickNameText.text = nickName;
-            //scoreText.text = score.ToString("#,##0") + " Á¡";
-            scoreText.text = GlobalValue.GetUnitString(score) + " Á¡";
+            scoreText.text = CurrencyFormatter.Format(score) + " ì ";
         }
         else if(mode == RankMode.week)
         {
             nickNameText.text = nickName;
-            //scoreText.text = score.ToString("#,##0") + " Á¡";
-            scoreText.text = GlobalValue.GetUnitString(score) + " Á¡";
+            scoreText.text = CurrencyFormatter.Format(score) + " ì ";
         }
         else if(mode == RankMode.ourCommu)
         {
             nickNameText.text = nickName;
-            //scoreText.text = score.ToString("#,##0") + " Á¡";
-            scoreText.text = GlobalValue.GetUnitString(score) + " Á¡";
+            scoreText.text = CurrencyFormatter.Format(score) + " ì ";
         }
         else if(mode == RankMode.church)
         {
             commuMark.sprite = commuMarkSprs[commuMarkIdx];
-            
+
             commuNameText.text = commuName;
             commuMemberText.text = commuCurMember + " / " + commuMaxMember;
-            
-            commuScoreText.text = GlobalValue.GetUnitString(commuScore) + " Á¡";
+
+            commuScoreText.text = CurrencyFormatter.Format(commuScore) + " ì ";
         }
 
         myBtn.OnClick.OnTrigger.Event.AddListener(() =>

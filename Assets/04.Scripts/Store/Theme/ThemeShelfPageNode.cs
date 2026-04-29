@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ThemeShelfPageNode : MonoBehaviour
 {
-    // ÇÏÀ§ÀÇ °¢ »óÇ° ¹èÄ¡ ¿ªÇÒ
+    // í•˜ìœ„ì˜ ê° ìƒí’ˆ ë°°ì¹˜ ì—­í• 
     RectTransform rect;
     Vector3[] v = new Vector3[4];
 
@@ -24,7 +24,7 @@ public class ThemeShelfPageNode : MonoBehaviour
         //rect.GetWorldCorners(v);
         //v[0].z = 1.0f;
 
-        // ÀÌ°Å ³ĞÀÌ Á¦´ë·Î ¾È³ª¿È
+        // ì´ê±° ë„“ì´ ì œëŒ€ë¡œ ì•ˆë‚˜ì˜´
         //float width = v[2].x - v[0].x;
         //float height = v[2].y - v[0].y;
 

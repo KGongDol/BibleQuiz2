@@ -9,7 +9,7 @@ using UnityEngine.Networking;
 
 public class MyInfo : MonoBehaviour
 {
-    [Header("±‚∫ª¡§∫∏")]
+    [Header("Í∏∞Î≥∏Ï†ïÎ≥¥")]
     public GameObject defaultPanelObj;
     public Image headImg;
     public Image bodyImg;
@@ -35,7 +35,7 @@ public class MyInfo : MonoBehaviour
     public TextMeshProUGUI dailyHeart;
     public Image expGaugeImg;
 
-    [Header("∑©≈©")]
+    [Header("Îû≠ÌÅ¨")]
     public GameObject rankPanelObj;
     public TextMeshProUGUI rank_TotalQuizNum;
     public TextMeshProUGUI rank_TotalQuizNumRank;
@@ -55,10 +55,10 @@ public class MyInfo : MonoBehaviour
     public TextMeshProUGUI rank_Level;
     public TextMeshProUGUI rank_LevelRank;
     
-    [Header("≈Î∞Ë")]
+    [Header("ÌÜµÍ≥Ñ")]
     public GameObject statisticsPanelObj;
 
-    [Header("πˆ∆∞")]
+    [Header("Î≤ÑÌäº")]
     public UIButton exitBtn;
     public UIButton defaultBtn;
     public UIButton rankBtn;
@@ -108,7 +108,7 @@ public class MyInfo : MonoBehaviour
             defIndicator.SetActive(false);
             rankIndicator.SetActive(false);
             statsIndicator.SetActive(true);
-            // ≈Î∞Ë√¢ √ ±‚»≠
+            // ÌÜµÍ≥ÑÏ∞Ω Ï¥àÍ∏∞Ìôî
             //defaultPanelObj.SetActive(false);
             //rankPanelObj.SetActive(false);
             //statisticsPanelObj.SetActive(true);
@@ -121,10 +121,10 @@ public class MyInfo : MonoBehaviour
         nickNameText.text       = GlobalValue.userData.nickName;
         churchText.text         = GlobalValue.userData.church;
         levelText.text          = "Lv " + GlobalValue.userData.level + " (" + ((GlobalValue.userData.exp / (float)GlobalValue.needExpArray[GlobalValue.userData.level - 1]) *100).ToString("F2") + "%)";
-        dailyQuizNumText.text   = GlobalValue.userData.dailyQuizNum + "∞≥";
-        dailyScoreText.text     = GlobalValue.userData.dailyScore + "¡°";
-        dailyTalent.text        = GlobalValue.userData.dailyGetTalent + "∞≥";
-        dailyHeart.text         = GlobalValue.userData.dailyGetHeart + "∞≥";
+        dailyQuizNumText.text   = GlobalValue.userData.dailyQuizNum + "Í∞ú";
+        dailyScoreText.text     = GlobalValue.userData.dailyScore + "Ï†ê";
+        dailyTalent.text        = GlobalValue.userData.dailyGetTalent + "Í∞ú";
+        dailyHeart.text         = GlobalValue.userData.dailyGetHeart + "Í∞ú";
 
         StartCoroutine(IUpdateDailyData());
         StartCoroutine(GameObject.Find("GlobalValue").GetComponent<GlobalValue>().ChangeBGM(Menu.MyInfo));
@@ -139,7 +139,11 @@ public class MyInfo : MonoBehaviour
         }
 
         if (!GlobalValue.userData.removeAd)
+#if !UNITY_IOS
             transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, GoogleAdmob.bannerHeight);
+#else
+            transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
+#endif
         else
             transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
     }
@@ -407,7 +411,7 @@ public class MyInfo : MonoBehaviour
 
     IEnumerator IUpdateDailyData()
     {
-        // DB¿« Settingø°º≠ «ˆ¿ÁΩ√∞£∞˙ æ˜µ•¿Ã∆Æ Ω√∞£¿ª ∫Ò±≥«ÿ ≥Ø¬•∞° ∫Ø∞Êµ∆¿∏∏È √ ±‚»≠«œ±‚
+        // DBÏùò SettingÏóêÏÑú ÌòÑÏû¨ÏãúÍ∞ÑÍ≥º ÏóÖÎç∞Ïù¥Ìä∏ ÏãúÍ∞ÑÏùÑ ÎπÑÍµêÌï¥ ÎÇ†ÏßúÍ∞Ä Î≥ÄÍ≤ΩÎêêÏúºÎ©¥ Ï¥àÍ∏∞ÌôîÌïòÍ∏∞
         WWWForm form = new WWWForm();
 
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.UpdateRegularData, form);
@@ -448,30 +452,30 @@ public class MyInfo : MonoBehaviour
             {
                 var N = SimpleJSON.JSON.Parse(sz);
 
-                dailyQuizNumText.text = N["data"]["dailyQuizNum"] + " ∞≥";
-                dailyScoreText.text   = N["data"]["dailyScore"] + " ¡°";
-                dailyTalent.text      = N["data"]["dailyGetTalent"] + " ∞≥";
-                dailyHeart.text       = N["data"]["dailyGetHeart"] + " ∞≥";
+                dailyQuizNumText.text = N["data"]["dailyQuizNum"] + " Í∞ú";
+                dailyScoreText.text   = CurrencyFormatter.Format(N["data"]["dailyScore"].AsLong) + " Ï†ê";
+                dailyTalent.text      = N["data"]["dailyGetTalent"] + " Í∞ú";
+                dailyHeart.text       = N["data"]["dailyGetHeart"] + " Í∞ú";
 
                 // Rank
-                rank_TotalQuizNum.text = N["data"]["totalQuizNum"] + " ¡°";
-                rank_TotalQuizNumRank.text = N["data"]["totalQuizNumRank"] + " ¿ß";
+                rank_TotalQuizNum.text = N["data"]["totalQuizNum"] + " Ï†ê";
+                rank_TotalQuizNumRank.text = N["data"]["totalQuizNumRank"] + " ÏúÑ";
 
-                rank_TotalScore.text = N["data"]["totalScore"] + " ¡°";
-                rank_TotalScoreRank.text = N["data"]["totalScoreRank"] + " ¿ß";
+                rank_TotalScore.text = CurrencyFormatter.Format(N["data"]["totalScore"].AsLong) + " Ï†ê";
+                rank_TotalScoreRank.text = N["data"]["totalScoreRank"] + " ÏúÑ";
 
-                rank_WeeklyQuizNum.text = N["data"]["weeklyQuizNum"] + " ∞≥";
-                rank_WeeklyQuizNumRank.text = N["data"]["weeklyQuizNumRank"] + " ¿ß";
+                rank_WeeklyQuizNum.text = N["data"]["weeklyQuizNum"] + " Í∞ú";
+                rank_WeeklyQuizNumRank.text = N["data"]["weeklyQuizNumRank"] + " ÏúÑ";
 
-                rank_WeeklyScore.text = N["data"]["weeklyScore"] + " ¡°";
-                rank_WeeklyScoreRank.text = N["data"]["weeklyScoreRank"] + " ¿ß";
+                rank_WeeklyScore.text = CurrencyFormatter.Format(N["data"]["weeklyScore"].AsLong) + " Ï†ê";
+                rank_WeeklyScoreRank.text = N["data"]["weeklyScoreRank"] + " ÏúÑ";
 
                 rank_MaxCL.text = "Lv " + N["data"]["MCL"];
-                rank_MaxCLRank.text = N["data"]["MCLRank"] + " ¿ß";
+                rank_MaxCLRank.text = N["data"]["MCLRank"] + " ÏúÑ";
 
                 string percentage = (((float)N["data"]["exp"] / (float)GlobalValue.needExpArray[GlobalValue.userData.level - 1]) * 100).ToString("F2");
                 rank_Level.text = "Lv " + N["data"]["level"] +"(" + percentage + "%)";
-                rank_LevelRank.text = N["data"]["levelRank"] + " ¿ß";
+                rank_LevelRank.text = N["data"]["levelRank"] + " ÏúÑ";
             }
             else
             {

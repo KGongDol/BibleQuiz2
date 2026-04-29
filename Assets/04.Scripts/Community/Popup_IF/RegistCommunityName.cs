@@ -63,7 +63,7 @@ public class RegistCommunityName : MonoBehaviour
         if (nameField.isFocused)
             isFocused = true;
 
-        // ÀÎÇ²ÇÊµå Áï½Ã ¹İÀÀ ¿À°Ô ¸¸µå´Â ¹æ¹ı : searchField¿Í searchText¸¦ µÑ ´Ù È°¿ëÇØ¾ß ÇÔ.
+        // ì¸í’‹í•„ë“œ ì¦‰ì‹œ ë°˜ì‘ ì˜¤ê²Œ ë§Œë“œëŠ” ë°©ë²• : searchFieldì™€ searchTextë¥¼ ë‘˜ ë‹¤ í™œìš©í•´ì•¼ í•¨.
         if (prevName != nameText.text)
         {
             isCheck = false;
@@ -71,32 +71,32 @@ public class RegistCommunityName : MonoBehaviour
 
             if (string.IsNullOrWhiteSpace(nameField.text))
             {
-                // ´Ğ³×ÀÓ ÀÔ·Â¶õ
+                // ë‹‰ë„¤ì„ ì…ë ¥ë€
                 warningText.gameObject.SetActive(true);
-                warningText.text = "ÀÌ¸§À» ÀÔ·ÂÇØÁÖ¼¼¿ä.";
+                warningText.text = LocalizationTable.Get("community.name_empty");
                 realBack.color = Color.white;
                 result = false;
             }
 
-            Regex regex = new Regex(@"^[°¡-ÆRa-zA-Z][°¡-ÆRa-zA-Z0-9]{1,11}$"); // 2±ÛÀÚÀÌ»ó 12±ÛÀÚÀÌÇÏ
-            myStr = Regex.Replace(nameText.text, @"[^°¡-ÆRa-zA-Z0-9¤¡-¤¾¤¿-¤Ó<u></u>]", string.Empty, RegexOptions.Singleline);
+            Regex regex = new Regex(@"^[ê°€-í£a-zA-Z][ê°€-í£a-zA-Z0-9]{1,11}$"); // 2ê¸€ìì´ìƒ 12ê¸€ìì´í•˜
+            myStr = Regex.Replace(nameText.text, @"[^ê°€-í£a-zA-Z0-9ã„±-ã…ã…-ã…£<u></u>]", string.Empty, RegexOptions.Singleline);
             myStr = myStr.Replace("<u>", string.Empty);
             myStr = myStr.Replace("</u>", string.Empty);
 
             realText.text = myStr;
             if (regex.IsMatch(myStr))
             {
-                // Á¤±Ô½Ä ´Ğ³×ÀÓ ¸ÅÄ¡µÇ´Â °æ¿ì
-                // Áßº¹°Ë»ç
-                // ¾Æ·¡ ÄÚµå´Â À¥ ÄÚ·çÆ¾¿¡¼­ µ¿ÀÛ
+                // ì •ê·œì‹ ë‹‰ë„¤ì„ ë§¤ì¹˜ë˜ëŠ” ê²½ìš°
+                // ì¤‘ë³µê²€ì‚¬
+                // ì•„ë˜ ì½”ë“œëŠ” ì›¹ ì½”ë£¨í‹´ì—ì„œ ë™ì‘
                 StartCoroutine(ICheckOverlapCommuName(myStr));
                 result = true;
             }
             else
             {
-                // Á¤±Ô½Ä ´Ğ³×ÀÓ ¸ÅÄ¡µÇÁö ¾Ê´Â °æ¿ì
+                // ì •ê·œì‹ ë‹‰ë„¤ì„ ë§¤ì¹˜ë˜ì§€ ì•ŠëŠ” ê²½ìš°
                 warningText.gameObject.SetActive(true);
-                warningText.text = "¼ıÀÚ·Î ½ÃÀÛÇÏÁö ¾Ê´Â 2~12±æÀÌÀÇ ÇÑ±Û ¹× ¿µ¹® ´ë¼Ò¹®ÀÚ";
+                warningText.text = LocalizationTable.Get("community.name_invalid");
                 realBack.color = Color.white;
                 result = false;
             }
@@ -125,15 +125,15 @@ public class RegistCommunityName : MonoBehaviour
 
             if (sz.Contains("NickName already exist"))
             {
-                // Áßº¹µÇ´Â ´Ğ³×ÀÓÀÏ °æ¿ì
-                warningText.text = "ÀÌ¹Ì Á¸ÀçÇÏ´Â ´Ğ³×ÀÓ ÀÔ´Ï´Ù.";
+                // ì¤‘ë³µë˜ëŠ” ë‹‰ë„¤ì„ì¼ ê²½ìš°
+                warningText.text = LocalizationTable.Get("community.name_duplicate");
                 realBack.color = Color.white;
                 isOverlapNick = true;
             }
             else if (sz.Contains("It is usable NickName"))
             {
-                // »ç¿ë°¡´ÉÇÑ ´Ğ³×ÀÓÀÏ °æ¿ì
-                warningText.text = "»ç¿ë °¡´ÉÇÑ ´Ğ³×ÀÓ ÀÔ´Ï´Ù.";
+                // ì‚¬ìš©ê°€ëŠ¥í•œ ë‹‰ë„¤ì„ì¼ ê²½ìš°
+                warningText.text = LocalizationTable.Get("nickname.available");
                 realBack.color = enableColor;
                 isOverlapNick = false;
             }

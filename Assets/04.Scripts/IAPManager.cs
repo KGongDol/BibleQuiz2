@@ -51,8 +51,13 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
     private static IExtensionProvider m_StoreExtensionProvider; // The store-specific Purchasing subsystems.
 
     public GameObject msgPanel;
+    public GameObject fadeToastPrefab; // WarningMessageFade 프리팹
 
-    UIPopup closePopup; // ���Ű� �Ϸ�Ǹ� �ݾ��� �˾�
+    UIPopup closePopup; // 구매가 완료되면 닫아줄 팝업
+
+    // 구매 복원 추적용
+    private bool _isRestoring = false;
+    private readonly List<string> _restoredProducts = new List<string>();
 
     private void Awake()
     {
@@ -128,17 +133,26 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
     public void OnPurchaseFailed(Product product, PurchaseFailureDescription failureDescription)
     {
         Debug.LogError("[IAP] Purchase failed: " + product.definition.id + " / " + failureDescription.message);
-        ShowPurchaseFailedMessage();
+        if (failureDescription.reason != PurchaseFailureReason.UserCancelled)
+            ShowPurchaseFailedMessage();
     }
 
     public void OnPurchaseFailed(Product product, PurchaseFailureReason failureReason)
     {
         Debug.LogError("[IAP] Purchase failed: " + product.definition.id + " / " + failureReason);
-        ShowPurchaseFailedMessage();
+        if (failureReason != PurchaseFailureReason.UserCancelled)
+            ShowPurchaseFailedMessage();
     }
 
     public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs purchaseEvent)
     {
+        // 구매 복원 모드: 항목만 기록하고 완료
+        if (_isRestoring)
+        {
+            _restoredProducts.Add(purchaseEvent.purchasedProduct.definition.id);
+            return PurchaseProcessingResult.Complete;
+        }
+
         if (closePopup != null)
             closePopup.Hide();
 
@@ -159,9 +173,9 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
             ProductId productType = (ProductId)Enum.Parse(typeof(ProductId), purchaseEvent.purchasedProduct.definition.id);
 
-            string productId = ""; // ��ǰ id
-            string receiptCode = ""; // ��ǰ �ڵ�
-            int price = -1; // ��ǰ ����
+            string productId = ""; // 상품 id
+            string receiptCode = ""; // 상품 코드
+            int price = -1; // 상품 가격
             int platform = -1;
             foreach (IPurchaseReceipt productReceipt in result)
             {
@@ -230,9 +244,9 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
         if(GlobalValue.userData.paymentAmount >= GlobalValue.paymentLimit)
         {
-            // ������ ��� ������ ����
+            // 쿠폰이 모두 소진된 상태
             WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-            wm.message = "�����ѵ� �ʰ� [�� 10����]";
+            wm.message = "결제한도 초과 [월 10만원]";
             return;
         }
         
@@ -242,7 +256,7 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
             if (product != null && product.availableToPurchase)
             {
-                // ����� ����â ����
+                // 스토어 결제창 띄우기
                 m_StoreController.InitiatePurchase(product);
             }
         }
@@ -254,7 +268,7 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
     }
 
     string targetNickname;
-    // �г��� ���� ����, �г��� �ߺ�Ȯ�� ����
+    // 닉네임 변경 구매, 닉네임 중복확인 먼저
     public void PurchaseChangeNickname(string targetNickname)
     {
         this.targetNickname = targetNickname.Trim();
@@ -264,31 +278,31 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
             if(product != null && product.availableToPurchase)
             {
-                // ����� ����â ����
+                // 스토어 결제창 띄우기
                 m_StoreController.InitiatePurchase(product);
             }
         }
     }
 
-    #region ���� �Ϸ�� ȣ���Լ�
+    #region 구매 완료시 호출함수
 
-    public void OnPurchase_Heart100_Success(string productId, int price, string receiptCode, int platform) // ��Ʈ 100�� ������ �������� �� ȣ��Ǵ� �Լ�.
+    public void OnPurchase_Heart100_Success(string productId, int price, string receiptCode, int platform) // 하트 100개 구입을 성공했을 때 호출되는 함수.
     {
-        // ���� �Ϸ� �� ��Ʈ ����Ʈ �߻�
+        // 구매 완료 후 하트 이펙트 발생
         StartCoroutine(IPurchaseHeart(100));
         StartCoroutine(IRegist_Receipt(productId, price, receiptCode, platform));
     }
 
-    public void OnPurchase_Heart300_Success(string productId, int price, string receiptCode, int platform) // ��Ʈ 100�� ������ �������� �� ȣ��Ǵ� �Լ�.
+    public void OnPurchase_Heart300_Success(string productId, int price, string receiptCode, int platform) // 하트 100개 구입을 성공했을 때 호출되는 함수.
     {
-        // ���� �Ϸ� �� ��Ʈ ����Ʈ �߻�
+        // 구매 완료 후 하트 이펙트 발생
         StartCoroutine(IPurchaseHeart(350));
         StartCoroutine(IRegist_Receipt(productId, price, receiptCode, platform));
     }
 
-    public void OnPurchase_Heart500_Success(string productId, int price, string receiptCode, int platform) // ��Ʈ 100�� ������ �������� �� ȣ��Ǵ� �Լ�.
+    public void OnPurchase_Heart500_Success(string productId, int price, string receiptCode, int platform) // 하트 100개 구입을 성공했을 때 호출되는 함수.
     {
-        // ���� �Ϸ� �� ��Ʈ ����Ʈ �߻�
+        // 구매 완료 후 하트 이펙트 발생
         StartCoroutine(IPurchaseHeart(600));
         StartCoroutine(IRegist_Receipt(productId, price, receiptCode, platform));
     }
@@ -300,7 +314,7 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
     }
 
 
-    // ������ ��Ʈ DB������Ʈ
+    // 구입한 하트 DB업데이트
     IEnumerator IPurchaseHeart(int heartValue, int retry = 0)
     {
         WWWForm form = new WWWForm();
@@ -343,7 +357,7 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
         }
     }
 
-    // ���� ���� DB������Ʈ
+    // 광고 제거 DB업데이트
     IEnumerator IPurchaseRemoveAd(int retry = 0)
     {
         WWWForm form = new WWWForm();
@@ -386,7 +400,7 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
         }
     }
 
-    // �г��� �ߺ��˻�
+    // 닉네임 중복검사
     IEnumerator ICheckOverlapNickname(string nick)
     {
         WWWForm form = new WWWForm();
@@ -402,13 +416,13 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
             if (sz.Contains("NickName already exist"))
             {
-                // �ߺ��Ǵ� �г����� ���
+                // 중복되는 닉네임일 경우
 
                 yield break;
             }
             else if (sz.Contains("It is usable NickName"))
             {
-                // ��밡���� �г����� ���
+                // 사용가능한 닉네임일 경우
                 PurchaseChangeNickname(nick);
                 yield break;
             }
@@ -420,7 +434,7 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
         yield break;
     }
 
-    //// �г��� ����
+    //// 닉네임 변경
     IEnumerator IPurchaseChangeNickname(string targetNickname)
     {
         WWWForm form = new WWWForm();
@@ -441,13 +455,13 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
             if(sz.Contains("Success"))
             {
-                // �г��� ���濡 ����, Ÿ��Ʋ ȭ������ ���ư��� ���� �ٽ� �޾ƿ���.
+                // 닉네임 변경에 성공, 타이틀 화면으로 돌아가서 정보 다시 받아오기.
                 UIPopup popup = UIPopup.GetPopup("ChangeNickname_Success");
                 popup.Show();
             }
             else
             {
-                // �г����� �ߺ��Ǿ� �г��� ���� ����, Ÿ��Ʋ ȭ������ ���ư� �г��� �缳���ϱ�.
+                // 닉네임이 중복되어 닉네임 변경 실패, 타이틀 화면으로 돌아가 닉네임 재설정하기.
                 UIPopup popup = UIPopup.GetPopup("ChangeNickname_Failed");
                 popup.Show();
             }
@@ -464,15 +478,57 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
             return;
         }
 
+        _isRestoring = true;
+        _restoredProducts.Clear();
+
         var appleExtensions = m_StoreExtensionProvider.GetExtension<UnityEngine.Purchasing.IAppleExtensions>();
         appleExtensions.RestoreTransactions((result, error) =>
         {
+            _isRestoring = false;
             if (result)
-                Debug.Log("[IAP] 구매 복원 완료");
+            {
+                Debug.Log("[IAP] 구매 복원 완료: " + _restoredProducts.Count + "개");
+                ShowRestoreResultToast(_restoredProducts);
+            }
             else
+            {
                 Debug.LogWarning("[IAP] 구매 복원 실패: " + error);
+            }
+            _restoredProducts.Clear();
         });
 #endif
+    }
+
+    void ShowRestoreResultToast(List<string> restored)
+    {
+        string msg;
+        if (restored == null || restored.Count == 0)
+        {
+            msg = LocalizationTable.Get("store.restore.nothing");
+        }
+        else
+        {
+            // 첫 번째 상품의 현지화 이름 가져오기
+            string firstProductKey = "store.product." + restored[0].Replace("-", "_");
+            string firstProductName = LocalizationTable.Get(firstProductKey);
+
+            if (restored.Count == 1)
+                msg = LocalizationTable.Get("store.restore.success_single", firstProductName);
+            else
+                msg = LocalizationTable.Get("store.restore.success_multi", firstProductName, restored.Count - 1);
+        }
+
+        ShowFadeToast(msg);
+    }
+
+    void ShowFadeToast(string msg)
+    {
+        if (fadeToastPrefab == null) { Debug.LogWarning("[IAP] fadeToastPrefab이 없습니다."); return; }
+        GameObject canvas = GameObject.Find("PopupCanvas");
+        if (canvas == null) canvas = GameObject.Find("MasterCanvas");
+        if (canvas == null) return;
+        WarningMessageFade toast = Instantiate(fadeToastPrefab, canvas.transform).GetComponent<WarningMessageFade>();
+        if (toast != null) toast.warningMsg.text = msg;
     }
 
     IEnumerator IRegist_Receipt(string productId, int price, string receiptCode, int platform, int retry = 0)
@@ -518,11 +574,12 @@ public class IAPManager : MonoBehaviour, IDetailedStoreListener
 
     void ShowPurchaseFailedMessage()
     {
-        if (msgPanel != null)
-        {
-            WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-            wm.message = "Purchase failed. Please try again.";
-        }
+        if (msgPanel == null) return;
+        GameObject canvas = GameObject.Find("PopupCanvas");
+        if (canvas == null) canvas = GameObject.Find("MasterCanvas");
+        if (canvas == null) return;
+        WarningMassege wm = Instantiate(msgPanel, canvas.transform).GetComponent<WarningMassege>();
+        wm.message = "Purchase failed. Please try again.";
     }
     #endregion
 }

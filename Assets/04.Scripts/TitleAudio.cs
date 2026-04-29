@@ -31,7 +31,7 @@ public class TitleAudio : MonoBehaviour
         Camera.main.GetComponent<AudioListener>().enabled = !GlobalValue.g_MuteAudio;
         bgmSource.enabled = !GlobalValue.g_MuteAudio;
 
-        // ¸¶½ºÅÍ º¼·ý
+        // ë§ˆìŠ¤í„° ë³¼ë¥¨
         bcMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
         doozyMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
 
@@ -72,7 +72,7 @@ public class TitleAudio : MonoBehaviour
 
         if (GlobalValue.g_MuteAudio == false)
         {
-            // ¸¶½ºÅÍ º¼·ý
+            // ë§ˆìŠ¤í„° ë³¼ë¥¨
             bcMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
             doozyMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
             // BGM
@@ -82,7 +82,7 @@ public class TitleAudio : MonoBehaviour
         }
         else
         {
-            // ¸¶½ºÅÍ º¼·ý
+            // ë§ˆìŠ¤í„° ë³¼ë¥¨
             bcMixer.SetFloat("Master", -80.0f);
             doozyMixer.SetFloat("Master", -80.0f);
             // BGM

@@ -22,7 +22,7 @@ public class LeaveCommunity : MonoBehaviour
     }
     void Start()
     {
-        guideText.text = "Á¤¸»·Î <color=red>" + commuName + "</color> °øµ¿Ã¼¸¦ ¶°³ª½Ã°Ú½À´Ï±î?";
+        guideText.text = "ì •ë§ë¡œ <color=red>" + commuName + "</color> ê³µë™ì²´ë¥¼ ë– ë‚˜ì‹œê² ìŠµë‹ˆê¹Œ?";
 
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {

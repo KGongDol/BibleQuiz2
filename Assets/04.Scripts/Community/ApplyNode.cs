@@ -93,7 +93,7 @@ public class ApplyNode : MonoBehaviour
             if (sz.Contains("Success"))
             {
                 isNetworking = false;
-                // ÀÌ ³ëµå »èÁ¦ÇÏ±â
+                // ì´ ë…¸ë“œ ì‚­ì œí•˜ê¸°
                 StartCoroutine(IPlayAnimOff());
             }
             else

@@ -9,33 +9,33 @@ public class TouchCamera : MonoBehaviour
 
     public Transform trackTr;
 
-    float orthoZoomSpeed = 0.4f;         //ÁÜÀÎ,ÁÜ¾Æ¿ôÇÒ¶§ ¼Óµµ(OrthoGraphic¸ğµå ¿ë)  
+    float orthoZoomSpeed = 0.4f;         //ì¤Œì¸,ì¤Œì•„ì›ƒí• ë•Œ ì†ë„(OrthoGraphicëª¨ë“œ ìš©)  
     float targetSize = 5;
     float timer = 0.0f;
     float result = 0.2f;
     float maxValue = 7.0f;
     float minValue = 2.0f;
 
-    internal bool zoomTrigger = false; // ºí·¢½ºÅ©¸°ÀÌ ¾Æ¿ôµÇ°í ÃÊ±â Ä«¸Ş¶ó ÁÜ°ú ¿ÀÇÁ¼Â ¼¼ÆÃÀ» ³¡¸¶ÃÆÀ» ¶§ È®´ë ¾Ë°í¸®ÁòÀÌ ÁøÇàµÉ ¼ö ÀÖµµ·Ï...
+    internal bool zoomTrigger = false; // ë¸”ë™ìŠ¤í¬ë¦°ì´ ì•„ì›ƒë˜ê³  ì´ˆê¸° ì¹´ë©”ë¼ ì¤Œê³¼ ì˜¤í”„ì…‹ ì„¸íŒ…ì„ ëë§ˆì³¤ì„ ë•Œ í™•ëŒ€ ì•Œê³ ë¦¬ì¦˜ì´ ì§„í–‰ë  ìˆ˜ ìˆë„ë¡...
     void Update()
     {
-        if (Input.touchCount == 2) //¼Õ°¡¶ô 2°³°¡ ´­·ÈÀ» ¶§
+        if (Input.touchCount == 2) //ì†ê°€ë½ 2ê°œê°€ ëˆŒë ¸ì„ ë•Œ
         {
             if (!IsPointerOverUIObject())
             { 
-                Touch touchZero = Input.GetTouch(0); //Ã¹¹øÂ° ¼Õ°¡¶ô ÅÍÄ¡¸¦ ÀúÀå
-                Touch touchOne = Input.GetTouch(1); //µÎ¹øÂ° ¼Õ°¡¶ô ÅÍÄ¡¸¦ ÀúÀå
+                Touch touchZero = Input.GetTouch(0); //ì²«ë²ˆì§¸ ì†ê°€ë½ í„°ì¹˜ë¥¼ ì €ì¥
+                Touch touchOne = Input.GetTouch(1); //ë‘ë²ˆì§¸ ì†ê°€ë½ í„°ì¹˜ë¥¼ ì €ì¥
 
-                //ÅÍÄ¡¿¡ ´ëÇÑ ÀÌÀü À§Ä¡°ªÀ» °¢°¢ ÀúÀåÇÔ
-                //Ã³À½ ÅÍÄ¡ÇÑ À§Ä¡(touchZero.position)¿¡¼­ ÀÌÀü ÇÁ·¹ÀÓ¿¡¼­ÀÇ ÅÍÄ¡ À§Ä¡¿Í ÀÌ¹ø ÇÁ·ÎÀÓ¿¡¼­ ÅÍÄ¡ À§Ä¡ÀÇ Â÷ÀÌ¸¦ »­
-                Vector2 touchZeroPrevPos = touchZero.position - touchZero.deltaPosition; //deltaPosition´Â ÀÌµ¿¹æÇâ ÃßÀûÇÒ ¶§ »ç¿ë
+                //í„°ì¹˜ì— ëŒ€í•œ ì´ì „ ìœ„ì¹˜ê°’ì„ ê°ê° ì €ì¥í•¨
+                //ì²˜ìŒ í„°ì¹˜í•œ ìœ„ì¹˜(touchZero.position)ì—ì„œ ì´ì „ í”„ë ˆì„ì—ì„œì˜ í„°ì¹˜ ìœ„ì¹˜ì™€ ì´ë²ˆ í”„ë¡œì„ì—ì„œ í„°ì¹˜ ìœ„ì¹˜ì˜ ì°¨ì´ë¥¼ ëºŒ
+                Vector2 touchZeroPrevPos = touchZero.position - touchZero.deltaPosition; //deltaPositionëŠ” ì´ë™ë°©í–¥ ì¶”ì í•  ë•Œ ì‚¬ìš©
                 Vector2 touchOnePrevPos = touchOne.position - touchOne.deltaPosition;
 
-                // °¢ ÇÁ·¹ÀÓ¿¡¼­ ÅÍÄ¡ »çÀÌÀÇ º¤ÅÍ °Å¸® ±¸ÇÔ
-                float prevTouchDeltaMag = (touchZeroPrevPos - touchOnePrevPos).magnitude; //magnitude´Â µÎ Á¡°£ÀÇ °Å¸® ºñ±³(º¤ÅÍ)
+                // ê° í”„ë ˆì„ì—ì„œ í„°ì¹˜ ì‚¬ì´ì˜ ë²¡í„° ê±°ë¦¬ êµ¬í•¨
+                float prevTouchDeltaMag = (touchZeroPrevPos - touchOnePrevPos).magnitude; //magnitudeëŠ” ë‘ ì ê°„ì˜ ê±°ë¦¬ ë¹„êµ(ë²¡í„°)
                 float touchDeltaMag = (touchZero.position - touchOne.position).magnitude;
 
-                // °Å¸® Â÷ÀÌ ±¸ÇÔ(°Å¸®°¡ ÀÌÀüº¸´Ù Å©¸é(¸¶ÀÌ³Ê½º°¡ ³ª¿À¸é)¼Õ°¡¶ôÀ» ¹ú¸° »óÅÂ_ÁÜÀÎ »óÅÂ)
+                // ê±°ë¦¬ ì°¨ì´ êµ¬í•¨(ê±°ë¦¬ê°€ ì´ì „ë³´ë‹¤ í¬ë©´(ë§ˆì´ë„ˆìŠ¤ê°€ ë‚˜ì˜¤ë©´)ì†ê°€ë½ì„ ë²Œë¦° ìƒíƒœ_ì¤Œì¸ ìƒíƒœ)
                 float deltaMagnitudeDiff = prevTouchDeltaMag - touchDeltaMag;
 
                 if (touchZero.phase == TouchPhase.Began || touchOne.phase == TouchPhase.Began)
@@ -75,7 +75,7 @@ public class TouchCamera : MonoBehaviour
     }
 
 
-    public bool IsPointerOverUIObject() //UGUIÀÇ UIµéÀÌ ¸ÕÀú ÇÇÅ·µÇ´ÂÁö È®ÀÎÇÏ´Â ÇÔ¼ö
+    public bool IsPointerOverUIObject() //UGUIì˜ UIë“¤ì´ ë¨¼ì € í”¼í‚¹ë˜ëŠ”ì§€ í™•ì¸í•˜ëŠ” í•¨ìˆ˜
     {
         a_EDCurPos = new PointerEventData(EventSystem.current);
         int count = 0;

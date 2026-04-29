@@ -31,7 +31,7 @@
 
 //        hairLeftArrow.OnClick.OnTrigger.Event.AddListener(() =>
 //        {
-//            // ¸Ó¸® ¿ŞÂÊ ÀÌµ¿
+//            // ë¨¸ë¦¬ ì™¼ìª½ ì´ë™
 //            hairIndex--;
 //            if (hairIndex < 1)
 //                hairIndex = 4;
@@ -42,7 +42,7 @@
 
 //        hairRightArrow.OnClick.OnTrigger.Event.AddListener(() =>
 //        {
-//            // ¸Ó¸® ¿À¸¥ÂÊ ÀÌµ¿
+//            // ë¨¸ë¦¬ ì˜¤ë¥¸ìª½ ì´ë™
 //            hairIndex++;
 //            if (hairIndex > 4)
 //                hairIndex = 1;
@@ -53,7 +53,7 @@
 
 //        clothLeftArrow.OnClick.OnTrigger.Event.AddListener(() =>
 //        {
-//            // º¹Àå ¿ŞÂÊ ÀÌµ¿
+//            // ë³µì¥ ì™¼ìª½ ì´ë™
 //            clothIndex--;
 //            if (clothIndex < 1)
 //                clothIndex = 4;
@@ -64,7 +64,7 @@
 
 //        clothRightArrow.OnClick.OnTrigger.Event.AddListener(() =>
 //        {
-//            // º¹Àå ¿À¸¥ÂÊ ÀÌµ¿
+//            // ë³µì¥ ì˜¤ë¥¸ìª½ ì´ë™
 //            clothIndex++;
 //            if (clothIndex > 4)
 //                clothIndex = 1;
@@ -111,7 +111,7 @@
 
 //    bool ConfirmPart()
 //    {
-//        if(partIF.text != "ÁßµîºÎ" && partIF.text != "Ã»³âºÎ" && partIF.text != "°íµîºÎ")
+//        if(partIF.text != "ì¤‘ë“±ë¶€" && partIF.text != "ì²­ë…„ë¶€" && partIF.text != "ê³ ë“±ë¶€")
 //        {
 //            partText.color = Color.red;
 //            return false;

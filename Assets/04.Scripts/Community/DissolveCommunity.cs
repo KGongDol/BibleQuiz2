@@ -24,7 +24,7 @@ public class DissolveCommunity : MonoBehaviour
     }
     void Start()
     {
-        guideText.text = "Á¤¸»·Î <color=red>" + commuName + "</color> °øµ¿Ã¼¸¦ <color=red>ÇØÃ¼</color>ÇÏ½Ã°Ú½À´Ï±î?";
+        guideText.text = "ì •ë§ë¡œ <color=red>" + commuName + "</color> ê³µë™ì²´ë¥¼ <color=red>í•´ì²´</color>í•˜ì‹œê² ìŠµë‹ˆê¹Œ?";
 
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
@@ -86,10 +86,10 @@ public class DissolveCommunity : MonoBehaviour
                 GlobalValue.userData.church = N["data"]["church"];
                 GlobalValue.userData.churchNo = N["data"]["churchNo"].AsInt;
             }
-            // ³» Á¤º¸ º¯°æ
+            // ë‚´ ì •ë³´ ë³€ê²½
             GameManager.Instance.churchTxt.text = GlobalValue.userData.church;
 
-            // Ä¿¹Â´ÏÆ¼ Á¤º¸ ´Ù½Ã ¹Ş±â AND Ä¿¹Â´ÏÆ¼ Ã£±â ÆäÀÌÁö·Î ÀÌµ¿
+            // ì»¤ë®¤ë‹ˆí‹° ì •ë³´ ë‹¤ì‹œ ë°›ê¸° AND ì»¤ë®¤ë‹ˆí‹° ì°¾ê¸° í˜ì´ì§€ë¡œ ì´ë™
             CommunityView tempView = FindObjectOfType<CommunityView>();
             tempView.searchView.Show();
             tempView.myCommunityView.Hide();

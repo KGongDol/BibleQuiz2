@@ -22,7 +22,7 @@ public class QuizStopPopup : MonoBehaviour
             GameManager gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
             gameManager.EmptyText();
             gameManager.PlayLobbyBGM();
-            // º¯¼ö ÃÊ±âÈ­
+            // ë³€ìˆ˜ ì´ˆê¸°í™”
             gameManager.earnExp = 0;
             gameManager.earnScore = 0;
             gameManager.earnTalent = 0;
@@ -49,7 +49,7 @@ public class QuizStopPopup : MonoBehaviour
             if (cLevel >= 30)
                 gameManager.CBLText.text = "Lv Max" + "(+" + remain + ")";
             else
-                gameManager.CBLText.text = "µµÀü Lv " + GlobalValue.userData.CBL;
+                gameManager.CBLText.text = LocalizationTable.Get("game.quiz.challenge_level_fmt", GlobalValue.userData.CBL);
 
             for(int i=0; i < FriendManager.assignedList.Count; i++)
             {

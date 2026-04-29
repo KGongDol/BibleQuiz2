@@ -6,8 +6,8 @@ public class BannerManager : MonoBehaviour
 
     public GameObject balloonAirship;
 
-    // °ÔÀÓ ½ÃÀÛ ÈÄ 1ºĞ µÚ¿¡ Ç³¼± µîÀå
-    // ÀÌÈÄ 4ºĞ¸¶´Ù Ç³¼± µîÀå
+    // ê²Œì„ ì‹œì‘ í›„ 1ë¶„ ë’¤ì— í’ì„  ë“±ì¥
+    // ì´í›„ 4ë¶„ë§ˆë‹¤ í’ì„  ë“±ì¥
 
     float timer = 5f;
     public static BannerManager Instance

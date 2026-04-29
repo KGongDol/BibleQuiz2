@@ -41,7 +41,7 @@ public class HeartBallon : MonoBehaviour
         {
             if(animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.5f)
             {
-                // ÀÌÆåÆ® »ı¼º
+                // ì´í™íŠ¸ ìƒì„±
                 FindObjectOfType<HeartGenerator>().BalloonParticleEffect(this);
                 Destroy(gameObject);
             }
@@ -69,7 +69,7 @@ public class HeartBallon : MonoBehaviour
         if (transform.position.x < -10)
             Destroy(gameObject);
 
-        if(FriendManager.isHeartCollector) // ¸¸¾à ¹èÄ¡µÈ ÇĞ»ıÁß ÇÏÆ® Äİ·ºÅÍ°¡ ÀÖ´Ù¸é...
+        if(FriendManager.isHeartCollector) // ë§Œì•½ ë°°ì¹˜ëœ í•™ìƒì¤‘ í•˜íŠ¸ ì½œë ‰í„°ê°€ ìˆë‹¤ë©´...
         {
             if(transform.position.x >= -0.5 && transform.position.x <= 0.5)
             {

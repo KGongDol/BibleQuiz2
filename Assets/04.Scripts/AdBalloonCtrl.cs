@@ -25,7 +25,7 @@ public class AdBalloonCtrl : MonoBehaviour
         {
             if (animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.5f)
             {
-                // ÀÌÆåÆ® »ı¼º
+                // ì´í™íŠ¸ ìƒì„±
                 FindObjectOfType<HeartGenerator>().AdBalloonParticleEffect(this);
                 Destroy(gameObject);
             }
@@ -53,14 +53,14 @@ public class AdBalloonCtrl : MonoBehaviour
         if (transform.position.x < -10)
             Destroy(gameObject);
 
-        if (FriendManager.isHeartCollector && GlobalValue.userData.removeAd) // ¸¸¾à ¹èÄ¡µÈ ÇĞ»ıÁß ÇÏÆ® Äİ·ºÅÍ°¡ ÀÖ´Ù¸é... + ±¤°íÇ³¼±ÀÇ °æ¿ì ±¤°íÁ¦°Å ±¸ÀÔÇÏ¸é ¹ßµ¿
+        if (FriendManager.isHeartCollector && GlobalValue.userData.removeAd) // ë§Œì•½ ë°°ì¹˜ëœ í•™ìƒì¤‘ í•˜íŠ¸ ì½œë ‰í„°ê°€ ìˆë‹¤ë©´... + ê´‘ê³ í’ì„ ì˜ ê²½ìš° ê´‘ê³ ì œê±° êµ¬ì…í•˜ë©´ ë°œë™
         {
             if (transform.position.x >= -0.5 && transform.position.x <= 0.5)
             {
                 if (isNetworking == false)
                 {
                     isNetworking = true;
-                    // ÀÌÆåÆ®Áß´Ü
+                    // ì´í™íŠ¸ì¤‘ë‹¨
                     FindObjectOfType<HeartGenerator>().DelegateGetHeartCo(this);
                     SoundManager.instance.PlaySFXSound(SFX.pop);
                 }

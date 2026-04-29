@@ -29,7 +29,7 @@ public class ClothBuyPop : MonoBehaviour
 
     IEnumerator IRequestBuyItem()
     {
-        // À¯Àú¿¡°Ô ÃæºÐÇÑ ÀçÈ­°¡ ÀÖ´ÂÁö...
+        // ìœ ì €ì—ê²Œ ì¶©ë¶„í•œ ìž¬í™”ê°€ ìžˆëŠ”ì§€...
         if (item.payment == Payment.talent)
         {
             if (GlobalValue.userData.talent >= item.price)
@@ -72,7 +72,7 @@ public class ClothBuyPop : MonoBehaviour
 
             if (sz.Contains("Success"))
             {
-                // ±¸¸Å¿Ï·á & ±¸¸Å¿¬Ãâ
+                // êµ¬ë§¤ì™„ë£Œ & êµ¬ë§¤ì—°ì¶œ
             }
         }
 
@@ -111,7 +111,7 @@ public class ClothBuyPop : MonoBehaviour
                 GlobalValue.userData.church = N["data"]["church"];
             }
 
-            // ÀçÈ­, ·¹º§, °æÇèÄ¡ »õ·Î°íÄ§
+            // ìž¬í™”, ë ˆë²¨, ê²½í—˜ì¹˜ ìƒˆë¡œê³ ì¹¨
             FindObjectOfType<Store>().RefreshUI();
             GlobalValue.NotifyCurrencyUpdated();
         }

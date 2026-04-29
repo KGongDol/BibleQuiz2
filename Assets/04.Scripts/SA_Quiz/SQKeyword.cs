@@ -13,7 +13,7 @@ public class SQKeyword : MonoBehaviour
             float alpha = myImg.color.a;
             if (alpha > 0.5f)
                 alpha -= Time.deltaTime;
-            // ¹ÝÅõ¸í
+            // ë°˜íˆ¬ëª…
             myImg.color = new Color(1.0f, 1.0f, 1.0f, alpha);
         }
         else

@@ -16,7 +16,7 @@ public class DeleteAccountAlarm : MonoBehaviour
     {
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // ·Î±×¾Æ¿ô ÁøÇà
+            // ë¡œê·¸ì•„ì›ƒ ì§„í–‰
             PlayerPrefs.DeleteKey("AutoLogin_ID");
             PlayerPrefs.DeleteKey("AutoLogin_PW");
             PlayerPrefs.DeleteKey("AutoLogin");
@@ -27,7 +27,7 @@ public class DeleteAccountAlarm : MonoBehaviour
             popup.Hide();
 
             Destroy(GameObject.Find("MasterCanvas"));
-            // ·Î±×¾Æ¿ôÀÌ ¿Ï·áµÇ¸é Å¸ÀÌÆ² È­¸éÀ¸·Î...
+            // ë¡œê·¸ì•„ì›ƒì´ ì™„ë£Œë˜ë©´ íƒ€ì´í‹€ í™”ë©´ìœ¼ë¡œ...
         });
     }
 }

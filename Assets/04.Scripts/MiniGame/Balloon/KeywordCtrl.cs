@@ -27,12 +27,12 @@ public class KeywordCtrl : MonoBehaviour
         {
             damp += 1f * Time.deltaTime;
 
-            // ¹æ¹ı 1
+            // ë°©ë²• 1
             //float Y = originPos.y + ((targetPos.y - originPos.y) * corYCurve.Evaluate(damp));
             //Vector3 result = new Vector3(rectTr.position.x, Y, corYCurve.Evaluate(damp));
             //rectTr.position = result;
 
-            // ¹æ¹ı 2
+            // ë°©ë²• 2
             targetPos = Camera.main.ScreenToWorldPoint(tarKeyword.rectTransform.position);
             targetPos.z = 0;
             Vector3 dir = targetPos - rectTr.position;
@@ -51,10 +51,10 @@ public class KeywordCtrl : MonoBehaviour
         }
     }
 
-    // Ã³À½ Ç³¼±À» ÅÍ¶ß·ÈÀ» ¶§
-    // ¹°¹æ¿ï¿¡ °¤ÈùÃ¤ 1ÃÊ Á¤µµ À¯Áö (ÀÌ ¶§ ¿øÁ¡À» Áß½ÉÀ¸·Î ·£´ıÀ¸·Î »ç¹æÀ¸·Î µÕµÕ ¶°´Ù´Ï°í ÁÂ¿ì·Î Å¸°Ù °¢µµ Á¤ÇØ¼­ ±â¿ï¾îÁü)
+    // ì²˜ìŒ í’ì„ ì„ í„°ëœ¨ë ¸ì„ ë•Œ
+    // ë¬¼ë°©ìš¸ì— ê°‡íŒì±„ 1ì´ˆ ì •ë„ ìœ ì§€ (ì´ ë•Œ ì›ì ì„ ì¤‘ì‹¬ìœ¼ë¡œ ëœë¤ìœ¼ë¡œ ì‚¬ë°©ìœ¼ë¡œ ë‘¥ë‘¥ ë– ë‹¤ë‹ˆê³  ì¢Œìš°ë¡œ íƒ€ê²Ÿ ê°ë„ ì •í•´ì„œ ê¸°ìš¸ì–´ì§)
 
-    // Á¤´äÀÏ ¶§ ¿òÁ÷ÀÓ
+    // ì •ë‹µì¼ ë•Œ ì›€ì§ì„
     public void MoveCorrect(TextMeshProUGUI targetKeyword, Vector3 originPosition)
     {
         tarKeyword = targetKeyword;
@@ -82,7 +82,7 @@ public class KeywordCtrl : MonoBehaviour
                 if (floatTimer < 0f)
                     break;
 
-                // ¸ñÇ¥ÁöÁ¡ µµÂøÇÒ ¶§±îÁö ¹İº¹
+                // ëª©í‘œì§€ì  ë„ì°©í•  ë•Œê¹Œì§€ ë°˜ë³µ
                 Vector3 dir = tarPos - rectTr.position;
                 dir.Normalize();
                 rectTr.position += dir * floatSpeed * Time.deltaTime;
@@ -97,19 +97,19 @@ public class KeywordCtrl : MonoBehaviour
         yield break;
     }
 
-    Vector3 GetFloatPos() // µÕµÕ ¶°´Ù´Ï±â À§ÇØ ´ÙÀ½ ¸ñÀûÁö¸¦ ±¸ÇÏ±â
+    Vector3 GetFloatPos() // ë‘¥ë‘¥ ë– ë‹¤ë‹ˆê¸° ìœ„í•´ ë‹¤ìŒ ëª©ì ì§€ë¥¼ êµ¬í•˜ê¸°
     {
-        float distance = Random.Range(0.025f, 0.075f); // Âü°í·Î ¿øÁ¡À¸·ÎºÎÅÍ °Å¸®ÀÓ
-        // ¿øÁ¡¿¡¼­ ÇöÀçÀ§Ä¡ ±îÁöÀÇ º¤ÅÍ
+        float distance = Random.Range(0.025f, 0.075f); // ì°¸ê³ ë¡œ ì›ì ìœ¼ë¡œë¶€í„° ê±°ë¦¬ì„
+        // ì›ì ì—ì„œ í˜„ì¬ìœ„ì¹˜ ê¹Œì§€ì˜ ë²¡í„°
         Vector3 vecA = rectTr.position - originPos;
-        if (vecA.magnitude == 0) // ÇöÀç À§Ä¡°¡ ¿øÁ¡ÀÏ °æ¿ì ÃÊ±â¼¼ÆÃ
+        if (vecA.magnitude == 0) // í˜„ì¬ ìœ„ì¹˜ê°€ ì›ì ì¼ ê²½ìš° ì´ˆê¸°ì„¸íŒ…
             vecA = Vector3.up;
-        // ¿øÁ¡À» Áß½ÉÀ¸·Î À§ º¤ÅÍ¸¦ ·£´ı°ª(ÃÖ¼Ò 120µµ) °¢µµ¸¸Å­ È¸Àü
+        // ì›ì ì„ ì¤‘ì‹¬ìœ¼ë¡œ ìœ„ ë²¡í„°ë¥¼ ëœë¤ê°’(ìµœì†Œ 120ë„) ê°ë„ë§Œí¼ íšŒì „
         float randRot = Random.Range(120f, 210f);
-        // ¿øÁ¡À¸·ÎºÎÅÍ »õ·Î¿î À§Ä¡¿¡ ´ëÇÑ º¤ÅÍ
+        // ì›ì ìœ¼ë¡œë¶€í„° ìƒˆë¡œìš´ ìœ„ì¹˜ì— ëŒ€í•œ ë²¡í„°
         Vector3 vecB = Quaternion.AngleAxis(randRot, Vector3.forward) * vecA * distance;
 
-        // ³»°¡ ±¸ÇÏ·Á´Â À§Ä¡           [ X - originPos = vecB ]    =>  [ X = vecB + originPos ]
+        // ë‚´ê°€ êµ¬í•˜ë ¤ëŠ” ìœ„ì¹˜           [ X - originPos = vecB ]    =>  [ X = vecB + originPos ]
         Vector3 tarPos = vecB + originPos;
         return tarPos;
     }

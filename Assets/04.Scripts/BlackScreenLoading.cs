@@ -13,18 +13,13 @@ public class BlackScreenLoading : MonoBehaviour
     string guideStr = "";
     public Image gaugeImg;
 
-    float restartTimer = 10.0f;
     void Start()
     {
-        
+
     }
 
     private void Update()
     {
-        if (restartTimer > 0.0f)
-            restartTimer -= Time.deltaTime;
-        else
-            UnityEngine.SceneManagement.SceneManager.LoadScene("03.Game");
 
 
         if(timer >= 0)
@@ -60,48 +55,48 @@ public class BlackScreenLoading : MonoBehaviour
         switch(GlobalValue.getDBID)
         {
             case 1:
-                guideStr = "À¯Àú µ¥ÀÌÅÍ¸¦ ¹Ş¾Æ¿À´Â ÁßÀÔ´Ï´Ù";
+                guideStr = "ìœ ì € ë°ì´í„°ë¥¼ ë°›ì•„ì˜¤ëŠ” ì¤‘ì…ë‹ˆë‹¤";
                 guideText.text = guideStr + points;
                 break;
             case 2:
-                guideStr = "ÀÇ»ó µ¥ÀÌÅÍ¸¦ ¹Ş¾Æ¿À´Â ÁßÀÔ´Ï´Ù";
+                guideStr = "ì˜ìƒ ë°ì´í„°ë¥¼ ë°›ì•„ì˜¤ëŠ” ì¤‘ì…ë‹ˆë‹¤";
 
                 guideText.text = guideStr + points;
                 break;
             case 3:
-                guideStr = "À¯Àú°¡ º¸À¯ÁßÀÎ ÀÇ»ó µ¥ÀÌÅÍ¸¦ ¹Ş¾Æ¿À´Â ÁßÀÔ´Ï´Ù";
+                guideStr = "ìœ ì €ê°€ ë³´ìœ ì¤‘ì¸ ì˜ìƒ ë°ì´í„°ë¥¼ ë°›ì•„ì˜¤ëŠ” ì¤‘ì…ë‹ˆë‹¤";
                 guideText.text = guideStr + points;
                 break;
             case 4:
-                guideStr = "°øµ¿Ã¼ ¸ñ·ÏÀ» ºÒ·¯¿À´Â ÁßÀÔ´Ï´Ù";
+                guideStr = "ê³µë™ì²´ ëª©ë¡ì„ ë¶ˆëŸ¬ì˜¤ëŠ” ì¤‘ì…ë‹ˆë‹¤";
                 guideText.text = guideStr + points;
                 break;
             case 5:
-                guideStr = "Ä£±¸ µ¥ÀÌÅÍ¸¦ ¹Ş¾Æ¿À´Â ÁßÀÔ´Ï´Ù";
+                guideStr = "ì¹œêµ¬ ë°ì´í„°ë¥¼ ë°›ì•„ì˜¤ëŠ” ì¤‘ì…ë‹ˆë‹¤";
                 guideText.text = guideStr + points;
                 break;
             case 6:
-                guideStr = "À¯Àú°¡ º¸À¯ÁßÀÎ µ¥ÀÌÅÍ¸¦ ¹Ş¾Æ¿À´Â ÁßÀÔ´Ï´Ù";
+                guideStr = "ìœ ì €ê°€ ë³´ìœ ì¤‘ì¸ ë°ì´í„°ë¥¼ ë°›ì•„ì˜¤ëŠ” ì¤‘ì…ë‹ˆë‹¤";
                 guideText.text = guideStr + points;
                 break;
             case 7:
-                guideStr = "Å×¸¶ µ¥ÀÌÅÍ¸¦ ¹Ş¾Æ¿À´Â ÁßÀÔ´Ï´Ù";
+                guideStr = "í…Œë§ˆ ë°ì´í„°ë¥¼ ë°›ì•„ì˜¤ëŠ” ì¤‘ì…ë‹ˆë‹¤";
                 guideText.text = guideStr + points;
                 break;
             case 8:
-                guideStr = "À¯Àú°¡ º¸À¯ÁßÀÎ Å×¸¶ µ¥ÀÌÅÍ¸¦ ¹Ş¾Æ¿À´Â ÁßÀÔ´Ï´Ù";
+                guideStr = "ìœ ì €ê°€ ë³´ìœ ì¤‘ì¸ í…Œë§ˆ ë°ì´í„°ë¥¼ ë°›ì•„ì˜¤ëŠ” ì¤‘ì…ë‹ˆë‹¤";
                 guideText.text = guideStr + points;
                 break;
             case 9:
-                guideStr = "ÄûÁî ÂüÁ¶ µ¥ÀÌÅÍ¸¦ ¹Ş¾Æ¿À´Â ÁßÀÔ´Ï´Ù";
+                guideStr = "í€´ì¦ˆ ì°¸ì¡° ë°ì´í„°ë¥¼ ë°›ì•„ì˜¤ëŠ” ì¤‘ì…ë‹ˆë‹¤";
                 guideText.text = guideStr + points;
                 break;
             case 10:
-                guideStr = "ÁÖ°£ Á¡¼ö µ¥ÀÌÅÍ¸¦ ¹Ş¾Æ¿À´Â ÁßÀÔ´Ï´Ù";
+                guideStr = "ì£¼ê°„ ì ìˆ˜ ë°ì´í„°ë¥¼ ë°›ì•„ì˜¤ëŠ” ì¤‘ì…ë‹ˆë‹¤";
                 guideText.text = guideStr + points;
                 break;
             case 11:
-                guideStr = "ÄûÁî µ¥ÀÌÅÍ¸¦ ¹Ş¾Æ¿À´Â ÁßÀÔ´Ï´Ù";
+                guideStr = "í€´ì¦ˆ ë°ì´í„°ë¥¼ ë°›ì•„ì˜¤ëŠ” ì¤‘ì…ë‹ˆë‹¤";
                 guideText.text = guideStr + points;
                 break;
         }

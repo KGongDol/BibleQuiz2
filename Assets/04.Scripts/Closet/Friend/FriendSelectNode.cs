@@ -23,7 +23,7 @@ public class FriendSelectNode : MonoBehaviour
             {
                 myBtn.enabled = false;
 
-                // DB DeskIndex -1∑Œ ∫Ø∞Ê
+                // DB DeskIndex -1Î°ú Î≥ÄÍ≤Ω
                 if(removeCo == null)
                 { 
                     removeCo = StartCoroutine(IRequestRemoveFriendAssigned());
@@ -53,7 +53,7 @@ public class FriendSelectNode : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // ±≥Ω« πËƒ°ø°º≠ ¡¶∞≈
+                // ÍµêÏã§ Î∞∞ÏπòÏóêÏÑú Ï†úÍ±∞
                 RemoveFriendAtClass();
                 StartCoroutine(IGetUserFriend());
             }
@@ -102,7 +102,7 @@ public class FriendSelectNode : MonoBehaviour
         }
     }
 
-    // Select Node ¡¶∞≈
+    // Select Node Ï†úÍ±∞
     IEnumerator IPlayAnimOff() 
     {
         float timer = 1.0f;
@@ -163,7 +163,7 @@ public class FriendSelectNode : MonoBehaviour
                     GlobalValue.userFriendList.Add(userFriend);
                 }
 
-                // Select Node ¡¶∞≈
+                // Select Node Ï†úÍ±∞
                 StartCoroutine(IPlayAnimOff());
                 ClosetFriend closetFriend = GameObject.Find("View - Friend").GetComponent<ClosetFriend>();
                 closetFriend.InitFriendCardNode();

@@ -38,7 +38,7 @@ public class RestoreAccount : MonoBehaviour
         });
     }
 
-    // ��������
+    // 계정복구
     IEnumerator IRequestRestoreAccount()
     {
         WWWForm form = new WWWForm();
@@ -58,7 +58,7 @@ public class RestoreAccount : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // ���������� ������ �����Ǿ����ϴ�.
+                // 정상적으로 계정이 복구되었습니다.
                 UIPopup popup = UIPopup.GetPopup("RestoreAccountAlarm");
                 if(popup != null)
                 {

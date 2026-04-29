@@ -64,12 +64,12 @@ public class ClothShelfPageNode : MonoBehaviour
             }
             else if(products[i].itemType == ItemType.effect)
             {
-                product.clothImg.gameObject.SetActive(false); // ±âÁ¸ ÀÌ¹ÌÁö ²ô±â
+                product.clothImg.gameObject.SetActive(false); // ê¸°ì¡´ ì´ë¯¸ì§€ ë„ê¸°
                 product.headImg.SetActive(false);
                 product.bodyImg.SetActive(false);
                 product.legImg.SetActive(false);
 
-                // ÀÌÆåÆ®ÀÏ °æ¿ì
+                // ì´í™íŠ¸ì¼ ê²½ìš°
                 GlobalValue globalValue = FindObjectOfType<GlobalValue>();
                 string itemPath = products[i].path;
 
@@ -93,10 +93,10 @@ public class ClothShelfPageNode : MonoBehaviour
                                     imgRect.localScale = Vector2.one;
                                     imgRect.anchoredPosition = new Vector2(3, -1);
                                     product.effectList.Add(effectImg);
-                                    #region ÀÌÀü
+                                    #region ì´ì „
                                     //int childCount = obj.Result.transform.childCount;
 
-                                    //// ¿ÀºêÁ§Æ®°¡ ÀÚ½Ä µÑ ÀÌ»óÀ¸·Î ÀÌ·ç¾îÁ® ÀÖ´Â °æ¿ì(ÀÚ½Ä ÇÏ³ª¸¸ Ö ºÙ¾îÀÖ´Â °æ¿ì´Â ¾øÀ½)
+                                    //// ì˜¤ë¸Œì íŠ¸ê°€ ìì‹ ë‘˜ ì´ìƒìœ¼ë¡œ ì´ë£¨ì–´ì ¸ ìˆëŠ” ê²½ìš°(ìì‹ í•˜ë‚˜ë§Œ ë¡ ë¶™ì–´ìˆëŠ” ê²½ìš°ëŠ” ì—†ìŒ)
                                     //for (int j = 0; j < childCount; j++)
                                     //{
                                     //    GameObject effectImg = new GameObject("EffectImg");
@@ -116,7 +116,7 @@ public class ClothShelfPageNode : MonoBehaviour
                                     //    }
                                     //}
 
-                                    // ¿ÀºêÁ§Æ®°¡ º»Ã¼ ÇÏ³ª·Î ÀÌ·ç¾îÁ® ÀÖ´Â °æ¿ì
+                                    // ì˜¤ë¸Œì íŠ¸ê°€ ë³¸ì²´ í•˜ë‚˜ë¡œ ì´ë£¨ì–´ì ¸ ìˆëŠ” ê²½ìš°
                                     //if (childCount == 0)
                                     //{
                                     //    GameObject effectImg = new GameObject("EffectImg");

@@ -5,7 +5,7 @@ using Doozy.Engine.UI;
 
 public class BuffNode : MonoBehaviour
 {
-    UIButton buffBtn; // ¹öÇÁ ¹öÆ°À» ´©¸£¸é ¼³¸í ¶ç¿ì±â
+    UIButton buffBtn; // ë²„í”„ ë²„íŠ¼ì„ ëˆ„ë¥´ë©´ ì„¤ëª… ë„ìš°ê¸°
 
     public TextMeshProUGUI chanceText;
     public TextMeshProUGUI effectText;
@@ -40,8 +40,8 @@ public class BuffNode : MonoBehaviour
                 switch(buff)
                 {
                     case Buff.Talent:
-                        infoNode.saNameText.text = "´Ş¶õÆ® È¹µæ·ü »ó½Â";
-                        infoNode.saDespText.text = "<color=red>" + chance + "È¸</color> µ¿¾È ÄûÁî¸¦ µµÀüÇÏ¸é È¹µæÇÏ´Â ´Ş¶õÆ®°¡ <color=red>" + (effect*100) + "%</color> ¸¸Å­ Áõ°¡ÇÕ´Ï´Ù.";
+                        infoNode.saNameText.text = LocalizationTable.Get("buff.talent_rate");
+                        infoNode.saDespText.text = LocalizationTable.Get("buff.talent_rate.desp", chance, (effect * 100));
                         infoNode.saNameText.fontSize = 50;
                         infoNode.saDespText.fontSize = 40;
                         break;
@@ -49,7 +49,7 @@ public class BuffNode : MonoBehaviour
                 
                 RectTransform rect = buffBtn.GetComponent<RectTransform>();
 
-                // ³ëµå °¡¿îµ¥ Æ÷Áö¼Ç ±¸ÇÏ±â
+                // ë…¸ë“œ ê°€ìš´ë° í¬ì§€ì…˜ êµ¬í•˜ê¸°
                 float posX = rect.position.x;
                 float posY = rect.position.y;
                 infoNode.contentBoxRect.position = new Vector2(posX + (rect.sizeDelta.x / 2), posY + (rect.sizeDelta.y));

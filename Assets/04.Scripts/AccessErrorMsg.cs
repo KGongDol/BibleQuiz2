@@ -13,14 +13,14 @@ public class AccessErrorMsg : MonoBehaviour
 
     void Start()
     {
-        if (message != null || !string.IsNullOrEmpty(message))
-        {
+        if (!string.IsNullOrEmpty(message))
             messageText.text = message;
-        }
+        else
+            messageText.text = "ÏÑúÎ≤Ñ Ï†ëÏÜç Ïû•Ïï†Í∞Ä Î∞úÏÉùÌñàÏäµÎãàÎã§.\nÌôïÏù∏ÏùÑ ÎàÑÎ•¥Î©¥ Ïï±Ïù¥ Ïû¨ÏãúÏûëÎê©ÎãàÎã§.";
 
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // ø¿∑˘ DBµÓ∑œ
+            // Ïò§Î•ò DBÎì±Î°ù
             StartCoroutine(IUpdateAcccessErrorLog());
         });
     }
@@ -29,7 +29,7 @@ public class AccessErrorMsg : MonoBehaviour
     {
         WWWForm form = new WWWForm();
 
-        form.AddField("Input_Content", "º≠πˆ ¡¢º” ¿Âæ÷");
+        form.AddField("Input_Content", "ÏÑúÎ≤Ñ Ï†ëÏÜç Ïû•Ïï†");
 
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.UpdateErrorLogUrl, form);
 
@@ -42,18 +42,18 @@ public class AccessErrorMsg : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // æ€ ¿ÁΩ««‡
+                // Ïï± Ïû¨Ïã§Ìñâ
                 UnityEngine.SceneManagement.SceneManager.LoadScene("01.Logo");
             }
             else
             {
-                // æ€ ¿ÁΩ««‡
+                // Ïï± Ïû¨Ïã§Ìñâ
                 UnityEngine.SceneManagement.SceneManager.LoadScene("01.Logo");
             }
         }
         else
         {
-            // æ€ ¿ÁΩ««‡
+            // Ïï± Ïû¨Ïã§Ìñâ
             UnityEngine.SceneManagement.SceneManager.LoadScene("01.Logo");
         }
     }

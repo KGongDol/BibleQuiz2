@@ -33,9 +33,9 @@ public class AchieveNode : MonoBehaviour
     internal int rewardCountValue;
     internal int rewardId;
     internal bool isComplete = false;
-    // º¸»ó ¼ö·É ÈÄ
-    // ÇØ´ç ³ëµå´Â ÁÙ¾îµé¸é¼­ »èÁ¦
-    // »èÁ¦µÇ´Â ¼ø°£ º¸»ó ÀÌ´Ö
+    // ë³´ìƒ ìˆ˜ë ¹ í›„
+    // í•´ë‹¹ ë…¸ë“œëŠ” ì¤„ì–´ë“¤ë©´ì„œ ì‚­ì œ
+    // ì‚­ì œë˜ëŠ” ìˆœê°„ ë³´ìƒ ì´ë‹›
     internal bool isDaily = false;
     Achievement achievement;
 
@@ -99,7 +99,7 @@ public class AchieveNode : MonoBehaviour
         }
     }
 
-    // ÀÏÀÏµµÀü°úÁ¦´Â ÇÃ·¹ÀÌ¾îÇÁ·¦½º·Î
+    // ì¼ì¼ë„ì „ê³¼ì œëŠ” í”Œë ˆì´ì–´í”„ë©ìŠ¤ë¡œ
     void UpdateDailyAchievement()
     {
         getBtn.Interactable = false;
@@ -108,7 +108,7 @@ public class AchieveNode : MonoBehaviour
         GlobalValue.dailyAchievementIdList[achieveId] = true;
         PlayerPrefs.SetInt("DailyAchieve_" + achieveId + "_" + GlobalValue.userData.id, 1);
 
-        // º¸»ó ¼ö·ÉÇÏ±â
+        // ë³´ìƒ ìˆ˜ë ¹í•˜ê¸°
         if (rewardType == RewardType.Talent || rewardType == RewardType.Heart || rewardType == RewardType.Desk)
         {
             StartCoroutine(IRewardNormal());
@@ -154,7 +154,7 @@ public class AchieveNode : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // º¸»ó ¼ö·ÉÇÏ±â
+                // ë³´ìƒ ìˆ˜ë ¹í•˜ê¸°
                 if (rewardType == RewardType.Talent || rewardType == RewardType.Heart || rewardType == RewardType.Desk)
                 {
                     StartCoroutine(IRewardNormal());
@@ -200,10 +200,10 @@ public class AchieveNode : MonoBehaviour
         }
     }
 
-    // ¾ÆÀÌÅÛ id°¡ ÇÊ¿äÇÑ º¸»ó
-    // 1. ¿Ê
-    // 2. Å×¸¶
-    // 3. Ä£±¸
+    // ì•„ì´í…œ idê°€ í•„ìš”í•œ ë³´ìƒ
+    // 1. ì˜·
+    // 2. í…Œë§ˆ
+    // 3. ì¹œêµ¬
 
     // Reward Talent, Heart, Desk
     IEnumerator IRewardNormal()
@@ -226,7 +226,7 @@ public class AchieveNode : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // À¯ÀúÁ¤º¸ ´Ù½Ã ¹Ş±â & ÀçÈ­ ¾÷µ¥ÀÌÆ®
+                // ìœ ì €ì •ë³´ ë‹¤ì‹œ ë°›ê¸° & ì¬í™” ì—…ë°ì´íŠ¸
                 StartCoroutine(IGetUserData());
                 if(rewardType == RewardType.Talent)
                     achievement.GetTalent(rewardCountValue);
@@ -260,7 +260,7 @@ public class AchieveNode : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // À¯ÀúÀÇ»ó Á¤º¸ ´Ù½Ã ¹Ş±â
+                // ìœ ì €ì˜ìƒ ì •ë³´ ë‹¤ì‹œ ë°›ê¸°
                 StartCoroutine(IGetUserItem());
             }
             else
@@ -290,7 +290,7 @@ public class AchieveNode : MonoBehaviour
 
             if (sz.Contains("Success"))
             {
-                // À¯Àú Å×¸¶ ´Ù½Ã ¹Ş±â
+                // ìœ ì € í…Œë§ˆ ë‹¤ì‹œ ë°›ê¸°
                 StartCoroutine(IGetUserTheme());
             }
             else
@@ -320,7 +320,7 @@ public class AchieveNode : MonoBehaviour
 
             if (sz.Contains("Success"))
             {
-                // À¯Àú Ä£±¸ ´Ù½Ã ¹Ş±â
+                // ìœ ì € ì¹œêµ¬ ë‹¤ì‹œ ë°›ê¸°
                 StartCoroutine(IGetUserFriend());
             }
             else
@@ -334,7 +334,7 @@ public class AchieveNode : MonoBehaviour
 
     internal IEnumerator IGetUserData()
     {
-        Debug.LogWarning("È£Ãâ");
+        Debug.LogWarning("í˜¸ì¶œ");
 
         WWWForm form = new WWWForm();
 
@@ -422,7 +422,7 @@ public class AchieveNode : MonoBehaviour
 
                     GlobalValue.userFriendList.Add(userFriend);
                 }
-                // µµÀü°úÁ¦ ´Ù½Ã ¹Ş±â
+                // ë„ì „ê³¼ì œ ë‹¤ì‹œ ë°›ê¸°
                 StartCoroutine(IGetUserData());
             }
             else
@@ -469,7 +469,7 @@ public class AchieveNode : MonoBehaviour
 
                     GlobalValue.userThemeList.Add(userTheme);
                 }
-                // µµÀü°úÁ¦ ´Ù½Ã ¹Ş±â
+                // ë„ì „ê³¼ì œ ë‹¤ì‹œ ë°›ê¸°
                 StartCoroutine(IGetUserData());
             }
             else
@@ -525,7 +525,7 @@ public class AchieveNode : MonoBehaviour
                 }
 
                 FindObjectOfType<PlayerController>().SetAvatar();
-                // µµÀü°úÁ¦ ´Ù½Ã ¹Ş±â
+                // ë„ì „ê³¼ì œ ë‹¤ì‹œ ë°›ê¸°
                 StartCoroutine(IGetUserData());
             }
             else

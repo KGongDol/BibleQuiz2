@@ -14,10 +14,10 @@ public class KeyboardObj : MonoBehaviour
             KeySkin keySkin = transform.GetChild(i).GetComponent<KeySkin>();
             keySkin.keyboardObj = this;
             keySkin.skinId = i;
-            keySkin.InitKeySkin(); // °¢ Å°º¸µå¸¶´Ù ¹öÆ° ¼¼ÆÃ
+            keySkin.InitKeySkin(); // ê° í‚¤ë³´ë“œë§ˆë‹¤ ë²„íŠ¼ ì„¸íŒ…
             keySkin.isLock = true;
 
-            // À¯Àú Á¤º¸ ºñ±³ÇØ¼­ Å°º¸µå ±¸¸ÅÇß´ÂÁö °Ë»ç
+            // ìœ ì € ì •ë³´ ë¹„êµí•´ì„œ í‚¤ë³´ë“œ êµ¬ë§¤í–ˆëŠ”ì§€ ê²€ì‚¬
             for(int j =0; j < GlobalValue.userKeySkins.Length; j ++)
             {
                 if(i == GlobalValue.userKeySkins[j])
@@ -38,7 +38,7 @@ public class KeyboardObj : MonoBehaviour
         }
         else
         {
-            // ±âÁ¸¿¡ ÀåÂøÇÑ Å°º¸µå°¡ ¾ø´Ù¸é...
+            // ê¸°ì¡´ì— ì¥ì°©í•œ í‚¤ë³´ë“œê°€ ì—†ë‹¤ë©´...
             PlayerPrefs.SetInt(prefsKey, 0);
             ChangeKeySkin(0);
         }

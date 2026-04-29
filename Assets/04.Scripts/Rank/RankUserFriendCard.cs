@@ -24,7 +24,7 @@ public class RankUserFriendCard : MonoBehaviour
     {
         myBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // ÆË¾÷ ¶ç¿ì±â
+            // íŒì—… ë„ìš°ê¸°
             UIPopup popup = UIPopup.GetPopup("RankFriendInfo");
             if(popup != null)
             {

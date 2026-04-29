@@ -9,32 +9,32 @@ using KoreanTyper;
 
 public struct ScriptDialogue
 {
-    public string scriptTitle; // ��� ����
-    public int percentage;   // �� ��簡 ������ �� �ִ� ����ġ (���� ���� �켱)
+    public string scriptTitle; // 대사 제목
+    public int percentage;   // 이 대사가 등장할 수 있는 가중치 (높을 수록 우선)
     public string[] scripts;
 
-    // Ư�� ���� ���������� ����
+    // 특정 레벨 구간에서만 등장
     public int levelMinLimit; 
     public int levelMaxLimit;
 
-    // Ư�� å�� ���� ���Ͽ��� ����
+    // 특정 책상 개수 이하에서 등장
     public int deskCount;
 
-    // Ư�� �ǻ� ���� ���Ͽ��� ����
+    // 특정 의상 개수 이하에서 등장
     public int clothCount;
 
-    // Ư�� �׸��� �� ����
+    // 특정 테마일 때 등장
     public int themeId;
 }
 
 public class PlayerController : MonoBehaviour
 {
-    // ��� ��Ÿ��
+    // 대사 쿨타임
     float coolTime = 0.0f;
     float minCoolTime = 30;
     float maxCoolTime = 60;
     Coroutine dialogueCo;
-    // ��� ������
+    // 대사 모음집
     List<ScriptDialogue> scriptList = new List<ScriptDialogue>();
 
     GameManager gameManager;
@@ -111,7 +111,7 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         if(dialogueCo == null)
-            dialogueCo = StartCoroutine(ScriptTypingText(new string[] { "�ȳ�! ���õ� �� ��Ź��!" }));
+            dialogueCo = StartCoroutine(ScriptTypingText(new string[] { "안녕! 오늘도 잘 부탁해!" }));
         SetPlayerScript();
         gameManager = GameManager.Instance;
     }
@@ -163,7 +163,7 @@ public class PlayerController : MonoBehaviour
         PlayerDialogue();
     }
 
-    public void SetAvatar() // Skni & Cloth Avatar ( �α���â���� �����ؾ� ������ �� �Ǻλ� ����� )
+    public void SetAvatar() // Skni & Cloth Avatar ( 로그인창부터 시작해야 시작할 때 피부색 적용됨 )
     {
         int skinColor = GlobalValue.userData.skinColor;
         bool gender = GlobalValue.userData.gender;
@@ -549,7 +549,7 @@ public class PlayerController : MonoBehaviour
         else if (type == ItemType.lip)
             lipImg.sprite = sprite;
 
-        // ������ �����ʵ� ���� �������ֱ�.
+        // 옷장의 프로필도 같이 설정해주기.
         
         if(closet != null)
         {
@@ -606,7 +606,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // ������ ������ ����
+    // 옷장의 프로필 설정
     public void SetProfileSkin(Sprite sprite, bool isBody) // isBody : true = Body, false = Head 
     {
         if (!isBody)
@@ -623,7 +623,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // ���ִ� �ƹ�Ÿ or �ɾ��ִ� �ƹ�Ÿ ��ȯ
+    // 서있는 아바타 or 앉아있는 아바타 전환
     public IEnumerator AvatarMode(bool isStand)
     {
         float standAlpha = 0;
@@ -632,13 +632,13 @@ public class PlayerController : MonoBehaviour
 
         if(isStand)
         {
-            // ���� -> ��
+            // 앉음 -> 섬
             standAlpha = 0;
             sitAlpha = 1.0f;
         }
         else
         {
-            // �� -> ����
+            // 섬 -> 앉음
             standAlpha = 1.0f;
             sitAlpha = 0;
         }
@@ -685,7 +685,7 @@ public class PlayerController : MonoBehaviour
             if(isStand)
             {
                 Color fadeInColor       = new Color(1.0f, 1.0f, 1.0f, standAlpha);
-                // ���ִ� �ڼ� FadeIn
+                // 서있는 자세 FadeIn
                 headStand.color         = fadeInColor;
                 bodyStand.color         = fadeInColor;
                 legStand.color          = fadeInColor;
@@ -736,7 +736,7 @@ public class PlayerController : MonoBehaviour
             else
             {
                 Color fadeInColor       = new Color(1.0f, 1.0f, 1.0f, standAlpha);
-                // ���ִ� �ڼ� FadeIn
+                // 서있는 자세 FadeIn
                 headStand.color         = fadeInColor;
                 bodyStand.color         = fadeInColor;
                 legStand.color          = fadeInColor;
@@ -787,12 +787,12 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // �÷��̾� ��� ���� ����
+    // 플레이어 대사 모음 변수
 
-    // ����߿� �÷��̾� ĳ���Ͱ� ����� ���.
-    // ��Ÿ���� ���� ��. (�ּ� 30���̻� ~ �ִ� 1��) -> ģ���� ������ ���� ��Ÿ���� ������� �ִ��� ��� �Ȱ�ġ�� �ʹ� ���� �ؽ�Ʈ�� ���������� ��µ��� �ʵ��� �ؾ���.
-    // ���� ������ �߿� ���� ��簡 ���� Ȯ���� ���� ���
-    // Ư���� ���ǿ����� ����� ��簡 ����.
+    // 대기중에 플레이어 캐릭터가 내뱉는 대사.
+    // 쿨타임이 있을 것. (최소 30초이상 ~ 최대 1분) -> 친구가 많아질 수록 쿨타임이 길어져서 최대한 대사 안겹치고 너무 많은 텍스트가 지속적으로 출력되지 않도록 해야함.
+    // 여러 선택지 중에 각각 대사가 가진 확률에 따라 출력
+    // 특정한 조건에서만 내뱉는 대사가 있음.
     public void PlayerDialogue()
     {
         if (gameManager.gameState != GameState.Ready)
@@ -802,8 +802,8 @@ public class PlayerController : MonoBehaviour
 
         if(coolTime < 0 && dialogueCo == null)
         {
-            // ���ǿ� �´� �� �߿��� ���� ���� ����ġ�� �ؽ�Ʈ���� ��������
-            // ���� ����ġ�� ����ġ�� ����(��ü �ؽ�Ʈ �� + 1 ��ŭ)�ϸ� ������ ���� �ٸ� ��� �ؽ�Ʈ���� ����ġ�� �����Ѵ�.
+            // 조건에 맞는 것 중에서 가장 높은 가중치의 텍스트들중 랜덤으로
+            // 뽑힌 가중치는 가중치가 감소(전체 텍스트 수 + 1 만큼)하며 뽑히지 않은 다른 모든 텍스트들은 가중치가 증가한다.
             int index = 0;
             int maxPercentage = -10;
             
@@ -861,7 +861,7 @@ public class PlayerController : MonoBehaviour
     void SetPlayerScript()
     {
         ScriptDialogue node = new ScriptDialogue();
-        node.scripts = new string[] { "���忡�� ������ ������ �ø��� �پ��� ��ǰ�� �����!" };
+        node.scripts = new string[] { "성장에서 교실의 레벨을 올리면 다양한 소품이 생긴대!" };
         node.percentage = Random.Range(0, 30);
         node.levelMinLimit = 0;
         node.levelMaxLimit = 30;
@@ -871,7 +871,7 @@ public class PlayerController : MonoBehaviour
         scriptList.Add(node);
 
         node = new ScriptDialogue();
-        node.scripts = new string[] { "�� ģ������ ���������� ���ڴ�..." };
+        node.scripts = new string[] { "얼른 친구들이 많아졌으면 좋겠다..." };
         node.percentage = Random.Range(0, 30);
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
@@ -881,7 +881,7 @@ public class PlayerController : MonoBehaviour
         scriptList.Add(node);
 
         node = new ScriptDialogue();
-        node.scripts = new string[] {"���ο� �ǻ��� �Ծ�� ������?"};
+        node.scripts = new string[] {"새로운 의상을 입어보고 싶은걸?"};
         node.percentage = Random.Range(0, 30);
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
@@ -891,7 +891,7 @@ public class PlayerController : MonoBehaviour
         scriptList.Add(node);
 
         node = new ScriptDialogue();
-        node.scripts = new string[] {"�� ������ ������ ���忡�� ģ������ ���� å���� ������ �� �־�!"};
+        node.scripts = new string[] {"내 레벨이 오르면 성장에서 친구들이 앉을 책상을 구매할 수 있어!"};
         node.percentage = Random.Range(0, 30);
         node.levelMinLimit = 0;
         node.levelMaxLimit = 20;
@@ -901,7 +901,7 @@ public class PlayerController : MonoBehaviour
         scriptList.Add(node);
 
         node = new ScriptDialogue();
-        node.scripts = new string[] {"���ο� �������� �����ϴ� ������ ���?"};
+        node.scripts = new string[] {"새로운 공간에서 공부하는 느낌은 어떨까?"};
         node.percentage = Random.Range(0, 30);
         node.levelMinLimit = 0;
         node.levelMaxLimit = 40;
@@ -912,7 +912,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "���������� �����ϸ� ���� ������ ���� �� �������� ����" };
+        node.scripts = new string[] { "도전과제를 수행하면 좋은 보상을 얻을 수 있을지도 몰라" };
         node.levelMinLimit = 0;
         node.levelMaxLimit = 50;
         node.deskCount = -1;
@@ -920,10 +920,10 @@ public class PlayerController : MonoBehaviour
         node.themeId = -1;
         scriptList.Add(node);
 
-        // �Ϲ� ���
+        // 일반 대사
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "���õ� ������ ��� Ǯ���?" };
+        node.scripts = new string[] { "오늘도 열심히 퀴즈를 풀어볼까?" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -933,7 +933,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "������ �ϴٺ��� ���� ������ ������ ���� �� �ְ���?" };
+        node.scripts = new string[] { "열심히 하다보면 나도 언젠가 순위에 오를 수 있겠지?" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -943,7 +943,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "���Ҿ�!" };
+        node.scripts = new string[] { "좋았어!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -953,7 +953,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "���õ� ���� �Ϸ�!" };
+        node.scripts = new string[] { "오늘도 좋은 하루!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -963,7 +963,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "������ ����!" };
+        node.scripts = new string[] { "언제나 힘내!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -973,7 +973,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "(���� ����...)" };
+        node.scripts = new string[] { "(끄적 끄적...)" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -983,7 +983,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "������!!" };
+        node.scripts = new string[] { "파이팅!!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -993,7 +993,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "������ � ���� ������? ����!" };
+        node.scripts = new string[] { "오늘은 어떤 일이 있을까? 기대돼!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -1003,7 +1003,7 @@ public class PlayerController : MonoBehaviour
 
         node = new ScriptDialogue();
         node.percentage = Random.Range(0, 30);
-        node.scripts = new string[] { "�츰 �� �� �־�!" };
+        node.scripts = new string[] { "우린 할 수 있어!" };
         node.levelMinLimit = -1;
         node.levelMaxLimit = -1;
         node.deskCount = -1;
@@ -1013,7 +1013,7 @@ public class PlayerController : MonoBehaviour
 
         for(int i =0; i < scriptList.Count; i++)
         {
-            // �����˻�
+            // 레벨검사
             if(scriptList[i].levelMinLimit >= 0 && scriptList[i].levelMaxLimit >= 0)
             { 
                 if(scriptList[i].levelMinLimit > GlobalValue.userData.level || scriptList[i].levelMaxLimit > GlobalValue.userData.level)
@@ -1022,7 +1022,7 @@ public class PlayerController : MonoBehaviour
                 }
             }
 
-            // å��� �˻�
+            // 책상수 검사
             if (scriptList[i].deskCount >= 0)
             { 
                 if(GlobalValue.userData.deskCount > scriptList[i].deskCount)
@@ -1031,7 +1031,7 @@ public class PlayerController : MonoBehaviour
                 }
             }
 
-            // �ǻ�� �˻�
+            // 의상수 검사
             if (scriptList[i].clothCount >= 0)
             { 
                 if(GlobalValue.userItemList.Count > scriptList[i].clothCount)
@@ -1040,7 +1040,7 @@ public class PlayerController : MonoBehaviour
                 }
             }
 
-            // �׸� �˻�
+            // 테마 검사
             if (scriptList[i].themeId >= 0)
             { 
                 for(int j =0; j < GlobalValue.userThemeList.Count; j++)

@@ -28,7 +28,7 @@ public class CommunityView : MonoBehaviour
     public UIButton nextBtn;
     public UIButton myApplyListBtn;
     public UIButton resetBtn;
-    public RectTransform commuFindSV; // °øµ¿Ã¼ Ã£±â ½ºÅ©·Ñºä
+    public RectTransform commuFindSV; // ê³µë™ì²´ ì°¾ê¸° ìŠ¤í¬ë¡¤ë·°
 
     //SearchCommunity
     public UIButton searchBtn;
@@ -53,17 +53,17 @@ public class CommunityView : MonoBehaviour
     public Sprite[] footerBtnSprs;
 
     // Filter
-    // (Á¶°Ç ±³Â÷ °¡´É)
-    // 1. ÀÎ¿ø¼ö ( None Full <-> All )
-    // 2. Á¶°Ç   ( ¹Ù·Î°¡ÀÔ°¡´É <-> ÀüÃ¼ )
-    // 3. Å¸ÀÔ   ( ÀüÃ¼ <-> °¢ Å¸ÀÔº° )
-    bool isMaxFilter = true; // true¸é °¡´ÉÀÎ¿ø °øµ¿Ã¼¸¸ false¸é ²ËÂù °øµ¿Ã¼µµ º¸¿©ÁÜ
-    bool isConditionFilter = true; // true¸é ÀüÃ¼, false¸é ¹Ù·Î°¡ÀÔ°¡´É¸¸
+    // (ì¡°ê±´ êµì°¨ ê°€ëŠ¥)
+    // 1. ì¸ì›ìˆ˜ ( None Full <-> All )
+    // 2. ì¡°ê±´   ( ë°”ë¡œê°€ì…ê°€ëŠ¥ <-> ì „ì²´ )
+    // 3. íƒ€ì…   ( ì „ì²´ <-> ê° íƒ€ì…ë³„ )
+    bool isMaxFilter = true; // trueë©´ ê°€ëŠ¥ì¸ì› ê³µë™ì²´ë§Œ falseë©´ ê½‰ì°¬ ê³µë™ì²´ë„ ë³´ì—¬ì¤Œ
+    bool isConditionFilter = true; // trueë©´ ì „ì²´, falseë©´ ë°”ë¡œê°€ì…ê°€ëŠ¥ë§Œ
     CommuType commuTypeFilter = CommuType.Total;
 
     // Sort
-    // 4. ·¹º§
-    // 5. Á¡¼ö (¼øÀ§)
+    // 4. ë ˆë²¨
+    // 5. ì ìˆ˜ (ìˆœìœ„)
     bool isLevelASC = true;
     bool isScoreASC = true;
 
@@ -82,7 +82,11 @@ public class CommunityView : MonoBehaviour
             myCommuBtn.Interactable = false;
 
         if (!GlobalValue.userData.removeAd)
+#if !UNITY_IOS
             transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, GoogleAdmob.bannerHeight);
+#else
+            transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
+#endif
         else
             transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
     }
@@ -141,17 +145,17 @@ public class CommunityView : MonoBehaviour
 
         memberFilterBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // true¸é ²ËÂù °øµ¿Ã¼´Â ½ºÅµ, ¾Æ´Ï¸é ´Ù º¸¿©ÁÜ
+            // trueë©´ ê½‰ì°¬ ê³µë™ì²´ëŠ” ìŠ¤í‚µ, ì•„ë‹ˆë©´ ë‹¤ ë³´ì—¬ì¤Œ
             isMaxFilter = !isMaxFilter;
 
             if(isMaxFilter)
             {
-                memberFilterText.text = "°¡ÀÔ°¡´É";
+                memberFilterText.text = LocalizationTable.Get("community.filter.joinable");
                 memberFilterBtn.GetComponent<Image>().sprite = filterSprs[1];
             }
             else
             {
-                memberFilterText.text = "ÀüÃ¼";
+                memberFilterText.text = LocalizationTable.Get("community.filter.all");
                 memberFilterBtn.GetComponent<Image>().sprite = filterSprs[0];
             }
 
@@ -163,13 +167,13 @@ public class CommunityView : MonoBehaviour
             isConditionFilter = !isConditionFilter;
 
             if (isConditionFilter)
-            { 
-                conditionFilterText.text = "ÀüÃ¼";
+            {
+                conditionFilterText.text = LocalizationTable.Get("community.filter.all");
                 conditionFilterBtn.GetComponent<Image>().sprite = filterSprs[0];
             }
             else
-            { 
-                conditionFilterText.text = "Áï½Ã°¡ÀÔ";
+            {
+                conditionFilterText.text = LocalizationTable.Get("community.join.immediate");
                 conditionFilterBtn.GetComponent<Image>().sprite = filterSprs[1];
             }
             PageSet();
@@ -199,16 +203,16 @@ public class CommunityView : MonoBehaviour
             isLevelASC = !isLevelASC;
 
             if (isLevelASC)
-            { 
+            {
                 GlobalValue.communityList.Sort(CompLevelDESC);
                 levelSortBtn.GetComponent<Image>().sprite = filterSprs[0];
-                levelSortBtn.TextMeshProLabel.text = "·¹º§ ¡å";
+                levelSortBtn.TextMeshProLabel.text = LocalizationTable.Get("game.rank.sort_level");
             }
             else
-            { 
+            {
                 GlobalValue.communityList.Sort(CompLevelASC);
                 levelSortBtn.GetComponent<Image>().sprite = filterSprs[1];
-                levelSortBtn.TextMeshProLabel.text = "·¹º§ ¡ã";
+                levelSortBtn.TextMeshProLabel.text = LocalizationTable.Get("game.rank.sort_level_asc");
             }
 
             PageSet();
@@ -222,13 +226,13 @@ public class CommunityView : MonoBehaviour
             {
                 GlobalValue.communityList.Sort(CompScoreDESC);
                 scoreSortBtn.GetComponent<Image>().sprite = filterSprs[0];
-                scoreSortBtn.TextMeshProLabel.text = "Á¡¼ö ¡å";
+                scoreSortBtn.TextMeshProLabel.text = LocalizationTable.Get("game.rank.sort_score");
             }
             else
             {
                 GlobalValue.communityList.Sort(CompScoreASC);
                 scoreSortBtn.GetComponent<Image>().sprite = filterSprs[1];
-                scoreSortBtn.TextMeshProLabel.text = "Á¡¼ö ¡ã";
+                scoreSortBtn.TextMeshProLabel.text = LocalizationTable.Get("game.rank.sort_score_asc");
             } 
 
             PageSet();
@@ -273,10 +277,10 @@ public class CommunityView : MonoBehaviour
             isMaxFilter = true;
 
             isConditionFilter = true;
-            conditionFilterText.text = "ÀüÃ¼";
+            conditionFilterText.text = LocalizationTable.Get("community.filter.all");
 
             searchRecord = "";
-            searchBtn.TextMeshProLabel.text = "°øµ¿Ã¼ ÀÌ¸§";
+            searchBtn.TextMeshProLabel.text = LocalizationTable.Get("community.name_label");
             searchBtn.TextMeshProLabel.color = Color.gray;
 
             commuTypeFilter = CommuType.Total;
@@ -286,12 +290,12 @@ public class CommunityView : MonoBehaviour
         PageSet();
     }
 
-    void ResizeScrollView(RectTransform rect) // ·©Å· ½ºÅ©·ÑºäÀÇ »çÀÌÁî¸¦ Á¶Àı
+    void ResizeScrollView(RectTransform rect) // ë­í‚¹ ìŠ¤í¬ë¡¤ë·°ì˜ ì‚¬ì´ì¦ˆë¥¼ ì¡°ì ˆ
     {
         float canvasHeight = GameObject.Find("MasterCanvas").GetComponent<RectTransform>().sizeDelta.y;
-        // ¹Ù´ÚºÎÅÍ ±âÁØÁ¡±îÁö°¡ ÀüÃ¼ ³ôÀÌ¿¡¼­ ¸î ÆÛ¼¾Æ®¸¦ Â÷ÁöÇÏ´ÂÁö??
+        // ë°”ë‹¥ë¶€í„° ê¸°ì¤€ì ê¹Œì§€ê°€ ì „ì²´ ë†’ì´ì—ì„œ ëª‡ í¼ì„¼íŠ¸ë¥¼ ì°¨ì§€í•˜ëŠ”ì§€??
         // 240 ~ 1000
-        // 1920 ±âÁØ¿¡¼­ 960
+        // 1920 ê¸°ì¤€ì—ì„œ 960
         float height = canvasHeight * 0.55f;
         rect.sizeDelta = new Vector2(rect.sizeDelta.x, height);
     }
@@ -366,15 +370,15 @@ public class CommunityView : MonoBehaviour
                 node.nameTxt.text = community.name;
                 node.typeTxt.text = community.commuTypeKor.ToString();
                 if (community.condition)
-                    node.conditionTxt.text = "Áï½Ã°¡ÀÔ";
+                    node.conditionTxt.text = LocalizationTable.Get("community.join.immediate");
                 else
-                    node.conditionTxt.text = "½ÂÀÎ°¡ÀÔ";
+                    node.conditionTxt.text = LocalizationTable.Get("community.join.approval");
 
                 if (community.curMember == community.maxMember)
                     node.memberTxt.color = Color.red;
 
                 node.memberTxt.text = community.curMember + " / " + community.maxMember;
-                node.totalScoreTxt.text = community.totalScore.ToString("#,##0") + " Á¡";
+                node.totalScoreTxt.text = community.totalScore.ToString("#,##0") + " ì ";
                 node.levelTxt.text = "Lv " + community.level;
                 node.community = community;
                 node.logoImg.sprite = markSprite[community.mark];
@@ -410,21 +414,21 @@ public class CommunityView : MonoBehaviour
             else
             {
                 searchBtn.TextMeshProLabel.color = Color.gray;
-                // ÀÎ¿ø ÇÊÅÍ
+                // ì¸ì› í•„í„°
                 if (isMaxFilter)
                 {
                     if (community.curMember == community.maxMember)
                         isSkip = true;
                 }
 
-                // °¡ÀÔÁ¶°Ç ÇÊÅÍ
+                // ê°€ì…ì¡°ê±´ í•„í„°
                 if (!isConditionFilter)
                 {
                     if (!community.condition)
                         isSkip = true;
                 }
 
-                // Å¸ÀÔÇÊÅÍ
+                // íƒ€ì…í•„í„°
                 if (commuTypeFilter != CommuType.Total)
                 {
                     if (community.commuType != commuTypeFilter)
@@ -477,14 +481,14 @@ public class CommunityView : MonoBehaviour
 
     void InitCommunityList(int a_StartIndex)
     {
-        // ±âÁ¸ ³ëµå »èÁ¦
+        // ê¸°ì¡´ ë…¸ë“œ ì‚­ì œ
         int childCount = commuContentTr.childCount;
         for(int i =0; i < childCount; i++)
         {
             Destroy(commuContentTr.GetChild(i).gameObject);
         }
         
-        // ³ëµåÀÇ ½ÃÀÛ ¹øÈ£
+        // ë…¸ë“œì˜ ì‹œì‘ ë²ˆí˜¸
         int index = 1;
         int lastIndex = a_StartIndex + pagePerCount;
         if (lastIndex > filterList.Count)
@@ -499,15 +503,15 @@ public class CommunityView : MonoBehaviour
             node.nameTxt.text = community.name;
             node.typeTxt.text = community.commuTypeKor.ToString();
             if (community.condition)
-                node.conditionTxt.text = "Áï½Ã°¡ÀÔ";
+                node.conditionTxt.text = LocalizationTable.Get("community.join.immediate");
             else
-                node.conditionTxt.text = "½ÂÀÎ°¡ÀÔ";
+                node.conditionTxt.text = LocalizationTable.Get("community.join.approval");
 
             if (community.curMember == community.maxMember)
                 node.memberTxt.color = Color.red;
 
             node.memberTxt.text = community.curMember + " / " + community.maxMember;
-            node.totalScoreTxt.text = community.totalScore.ToString("#,##0") + " Á¡";
+            node.totalScoreTxt.text = community.totalScore.ToString("#,##0") + " ì ";
             node.levelTxt.text = "Lv " + community.level;
             node.logoImg.sprite = markSprite[community.mark];
             node.community = community;

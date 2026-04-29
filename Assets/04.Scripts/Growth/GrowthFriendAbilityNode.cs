@@ -73,7 +73,7 @@ public class GrowthFriendAbilityNode : MonoBehaviour
 
             if(fullAbilityGaugeImg.fillAmount >= fullAbilityValue && curAbilityGaugeImg.fillAmount >= curAbilityValue && nextAbilityGaugeImg.fillAmount >= nextAbilityValue)
             {
-                // NextAbilityGauge ±ôºı°Å¸®±â
+                // NextAbilityGauge ê¹œë¹¡ê±°ë¦¬ê¸°
                 StartCoroutine(IBlinkGauge());
                 yield break;
             }
@@ -89,7 +89,7 @@ public class GrowthFriendAbilityNode : MonoBehaviour
 
         while(true)
         {
-            // ¾îµÎ¿öÁö±â
+            // ì–´ë‘ì›Œì§€ê¸°
             if(isFadeOn == false)
             {
                 Color color = nextAbilityGaugeImg.color;
@@ -101,7 +101,7 @@ public class GrowthFriendAbilityNode : MonoBehaviour
                     isFadeOn = true;
                 }
             }
-            else  // ¹à¾ÆÁö±â
+            else  // ë°ì•„ì§€ê¸°
             {
                 Color color = nextAbilityGaugeImg.color;
                 color.a += speed * Time.deltaTime;

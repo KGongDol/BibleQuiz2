@@ -27,7 +27,7 @@ public class CommunityNode : MonoBehaviour
         myBtn = GetComponent<UIButton>();
         myBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // ∞¯µø√º ¡§∫∏ ∆Àæ˜√¢ ∂ÁøÏ±‚
+            // Í≥µÎèôÏ≤¥ Ï†ïÎ≥¥ ÌåùÏóÖÏ∞Ω ÎùÑÏö∞Í∏∞
             ShowCommunityInfo();
         });
 
@@ -65,9 +65,9 @@ public class CommunityNode : MonoBehaviour
             info.levelTxt.text =  "Lv " + community.level.ToString();
             info.typeTxt.text = community.commuTypeKor.ToString();
             if(community.condition)
-                info.conditionTxt.text = "¡ÔΩ√ ∞°¿‘";
+                info.conditionTxt.text = LocalizationTable.Get("community.join.immediate");
             else
-                info.conditionTxt.text = "Ω¬¿Œ ∞°¿‘";
+                info.conditionTxt.text = LocalizationTable.Get("community.join.approval");
 
             info.totalScoreTxt.text = community.totalScore.ToString("#,##0");
 
@@ -75,25 +75,25 @@ public class CommunityNode : MonoBehaviour
 
             if (community.level == 1)
             {
-                // ∞Ê«Ëƒ°
+                // Í≤ΩÌóòÏπò
                 community.gameAbility[0] = new GameAbility();
                 community.gameAbility[0].type = GameAbilityType.ExpBonus;
                 community.gameAbility[0].startValue = 0.6f;
                 community.gameAbility[0].endValue = 0.6f;
 
-                // ¡°ºˆ
+                // Ï†êÏàò
                 community.gameAbility[1] = new GameAbility();
                 community.gameAbility[1].type = GameAbilityType.ScoreBonus;
                 community.gameAbility[1].startValue = 0.5f;
                 community.gameAbility[1].endValue = 0.5f;
 
-                // ¥ﬁ∂ı∆Æ
+                // Îã¨ÎûÄÌä∏
                 community.gameAbility[2] = new GameAbility();
                 community.gameAbility[2].type = GameAbilityType.TalentBonus;
                 community.gameAbility[2].startValue = 1.0f;
                 community.gameAbility[2].endValue = 1.0f;
 
-                // «œ∆Æ
+                // ÌïòÌä∏
                 community.gameAbility[3] = new GameAbility();
                 community.gameAbility[3].type = GameAbilityType.HeartBonus;
                 community.gameAbility[3].startValue = 0f;
@@ -101,25 +101,25 @@ public class CommunityNode : MonoBehaviour
             }
             else if (community.level == 2)
             {
-                // ∞Ê«Ëƒ°
+                // Í≤ΩÌóòÏπò
                 community.gameAbility[0] = new GameAbility();
                 community.gameAbility[0].type = GameAbilityType.ExpBonus;
                 community.gameAbility[0].startValue = 1.0f;
                 community.gameAbility[0].endValue = 1.0f;
 
-                // ¡°ºˆ
+                // Ï†êÏàò
                 community.gameAbility[1] = new GameAbility();
                 community.gameAbility[1].type = GameAbilityType.ScoreBonus;
                 community.gameAbility[1].startValue = 1.0f;
                 community.gameAbility[1].endValue = 1.0f;
 
-                // ¥ﬁ∂ı∆Æ
+                // Îã¨ÎûÄÌä∏
                 community.gameAbility[2] = new GameAbility();
                 community.gameAbility[2].type = GameAbilityType.TalentBonus;
                 community.gameAbility[2].startValue = 3.0f;
                 community.gameAbility[2].endValue = 3.0f;
 
-                // «œ∆Æ
+                // ÌïòÌä∏
                 community.gameAbility[3] = new GameAbility();
                 community.gameAbility[3].type = GameAbilityType.HeartBonus;
                 community.gameAbility[3].startValue = 0.2f;
@@ -127,25 +127,25 @@ public class CommunityNode : MonoBehaviour
             }
             else if (community.level == 3)
             {
-                // ∞Ê«Ëƒ°
+                // Í≤ΩÌóòÏπò
                 community.gameAbility[0] = new GameAbility();
                 community.gameAbility[0].type = GameAbilityType.ExpBonus;
                 community.gameAbility[0].startValue = 1.5f;
                 community.gameAbility[0].endValue = 1.5f;
 
-                // ¡°ºˆ
+                // Ï†êÏàò
                 community.gameAbility[1] = new GameAbility();
                 community.gameAbility[1].type = GameAbilityType.ScoreBonus;
                 community.gameAbility[1].startValue = 2.0f;
                 community.gameAbility[1].endValue = 2.0f;
 
-                // ¥ﬁ∂ı∆Æ
+                // Îã¨ÎûÄÌä∏
                 community.gameAbility[2] = new GameAbility();
                 community.gameAbility[2].type = GameAbilityType.TalentBonus;
                 community.gameAbility[2].startValue = 6.0f;
                 community.gameAbility[2].endValue = 6.0f;
 
-                // «œ∆Æ
+                // ÌïòÌä∏
                 community.gameAbility[3] = new GameAbility();
                 community.gameAbility[3].type = GameAbilityType.HeartBonus;
                 community.gameAbility[3].startValue = 0.5f;
@@ -153,25 +153,25 @@ public class CommunityNode : MonoBehaviour
             }
             else if (community.level == 4)
             {
-                // ∞Ê«Ëƒ°
+                // Í≤ΩÌóòÏπò
                 community.gameAbility[0] = new GameAbility();
                 community.gameAbility[0].type = GameAbilityType.ExpBonus;
                 community.gameAbility[0].startValue = 2.1f;
                 community.gameAbility[0].endValue = 2.1f;
 
-                // ¡°ºˆ
+                // Ï†êÏàò
                 community.gameAbility[1] = new GameAbility();
                 community.gameAbility[1].type = GameAbilityType.ScoreBonus;
                 community.gameAbility[1].startValue = 4.0f;
                 community.gameAbility[1].endValue = 4.0f;
 
-                // ¥ﬁ∂ı∆Æ
+                // Îã¨ÎûÄÌä∏
                 community.gameAbility[2] = new GameAbility();
                 community.gameAbility[2].type = GameAbilityType.TalentBonus;
                 community.gameAbility[2].startValue = 10.0f;
                 community.gameAbility[2].endValue = 10.0f;
 
-                // «œ∆Æ
+                // ÌïòÌä∏
                 community.gameAbility[3] = new GameAbility();
                 community.gameAbility[3].type = GameAbilityType.HeartBonus;
                 community.gameAbility[3].startValue = 1.0f;
@@ -179,25 +179,25 @@ public class CommunityNode : MonoBehaviour
             }
             else if (community.level == 5)
             {
-                // ∞Ê«Ëƒ°
+                // Í≤ΩÌóòÏπò
                 community.gameAbility[0] = new GameAbility();
                 community.gameAbility[0].type = GameAbilityType.ExpBonus;
                 community.gameAbility[0].startValue = 3.0f;
                 community.gameAbility[0].endValue = 3.0f;
 
-                // ¡°ºˆ
+                // Ï†êÏàò
                 community.gameAbility[1] = new GameAbility();
                 community.gameAbility[1].type = GameAbilityType.ScoreBonus;
                 community.gameAbility[1].startValue = 8.0f;
                 community.gameAbility[1].endValue = 8.0f;
 
-                // ¥ﬁ∂ı∆Æ
+                // Îã¨ÎûÄÌä∏
                 community.gameAbility[2] = new GameAbility();
                 community.gameAbility[2].type = GameAbilityType.TalentBonus;
                 community.gameAbility[2].startValue = 15.0f;
                 community.gameAbility[2].endValue = 15.0f;
 
-                // «œ∆Æ
+                // ÌïòÌä∏
                 community.gameAbility[3] = new GameAbility();
                 community.gameAbility[3].type = GameAbilityType.HeartBonus;
                 community.gameAbility[3].startValue = 1.6f;
@@ -213,19 +213,19 @@ public class CommunityNode : MonoBehaviour
 
                 if(ga.type == GameAbilityType.TalentBonus)
                 {
-                    info.talentAbility.text = "¥ﬁ∂ı∆Æ »πµÊ ¡ı∞° +" + ga.startValue+"%";
+                    info.talentAbility.text = LocalizationTable.Get("friend.ability.talent_bonus") + ga.startValue + "%";
                 }
                 else if(ga.type == GameAbilityType.ScoreBonus)
                 {
-                    info.talentAbility.text = "¡°ºˆ »πµÊ ¡ı∞° +" + ga.startValue + "%";
+                    info.talentAbility.text = LocalizationTable.Get("friend.ability.score_bonus") + ga.startValue + "%";
                 }
                 else if(ga.type == GameAbilityType.ExpBonus)
                 {
-                    info.talentAbility.text = "∞Ê«Ëƒ° »πµÊ ¡ı∞° +" + ga.startValue + "%";
+                    info.talentAbility.text = LocalizationTable.Get("friend.ability.exp_bonus") + ga.startValue + "%";
                 }
                 else if(ga.type == GameAbilityType.HeartBonus)
                 {
-                    info.talentAbility.text = "«œ∆Æ«≥º± µÓ¿Â »Æ∑¸ ¡ı∞° +" + ga.startValue + "%";
+                    info.talentAbility.text = LocalizationTable.Get("friend.ability.balloon_bonus") + ga.startValue + "%";
                 }
             }
 

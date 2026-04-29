@@ -16,7 +16,7 @@ public class ResultPopup : MonoBehaviour
     public UIButton okBtn;
     public Slider expSlider;
 
-    [Header("������ �̹���")]
+    [Header("프로필 이미지")]
     public Image headImg;
     public Image bodyImg;
     public Image legImg;
@@ -65,7 +65,7 @@ public class ResultPopup : MonoBehaviour
             gameManager.GetComponent<GameManager>().EmptyText();
             StartCoroutine(FindObjectOfType<PlayerController>().AvatarMode(true));
             
-            // ������ ��� 8�� �̻��� ��� ���鱤�� ����
+            // 진행한 퀴즈가 8개 이상일 경우 전면광고 띄우기
             if(quizStep >= 8 && (GlobalValue.quizChallengeNum % 3 == 2) && !GlobalValue.userData.removeAd)
             {
                 GoogleAdmob admob = FindObjectOfType<GoogleAdmob>();
@@ -76,7 +76,7 @@ public class ResultPopup : MonoBehaviour
             }
             else
             {
-                // ���� ���� (2�� �̻�) -> ������ ��� 6���� �� �ؾ� ���� ����
+                // 리뷰 조건 (2판 이상) -> 거절한 경우 6판을 더 해야 리뷰 권유
                 reviewCount += GlobalValue.quizChallengeNum;
                 if(reviewCount % 5 == 0 && (totalQuiz - correctQuiz) < 4
                     && PlayerPrefs.GetInt("Review", 0) == 0)
@@ -147,7 +147,7 @@ public class ResultPopup : MonoBehaviour
 
     }
 
-    IEnumerator ICorrectQuiz() // ���� ���� ����
+    IEnumerator ICorrectQuiz() // 맞은 문제 연출
     {
         int correctCount = 0;
         while (true)
@@ -162,7 +162,7 @@ public class ResultPopup : MonoBehaviour
 
             if (correctCount >= correctQuiz)
             {
-                // ���� ���� ����
+                // 얻은 점수 연출
                 StartCoroutine(IGetScore());
                 yield break;
             }
@@ -185,11 +185,11 @@ public class ResultPopup : MonoBehaviour
                 isSkip = false;
             }
 
-            scoreTxt.text = getScore.ToString("#,##0") + " ��";
+            scoreTxt.text = CurrencyFormatter.Format(getScore) + " 점";
 
             if(getScore >= score)
             {
-                // ���� ����
+                // 다음 연출
                 StartCoroutine(IGetTalent());
 
                 yield break;
@@ -220,7 +220,7 @@ public class ResultPopup : MonoBehaviour
 
             if(expSlider.value >=1)
             {
-                // ������ ����
+                // 레벨업 연출
                 expSlider.value = 0;
                 curLevel++;
                 curExp = 0;
@@ -229,7 +229,7 @@ public class ResultPopup : MonoBehaviour
 
             if (getExp >= exp)
             {
-                // ��������
+                // 다음연출
                 okBtn.Interactable = true;
                 yield break;
             }
@@ -253,7 +253,7 @@ public class ResultPopup : MonoBehaviour
                 isSkip = false;
             }
 
-            talentTxt.text = getTalent.ToString("#,##0");
+            talentTxt.text = CurrencyFormatter.Format(getTalent);
 
             if(getTalent >= talent)
             {

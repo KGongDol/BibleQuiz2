@@ -8,8 +8,8 @@ public class Statistics : MonoBehaviour
 {
     public GameObject bibleDataPrefab;
     public Transform content;
-    public UIButton otBtn;  // ±¸¾à ¹öÆ°
-    public UIButton ntBtn;  // ½Å¾à ¹öÆ°
+    public UIButton otBtn;  // êµ¬ì•½ ë²„íŠ¼
+    public UIButton ntBtn;  // ì‹ ì•½ ë²„íŠ¼
 
     public GameObject oldIndicator;
     public GameObject newIndicator;
@@ -35,12 +35,12 @@ public class Statistics : MonoBehaviour
         });
     }
 
-    // ±¸¾à µ¥ÀÌÅÍ ÃÊ±âÈ­
+    // êµ¬ì•½ ë°ì´í„° ì´ˆê¸°í™”
     public void OldTestamentDataInit()
     {
         int childCount = content.childCount;
 
-        // ±âÁ¸ µ¥ÀÌÅÍ Áö¿ì±â
+        // ê¸°ì¡´ ë°ì´í„° ì§€ìš°ê¸°
         for( int i = 0; i < childCount; i++ )
         {
             Destroy(content.GetChild(i).gameObject);
@@ -51,28 +51,28 @@ public class Statistics : MonoBehaviour
             GameObject node = Instantiate(bibleDataPrefab, content);
             TextMeshProUGUI[] text = node.GetComponentsInChildren<TextMeshProUGUI>();
 
-            // ¼º°æ ÀÎµ¦½º ³Ö±â
+            // ì„±ê²½ ì¸ë±ìŠ¤ ë„£ê¸°
             text[0].text = GlobalValue.oldTestaments[i];
-            text[1].text = "0 °³";
+            text[1].text = "0 ê°œ";
 
-            // À¯Àú°¡ ÇØ´ç ¼º°æ ÀÎµ¦½º¸¦ Ç¬ ¼ö
+            // ìœ ì €ê°€ í•´ë‹¹ ì„±ê²½ ì¸ë±ìŠ¤ë¥¼ í‘¼ ìˆ˜
             for (int j =0; j < GlobalValue.userQuizDataList.Count; j++)
             {
                 if (GlobalValue.userQuizDataList[j].sectionName == GlobalValue.totalTestamentsEng[i+1])
                 {
-                    text[1].text = GlobalValue.userQuizDataList[j].quizIdArray.Length + " °³";
+                    text[1].text = GlobalValue.userQuizDataList[j].quizIdArray.Length + " ê°œ";
                     break;
                 }
             }
         }
     }
 
-    // ½Å¾à µ¥ÀÌÅÍ ÃÊ±âÈ­
+    // ì‹ ì•½ ë°ì´í„° ì´ˆê¸°í™”
     public void NewTestamentDataInit()
     {
         int childCount = content.childCount;
 
-        // ±âÁ¸ µ¥ÀÌÅÍ Áö¿ì±â
+        // ê¸°ì¡´ ë°ì´í„° ì§€ìš°ê¸°
         for (int i = 0; i < childCount; i++)
         {
             Destroy(content.GetChild(i).gameObject);
@@ -83,16 +83,16 @@ public class Statistics : MonoBehaviour
             GameObject node = Instantiate(bibleDataPrefab, content);
             TextMeshProUGUI[] text = node.GetComponentsInChildren<TextMeshProUGUI>();
 
-            // ¼º°æ ÀÎµ¦½º ³Ö±â
+            // ì„±ê²½ ì¸ë±ìŠ¤ ë„£ê¸°
             text[0].text = GlobalValue.newTestaments[i];
-            text[1].text = "0 °³";
+            text[1].text = "0 ê°œ";
 
-            // À¯Àú°¡ ÇØ´ç ¼º°æ ÀÎµ¦½º¸¦ Ç¬ ¼ö
+            // ìœ ì €ê°€ í•´ë‹¹ ì„±ê²½ ì¸ë±ìŠ¤ë¥¼ í‘¼ ìˆ˜
             for (int j = 0; j < GlobalValue.userQuizDataList.Count; j++)
             {
                 if (GlobalValue.userQuizDataList[j].sectionName == GlobalValue.totalTestamentsEng[i + 40])
                 {
-                    text[1].text = GlobalValue.userQuizDataList[j].quizIdArray.Length + " °³";
+                    text[1].text = GlobalValue.userQuizDataList[j].quizIdArray.Length + " ê°œ";
                     break;
                 }
             }

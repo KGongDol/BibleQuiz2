@@ -16,61 +16,62 @@ public class GameManager : MonoBehaviour
     public PlayerController playerController;
     public GameObject[] touchEffectObj;
 
-    [Header("1.���� ��ŵ��ư/������ư ��������Ʈ")]
+    [Header("1.퀴즈 스킵버튼/강제버튼 스프라이트")]
     public Sprite skipSprite;
     public Sprite nextForceSprite;
 
-    [Header("2.��� ������ ����")]
+    [Header("2.상단 프로필 정보")]
     public TextMeshProUGUI nickNameTxt;
     public TextMeshProUGUI churchTxt;
     public TextMeshProUGUI levelTxt;
     public Image expGaugeBar;
     public Image profileFrame;
 
-    [Header("3.���� ��ȣ �ؽ�Ʈ")]
+    [Header("3.퀴즈 번호 텍스트")]
     public TextMeshProUGUI  quizNum;
 
-    [Header("4.���� ���� �ؽ�Ʈ")]
+    [Header("4.퀴즈 참조 텍스트")]
     public TextMeshProUGUI refText;
 
-    [Header("5.���� ���� �ؽ�Ʈ")]
+    [Header("5.퀴즈 참조 텍스트")]
     public TMP_FontAsset[] refFontAssets;
 
-    [Header("6.���� ���� ��ư")]
+    [Header("6.퀴즈 시작 버튼")]
     public UIButton         startBibleQuizBtn;
 
-    [Header("7.���/Ǫ�� Rect")]
+    [Header("7.헤더/푸터 Rect")]
     public RectTransform    headerPanelRT;
     public RectTransform    footerPanelRT;
 
-    [Header("8.Ÿ���ο� �ؽ�Ʈ")]
+    [Header("8.타이핑용 텍스트")]
     public TextMeshProUGUI teacherText;
     public TextMeshProUGUI questionText;
     public TextMeshProUGUI playerText;
 
-    [Header("9.Ÿ�̸� �ؽ�Ʈ")]
+    [Header("9.타이머 텍스트")]
     public TextMeshProUGUI readyTimerText;
     public TextMeshProUGUI quizTimerText;
     
-    [Header("10.������ ��ư �̹���")]
+    [Header("10.객관식 버튼 이미지")]
     public Sprite[] buttonOnOff;
     public Sprite[] buttonOnOff_LongIdx;
 
-    [Header("11.�ܴ�� ���� ����")]
-    public GameObject     virtualKeyboard_Kor; // �ѱ�Ű����
-    public InputField     virtualIF;           // ����Ű���� ��ǲ�ʵ�
+    [Header("11.단답식 관련 변수")]
+    public GameObject     virtualKeyboard_Kor; // 한글키보드
+    public InputField     virtualIF;           // 가상키보드 인풋필드
     public VirtualKeyboard virtualKeyboard;
-    public RectTransform  QuizFGUISRect;           // ���� Ǫ�� GUIS
+    public RectTransform  QuizFGUISRect;           // 퀴즈 푸터 GUIS
 
-    public GameObject saRowPrefab;  // �ܴ�� Ű���� ����
-    public GameObject saKeyword;    // �ܴ�� ��� Ű����
-    public GameObject saSpace;      // �ܴ�� ��� Ű����
+    public GameObject saRowPrefab;  // 단답식 키워드 라인
+    public GameObject saKeyword;    // 단답식 답안 키워드
+    public GameObject saSpace;      // 단답식 답안 키워드
     public Transform  saPanel;
 
-    [Header("12.��ŵ ��ư")]
+    [Header("12.스킵 버튼")]
     public UIButton skipBtn;
+    public RectTransform blockRect; // SkipButton의 상위 Block 오브젝트 (네이티브 키보드 높이 조절용)
 
-    [Header("13.������ ��ư")]
+    [Header("13.객관식 버튼")]
     // Objective_Short
     public UIButton[] objectiveBtns;
 
@@ -79,25 +80,25 @@ public class GameManager : MonoBehaviour
     public UIButton[] objectiveBtns_Long;
     public UIButton[] objectiveBtns_LongIdx;
 
-    [Header("14.���� ��� ������")]
+    [Header("14.퀴즈 결과 페이지")]
     public GameObject resultPageObj;
 
-    [Header("15.���� ���� ���� ���� �ؽ�Ʈ")]
-    public TextMeshProUGUI newText;          // ���Ӱ� Ǫ�� �������� ������ Ǯ���� �������� ( ������ Ǯ���� ������ �ؽ�Ʈ Off )
-    public TextMeshProUGUI recentResultText; // �ֱٿ� �¾Ҵ��� Ʋ�ȴ��� �˷��ִ� �ؽ�Ʈ
+    [Header("15.유저 퀴즈 정보 관련 텍스트")]
+    public TextMeshProUGUI newText;          // 새롭게 푸는 문제인지 이전에 풀었던 문제인지 ( 이전에 풀었던 문제면 텍스트 Off )
+    public TextMeshProUGUI recentResultText; // 최근에 맞았는지 틀렸는지 알려주는 텍스트
 
-    [Header("16.�κ� GUI")]
+    [Header("16.로비 GUI")]
     public UIButton noteBtn;
     public UIButton myInfoBtn;
     public GameObject myInfoPanel;
     public UIButton menuBtn;
     public TextMeshProUGUI talentText;
     public TextMeshProUGUI heartText;
-    public TextMeshProUGUI CBLText; // ���� ���� ���� ���� �ؽ�Ʈ
+    public TextMeshProUGUI CBLText; // 성경 퀴즈 도전 레벨 텍스트
     public UIButton mailBtn;
     public UIButton noticeBtn;
 
-    [Header("17.���� ��ȭ/����")]
+    [Header("17.퀴즈 재화/점수")]
     public TextMeshProUGUI quizTalentText;
     public TextMeshProUGUI quizheartText;
     public TextMeshProUGUI quizScoreText;
@@ -105,13 +106,13 @@ public class GameManager : MonoBehaviour
     public Transform quizHeartTr;
 
 
-    [Header("18.���� ���")]
+    [Header("18.정답 노드")]
     public GameObject answerNode;
     public Transform answerTr;
     public Sprite[] answerSprite;
     List<AnswerNode> answerNodeList = new List<AnswerNode>();
 
-    [Header("19.����Ʈ")]
+    [Header("19.이펙트")]
     public Transform particleGetTalentParentTr;
     public Transform particleGetTalent100ParentTr;
 
@@ -127,42 +128,42 @@ public class GameManager : MonoBehaviour
     public ParticleImage particleHighlightPass;
     public ParticleImage particleRain;
 
-    // ������ �������� �����ϴ� ���� ����Ʈ
+    // 마지막 문제에서 등장하는 정답 이펙트
     public ParticleImage particleCorrectSmoke;
     public ParticleImage particleCorrectText;
     public ParticleImage particleCorrectTwinle;
 
-    // ����
+    // 정답
     public ParticleImage particleDefCorrect;
     public ParticleImage particleDefCorrectText;
 
     public Sprite[] correctTextSpr;
 
 
-    [Header("20.���� ��ũ��")]
+    [Header("20.퀴즈 스크롤")]
     public ScrollRect quizScroll;
-    [Header("21.���� ������ ��ư ��ġ")]
+    [Header("21.퀴즈 객관식 버튼 위치")]
     public Transform[] objectiveBtnPos;
-    [Header("22.�˶�")]
+    [Header("22.알람")]
     public GameObject commuAlarm;
     public GameObject mailAlarm;
     public GameObject achieveAlarm;
 
-    [Header("23.���� �����ȸ")]
+    [Header("23.남은 퀴즈기회")]
     public GameObject[] quizLife;
     
-    [Header("24.����Ʈ�� ���� ������... �̤�")]
+    [Header("24.이펙트를 위한 변수들... ㅜㅜ")]
     public Transform talentBackground;
     public Transform heartBackground;
     public Transform originParent;
     public Image lobbyTalentImg;
     public Image lobbyHeartImg;
-    public Transform quizTalentEmitterPos; // ��� Ǯ �� �޶�Ʈ ����Ʈ�� ������ ��ġ
+    public Transform quizTalentEmitterPos; // 퀴즈를 풀 때 달란트 이펙트가 생성될 위치
 
-    [Header("25.���� ����Ʈ ���� ������")]
+    [Header("25.버프 리스트 관련 변수들")]
     public GameObject buffNodePrefab;
     public Transform  buffListTr;
-    public Transform  quizbuffListTr; // �ܼ��� ����� ���� ������ ������
+    public Transform  quizbuffListTr; // 단순히 적용된 버프 종류만 보여줌
 
     float            readyTimer      = 5.99f;
     int              prevTimer       =  -1;
@@ -171,8 +172,8 @@ public class GameManager : MonoBehaviour
     internal int     mySelAnswer     = -1;
 
     internal float maxTime = 40;
-    internal float quizTimer       = 0.0f; // ���� Ǯ �� �ִ� �ð�
-    internal bool  isDialEnd       = false; // �ؽ�Ʈ ����� ��������
+    internal float quizTimer       = 0.0f; // 퀴즈 풀 수 있는 시간
+    internal bool  isDialEnd       = false; // 텍스트 출력이 끝났는지
 
     internal GameState gameState     = GameState.Ready;
     internal GameState prevGameState = GameState.Ready;
@@ -181,7 +182,7 @@ public class GameManager : MonoBehaviour
 
     internal List<Quiz> curQuizList = new List<Quiz>();
 
-    internal int inCorrect = 0; // Ʋ��Ƚ��;
+    internal int inCorrect = 0; // 틀린횟수;
 
     internal int earnScore;
     internal int earnTalent;
@@ -200,14 +201,18 @@ public class GameManager : MonoBehaviour
     Color selectedObjBtnTxtColor = Color.white;
     Color unselectObjBtnTxtColor = new Color(156.0f / 255.0f, 122.0f / 255.0f, 105.0f / 255.0f);
 
-    // �������� ������ ���� ��¥�� ��ȸ�ϰ� ���� ó�� �����ߴٸ�...
-    // ���ӽð� �ʱ�ȭ(���� ������Ʈ) �� ������ ���ӳ�¥ ������Ʈ
+    // 서버에서 마지막 접속 날짜를 조회하고 오늘 처음 접속했다면...
+    // 접속시간 초기화(서버 업데이트) 및 마지막 접속날짜 업데이트
 
-    // ������ ���� ������ �����ߴ� �����ߴٸ� ������ �� �� ����.
-    // ����, ���� ���ӽð��� �ҷ��ͼ� �̾���� �ʿ䰡 ����.
-    // 5�и��� ���ӱ���� ������Ʈ
+    // 유저가 같은 날에도 접속했다 종료했다를 여러번 할 수 있음.
+    // 따라서, 이전 접속시간을 불러와서 이어가야할 필요가 있음.
+    // 5분마다 접속기록을 업데이트
 
-    public Text virtualText; 
+    public Text virtualText;
+
+    private TouchScreenKeyboard nativeKeyboard;
+    private bool usingNativeKeyboard = false;
+
     private void OnDestroy()
     {
         GlobalValue.OnCurrencyUpdated -= UpdateUserMoney;
@@ -217,7 +222,7 @@ public class GameManager : MonoBehaviour
     {
         if (pause)
         {
-            // ���ҽ� ��ε� �ڵ� ƨ�����ʰ�
+            // 리소스 재로딩 코드 튕기지않게
             Resources.UnloadUnusedAssets();
         }
     }
@@ -226,16 +231,18 @@ public class GameManager : MonoBehaviour
     {
         Instance = this;
         GlobalValue.OnCurrencyUpdated += UpdateUserMoney;
-        Application.targetFrameRate = 60;// ���� ƨ���� �ʰ�
+        Application.targetFrameRate = 60;
+        Debug.Log($"[GM.Awake] GameManager 초기화 | userData.id={GlobalValue.userData.id}");
     }
 
     void Start()
     {
+        Debug.Log("[GM.Start] GameManager.Start() 진입");
         PlayLobbyBGM();
         //SoundManager.instance.PlaySFXSoundDelayDelegate(SFX.perfectResult_Cheer, 0.8f);
         //SoundManager.instance.PlaySFXSoundDelayDelegate(SFX.perfectResult_Fanfare, 0.5f);
 
-        // </ ������ ��ư ����Լ�
+        // </ 객관식 버튼 대기함수
         for (int i = 0; i < objectiveBtns.Length; i++)
         {
             int index;
@@ -246,7 +253,7 @@ public class GameManager : MonoBehaviour
             {
                 mySelAnswer = index;
                 ButtonOnOffSwitch(index);
-                // ��ư ������ �� ��� ����
+                // 버튼 눌렀을 때 대답 띄우기
                 string answerStr = objectiveBtns[index].GetComponentInChildren<TextMeshProUGUI>().text;
                 if(answerStr.Length > 12)
                 {
@@ -276,7 +283,7 @@ public class GameManager : MonoBehaviour
             {
                 mySelAnswer = index;
                 ButtonOnOffSwitch_Long(index);
-                // ��ư ������ �� ��� ����
+                // 버튼 눌렀을 때 대답 띄우기
                 string answerStr = objectiveBtns_Long[index].GetComponentInChildren<TextMeshProUGUI>().text;
                 if (answerStr.Length > 12)
                 {
@@ -305,7 +312,7 @@ public class GameManager : MonoBehaviour
             {
                 mySelAnswer = index;
                 ButtonOnOffSwitch_Long(index);
-                // ��ư ������ �� ��� ����
+                // 버튼 눌렀을 때 대답 띄우기
                 string answerStr = objectiveBtns_Long[index].GetComponentInChildren<TextMeshProUGUI>().text;
                 if (answerStr.Length > 12)
                 {
@@ -322,9 +329,9 @@ public class GameManager : MonoBehaviour
                 }
             });
         }
-        // ������ ��ư ����Լ� />
+        // 객관식 버튼 대기함수 />
 
-        // </ ���� ���� ���� ��ư ����Լ�
+        // </ 성경 퀴즈 시작 버튼 대기함수
         startBibleQuizBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             questionText.text = "";
@@ -332,9 +339,9 @@ public class GameManager : MonoBehaviour
             readyTimer = 5.99f;
             ShowQuizConfirmPopup();
         });
-        // ���� ���� ���� ��ư ����Լ� />
+        // 성경 퀴즈 시작 버튼 대기함수 />
 
-        // ������ ��ư�� ������
+        // 객관식 버튼은 꺼놓기
         HideObjectiveBtn();
 
         myInfoBtn.OnClick.OnTrigger.Event.AddListener(() =>
@@ -342,30 +349,7 @@ public class GameManager : MonoBehaviour
             //myInfoPanel.SetActive(true);
         });
 
-        skipBtn.OnClick.OnTrigger.Event.AddListener(() =>
-        {
-            GlobalValue.HapticVibration();
-
-
-            // ���� Ÿ�̸� �۵����� ���� �߰�
-            if (quizState == QuizState.Ongoing && prevQuizState == quizState && quizTimer > 0.0f)
-            {
-                // ���� Ÿ�̸� ����
-                quizTimer = 0.5f;
-                skipBtn.gameObject.SetActive(false);
-                SoundManager.instance.StopSFXSound(SFX.timerQuiz);
-                // ģ���� ���� ��ġ��
-                for(int i=0; i < FriendManager.assignedList.Count; i++)
-                {
-                    FriendManager.assignedList[i].UserTimerSkip();
-                }
-            }
-            else
-            {
-                isSkip = true;
-                skipBtn.gameObject.SetActive(false);
-            }
-        });
+        skipBtn.OnClick.OnTrigger.Event.AddListener(() => OnSkipPressed());
 
         skipBtn.gameObject.SetActive(false);
 
@@ -393,7 +377,7 @@ public class GameManager : MonoBehaviour
         SetBuff();
     }
 
-    float tempPlayTime = 0; // 5�и��� �ʱ�ȭ�Ǵ� �÷���Ÿ��
+    float tempPlayTime = 0; // 5분마다 초기화되는 플레이타임
     private void Update()
     {
         if (addTalentIdx.Count > 0 && addTalentTextList.Count > 0)
@@ -401,7 +385,7 @@ public class GameManager : MonoBehaviour
             string temp = addTalentTextList[0].text.Replace(",", "");
             int prevValue = int.Parse(temp);
             prevValue += addTalentIdx[0];
-            addTalentTextList[0].text = prevValue.ToString("#,##0");
+            addTalentTextList[0].text = CurrencyFormatter.Format(prevValue);
             GlobalValue.HapticVibration();
             SoundManager.instance.PlaySFXSound(SFX.talent);
 
@@ -414,24 +398,24 @@ public class GameManager : MonoBehaviour
         {
             GlobalValue.playTime += tempPlayTime;
             PlayerPrefs.SetFloat("DailyPlayTime_" + GlobalValue.userData.id, GlobalValue.playTime);
-            // �÷��� Ÿ�� ������Ʈ �ϱ�.
+            // 플레이 타임 업데이트 하기.
             //StartCoroutine(IUpdatePlayTime());
-            // �ӽ� Ÿ�̸� �ʱ�ȭ
+            // 임시 타이머 초기화
             tempPlayTime = 0;
-            // �˸����� ������Ʈ (����, ����ü, ��������)
-            // ����ü   : (��������) ����ü�� ó������ ���� �������� ���� ��
-            // ����     : ������ ������ ������ ��
-            // �������� : ������ �������� ���� ���������� ������ ��
+            // 알림사항 업데이트 (메일, 공동체, 도전과제)
+            // 공동체   : (리더기준) 공동체에 처리하지 않은 지원서가 있을 때
+            // 메일     : 안읽은 메일이 존재할 때
+            // 도전과제 : 보상을 수령하지 않은 도전과제가 존재할 때
             NewAlarmConfirm();
         }
 
 #if UNITY_ANDROID
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            // �κ��ϰ��
+            // 로비일경우
             if(FindObjectOfType<HeartGenerator>().graphCtrl.GraphModel.ActiveNode.Name == "Main" || FindObjectOfType<HeartGenerator>().graphCtrl.GraphModel.ActiveNode.Name == "Lobby" )
             {
-                // ���������˾� ����
+                // 게임종료팝업 띄우기
                 UIPopup popup = UIPopup.GetPopup("AppQuit");
                 if (popup != null)
                 {
@@ -440,7 +424,7 @@ public class GameManager : MonoBehaviour
             }
             else if (FindObjectOfType<HeartGenerator>().graphCtrl.GraphModel.ActiveNode.Name == "Quiz")
             {
-                // ���� ���� �˾� ����
+                // 퀴즈 종료 팝업 띄우기
                 UIPopup popup = UIPopup.GetPopup("QuizStop");
                 if(popup != null)
                 {
@@ -450,7 +434,7 @@ public class GameManager : MonoBehaviour
         }
 #endif
 
-        // �Ͻ����� ���
+        // 일시정지 기능
         if (isPause == true)
         {
             Time.timeScale = 0;
@@ -473,14 +457,14 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        #region ���� ���α׷���
+        #region 퀴즈 프로그레스
 
-        #region 0. �����ϰ� ���� 5�� Ÿ�̸� ���
+        #region 0. 시작하고 나서 5초 타이머 재기
         if (gameState == GameState.Playing)
         {
             if(prevGameState == GameState.Ready)
             {
-                // �غ� Ÿ�̸Ӱ� 0�� �̻��̶��...
+                // 준비 타이머가 0초 이상이라면...
                 if (readyTimer > 0.0f)
                 {
                     readyTimer -= Time.deltaTime;
@@ -498,9 +482,9 @@ public class GameManager : MonoBehaviour
                     }
 
 
-                    quizScoreText.text = 0.ToString("#,##0");
-                    quizTalentText.text = 0.ToString("#,##0");
-                    quizheartText.text = 0.ToString("#,##0");
+                    quizScoreText.text  = CurrencyFormatter.Format(0);
+                    quizTalentText.text = CurrencyFormatter.Format(0);
+                    quizheartText.text  = 0.ToString("#,##0");
                 }
                 else
                 {
@@ -518,50 +502,50 @@ public class GameManager : MonoBehaviour
                     earnTalent      = 0;
                     earnHeart       = 0;
                     CalculateBonusRate();
-                    StartCoroutine(IResetCL()); // ������ �� �������� 1 ���ҽ��ѳ��� (Ż������ ���� ����ؼ�)
-                    PlayQuizBGM(); // BGM ����
+                    StartCoroutine(IResetCL()); // 시작할 때 도전레벨 1 감소시켜놓기 (탈주했을 때를 대비해서)
+                    PlayQuizBGM(); // BGM 변경
                 }
             }
         }
         #endregion
 
-        // �غ� Ÿ�̸Ӱ� �Ϸ�Ǹ�
+        // 준비 타이머가 완료되면
         if (gameState == GameState.Playing && prevGameState == GameState.Playing)
         {
-            #region 1. "N�� �����Դϴ�." ����
-            // ���� ����
+            #region 1. "N번 문제입니다." 읊기
+            // 퀴즈 시작
             if (quizState == QuizState.None)
             {
-                isDialEnd = false; // ��ȭ����
-                // N��° �����Դϴ�.
+                isDialEnd = false; // 대화시작
+                // N번째 문제입니다.
                 if( quizIndex < curQuizList.Count -1 )
-                { 
-                    StartCoroutine(TypingText(GlobalValue.quizNumStr[quizIndex], new TextMeshProUGUI[] { teacherText, questionText }));
+                {
+                    StartCoroutine(TypingText(LocalizationTable.Get("game.quiz.ordinal_fmt", quizIndex + 1), new TextMeshProUGUI[] { teacherText, questionText }));
                 }
                 else
-                { 
-                    StartCoroutine(TypingText("������ �����Դϴ�.", new TextMeshProUGUI[] { teacherText, questionText }));
+                {
+                    StartCoroutine(TypingText(LocalizationTable.Get("game.quiz.last"), new TextMeshProUGUI[] { teacherText, questionText }));
                 }
 
-                // ������ Ǯ��ô� �������� �˻��ϱ� 
+                // 이전에 풀어봤던 문제인지 검사하기 
                 foreach(UserQuizData node in GlobalValue.userQuizDataList)
                 {
                     //Debug.Log(GlobalValue.totalTestamentsEng[curQuizList[quizIndex].section]);
-                    if(node.sectionName == GlobalValue.totalTestamentsEng[curQuizList[quizIndex].section]) // ( ���⼭ ������ )
+                    if(node.sectionName == GlobalValue.totalTestamentsEng[curQuizList[quizIndex].section]) // ( 여기서 오류남 )
                     { 
                         for(int i =0; i< node.quizIdArray.Length; i++)
                         {
-                            // �̹� Ǯ� �������...
+                            // 이미 풀어본 문제라면...
                             if (curQuizList[quizIndex].id == node.quizIdArray[i])
                             {
                                 recentResultText.gameObject.SetActive(true);
                                 if(node.quizCorrectArray[i] == true)
                                 {
-                                    recentResultText.text = "������ ���� ����";
+                                    recentResultText.text = LocalizationTable.Get("game.label.recent_correct");
                                 }
                                 else
                                 {
-                                    recentResultText.text = "������ Ʋ�ȴ� ����";
+                                    recentResultText.text = LocalizationTable.Get("game.label.recent_wrong");
                                 }
                                 break;
                             }
@@ -569,7 +553,7 @@ public class GameManager : MonoBehaviour
                     }
                 }
 
-                // �ֱ� Ǭ ��� �ؽ�Ʈ�� �����ִٸ� ó�� Ǯ��� �����̴�.
+                // 최근 푼 결과 텍스트가 꺼져있다면 처음 풀어보는 문제이다.
                 if(recentResultText.gameObject.activeSelf == false)
                 {
                     newText.gameObject.SetActive(true);
@@ -579,19 +563,19 @@ public class GameManager : MonoBehaviour
             }
             #endregion
 
-            #region 2. ���� ���ϱ�
+            #region 2. 문제 말하기
             if (quizState == QuizState.Intro && prevQuizState != quizState)
             {
                 if(isDialEnd)
                 {
-                    // ��� ���� �̺�Ʈ
+                    // 퀴즈별 시작 이벤트
                     for (int i = 0; i < FriendManager.assignedList.Count; i++)
                     {
                         FriendManager.assignedList[i].QuizEvent(curQuizList[quizIndex]);
                     }
                     
-                    // ��Ʈ�� ���� �� ���� ��������
-                    isDialEnd = false; // ��ȭ����
+                    // 인트로 설명 한 번만 내보내기
+                    isDialEnd = false; // 대화시작
                     teacherText.text = "";
                     ProgressIntro(quizIndex);
                     prevQuizState = quizState;
@@ -606,11 +590,11 @@ public class GameManager : MonoBehaviour
 
             if(quizState == QuizState.Intro && prevQuizState == quizState)
             {
-                // �������� �������� Ȯ��
+                // 문제설명 끝났는지 확인
                 if(isDialEnd)
                 {
-                    isDialEnd = false; // ��ȭ����
-                    StartCoroutine(TypingText("�����ϱ��?", new TextMeshProUGUI[] { teacherText }, false, false));
+                    isDialEnd = false; // 대화시작
+                    StartCoroutine(TypingText(LocalizationTable.Get("game.quiz.what_is_it"), new TextMeshProUGUI[] { teacherText }, false, false));
                     quizState = QuizState.Ongoing;
 
                     for (int i = 0; i < FriendManager.assignedList.Count; i++)
@@ -621,7 +605,7 @@ public class GameManager : MonoBehaviour
             }
             #endregion
 
-            #region 3. ���� ���� Ǯ�� (Ÿ�̸ӽ���)
+            #region 3. 유저 문제 풀기 (타이머시작)
             if (quizState == QuizState.Ongoing && prevQuizState != quizState)
             {
                 if(isDialEnd)
@@ -630,8 +614,8 @@ public class GameManager : MonoBehaviour
                     //{
                     //    Debug.Log(curQuizList[quizIndex].objective[i]);
                     //}
-                    // �ѹ���
-                    // ��ư
+                    // 한번만
+                    // 버튼
                     if(curQuizList[quizIndex].quizType == false)
                     { 
                         ShowObjectiveBtn(quizIndex);
@@ -640,7 +624,7 @@ public class GameManager : MonoBehaviour
                     {
                         GenerateSA_Keyword();
                         EmptyVirtualIF();
-                        ShowVirtualKeyboard(true);
+                        ShowVirtualKeyboard();
                         skipBtn.gameObject.SetActive(true);
                     }
                     //for (int i = 0; i < 4; i++)
@@ -649,7 +633,7 @@ public class GameManager : MonoBehaviour
                     //}
                     //StartCoroutine(AIShouting());
 
-                    // ���ѽð� �ֱ� (40��)
+                    // 제한시간 주기 (40초)
                     quizTimer = maxTime;
 
                     prevQuizState = quizState;
@@ -657,15 +641,13 @@ public class GameManager : MonoBehaviour
             }
             #endregion
 
-            #region 4. ����Ǯ�� Ÿ�̸� ���� �� ���� �˷��ֱ�
+            #region 4. 문제풀기 타이머 종료 후 정답 알려주기
             if (quizState == QuizState.Ongoing && prevQuizState == quizState)
             {
-                if(curQuizList[quizIndex].quizType == true)// �ܴ�� �� ���� ����
+                if(curQuizList[quizIndex].quizType == true)// 단답식 일 때만 동작
                 {
-                    //Debug.Log(virtualText.text);
-
-                    //Debug.Log(virtualIF.text.Length);
-                    //Debug.LogWarning(VirtualKeyboard.MaxTextCount);
+                    if (usingNativeKeyboard)
+                        UpdateNativeKeyboardInput();
 
                     string answerText = virtualIF.text;
                     for(int z= 0; z < curQuizList[quizIndex].saAnswers[0].Length; z++)
@@ -703,63 +685,67 @@ public class GameManager : MonoBehaviour
                 {
                     skipBtn.gameObject.SetActive(false);
                 }
-                // Ÿ�ӿ��� (�ѹ���)
+                // 타임오버 (한번만)
                 if (quizTimer <= 0.0f)
                 {
-                    newText.gameObject.SetActive(false); // ó�� Ǯ��� ���� �ؽ�Ʈ ����
-                    recentResultText.gameObject.SetActive(false); // ������ Ǯ��ô� �������� �˷��ִ� �ؽ�Ʈ ����
+                    newText.gameObject.SetActive(false); // 처음 풀어보는 퀴즈 텍스트 끄기
+                    recentResultText.gameObject.SetActive(false); // 이전에 풀어봤던 문제인지 알려주는 텍스트 끄기
                     quizTimerText.gameObject.SetActive(false);
                     HideObjectiveBtn();
                     HideVirtualKeyboard();
 
-                    isDialEnd = false; // ��ȭ����
-                                       // ���� �ȳ� �ؽ�Ʈ ����
+                    isDialEnd = false; // 대화시작
+                                       // 정답 안내 텍스트 띄우기
 
-                    // ������ ...(õõ��)
+                    // 정답은 ...(천천히)
+                    // string answerStr = string.Format(LocalizationTable.Get("game.quiz.answer_is_fmt"),
+                    // curQuizList[quizIndex].objective[curQuizList[quizIndex].answer-1]);
                     string answerStr = "";
+
                     if (curQuizList[quizIndex].quizType == false)
-                        answerStr = curQuizList[quizIndex].objective[curQuizList[quizIndex].answer-1] + " �Դϴ�!!";
+                        answerStr = curQuizList[quizIndex].objective[curQuizList[quizIndex].answer-1] + LocalizationTable.Get("game.result.answer_suffix");
                     else
                     {
                         for(int i =0; i < curQuizList[quizIndex].saAnswers.Length; i++)
                         {
-                            if(!string.IsNullOrEmpty(answerStr) || !string.IsNullOrWhiteSpace(answerStr))
+                            // if(!string.IsNullOrEmpty(answerStr) || !string.IsNullOrWhiteSpace(answerStr))
+                            if(i > 0)
                             {
-                                answerStr += " �Ǵ� ";
+                                answerStr += LocalizationTable.Get("game.quiz.or");
                             }
 
                             answerStr += curQuizList[quizIndex].saAnswers[i];
                         }
 
-                        answerStr += " �Դϴ�!!";
+                        answerStr += LocalizationTable.Get("game.quiz.is_correct");
                     }
                     
                     StartCoroutine(TypingAnswerText(answerStr, new TextMeshProUGUI[] { teacherText, questionText }));
-                    // ~ �Դϴ�!
+                    // ~ 입니다!
                     quizState = QuizState.Result;
                 }
             }
             #endregion
 
-            #region 5. ä���ϱ�
+            #region 5. 채점하기
             if (quizState == QuizState.Result && quizState != prevQuizState)
             {
                 if(isDialEnd)
                 {
-                    int friendTalentReward = 0; // ģ������ ������ ���� ���� ���� (���� ģ���� +1)
-                    int friendHeartReward = 0;  // ��Ʈ�ݷ��� Ư���� ���� ģ������ ������ ���� ���� ���� (���� ģ���� +1)
+                    int friendTalentReward = 0; // 친구들이 문제를 맞혀 얻은 보상 (맞힌 친구당 +1)
+                    int friendHeartReward = 0;  // 하트콜렉터 특성을 가진 친구들이 문제를 맞혀 얻은 보상 (맞힌 친구당 +1)
                     int friendScoreReward = 0;
-                    // �ѹ���
+                    // 한번만
 
-                    // ����üũ�ؼ� ������ AI ã��
-                    //Debug.Log("���� ������ ��ȣ�� " + mySelAnswer);
-                    //Debug.Log("������ " + curQuizList[quizIndex].objective[curQuizList[quizIndex].answer-1]);
-                    //Debug.Log("���� ������ ���� " + objectiveBtns[mySelAnswer].TextMeshProLabel.text);
+                    // 정답체크해서 실패한 AI 찾기
+                    //Debug.Log("내가 선택한 번호는 " + mySelAnswer);
+                    //Debug.Log("정답은 " + curQuizList[quizIndex].objective[curQuizList[quizIndex].answer-1]);
+                    //Debug.Log("내가 선택한 답은 " + objectiveBtns[mySelAnswer].TextMeshProLabel.text);
                     //Debug.Log(objectiveBtns[mySelAnswer].TextMeshProLabel.text.Length);
                     //Debug.Log(objectiveBtns[mySelAnswer].TextMeshProLabel.text.Length);
-                    // ���� Ʋ�ȴ��� üũ
+                    // 내가 틀렸는지 체크
                     refText.text = "";
-                    // ģ���� ���� �������� ��
+                    // 친구들 정답 공개됐을 때
                     if (quizIndex < curQuizList.Count - 1)
                     {
                         for (int i = 0; i < FriendManager.assignedList.Count; i++)
@@ -786,24 +772,24 @@ public class GameManager : MonoBehaviour
                         }
                     }
 
-                    int answerIdx = 0; // 0�̸� ������, 1�̸� ����, 2�̸� ����
+                    int answerIdx = 0; // 0이면 못고름, 1이면 오답, 2이면 정답
                     ClearSAKeyword();
 
-                    if (mySelAnswer == -1 && curQuizList[quizIndex].quizType == false) // ������ ������ ������ ��� (������ ��쿡�� �̰��� üũ)
+                    if (mySelAnswer == -1 && curQuizList[quizIndex].quizType == false) // 정답을 고르지 못했을 경우 (객관식 경우에만 이것을 체크)
                     {
-                        Debug.Log("���� ������");
+                        Debug.Log("정답 못고름");
                         answerIdx = 0;
                         inCorrect++;
-                        if (inCorrect > 3) // 4�� �̻� Ʋ���� Ż��
+                        if (inCorrect > 3) // 4개 이상 틀릴시 탈락
                         {
                             quizState = QuizState.End;
                         }
                         StartCoroutine(IUpdateUserQuizData(curQuizList[quizIndex], false));
-                        // O, X ǥ��
+                        // O, X 표기
                         answerNodeList[quizIndex].correctImg.sprite = answerSprite[1];
                         StartCoroutine(answerNodeList[quizIndex].IPlayChildAnimOn());
 
-                        // ���� ���� (����)
+                        // 정답 연출 (오답)
                         CorrectEffect(false);
                         
                         for(int i =0; i < quizLife.Length; i++)
@@ -815,8 +801,8 @@ public class GameManager : MonoBehaviour
                             }
                         }
 
-                        // ģ���� ����
-                        // �޶�Ʈ ���� ��� ���� (������ �����ع����� ���� ����� �ߺ� ���� �Ǿ����)
+                        // 친구들 보상
+                        // 달란트 버프 계수 적용 (위에서 적용해버리면 퀴즈 정답시 중복 적용 되어버림)
                         earnTalent += friendTalentReward;
                         earnHeart += friendHeartReward;
                         earnScore += friendScoreReward;
@@ -831,19 +817,25 @@ public class GameManager : MonoBehaviour
                     {
                         bool a_IsAnswer = false;
 
-                        // ������ ä��
+                        // 객관식 채점
                         if (curQuizList[quizIndex].quizType == false)
                         {
                             if(mySelAnswer == curQuizList[quizIndex].answer - 1)
                                 a_IsAnswer = true;
                         }
 
-                        // �ܴ�� ä��
+                        // 단답식 채점
                         if (curQuizList[quizIndex].quizType == true)
                         {
                             for(int i =0; i < curQuizList[quizIndex].saAnswers.Length; i++)
                             {
-                                if (virtualIF.text == curQuizList[quizIndex].saAnswers[i].Replace(" ", string.Empty))
+                                string input   = GlobalValue.g_Language == Language.English
+                                    ? virtualIF.text.ToLower()
+                                    : virtualIF.text;
+                                string correct = GlobalValue.g_Language == Language.English
+                                    ? curQuizList[quizIndex].saAnswers[i].Replace(" ", string.Empty).ToLower()
+                                    : curQuizList[quizIndex].saAnswers[i].Replace(" ", string.Empty);
+                                if (input == correct)
                                     a_IsAnswer = true;
                             }
                         }
@@ -852,25 +844,25 @@ public class GameManager : MonoBehaviour
                         {
                             answerIdx = 1;
 
-                            // ���� Ʋ�ȴٸ�...
-                            Debug.Log("����");
+                            // 내가 틀렸다면...
+                            Debug.Log("오답");
 
-                            // ���� ���⼭ �ٷ� ������ ����
+                            // 이제 여기서 바로 끝내지 않음
                             //quizState = QuizState.End;
 
-                            // Ʋ��Ƚ�� ����
+                            // 틀린횟수 증가
                             inCorrect++;
-                            if(inCorrect > 3) // 4�� �̻� Ʋ���� Ż��
+                            if(inCorrect > 3) // 4개 이상 틀릴시 탈락
                             {
                                 quizState = QuizState.End;
                             }
 
                             StartCoroutine(IUpdateUserQuizData(curQuizList[quizIndex], false));
 
-                            // O, X ǥ��
+                            // O, X 표기
                             answerNodeList[quizIndex].correctImg.sprite = answerSprite[1];
 
-                            // ���� ���� (����)
+                            // 정답 연출 (오답)
                             CorrectEffect(false);
                             for (int i = 0; i < quizLife.Length; i++)
                             {
@@ -880,7 +872,7 @@ public class GameManager : MonoBehaviour
                                     break;
                                 }
                             }
-                            // ģ���� ����
+                            // 친구들 보상
                             earnTalent += friendTalentReward;
                             earnHeart  += friendHeartReward;
                             earnScore += friendScoreReward;
@@ -896,16 +888,16 @@ public class GameManager : MonoBehaviour
                         {
                             answerIdx = 2;
 
-                            // ���� �¾Ҵٸ�...
-                            Debug.Log("����");
+                            // 내가 맞았다면...
+                            Debug.Log("정답");
 
-                            // �޶�Ʈ
+                            // 달란트
                             int AddTalentValue = (int)( ( ( (quizIndex + 1) - inCorrect) + (curQuizList[quizIndex].level * 2) ) * bonusTalent);
 
-                            // ���� ��� ����
+                            // 버프 계수 적용
                             AddTalentValue = (int)(AddTalentValue * GetBuffFactor(Buff.Talent));
 
-                            // + ���� ģ���� ����
+                            // + 맞춘 친구들 보상
                             AddTalentValue += friendTalentReward;
 
                             // 보상 계산용 CBL 상한선 40 (CBL 자체는 변경하지 않음)
@@ -924,7 +916,7 @@ public class GameManager : MonoBehaviour
                             Debug.Log(AddScoreValue);
                             Debug.Log(bonusScore);
 
-                            // + 배치 친구의 보상
+                            // + 맞춘 친구들 보상
                             AddScoreValue += friendScoreReward;
                             Debug.Log(friendScoreReward);
 
@@ -935,39 +927,39 @@ public class GameManager : MonoBehaviour
                             //Debug.LogWarning(AddScoreValue);
                             //Debug.LogWarning(friendScoreReward);
 
-                            // ([퀴즈진행 관련 보상 분](퀴즈번호 - 틀린수) + [도전레벨 관련 보상 배율](도전레벨-1)*2) * bonusExp
+                            // ([현재까지 맞힌 퀴즈 수](현재퀴즈번호 - 틀린수) + [도전레벨에 의한 보정 경험치](도전레벨-1)*2) * bonusExp
                             earnExp += (int)(((quizIndex+1 - inCorrect) + ((rewardCBL - 1) * 2)) * bonusExp);
                             //Debug.Log(earnExp);
                             StartCoroutine(IUpdateUserQuizData(curQuizList[quizIndex], true));
-                            // ���� ȹ�� ����
+                            // 보상 획득 연출
                             if(AddTalentValue > 0)
                                 GetQuizTalent(AddTalentValue, quizTalentTr, quizTalentText, earnTalent, quizTalentEmitterPos);
                             if (friendHeartReward > 0)
                                 GetQuizHeart(friendHeartReward, quizHeartTr, quizheartText, earnHeart, quizTalentEmitterPos);
                             if (AddScoreValue > 0)
                                 StartCoroutine(IGetScoreEffect(AddScoreValue));
-                            // ���� ���� (����)
+                            // 정답 연출 (정답)
                             if (quizIndex < curQuizList.Count-1)
                             {
                                 CorrectEffect(true);
                             }
                             else
                             {
-                                // ������ ���� ����
+                                // 마지막 정답 연출
                                 particleCorrectSmoke.Play();
                                 particleCorrectText.Play();
                                 particleCorrectTwinle.Play();
                             }
 
-                            // O, X ǥ��
+                            // O, X 표기
                             answerNodeList[quizIndex].correctImg.sprite = answerSprite[0];
                         }
 
-                        // O, X �����Ű��
+                        // O, X 등장시키기
                         StartCoroutine(answerNodeList[quizIndex].IPlayChildAnimOn());
                     }
 
-                    // �ο����� (������ ������ ��� �ο����� ����, 4�� Ʋ���� �������� ��� �ο����� ����.)
+                    // 부연설명 (마지막 문제인 경우 부연설명 안함, 4개 틀려서 실패했을 경우 부연설명 안함.)
                     if (curQuizList[quizIndex].addDscp != null && curQuizList[quizIndex].addDscp.Length > 0 && (quizIndex < curQuizList.Count-1) && (inCorrect < 4) )
                     {
                         isDialEnd = false;
@@ -976,32 +968,32 @@ public class GameManager : MonoBehaviour
                     }
                     else
                     {
-                        // ���� ���� �ƴ� ���
+                        // 아직 끝이 아닌 경우
                         if (quizState != QuizState.End)
                         { 
                             isDialEnd = false;
                             string tempStr = "";
                             
-                            // �������� ���
+                            // 실패했을 경우
                             if (inCorrect > 3)
                             {
                                 GlobalValue.HapticVibration();
 
-                                tempStr = "�ƽ��Ե� 3���̻� ������ Ʋ���̽��ϴ�...\n�� ������ �غ��ؼ� ������ �����غ��ƿ�!";
+                                tempStr = LocalizationTable.Get("game.result.fail_during");
                             }
                             else
                             { 
-                                // ��� ������ �� Ǯ���� ������� ���...
+                                // 모든 문제를 다 풀었고 통과했을 경우...
                                 if(curQuizList.Count == quizIndex+1)
                                 { 
                                     if (inCorrect == 0)
                                     {
                                         GlobalValue.Vibration();
 
-                                        tempStr = "��!!! ��� ������ �����̾��!\n����Ѱɿ�? �� �⼼�� ���� ��� ������ƿ�!";
-                                        // ����Ʈ ����ȹ��
+                                        tempStr = LocalizationTable.Get("game.result.perfect");
+                                        // 퍼펙트 보상획득
                                         
-                                        // ����Ʈ ����
+                                        // 이펙트 나열
                                         particlePassTop.rateOverTime = 300;
                                         particlePassTop.Play();
                                         particlePassLeft.Play();
@@ -1015,10 +1007,10 @@ public class GameManager : MonoBehaviour
                                     else if(inCorrect <= 3)
                                     {
                                         StartCoroutine(GlobalValue.IMultipleVibration(2));
-                                        tempStr = "��! �� " + (curQuizList.Count - inCorrect) + "������ �����̾��!\n���� ����� ������!";
-                                        // ��� ����ȹ��
+                                        tempStr = LocalizationTable.Get("game.result.good_fmt", curQuizList.Count - inCorrect);
+                                        // 통과 보상획득
 
-                                        // ����Ʈ ����
+                                        // 이펙트 나열
                                         particlePassTop.rateOverTime = 100;
                                         particlePassTop.Play();
                                         particleHighlightPass.Play();
@@ -1027,39 +1019,39 @@ public class GameManager : MonoBehaviour
                                         SoundManager.instance.PlaySFXSoundDelayDelegate(SFX.goodResult_Fanfare, 0.5f);
                                     }
                                 }
-                                else // ��� �������� ���
+                                else // 퀴즈를 진행중인 경우
                                 {
                                     if(answerIdx == 0)
                                     {
                                         GlobalValue.HapticVibration();
 
-                                        tempStr = "��Ÿ���Ե�... ������ �����̴��� ������ ������ ���ϼ̽��ϴ�.";
+                                        tempStr = LocalizationTable.Get("game.result.timeout");
                                     }
                                     else if(answerIdx == 1)
                                     {
                                         GlobalValue.HapticVibration();
 
-                                        tempStr = "�����Դϴ�... ���� ������ �� Ǯ��ƿ�!";
+                                        tempStr = LocalizationTable.Get("game.result.wrong");
                                     }
                                     else
                                     {
                                         GlobalValue.Vibration();
 
-                                        tempStr = "�����Դϴ�! ���� ���� �غ����ּ���!";
+                                        tempStr = LocalizationTable.Get("game.result.correct");
                                     }
                                 }
                             }
 
                             StartCoroutine(TypingAddDispText(tempStr, new TextMeshProUGUI[] { teacherText, questionText}));
                         }
-                        else // 4���� Ʋ���� ������ ���
+                        else // 4문제 틀려서 실패한 경우
                         {
                             isDialEnd = false;
-                            string tempStr = "�ƽ��Ե� 3���̻� ������ Ʋ���̽��ϴ�...\n������ �غ��ؼ� ���� ��ȸ�� ����غ��ƿ�!";
+                            string tempStr = LocalizationTable.Get("game.result.fail_final");
 
                             StartCoroutine(TypingAddDispText(tempStr, new TextMeshProUGUI[] { teacherText, questionText }));
 
-                            // ����Ʈ ����
+                            // 이펙트 나열
                             particleRain.Play();
 
                             SoundManager.instance.PlaySFXSound(SFX.failResult_Fanfare);
@@ -1068,14 +1060,14 @@ public class GameManager : MonoBehaviour
                     }
 
                     if(quizState != QuizState.End) 
-                        prevQuizState = quizState; // ������ ��쿡�� �Ʒ��� ���μ����� ��ģ��. Ʋ���� ��쿣 �ٷ� End ���μ����� �ǳʶڴ�.
+                        prevQuizState = quizState; // 맞췄을 경우에만 아래의 프로세스를 거친다. 틀렸을 경우엔 바로 End 프로세스로 건너뛴다.
                 }
             }
             #endregion
 
-            #region 6. ���� ������
+            #region 6. 퀴즈 끝내기
 
-            // ��� ��� ��Ǯ���� ��쳪 ������ ���... (������ Ʋ������ �� ������ ��ġ�� ����)
+            // 모든 퀴즈를 다풀었을 경우나 맞췄을 경우... (문제를 틀린경우는 이 과정을 거치지 않음)
             if (quizState == QuizState.Result && quizState == prevQuizState)
             {
                 if (isDialEnd)
@@ -1087,28 +1079,28 @@ public class GameManager : MonoBehaviour
                     }
                     mySelAnswer = -1;
                     quizIndex++;
-                    if (quizIndex >= curQuizList.Count) // 1. ��� ��� �� Ǯ���� ���...
+                    if (quizIndex >= curQuizList.Count) // 1. 모든 퀴즈를 다 풀었을 경우...
                     {
                         quizState = QuizState.End;
-                        // ������
+                        // 끝내기
                     }
                     else
                     {
                         isDialEnd = false;
                         quizState = QuizState.None;
-                        // ���� ���� Ǯ��
+                        // 다음 퀴즈 풀기
                     }
                 }
             }
 
             if(quizState == QuizState.End && quizState != prevQuizState)
             {
-                // ���â �����ְ� �κ�ȭ������...
+                // 결산창 보여주고 로비화면으로...
                 if (isDialEnd == true)
                 {
                     int updateLevel = 1;
 
-                    if(inCorrect == 0) // ����Ʈ ��Ʈ
+                    if(inCorrect == 0) // 퍼펙트 멘트
                     {
                         for (int i = 0; i < FriendManager.assignedList.Count; i++)
                         {
@@ -1116,7 +1108,7 @@ public class GameManager : MonoBehaviour
                             FriendManager.assignedList[i].EndQuiz(0);
                         }
                     }
-                    else if(inCorrect <= 3) // �Ϲ� ��� ��Ʈ
+                    else if(inCorrect <= 3) // 일반 통과 멘트
                     {
                         for (int i = 0; i < FriendManager.assignedList.Count; i++)
                         {
@@ -1125,11 +1117,11 @@ public class GameManager : MonoBehaviour
                         }
                     }
 
-                    if (inCorrect > 3) // ���� (���߿� ���� ���� ����� �� �ְ�)
+                    if (inCorrect > 3) // 실패 (나중에 강등 방어권 사용할 수 있게)
                     {
                         StartCoroutine(RequestUpdateEndGame(earnExp, earnScore, updateLevel, earnTalent, quizIndex, 0, GlobalValue.userData.CBL));
 
-                        // Ż�� ��Ʈ
+                        // 탈락 멘트
                         for (int i = 0; i < FriendManager.assignedList.Count; i++)
                         {
                             float randDelay = Random.Range(0, 0.7f);
@@ -1139,11 +1131,11 @@ public class GameManager : MonoBehaviour
                     }
                     else
                     {
-                        // ���
+                        // 통과
                         StartCoroutine(RequestUpdateEndGame(earnExp, earnScore, updateLevel, earnTalent, quizIndex, 1, GlobalValue.userData.CBL));
                     }
 
-                    // ����ü ����ġ, ���� �߰�
+                    // 공동체 경험치, 점수 추가
                     if(GlobalValue.userData.churchNo > 1)
                         StartCoroutine(IDevotionChurch(earnScore, earnExp, GlobalValue.userData.churchNo));
                     
@@ -1151,7 +1143,7 @@ public class GameManager : MonoBehaviour
                     ShowResultPopUp(curQuizList.Count, curQuizList.Count - inCorrect, earnScore, earnExp, earnTalent, quizIndex, earnHeart);
                     StartCoroutine(GlobalValue.IGetUserQuizData());
                     PlayLobbyBGM();
-                    // ���� �ʱ�ȭ
+                    // 변수 초기화
                     earnExp = 0;
                     earnScore  = 0;
                     earnTalent = 0;
@@ -1167,7 +1159,7 @@ public class GameManager : MonoBehaviour
         }
         #endregion
 
-        #region Ÿ�̸�
+        #region 타이머
         if (quizTimer > 0.0f)
         {
             quizTimer -= Time.deltaTime;
@@ -1181,10 +1173,10 @@ public class GameManager : MonoBehaviour
                     SoundManager.instance.PlaySFXSound(SFX.timerQuiz);
                 }
 
-                // ���� ������ 8�� ����, 6�� �̻��� ��, ¦���ʶ��
+                // 퀴즈 시작후 8초 이후, 6초 이상일 때, 짝수초라면
                 if((int)quizTimer % 2 == 0 && quizTimer < (maxTime-8))
                 {
-                    // �ֱ����� �нú� Ư�� �ɷ¿� ���� �Լ� ȣ��
+                    // 주기적인 패시브 특수 능력에 대한 함수 호출
                     for(int i =0; i< FriendManager.assignedList.Count; i++)
                     {
                         FriendManager.assignedList[i].PassiveSpecialAbilityQuiz_Periodic();
@@ -1195,18 +1187,18 @@ public class GameManager : MonoBehaviour
         }
         #endregion
     }
-    // ���� �����ϱ�
+    // 정답 연출하기
     public void CorrectEffect(bool isCorrect)
     {
         if(isCorrect)
         {
-            // ���� ���� (����)
+            // 정답 연출 (정답)
             particleDefCorrectText.sprite = correctTextSpr[0];
             SoundManager.instance.PlaySFXSound(SFX.correct);
         }
         else
         {
-            // ���� ���� (����)
+            // 정답 연출 (오답)
             particleDefCorrectText.sprite = correctTextSpr[1];
             SoundManager.instance.PlaySFXSound(SFX.incorrect);
         }
@@ -1233,7 +1225,7 @@ public class GameManager : MonoBehaviour
             }
         }
     }
-    IEnumerator IDevotionChurch(int score, int exp, int churchNo) // ���� Ǯ������ ����ü�� ����, ����ġ �⿩�ϱ�
+    IEnumerator IDevotionChurch(int score, int exp, int churchNo) // 퀴즈 풀고나면 공동체에 점수, 경험치 기여하기
     {
         WWWForm form = new WWWForm();
         form.AddField("Input_UserNo", GlobalValue.userData.no);
@@ -1258,7 +1250,7 @@ public class GameManager : MonoBehaviour
     }
     IEnumerator IResetCL()
     {
-        // �� ���� ���ῡ ����� ��� �������ڸ��� ���� ���������� 1 ���ҽ�Ų��. (���� ��� ��� Ǯ�� ���������� ������� �����ϰ� �ȴ�.)
+        // 앱 강제 종료에 대비해 퀴즈를 시작하자마자 유저 도전레벨을 1 감소시킨다. (만약 퀴즈를 모두 풀면 정상적으로 퀴즈레벨이 증가하게 된다.)
         WWWForm form = new WWWForm();
 
         form.AddField("Input_id", GlobalValue.userData.id);
@@ -1276,7 +1268,7 @@ public class GameManager : MonoBehaviour
         bonusExp = 1;
         bonusTalent = 1;
         
-        // ���� ������ ������ ��ġ�� ģ������ �ɷ�ġ
+        // 퀴즈 진행중 영향을 미치는 친구들의 능력치
         foreach(UserFriend friend in GlobalValue.userFriendList)
         {
             if(friend.deskIndex > 1)
@@ -1293,7 +1285,7 @@ public class GameManager : MonoBehaviour
 
                             for(int j =0; j < gaCount; j++)
                             {
-                                // ��Ʈ �ɷ�ġ�� ���⼭���� ����... ���� ���ӽ�, ģ���� �����ø��� ���ΰ�ħ
+                                // 하트 능력치는 여기서말고 따로... 게임 접속시, 친구들 배정시마다 새로고침
 
                                 if(tempFriend.gameAbility[j].type == GameAbilityType.ExpBonus)
                                 {
@@ -1317,7 +1309,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        // ����ü�� ���ԵǾ� �ִٸ�...
+        // 공동체에 가입되어 있다면...
         if(GlobalValue.userData.churchNo > 1)
         {
             Community myCommu = new Community();
@@ -1334,7 +1326,7 @@ public class GameManager : MonoBehaviour
             {
                 switch(gaNode[i].type)
                 {
-                    // ����ġ ���ʽ�
+                    // 경험치 보너스
                     case GameAbilityType.ExpBonus :
                     { 
                         float addValue = gaNode[i].startValue / 100;
@@ -1342,14 +1334,14 @@ public class GameManager : MonoBehaviour
                         break;
                     }
 
-                    // ���� ���ʽ�
+                    // 점수 보너스
                     case GameAbilityType.ScoreBonus:
                     { 
                         float addValue = gaNode[i].startValue / 100;
                         bonusScore += bonusScore * addValue;
                         break;
                     }
-                    // �޶�Ʈ ���ʽ�
+                    // 달란트 보너스
                     case GameAbilityType.TalentBonus:
                     { 
                         float addValue = gaNode[i].startValue / 100;
@@ -1369,7 +1361,7 @@ public class GameManager : MonoBehaviour
             GlobalValue.dailyPass++;
             PlayerPrefs.SetInt("DailyPass_" + GlobalValue.userData.id, GlobalValue.dailyPass);
         }
-        // �켱 �ְ����� �ʱ�ȭ�ؾ��ϴ��� Ȯ�κ���
+        // 우선 주간정보 초기화해야하는지 확인부터
         WWWForm form = new WWWForm();
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.UpdateRegularData, form);
 
@@ -1391,7 +1383,7 @@ public class GameManager : MonoBehaviour
                 form.AddField("Input_score", p_Score);
                 form.AddField("Input_talent", p_Talent);
                 form.AddField("Input_quizNum", quizNum);
-                form.AddField("Input_clear", increaseCL); // 1�̸� �������� ����, 0�̸� 1 ����
+                form.AddField("Input_clear", increaseCL); // 1이면 도전레벨 증가, 0이면 1 감소
                 form.AddField("Input_chanllengeLevel", cl);
 
                 www = UnityWebRequest.Post(GlobalValue.RequestUpdateEndQuiz, form);
@@ -1403,13 +1395,13 @@ public class GameManager : MonoBehaviour
                     sz = enc.GetString(www.downloadHandler.data);
                     if (sz.Contains("UpdateSuccess"))
                     {
-                        // ����
+                        // 성공
                         StartCoroutine(IGetUserData());
                         yield break;
                     }
                     else
                     {
-                        // ���� �޾ƿ��� ����
+                        // 정보 받아오기 실패
                     }
                 }
             }
@@ -1427,7 +1419,7 @@ public class GameManager : MonoBehaviour
         int prevValue;
         string temp;
         
-        Instantiate(getScorePrefab, GameObject.Find("View - QuizHeader").transform).GetComponent<GetRewardMsg>().getValueText.text = value.ToString("#,##0");
+        Instantiate(getScorePrefab, GameObject.Find("View - QuizHeader").transform).GetComponent<GetRewardMsg>().getValueText.text = CurrencyFormatter.Format(value);
 
         timer = 0.0f;
 
@@ -1438,10 +1430,9 @@ public class GameManager : MonoBehaviour
 
             if (timer > 1.0f)
             { 
-                temp = quizScoreText.text.Replace(",", "");
-                prevValue = int.Parse(temp);
+                prevValue = (int)CurrencyFormatter.Parse(quizScoreText.text);
                 prevValue += value;
-                quizScoreText.text = prevValue.ToString("#,##0");
+                quizScoreText.text = CurrencyFormatter.Format(prevValue);
 
                 break;
             }
@@ -1475,7 +1466,7 @@ public class GameManager : MonoBehaviour
         addTalentIdx.Add(val);
         addTalentTextList.Add(text);
     }
-    public void GetQuizTalent(int value, Transform imgTr, TextMeshProUGUI text, int finalVal, Transform emitterTr) // ����� �޶�Ʈ�� ȹ���� ��
+    public void GetQuizTalent(int value, Transform imgTr, TextMeshProUGUI text, int finalVal, Transform emitterTr) // 퀴즈에서 달란트를 획득할 때
     {
         int under100 = value % 100;
         int upper100 = value / 100;
@@ -1488,7 +1479,7 @@ public class GameManager : MonoBehaviour
 
         if (under100 > 0)
         {
-            // ���� �޾� �� ���ڸ�ŭ �ø��� ����
+            // 값을 받아 그 숫자만큼 올리는 연출
             ParticleImage particle = GetEffect(particleGetTalentParentTr);
             particle.SetBurst(0, 0, under100);
             particle.emitterConstraintTransform = emitterTr;
@@ -1513,7 +1504,7 @@ public class GameManager : MonoBehaviour
         }
         if (upper100 > 0)
         {
-            // ���� �޾� �� ���ڸ�ŭ �ø��� ����
+            // 값을 받아 그 숫자만큼 올리는 연출
             ParticleImage particle = GetEffect(particleGetTalent100ParentTr);
             particle.SetBurst(0, 0, upper100);
             particle.emitterConstraintTransform = emitterTr;
@@ -1538,7 +1529,7 @@ public class GameManager : MonoBehaviour
             particle.Play();
         }
 
-        // ���� �޾� �� ���ڸ�ŭ �ø��� ����
+        // 값을 받아 그 숫자만큼 올리는 연출
         //ParticleImage particle = particleGetTalent.GetComponent<ParticleImage>();
         //particle.SetBurst(0, 0, value);
         //particle.emitterConstraintTransform = emitterTr;
@@ -1558,9 +1549,9 @@ public class GameManager : MonoBehaviour
 
         //particle.Play();
     }
-    public void GetQuizHeart(int value, Transform imgTr, TextMeshProUGUI text, int finalVal, Transform emitterTr) // ����� ��Ʈ�� ȹ���� ��
+    public void GetQuizHeart(int value, Transform imgTr, TextMeshProUGUI text, int finalVal, Transform emitterTr) // 퀴즈에서 하트를 획득할 때
     {
-        // ���� �޾� �� ���ڸ�ŭ �ø��� ����
+        // 값을 받아 그 숫자만큼 올리는 연출
         ParticleImage particle = GetEffect(particleGetHeartParentTr);
         particle.SetBurst(0, 0, value);
 
@@ -1584,25 +1575,23 @@ public class GameManager : MonoBehaviour
     }
     public void TalentIncreaseEffect(TextMeshProUGUI text)
     {
-        string temp = text.text.Replace(",","");
-        int prevValue = int.Parse(temp);
+        long prevValue = CurrencyFormatter.Parse(text.text);
         prevValue++;
-        text.text = prevValue.ToString("#,##0");
+        text.text = CurrencyFormatter.Format(prevValue);
         GlobalValue.HapticVibration();
         SoundManager.instance.PlaySFXSound(SFX.talent);
     }
     void Talent100IncreaseEffect(TextMeshProUGUI text)
     {
-        string temp = text.text.Replace(",", "");
-        int prevValue = int.Parse(temp);
+        long prevValue = CurrencyFormatter.Parse(text.text);
         prevValue += 100;
-        text.text = prevValue.ToString("#,##0");
+        text.text = CurrencyFormatter.Format(prevValue);
         GlobalValue.HapticVibration();
         SoundManager.instance.PlaySFXSound(SFX.talent);
     }
     public void EndTalentIncreaseEffect(TextMeshProUGUI text, int finalVal)
     {
-        text.text = finalVal.ToString("#,##0");
+        text.text = CurrencyFormatter.Format(finalVal);
     }
     public void HeartIncreaseEffect(TextMeshProUGUI text)
     {
@@ -1625,15 +1614,15 @@ public class GameManager : MonoBehaviour
     {
         StartCoroutine(GameObject.Find("GlobalValue").GetComponent<GlobalValue>().ChangeBGM(Menu.Quiz));
     }
-    // �������� ���۹�ư Ŭ���� �����Լ�, �Ű������� �ش����� ��������
+    // 성경퀴즈 시작버튼 클릭시 동작함수, 매개변수는 해당퀴즈 도전레벨
     public int SetBibleQuiz(int p_CL)
     {
 
-        // 1. ���������� ���� �������� ��������.
-        // 2. ����ڷ����� ���������� ������������ ���� ���� ��������.
+        // 1. 도전레벨과 같은 레벨문제 가져오기.
+        // 2. 사용자레벨이 높아질수록 도전레벨보다 높은 문제 가져오기.
 
-        int minLv  = 1;  // ���� �ּ� ���̵�
-        int maxLv  = p_CL;  // ���� �ִ� ���̵�
+        int minLv  = 1;  // 문제 최소 난이도
+        int maxLv  = p_CL;  // 문제 최대 난이도
 
         if (maxLv <= 10)
         {
@@ -1664,18 +1653,18 @@ public class GameManager : MonoBehaviour
         if (minLv < 1)
             minLv = 1;
 
-        //int num    = GlobalValue.userData.CBL + 9;  // ���� ���� ��
-        int num = 10 + ((GlobalValue.userData.CBL - 1) / 5) - 3;  // ���� ���� ��
+        //int num    = GlobalValue.userData.CBL + 9;  // 문항 출제 수
+        int num = 10 + ((GlobalValue.userData.CBL - 1) / 5) - 3;  // 문항 출제 수
         if (num > 12)
             num = 12;
         //maxLv += (int)(GlobalValue.userData.level / 100.0f);
 
-        if (maxLv > 30) // �ִ� ���̵� ����
+        if (maxLv > 30) // 최대 난이도 제한
             maxLv = 30;
 
         List<Quiz> nodeList = new List<Quiz>();
-        int minIndex = -1;   // �ּ� ���̵� ù��° ������ �ε���
-        int count = 0;       // ���̵� ���� ���� ���� ����
+        int minIndex = -1;   // 최소 난이도 첫번째 퀴즈의 인덱스
+        int count = 0;       // 난이도 범위 안의 퀴즈 개수
         int index = 0;
 
         foreach(Quiz node in GlobalValue.bibleQuizList)
@@ -1696,7 +1685,7 @@ public class GameManager : MonoBehaviour
             index++;
         }
 
-        int length = GlobalValue.bibleQuizList.Count; // �� ������ ��
+        int length = GlobalValue.bibleQuizList.Count; // 총 문제의 수
 
         if (length - minIndex < count)
             return -1;
@@ -1704,73 +1693,98 @@ public class GameManager : MonoBehaviour
         if (minIndex < 0)
             return -1;
 
-        nodeList = GlobalValue.bibleQuizList.GetRange(minIndex, count); // �߶� ����
+        nodeList = GlobalValue.bibleQuizList.GetRange(minIndex, count); // 잘라낸 문제
 
         curQuizList = new List<Quiz>();
 
-        if(nodeList.Count < num) // �߶� ������ ������ �����ؾ��� ������ ������ ���ٸ�
+        if(nodeList.Count < num) // 잘라낸 문항의 개수가 출제해야할 문항의 수보다 적다면
         {
             num = nodeList.Count;
         }
 
-        #region ���� �̱�
-        // ���� ���� ������ ���� ���� �̱�
+        #region 퀴즈 뽑기
+        // Option C:
+        // 1. 틀린 문제 최대 3개 먼저 뽑기
+        // 2. 부족한 복습 슬롯은 현재 난이도(maxLv)로 채우기
+        // 3. 나머지 (num-3)개를 현재 난이도에서 채우기 (중복 없음)
 
-        int fixedLevel_Idx = (int)(num * 0.65f); // ���� ���̵��� ��� �ּ� 65%�� ������ �� �ֵ���...
+        const int reviewSlots = 3;
 
-        if(p_CL > 30)
+        // 틀린 문제 풀 구성 (nodeList 내에서)
+        List<Quiz> wrongPool = new List<Quiz>();
+        for (int i = nodeList.Count - 1; i >= 0; i--)
         {
-            fixedLevel_Idx = (int)(num * 0.7f);
-        }
-        if(p_CL < 10)
-        {
-            fixedLevel_Idx = (int)(num * 0.8f);
-        }
-
-        // 1. N%�� ��� �ش� ���̵����� ���� ��������
-        for (int i = 0; i < fixedLevel_Idx;)
-        {
-            int addIdx = Random.Range(0, nodeList.Count);
-
-            if(nodeList[addIdx].level == maxLv)
+            if (GlobalValue.wrongQuizIds.Contains(nodeList[i].id))
             {
-                curQuizList.Add(nodeList[addIdx]);
-                nodeList.RemoveAt(addIdx);
-
-                i++;
+                wrongPool.Add(nodeList[i]);
+                nodeList.RemoveAt(i);
             }
         }
 
-        // 2. ������ ���� �̱�
-        for(int i = fixedLevel_Idx; i < num; i++)
+        // 현재 난이도 풀 구성 (nodeList 내에서, wrongPool 제외 후 남은 것)
+        List<Quiz> maxLvPool = new List<Quiz>();
+        for (int i = nodeList.Count - 1; i >= 0; i--)
         {
-            int addIdx = Random.Range(0, nodeList.Count);
-            curQuizList.Add(nodeList[addIdx]);
-            nodeList.RemoveAt(addIdx);
+            if (nodeList[i].level == maxLv)
+            {
+                maxLvPool.Add(nodeList[i]);
+                nodeList.RemoveAt(i);
+            }
         }
 
-        // 3. ���� ���̵� ������ �迭
+        // 복습 슬롯: 틀린 문제 최대 3개
+        List<Quiz> reviewPicks = new List<Quiz>();
+        while (reviewPicks.Count < reviewSlots && wrongPool.Count > 0)
+        {
+            int idx = Random.Range(0, wrongPool.Count);
+            reviewPicks.Add(wrongPool[idx]);
+            wrongPool.RemoveAt(idx);
+        }
+        // 틀린 문제가 부족하면 현재 난이도에서 채우기
+        while (reviewPicks.Count < reviewSlots && maxLvPool.Count > 0)
+        {
+            int idx = Random.Range(0, maxLvPool.Count);
+            reviewPicks.Add(maxLvPool[idx]);
+            maxLvPool.RemoveAt(idx);
+        }
+
+        // 메인 슬롯: (num - reviewSlots)개를 현재 난이도에서 채우기
+        int mainSlots = Mathf.Max(0, num - reviewSlots);
+        List<Quiz> mainPicks = new List<Quiz>();
+        while (mainPicks.Count < mainSlots && maxLvPool.Count > 0)
+        {
+            int idx = Random.Range(0, maxLvPool.Count);
+            mainPicks.Add(maxLvPool[idx]);
+            maxLvPool.RemoveAt(idx);
+        }
+        // maxLvPool 부족 시 나머지 nodeList에서 보충
+        while (mainPicks.Count < mainSlots && nodeList.Count > 0)
+        {
+            int idx = Random.Range(0, nodeList.Count);
+            mainPicks.Add(nodeList[idx]);
+            nodeList.RemoveAt(idx);
+        }
+
+        curQuizList.AddRange(mainPicks);
+        curQuizList.AddRange(reviewPicks);
+        num = curQuizList.Count;
+
+        // 난이도 순서로 정렬 후 앞 70% 섞기
         curQuizList.Sort(CompLevelASC);
 
-        // 4. 10% �������� 70%�������� �迭 ����
-        int minIdx = (int)(curQuizList.Count * 0.0f);
+        int minIdx = 0;
         int maxIdx = (int)(curQuizList.Count * 0.7f);
 
         for (int i = minIdx; i < maxIdx; i++)
         {
             int randIdx = Random.Range(minIdx, maxIdx + 1);
-            //Debug.Log(curQuizList[i].level + " <-> " + curQuizList[randIdx].level);
-
             Quiz tempQuiz = curQuizList[randIdx];
             curQuizList[randIdx] = curQuizList[i];
             curQuizList[i] = tempQuiz;
-
-            //Debug.Log(curQuizList[i].level + " <-> " + curQuizList[randIdx].level);
-            //Debug.Log("-------------------------");
         }
         #endregion
 
-        #region �ܴ�� ���� �ֱ�
+        #region 단답식 퀴즈 넣기
         List<Quiz> nodeListSA = new List<Quiz>();
         int saMinIndex = -1;
         int saCount = 0;
@@ -1792,38 +1806,45 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        nodeListSA = GlobalValue.bibleQuizSAList.GetRange(saMinIndex, saCount); // �߶� ����
-        bool isOnePick = false;
-        for (int i = 0; i < 3;)
+        if (saMinIndex >= 0 && saCount > 0)
         {
-            int randIdx = Random.Range(0, nodeListSA.Count);
+            nodeListSA = GlobalValue.bibleQuizSAList.GetRange(saMinIndex, saCount);
 
-            // �� ������ ���� ���̵��� ������ ���̵���...
-            if(isOnePick == false)
+            // 현재 난이도와 같은 SA 문제가 없으면 maxLv 조건 없이 랜덤 픽
+            bool hasMaxLvSA = nodeListSA.Exists(q => q.level == maxLv);
+
+            int saAddCount = Mathf.Min(3, nodeListSA.Count);
+            bool isOnePick = false;
+            for (int i = 0; i < saAddCount;)
             {
-                if (nodeListSA[randIdx].level == maxLv)
+                int randIdx = Random.Range(0, nodeListSA.Count);
+
+                // 한 문제는 현재 난이도와 동일한 난이도로 (가능한 경우)
+                if(isOnePick == false && hasMaxLvSA)
                 {
-                    curQuizList.Add(nodeListSA[randIdx]);
-                    //curQuizList.Insert(0, nodeListSA[randIdx]);
+                    if (nodeListSA[randIdx].level == maxLv)
+                    {
+                        curQuizList.Add(nodeListSA[randIdx]);
+                        nodeListSA.RemoveAt(randIdx);
+                        isOnePick = true;
+                        num++;
+                        i++;
+                    }
+                }
+                else
+                {
+                    curQuizList.Insert(curQuizList.Count-1 , nodeListSA[randIdx]);
                     nodeListSA.RemoveAt(randIdx);
                     isOnePick = true;
                     num++;
                     i++;
                 }
             }
-            else
-            {
-                curQuizList.Insert(curQuizList.Count-1 , nodeListSA[randIdx]);
-                //curQuizList.Insert(0, nodeListSA[randIdx]);
-                nodeListSA.RemoveAt(randIdx);
-                num++;
-                i++;
-            }
         }
         #endregion
 
-        #region ��� ���� ��� ����
-        // ��ܿ� �¾Ҵ��� Ʋ�ȴ��� ǥ���ϴ°� ����
+        #region 상단 정답 노드 생성
+        // 상단에 맞았는지 틀렸는지 표시하는거 생성
         int childCount = answerTr.childCount;
         for(int i =0; i< childCount; i++)
         {
@@ -1846,7 +1867,7 @@ public class GameManager : MonoBehaviour
     }
     int CompLevelASC(Quiz a, Quiz b)
     {
-        // ��������(ASC)
+        // 오름차순(ASC)
         return a.level.CompareTo(b.level);
     }
     void EmptyPlayerDialogue()
@@ -1864,27 +1885,27 @@ public class GameManager : MonoBehaviour
 
         skipBtn.gameObject.SetActive(true);
 
-        // ������ ĳ���� ���� ����
+        // 선생님 캐릭터 문제 읊기
         //StartCoroutine(TypingText(curQuiz.quiz, teacherText));
 
-        // ȭ�� ��ܿ� ��������
+        // 화면 상단에 문제띄우기
         StartCoroutine(TypingText(curQuiz.quiz, new TextMeshProUGUI[] { questionText }, true));
     }
 
-    #region ��ư OnOff ���� �Լ�
+    #region 버튼 OnOff 관련 함수
     void ButtonOnOffSwitch(int index)
     {
         for (int i = 0; i < objectiveBtns.Length; i++)
         {
             if (i == index)
             {
-                // ������ư ��ȯ
+                // 눌린버튼 전환
                 objectiveBtns[i].GetComponent<Image>().sprite = buttonOnOff[1];
                 objectiveBtns[i].TextMeshProLabel.color = selectedObjBtnTxtColor;
             }
             else
             {
-                // �ȴ�����ư ��ȯ
+                // 안눌린버튼 전환
                 objectiveBtns[i].GetComponent<Image>().sprite = buttonOnOff[0];
                 objectiveBtns[i].TextMeshProLabel.color = unselectObjBtnTxtColor;
             }
@@ -1896,7 +1917,7 @@ public class GameManager : MonoBehaviour
         {
             if (i == index)
             {
-                // ������ư ��ȯ
+                // 눌린버튼 전환
                 objectiveBtns_LongIdx[i].GetComponent<Image>().sprite = buttonOnOff_LongIdx[1];
 
                 objectiveBtns_Long[i].TextMeshProLabel.color = Color.white;
@@ -1904,7 +1925,7 @@ public class GameManager : MonoBehaviour
             }
             else
             {
-                // �ȴ�����ư ��ȯ
+                // 안눌린버튼 전환
                 objectiveBtns_LongIdx[i].GetComponent<Image>().sprite = buttonOnOff_LongIdx[0];
 
                 objectiveBtns_Long[i].TextMeshProLabel.color = new Color(70.0f/255.0f, 49.0f/255.0f, 46.0f/255.0f);
@@ -1923,7 +1944,7 @@ public class GameManager : MonoBehaviour
 
         buttonRowsObj.SetActive(false);
     }
-    void ShowObjectiveBtn(int index) // �Ű����� index�� ���� ������ �ε���
+    void ShowObjectiveBtn(int index) // 매개변수 index는 현재 퀴즈의 인덱스
     {
         Quiz curQuiz = curQuizList[index];
 
@@ -1944,10 +1965,10 @@ public class GameManager : MonoBehaviour
     {
         for (int i = 0; i < objectiveBtns.Length; i++)
         {
-            // ���ڿ� ���̰� 17�� �ʰ��ϴ� ���
+            // 문자열 길이가 17을 초과하는 경우
             if (objStrs[i].Length > 13)
             {
-                // 14��° �ε������� ������ ���� ���... 
+                // 14번째 인덱스부터 공백이 있을 경우... 
                 int emptyIdx = objStrs[i].IndexOf(" ", 14);
                 if (emptyIdx >= 10)
                 {
@@ -1955,17 +1976,19 @@ public class GameManager : MonoBehaviour
                 }
             }
 
-            objectiveBtns[i].TextMeshProLabel.text = objStrs[i];
             objectiveBtns[i].gameObject.SetActive(true);
+            objectiveBtns[i].TextMeshProLabel.text = objStrs[i];
+            var lt = objectiveBtns[i].TextMeshProLabel.GetComponent<LocalizedText>();
+            if (lt != null) lt.SetKey("");
         }
 
-        // ��ư ��ġ ����
+        // 버튼 위치 섞기
         for (int i = 0; i < objectiveBtns.Length; i++)
         {
             int ranIdx = Random.Range(0, objectiveBtns.Length);
 
-            // ���� ��ġ �ڹٲٱ�
-            //  ���� ���� ��ġ �ľ��صα�
+            // 서로 위치 뒤바꾸기
+            //  현재 나의 위치 파악해두기
             int myPosIdx = -1;
             for (int j = 0; j < objectiveBtnPos.Length; j++)
             {
@@ -1974,18 +1997,18 @@ public class GameManager : MonoBehaviour
                     myPosIdx = j;
                 }
             }
-            //  ��ġ �ٲ� ���� ���� �Ľ��س���
+            //  위치 바꿀 상대방 먼저 파싱해놓기
             Transform otherRect = objectiveBtnPos[ranIdx].GetChild(0);
 
-            // �� ��ġ �������� �ѱ��
+            // 내 위치 상대방으로 넘기기
             objectiveBtns[i].transform.SetParent(objectiveBtnPos[ranIdx]);
             RectTransform tarRect = objectiveBtnPos[ranIdx].GetComponent<RectTransform>();
             objectiveBtns[i].transform.position = new Vector2(
                                                             tarRect.anchoredPosition.x + (tarRect.sizeDelta.x / 2),
                                                             tarRect.anchoredPosition.y + (tarRect.sizeDelta.y / 2));
 
-            // ��� ��ġ ���� �ִ� ��ġ�� ��������
-            otherRect.SetParent(objectiveBtnPos[myPosIdx]); // ���Ⱑ ���� ���� �־��� ��ġ�� �Ǿ����.
+            // 상대 위치 내가 있던 위치로 가져오기
+            otherRect.SetParent(objectiveBtnPos[myPosIdx]); // 여기가 내가 원래 있었던 위치가 되어야함.
             RectTransform myRect = objectiveBtnPos[myPosIdx].GetComponent<RectTransform>();
             otherRect.position = new Vector2(
                                                             myRect.anchoredPosition.x + (myRect.sizeDelta.x / 2),
@@ -1994,11 +2017,12 @@ public class GameManager : MonoBehaviour
     }
     void ShuffleObjBtn_Long(string[] objStrs)
     {
+        buttonRowsObj.SetActive(true); // OnEnable fires on LocalizedText before we override text
         for(int i =0; i < objectiveBtns_Long.Length; i++)
         {
             objectiveBtns_Long[i].TextMeshProLabel.text = objStrs[i];
-            //objectiveBtns_Long[i].gameObject.SetActive(true);
-            buttonRowsObj.SetActive(true);
+            var lt = objectiveBtns_Long[i].TextMeshProLabel.GetComponent<LocalizedText>();
+            if (lt != null) lt.SetKey("");
 
             int ranIdx = Random.Range(0, objectiveBtns_Long.Length);
 
@@ -2026,10 +2050,10 @@ public class GameManager : MonoBehaviour
 
     }
     #endregion
-    #region Ÿ���� ���� �Լ�
-    // N��° �����Դϴ�.
-    // �����ϱ��?
-    // ������ ���� ����
+    #region 타이핑 관련 함수
+    // N번째 문제입니다.
+    // 무엇일까요?
+    // 문제에 대한 설명
     public IEnumerator TypingText(string str, TextMeshProUGUI[] textUI, bool isQuiz = false, bool isSkipOn = true)
     {
         for (int i = 0; i < textUI.Length; i++)
@@ -2081,8 +2105,8 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         isDialEnd = true;
     }
-    // �����Դϴ�. �����Դϴ�. ���� ���� �غ����ּ���.
-    // ������ ���� �߰� ����
+    // 오답입니다. 정답입니다. 다음 문제 준비해주세요.
+    // 문제에 대한 추가 설명
     public IEnumerator TypingAddDispText(string strs, TextMeshProUGUI[] textUI)
     {
         for (int i = 0; i < textUI.Length; i++)
@@ -2097,7 +2121,7 @@ public class GameManager : MonoBehaviour
         
         bool isTag = false;
 
-        // �ؽ�Ʈ �ֱ�
+        // 텍스트 넣기
         for (int i = 0; i <= strTypingLength; i++)
         {
             for (int j = 0; j < textUI.Length; j++)
@@ -2125,7 +2149,7 @@ public class GameManager : MonoBehaviour
 
         skipBtn.gameObject.SetActive(false);
 
-        // ������ �ؽ�Ʈ �� ǥ���ϸ�(��ŵ�� �͵� ��������) �Ʒ���
+        // 위에서 텍스트 다 표출하면(스킵한 것도 마찬가지) 아래서
         if (isSkip == true)
         {
             isSkip = false;
@@ -2138,7 +2162,7 @@ public class GameManager : MonoBehaviour
         { 
             if(isSkip)
             {
-                // ���� ��ư���� ����
+                // 빨간 버튼으로 변경
                 isDialEnd = true;
                 isSkip = false;
                 yield break;
@@ -2147,7 +2171,7 @@ public class GameManager : MonoBehaviour
             yield return null;
         }
     }
-    // ���� �����ִ� Ÿ����
+    // 정답 말해주는 타이퍼
     public IEnumerator TypingAnswerText(string str, TextMeshProUGUI[] textUI)
     {
         for (int i = 0; i < textUI.Length; i++)
@@ -2158,7 +2182,7 @@ public class GameManager : MonoBehaviour
         skipBtn.GetComponent<Image>().sprite = skipSprite;
         skipBtn.gameObject.SetActive(true);
 
-        string temp = "������...";
+        string temp = LocalizationTable.Get("game.result.answer_is");
         int strTypingLength = temp.GetTypingLength();
 
         for (int i = 0; i <= strTypingLength; i++)
@@ -2173,9 +2197,9 @@ public class GameManager : MonoBehaviour
                 textUI[j].text = temp.Typing(i);
 
             if (i > 8)
-                yield return new WaitForSeconds(0.35f);  // "..." ��Ÿ��
+                yield return new WaitForSeconds(0.35f);  // "..." 쿨타임
             else
-                yield return new WaitForSeconds(0.03f); // "������" ��Ÿ��
+                yield return new WaitForSeconds(0.03f); // "정답은" 쿨타임
         }
 
         yield return new WaitForSeconds(0.25f);
@@ -2196,8 +2220,8 @@ public class GameManager : MonoBehaviour
                 {
                     if (textUI[j].text.Length > 18)
                     {
-                        textUI[j].text = textUI[j].text.Replace(" �Դϴ�!!","");
-                        textUI[j].text = textUI[j].text.Substring(0, 12) + "... �Դϴ�!!";
+                        textUI[j].text = textUI[j].text.Replace(LocalizationTable.Get("game.result.answer_suffix_long"), "");
+                        textUI[j].text = textUI[j].text.Substring(0, 12) + LocalizationTable.Get("game.result.answer_suffix_truncated");
                     }
                 }
             }
@@ -2234,7 +2258,7 @@ public class GameManager : MonoBehaviour
             if(cLevel >= 30)
                 quizConfirm.challengeLevelText.text = "Lv Max" + "(+"+ remain + ")";
             else
-                quizConfirm.challengeLevelText.text = "���� Lv " + GlobalValue.userData.CBL;
+                quizConfirm.challengeLevelText.text = LocalizationTable.Get("game.quiz.challenge_level_fmt", GlobalValue.userData.CBL);
             confirmPopup.Show();
         }
     }
@@ -2301,7 +2325,7 @@ public class GameManager : MonoBehaviour
             }
 
 
-            // ��ȭ, ����, ����ġ ���ΰ�ħ
+            // 재화, 레벨, 경험치 새로고침
             nickNameTxt.text = GlobalValue.userData.nickName;
             churchTxt.text = GlobalValue.userData.church;
             //levelTxt.text = "Lv " + GlobalValue.userData.level.ToString() + " [" + (((float)GlobalValue.userData.exp / GlobalValue.needExpArray[GlobalValue.userData.level - 1]) * 100).ToString("F2") + "%]";
@@ -2319,12 +2343,12 @@ public class GameManager : MonoBehaviour
             if (cLevel >= 30)
                 CBLText.text = "Lv Max" + " (+" + remain + ")";
             else
-                CBLText.text = "���� Lv " + GlobalValue.userData.CBL;
+                CBLText.text = LocalizationTable.Get("game.quiz.challenge_level_fmt", GlobalValue.userData.CBL);
         }
     }
     public void SetUserProfile()
     {
-        // ��ȭ, ����, ����ġ ���ΰ�ħ
+        // 재화, 레벨, 경험치 새로고침
         nickNameTxt.text = GlobalValue.userData.nickName;
         churchTxt.text = GlobalValue.userData.church;
         //levelTxt.text = "Lv " + GlobalValue.userData.level.ToString() + " [" + (((float)GlobalValue.userData.exp / GlobalValue.needExpArray[GlobalValue.userData.level - 1]) * 100).ToString("F2") + "%]";
@@ -2341,12 +2365,12 @@ public class GameManager : MonoBehaviour
         if (cLevel >= 30)
             CBLText.text = "Lv Max" + " (+" + remain + ")";
         else
-            CBLText.text = "���� Lv " + GlobalValue.userData.CBL;
+            CBLText.text = LocalizationTable.Get("game.quiz.challenge_level_fmt", GlobalValue.userData.CBL);
     }
     public void UpdateUserMoney()
     {
-        talentText.text = GlobalValue.userData.talent.ToString("#,##0");
-        heartText.text = GlobalValue.userData.heart.ToString("#,##0");
+        talentText.text = CurrencyFormatter.Format(GlobalValue.userData.talent);
+        heartText.text  = GlobalValue.userData.heart.ToString("#,##0"); // 하트는 기존 표기 유지
     }
     public void ShowSettingsPopup()
     {
@@ -2366,6 +2390,7 @@ public class GameManager : MonoBehaviour
         form.AddField("Input_quizNo", quiz.id);
         form.AddField("Input_section", GlobalValue.totalTestamentsEng[quiz.section]);
         form.AddField("Input_isCorrect", System.Convert.ToInt16(isCorrect));
+        form.AddField("Input_quizType", quiz.quizType ? 1 : 0);
 
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.UpdateUserQuizDataUrl, form);
 
@@ -2384,16 +2409,19 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    #region �˶� ���� �Լ�
+    #region 알람 관련 함수
     Coroutine alarmCo = null;
     public void NewAlarmConfirm()
     {
-        // �������� �� Ȯ��                            *
-        // 5�и��� (�÷���Ÿ�� ������Ʈ �� ��) Ȯ��    *
-        // ���� ���� ������ Ȯ��                       * 
-        // ���� ���� ������ Ȯ��                       *
-        // ������ �����ϰų� ������ ������ Ȯ��        *
-        // �������� ���� ������ ������ Ȯ��            
+        // 접속했을 때 확인                            *
+        // 5분마다 (플레이타임 업데이트 될 때) 확인    *
+        // 퀴즈 끝날 때마다 확인                       *
+        // 메일 읽을 때마다 확인                       *
+        // 지원서 수령하거나 거절할 때마다 확인        *
+        // 도전과제 보상 수령할 때마다 확인
+        if (this == null || !gameObject.activeInHierarchy)
+            return;
+
         commuAlarm.SetActive(false);
         achieveAlarm.SetActive(false);
         mailAlarm.SetActive(false);
@@ -2407,7 +2435,7 @@ public class GameManager : MonoBehaviour
         if (CheckAheivement())
             achieveAlarm.SetActive(true);
     }
-    public bool CheckAheivement() // �Ϸ������ ������ �̼����� ���������� �ִ��� üũ
+    public bool CheckAheivement() // 완료됐지만 보상을 미수령한 도전과제가 있는지 체크
     {
         // 같은 타입의 업적은 첫 번째 미완료 항목만 평가 (isExist = 해당 타입 평가 완료)
         bool[] isExist = new bool[System.Enum.GetValues(typeof(AchieveType)).Length];
@@ -2480,10 +2508,10 @@ public class GameManager : MonoBehaviour
                     break;
             }
 
-            // �Ϸ�� �̼��� ��� true ����
+            // 완료된 미션일 경우 true 리턴
             if ((progressValue / data.achieveGoal) >= 1)
             {
-                //Debug.LogWarning("�˶� !!!!!!!!!!! : " + data.content);
+                //Debug.LogWarning("알람 !!!!!!!!!!! : " + data.content);
                 //Debug.LogWarning("goal : " + data.achieveGoal);
                 //Debug.LogWarning("value : " + progressValue);
 
@@ -2524,21 +2552,21 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-    // �̼��� �� �޶�Ʈ, ��Ʈ ���°� ������.
+    // 미션할 때 달란트, 하트 띄우는거 가져감.
     public void TakeMoneyBack(Transform takerTr)
     {
         talentBackground.parent = takerTr;
         heartBackground.parent = takerTr;
     }
 
-    // �޶�Ʈ, ��Ʈ ���� ���� �ٽ� ����Lobby�� ������
+    // 달란트, 하트 띄우는 것을 다시 메인Lobby로 돌려줌
     public void ReturnMoneyBack()
     {
         talentBackground.parent = originParent;
         heartBackground.parent = originParent;
     }
 
-    #region ���� ���� �Լ�
+    #region 버프 관련 함수
     public void AddBuff(Buff buff, int chance, float effect)
     {
         string setVal = GlobalValue.GetToday() + "," + chance + "," + effect;
@@ -2586,7 +2614,7 @@ public class GameManager : MonoBehaviour
     }
     public void SetBuff()
     {
-        // ���� ���� ��尡 �ִٸ� ��� ����
+        // 기존 버프 노드가 있다면 모두 삭제
         int childCount = buffListTr.childCount;
         for (int i = 0; i < childCount; i++)
         {
@@ -2604,8 +2632,8 @@ public class GameManager : MonoBehaviour
 
         string buffTalentData = "";
 
-        // ������ �����ߴ� �޶�Ʈ ������ ���� ���ؿ���
-        int buffTalentLastIndex = 0; // ���������� �����ߴ� ������ �ε���
+        // 이전에 저장했던 달란트 버프의 개수 구해오기
+        int buffTalentLastIndex = 0; // 마지막으로 저장했던 버프의 인덱스
         if(PlayerPrefs.HasKey("Buff_Talent_LastIndex"))
         {
             buffTalentLastIndex = PlayerPrefs.GetInt("Buff_Talent_LastIndex");
@@ -2613,7 +2641,7 @@ public class GameManager : MonoBehaviour
         
         System.DateTime dateToday = System.DateTime.ParseExact(today, dateFormat, null);
 
-        // �����ߴ� ������ŭ �޶�Ʈ ���� ��ȸ�ϱ�.
+        // 저장했던 개수만큼 달란트 버프 조회하기.
         if (buffTalentLastIndex > 0)
         {
             int deleteCount = 0;
@@ -2622,7 +2650,7 @@ public class GameManager : MonoBehaviour
                 string buffKey = "Buff_Talent_" + i;
                 if (PlayerPrefs.HasKey(buffKey))
                 {
-                    // ������ �����ߴ� �޶�Ʈ ������ �ִٸ�...
+                    // 이전에 저장했던 달란트 버프가 있다면...
                     buffTalentData = PlayerPrefs.GetString(buffKey);
                     buffTalentData = buffTalentData.Replace(" ", "");
                     if(deleteCount > 0)
@@ -2632,13 +2660,13 @@ public class GameManager : MonoBehaviour
                         {
                             string prevBuffKey = "Buff_Talent_" + index;
                             PlayerPrefs.SetString(prevBuffKey, buffTalentData);
-                            // ���ο� Ű�� �Ҵ��ߴٸ� ���� Ű�� �ʿ� �����Ƿ� ����
+                            // 새로운 키를 할당했다면 기존 키는 필요 없으므로 삭제
                             PlayerPrefs.DeleteKey(buffKey);
                             buffKey = prevBuffKey;
                         }
                     }
 
-                    string[] buffSplit = buffTalentData.Split(","); // ��¥, ����, ȿ���� ������
+                    string[] buffSplit = buffTalentData.Split(","); // 날짜, 찬스, 효과로 나누기
                     if (buffSplit.Length < 3)
                     {
                         PlayerPrefs.DeleteKey(buffKey);
@@ -2649,9 +2677,9 @@ public class GameManager : MonoBehaviour
                     System.DateTime buffDate = System.DateTime.ParseExact(buffDateStr, dateFormat, null);
                     int compareVal = System.DateTime.Compare(dateToday, buffDate);
 
-                    // compareVal�� 0���� ���� ��� -> ������ �� ����          (����)
-                    // compareVal�� 0��   ���� ��� -> ���ð� ���� ��¥�� ���� (���� ��ȿ)
-                    // compareVal�� 0���� ū   ��� -> ������¥�� �� ����      (���� ��ȿ)
+                    // compareVal이 0보다 작은 경우 -> 오늘이 더 이전          (에러)
+                    // compareVal이 0과   같은 경우 -> 오늘과 버프 날짜가 같음 (버프 유효)
+                    // compareVal이 0보다 큰   경우 -> 버프날짜가 더 이전      (버프 무효)
                     if (compareVal == 0)
                     {
                         BuffNode buffNode = Instantiate(buffNodePrefab, buffListTr).GetComponent<BuffNode>();
@@ -2692,7 +2720,7 @@ public class GameManager : MonoBehaviour
                 }
                 else
                 {
-                    // �ش�Ű�� �������� ���� ���...
+                    // 해당키만 존재하지 않을 경우...
                     deleteCount++;
                 }
             }
@@ -2707,7 +2735,7 @@ public class GameManager : MonoBehaviour
     }
     void PrintBuffList()
     {
-        int buffTalentLastIndex = 0; // ���������� �����ߴ� ������ �ε���
+        int buffTalentLastIndex = 0; // 마지막으로 저장했던 버프의 인덱스
         if (PlayerPrefs.HasKey("Buff_Talent_LastIndex"))
         {
             buffTalentLastIndex = PlayerPrefs.GetInt("Buff_Talent_LastIndex");
@@ -2739,7 +2767,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        //Debug.LogWarning(buff.ToString() + "�������: " + returnVal);
+        //Debug.LogWarning(buff.ToString() + "버프계수: " + returnVal);
         return returnVal;
     }
     int GetLastBuffIndex()
@@ -2771,7 +2799,7 @@ public class GameManager : MonoBehaviour
                         chance--;
                         if(chance < 1)
                         {
-                            // Ű ����
+                            // 키 삭제
                             PlayerPrefs.DeleteKey(buffKey);
                         }
                         else
@@ -2788,7 +2816,7 @@ public class GameManager : MonoBehaviour
     }
     public void SetQuizBuffList()
     {
-        // ������ �ִ� �����������Ʈ û��
+        // 기존에 있던 퀴즈버프리스트 청소
         for(int i =0; i < quizbuffListTr.childCount; i++)
         {
             Destroy(quizbuffListTr.GetChild(i).gameObject);
@@ -2810,25 +2838,118 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-    #region ���� Ű���� ���� �Լ�
-    public void EmptyVirtualIF() // ���� Ű���� ��ǲ�ʵ� ����
+    #region 가상 키보드 관련 함수
+    public void EmptyVirtualIF() // 가상 키보드 인풋필드 비우기
     {
         //virtualIF.text = "";
         virtualKeyboard.Clear();
     }
-    public void ShowVirtualKeyboard(bool isKor) // ���� Ű���� ����
+    public void ShowVirtualKeyboard() // 가상 키보드 띄우기 (언어 설정에 따라 분기)
     {
-        if(isKor)
+        Language lang = GlobalValue.g_Language;
+
+        if (lang == Language.Korean || lang == Language.English)
+        {
+            virtualKeyboard.DefaultLanguage = lang == Language.Korean
+                ? VirtualKeyboard.kLanguage.kKorean
+                : VirtualKeyboard.kLanguage.kEnglish;
             virtualKeyboard_Kor.SetActive(true);
+            usingNativeKeyboard = false;
+            TakeGUIs();
+        }
         else
         {
+            // 중국어 번체 / 일본어: 네이티브 키보드 사용
+            virtualKeyboard_Kor.SetActive(false);
+            usingNativeKeyboard = true;
+            nativeKeyboard = TouchScreenKeyboard.Open(
+                "",
+                TouchScreenKeyboardType.Default,
+                false, false, false, false
+            );
         }
-        TakeGUIs();
     }
-    public void HideVirtualKeyboard() // ���� Ű���� ���߱�
+
+    public void HideVirtualKeyboard() // 가상 키보드 감추기
     {
         virtualKeyboard_Kor.SetActive(false);
+        if (usingNativeKeyboard)
+        {
+            if (nativeKeyboard != null)
+                nativeKeyboard.active = false;
+            nativeKeyboard = null;
+            usingNativeKeyboard = false;
+            ResetBlockPosition();
+        }
         ReturnGUIs();
+    }
+
+    private void UpdateNativeKeyboardInput()
+    {
+        if (nativeKeyboard == null) return;
+
+        // 글자수 제한 적용 후 virtualIF에 반영
+        string text = nativeKeyboard.text;
+        if (text.Length > VirtualKeyboard.MaxTextCount)
+            text = text.Substring(0, VirtualKeyboard.MaxTextCount);
+        virtualIF.text = text;
+
+        // Block 위치를 네이티브 키보드 높이만큼 위로 올리기
+        if (blockRect != null)
+        {
+            float kbHeight = nativeKeyboard.active ? TouchScreenKeyboard.area.height : 0f;
+            if (kbHeight > 0f)
+            {
+                Canvas rootCanvas = blockRect.GetComponentInParent<Canvas>().rootCanvas;
+                float canvasHeight = rootCanvas.GetComponent<RectTransform>().rect.height;
+                float kbInCanvas = kbHeight * (canvasHeight / Screen.height);
+                blockRect.anchoredPosition = new Vector2(blockRect.anchoredPosition.x, kbInCanvas);
+            }
+            else
+            {
+                ResetBlockPosition();
+            }
+        }
+
+        // 키보드가 닫혔으면 정리
+        var status = nativeKeyboard.status;
+        if (status == TouchScreenKeyboard.Status.Done     ||
+            status == TouchScreenKeyboard.Status.Canceled ||
+            status == TouchScreenKeyboard.Status.LostFocus)
+        {
+            nativeKeyboard = null;
+            usingNativeKeyboard = false;
+            ResetBlockPosition();
+
+            // Enter/Return(Done) 입력 시 스킵 버튼과 동일하게 동작
+            if (status == TouchScreenKeyboard.Status.Done)
+                OnSkipPressed();
+        }
+    }
+
+    private void ResetBlockPosition()
+    {
+        if (blockRect != null)
+            blockRect.anchoredPosition = new Vector2(blockRect.anchoredPosition.x, 0f);
+    }
+
+    public void OnSkipPressed()
+    {
+        GlobalValue.HapticVibration();
+
+        if (quizState == QuizState.Ongoing && prevQuizState == quizState && quizTimer > 0.0f)
+        {
+            quizTimer = 0.5f;
+            skipBtn.gameObject.SetActive(false);
+            SoundManager.instance.StopSFXSound(SFX.timerQuiz);
+            for (int i = 0; i < FriendManager.assignedList.Count; i++)
+                FriendManager.assignedList[i].UserTimerSkip();
+        }
+        else
+        {
+            isSkip = true;
+            skipBtn.gameObject.SetActive(false);
+        }
     }
 
     public void TakeGUIs()
@@ -2861,23 +2982,23 @@ public class GameManager : MonoBehaviour
 
         saKeyList.Clear();
         
-        // ��� ��������
+        // 답안 가져오기
         string answerStr = curQuizList[quizIndex].saAnswers[0];
 
-        // ���� �� ����ϱ�
+        // 공백 수 기억하기
         int spaceCount = answerStr.Count(f => (f == ' '));
 
-        // ���� �� �� ��ŭ Ű���� ����
+        // 공백 수 뺀 만큼 키워드 생성
         int keywordCount = answerStr.Length - spaceCount;
 
-        // ��ǲ�ʵ� ���� ����
+        // 인풋필드 길이 제한
         virtualIF.characterLimit = keywordCount;
         VirtualKeyboard.MaxTextCount = keywordCount;
         
         GameObject rowObj = null;
         for(int i =0; i < answerStr.Length; i++)
         {
-            if (i % 8 == 0) // 6���ڸ��� Row ����
+            if (i % 8 == 0) // 6글자마다 Row 생성
             {
                 rowObj = Instantiate(saRowPrefab, saPanel);
             }
@@ -2891,7 +3012,7 @@ public class GameManager : MonoBehaviour
             {
                 if (rowObj != null)
                 {
-                    // Ű���� ������ ���ÿ� ����Ʈ ����
+                    // 키워드 생성과 동시에 리스트 저장
                     saKeyList.Add(Instantiate(saKeyword, rowObj.transform).GetComponentInChildren<TextMeshProUGUI>());
                 }
             }

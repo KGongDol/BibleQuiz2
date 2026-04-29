@@ -42,7 +42,7 @@ public class Notice : MonoBehaviour
         int[] margins = new int[4];
         Vector3[] coners = new Vector3[4];
 
-        // Äµ¹ö½º ¸ğµå°¡ OverlayÀÏ °æ¿ì¿¡´Â GetWorldCorners½Ã À§Ä¡°¡ ±×´ë·Î ÂïÈù´Ù.
+        // ìº”ë²„ìŠ¤ ëª¨ë“œê°€ Overlayì¼ ê²½ìš°ì—ëŠ” GetWorldCornersì‹œ ìœ„ì¹˜ê°€ ê·¸ëŒ€ë¡œ ì°íŒë‹¤.
         baseRect.GetWorldCorners(coners);
 
         margins[0] = (int)coners[0].x;

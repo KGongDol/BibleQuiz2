@@ -33,13 +33,13 @@ public class CamMove : MonoBehaviour
 
     void Update()
     {
-        // È®´ëµÉ ¼ö·Ï ´ïÇÁ°¡ Ä¿Áöµµ·Ï (È­¸é¿¡¼­ ¼Õ°¡¶ôÀ» ¶¼µµ ³Ê¹« °è¼Ó ¿òÁ÷ÀÌ¸é ºÒÆíÇÏ¹Ç·Î)
+        // í™•ëŒ€ë  ìˆ˜ë¡ ëŒí”„ê°€ ì»¤ì§€ë„ë¡ (í™”ë©´ì—ì„œ ì†ê°€ë½ì„ ë–¼ë„ ë„ˆë¬´ ê³„ì† ì›€ì§ì´ë©´ ë¶ˆí¸í•˜ë¯€ë¡œ)
         damp = 500 / (Camera.main.orthographicSize*2);
         
         
         maxY = 5.0f - Camera.main.orthographicSize;
 
-        // È®´ëµÉ ¼ö·Ï ´À·ÁÁöµµ·Ï
+        // í™•ëŒ€ë  ìˆ˜ë¡ ëŠë ¤ì§€ë„ë¡
         moveSpeed = 0.025f * (Camera.main.orthographicSize / 5);
 
         if (maxY < 0)
@@ -94,9 +94,9 @@ public class CamMove : MonoBehaviour
         transform.position = resultPos;
     }
 
-    // °ÔÀÓ ½ÃÀÛÇÒ ¶§ ÇÑ ¹ø È£Ãâ
-    // Ã¥»óÀ» ±¸¸ÅÇÒ ¶§¸¶´Ù È£Ãâ
-    // Å×¸¶¸¦ º¯°æÇÒ ¶§¸¶´Ù È£Ãâ (°¢ Å×¸¶¸¶´Ù ¼±»ı´Ô Ä³¸¯ÅÍ¸¦ ÀûÀıÇÑ À§Ä¡¿¡ ¹èÄ¡ÇÏ±â À§ÇØ)
+    // ê²Œì„ ì‹œì‘í•  ë•Œ í•œ ë²ˆ í˜¸ì¶œ
+    // ì±…ìƒì„ êµ¬ë§¤í•  ë•Œë§ˆë‹¤ í˜¸ì¶œ
+    // í…Œë§ˆë¥¼ ë³€ê²½í•  ë•Œë§ˆë‹¤ í˜¸ì¶œ (ê° í…Œë§ˆë§ˆë‹¤ ì„ ìƒë‹˜ ìºë¦­í„°ë¥¼ ì ì ˆí•œ ìœ„ì¹˜ì— ë°°ì¹˜í•˜ê¸° ìœ„í•´)
     public void InitCamOffset()
     {
         touchCam.zoomTrigger = true;
@@ -186,20 +186,20 @@ public class CamMove : MonoBehaviour
             teacherObj.transform.position = new Vector2(-2.09f, -3.09f);
         }
 
-        // ÇöÀç Àû¿ëÁßÀÎ Å×¸¶°¡ ÆĞ½ºÆ®ÇªµåÀÌ¸ç ·¹º§ÀÌ 4ÀÌ»óÀÌ¶ó Ä«¿îÅÍ°¡ Á¸ÀçÇÒ °æ¿ì
+        // í˜„ì¬ ì ìš©ì¤‘ì¸ í…Œë§ˆê°€ íŒ¨ìŠ¤íŠ¸í‘¸ë“œì´ë©° ë ˆë²¨ì´ 4ì´ìƒì´ë¼ ì¹´ìš´í„°ê°€ ì¡´ì¬í•  ê²½ìš°
         if (ThemeDirector.userTheme.themeId == 3 && ThemeDirector.userTheme.level >= 4)
         {
             teacherObj.transform.position = new Vector2(-2.219f, -3.262f);
         }
 
-        // ÇöÀç Àû¿ëÁßÀÎ Å×¸¶°¡ ¿ìÁÖ¼±ÀÌ¸ç ·¹º§ÀÌ 5ÀÌ»óÀÌ¶ó ½ºÅÄµå ¸ğ´ÏÅÍ°¡ Á¸ÀçÇÒ °æ¿ì
+        // í˜„ì¬ ì ìš©ì¤‘ì¸ í…Œë§ˆê°€ ìš°ì£¼ì„ ì´ë©° ë ˆë²¨ì´ 5ì´ìƒì´ë¼ ìŠ¤íƒ ë“œ ëª¨ë‹ˆí„°ê°€ ì¡´ì¬í•  ê²½ìš°
         if (ThemeDirector.userTheme.themeId == 4 && ThemeDirector.userTheme.level >= 5)
         {
             teacherObj.transform.position = new Vector2(-1.863f, -3.347f);
         }
     }
 
-    public bool IsPointerOverUIObject() //UGUIÀÇ UIµéÀÌ ¸ÕÀú ÇÇÅ·µÇ´ÂÁö È®ÀÎÇÏ´Â ÇÔ¼ö
+    public bool IsPointerOverUIObject() //UGUIì˜ UIë“¤ì´ ë¨¼ì € í”¼í‚¹ë˜ëŠ”ì§€ í™•ì¸í•˜ëŠ” í•¨ìˆ˜
     {
         a_EDCurPos = new PointerEventData(EventSystem.current);
         int count = 0;

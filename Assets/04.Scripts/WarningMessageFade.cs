@@ -25,10 +25,10 @@ public class WarningMessageFade : MonoBehaviour
     {
         timer += Time.deltaTime * timerSpeed;
 
-        // ¿Ã¶ó°¡´Â ¸Ş¼¼Áö
+        // ì˜¬ë¼ê°€ëŠ” ë©”ì„¸ì§€
         rect.anchoredPosition += new Vector2(0, moveSpeed * speedCurve.Evaluate(timer)) * Time.deltaTime;
 
-        // »ç¶óÁö´Â ¸Ş¼¼Áö
+        // ì‚¬ë¼ì§€ëŠ” ë©”ì„¸ì§€
         Color myColor = warningMsg.color;
         myColor.a -= fadeSpeed * fadeCurve.Evaluate(timer);
         warningMsg.color = myColor;

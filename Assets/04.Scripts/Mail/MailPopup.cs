@@ -137,7 +137,7 @@ public class MailPopup : MonoBehaviour
                         }
                     }
 
-                    mailCountText.text = "안 읽은 메일 " + noneRead.ToString("#,##0");
+                    mailCountText.text = LocalizationTable.Get("mail.unread_fmt", noneRead.ToString("#,##0"));
 
                     mail.MailNodeInit();
                 }

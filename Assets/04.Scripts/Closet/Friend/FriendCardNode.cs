@@ -38,20 +38,20 @@ public class FriendCardNode : MonoBehaviour
                 closetFriend = FindObjectOfType<ClosetFriend>();
                 if (closetFriend != null)
                 {
-                    // ÀÌ¹Ì ¶ç¿öÁ®ÀÖ´Â Ä£±¸¸¦ ´Ù½Ã ´©¸¥°ÍÀÌ¶ó¸é »õ·Î ¶ç¿ìÁö ¾Ê°í Áö¿ì±â¸¸ ÇÔ.
+                    // ì´ë¯¸ ë„ì›Œì ¸ìˆëŠ” ì¹œêµ¬ë¥¼ ë‹¤ì‹œ ëˆ„ë¥¸ê²ƒì´ë¼ë©´ ìƒˆë¡œ ë„ìš°ì§€ ì•Šê³  ì§€ìš°ê¸°ë§Œ í•¨.
                     if (closetFriend.infoView != null)
                     {
                         if (closetFriend.infoView.GetComponent<FriendInfo>().nameText.text == nameText.text)
                         {
-                            // ÀÌ¹Ì infoView°¡ ¶ç¿öÁ® ÀÖ´Â »óÅÂ¶ó¸é
-                            closetFriend.infoView.Hide(); // ¼û±â±â ( ¼û±â¸é ÀÚµ¿ÆÄ±« µÊ )
+                            // ì´ë¯¸ infoViewê°€ ë„ì›Œì ¸ ìˆëŠ” ìƒíƒœë¼ë©´
+                            closetFriend.infoView.Hide(); // ìˆ¨ê¸°ê¸° ( ìˆ¨ê¸°ë©´ ìë™íŒŒê´´ ë¨ )
                             closetFriend.infoView = null;
                             return;
                         }
                         else
                         {
-                            // ÀÌ¹Ì infoView°¡ ¶ç¿öÁ® ÀÖ´Â »óÅÂ¶ó¸é
-                            closetFriend.infoView.Hide(); // ¼û±â±â ( ¼û±â¸é ÀÚµ¿ÆÄ±« µÊ )
+                            // ì´ë¯¸ infoViewê°€ ë„ì›Œì ¸ ìˆëŠ” ìƒíƒœë¼ë©´
+                            closetFriend.infoView.Hide(); // ìˆ¨ê¸°ê¸° ( ìˆ¨ê¸°ë©´ ìë™íŒŒê´´ ë¨ )
                             closetFriend.infoView = null;
                         }
                     }
@@ -75,23 +75,12 @@ public class FriendCardNode : MonoBehaviour
                         }
                         else
                         {
-                            info.specialAbility.text = "¾øÀ½";
+                            info.specialAbility.text = LocalizationTable.Get("common.none");
                             //info.specialAbilityGroup.SetActive(false);
                         }
 
                         info.userFriend = userFriend;
-                        if (userFriend.friend.characType == CharacType.Careful)
-                            info.typeText.text = "½ÅÁßÇÑ";
-                        else if (userFriend.friend.characType == CharacType.Bold)
-                            info.typeText.text = "´ë´ãÇÑ";
-                        else if (userFriend.friend.characType == CharacType.Detailed)
-                            info.typeText.text = "²Ä²ÄÇÑ";
-                        else if (userFriend.friend.characType == CharacType.Fast)
-                            info.typeText.text = "¼º±ŞÇÑ";
-                        else if (userFriend.friend.characType == CharacType.Impromptu)
-                            info.typeText.text = "ÁïÈïÀûÀÎ";
-                        else if (userFriend.friend.characType == CharacType.Irresolution)
-                            info.typeText.text = "¿ìÀ¯ºÎ´Ü";
+                        info.typeText.text = LocalizationTable.Get("friend.type." + userFriend.friend.characType.ToString().ToLower());
                     }
                 }
 

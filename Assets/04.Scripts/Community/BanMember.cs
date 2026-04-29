@@ -25,7 +25,7 @@ public class BanMember : MonoBehaviour
     }
     void Start()
     {
-        guideText.text = "Á¤¸»·Î <color=green>" + nickName + "</color>´ÔÀ» <color=green>" + commuName + "</color> °øµ¿Ã¼¿¡¼­ <color=red>Ãß¹æ</color>ÇÏ½Ã°Ú½À´Ï±î?";
+        guideText.text = "ì •ë§ë¡œ <color=green>" + nickName + "</color>ë‹˜ì„ <color=green>" + commuName + "</color> ê³µë™ì²´ì—ì„œ <color=red>ì¶”ë°©</color>í•˜ì‹œê² ìŠµë‹ˆê¹Œ?";
 
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
@@ -40,7 +40,7 @@ public class BanMember : MonoBehaviour
 
     IEnumerator IBanMember()
     {
-        // ÃßÈÄ °¡ÀÔ 24½Ã°£ ÀÌ³» Ãß¹æ ºÒ°¡ Á¶°Ç Ãß°¡
+        // ì¶”í›„ ê°€ì… 24ì‹œê°„ ì´ë‚´ ì¶”ë°© ë¶ˆê°€ ì¡°ê±´ ì¶”ê°€
         WWWForm form = new WWWForm();
 
         form.AddField("Input_UserNo", userNo);
@@ -57,7 +57,7 @@ public class BanMember : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // ¸â¹ö Á¤º¸ ¾÷µ¥ÀÌÆ® ÇÏ±â
+                // ë©¤ë²„ ì •ë³´ ì—…ë°ì´íŠ¸ í•˜ê¸°
                 ManageCommunity manageCommu = FindObjectOfType<ManageCommunity>();
                 if (manageCommu != null)
                     manageCommu.DelegateGetMemberDataCo();
@@ -66,11 +66,11 @@ public class BanMember : MonoBehaviour
                 if (myCommu)
                     myCommu.DelegateGetCommuDataCo();
 
-                // ¸ŞÀÏ º¸³»±â
-                string title = "°øµ¿Ã¼ Ãß¹æ ¾Ë¸²";
-                string content = "À¯°¨½º·´°Ôµµ "+ commuName + " °øµ¿Ã¼¿¡¼­ ´õ ÀÌ»ó ÇÔ²²ÇÒ ¼ö ¾ø°Ô µÇ¾ú½À´Ï´Ù. " + nickName +"´ÔÀÇ ¾Õ ±æ¿¡ ÁÁÀº ÀÏ¸¸ °¡µæÇÏ±æ ¹Ù¶ø´Ï´Ù.";
-                int sender = GlobalValue.userData.no;     // ¸®´õ
-                int[] receiver = new int[1];   // Ãß¹æ´çÇÑ ÀÌ
+                // ë©”ì¼ ë³´ë‚´ê¸°
+                string title = "ê³µë™ì²´ ì¶”ë°© ì•Œë¦¼";
+                string content = "ìœ ê°ìŠ¤ëŸ½ê²Œë„ "+ commuName + " ê³µë™ì²´ì—ì„œ ë” ì´ìƒ í•¨ê»˜í•  ìˆ˜ ì—†ê²Œ ë˜ì—ˆìŠµë‹ˆë‹¤. " + nickName +"ë‹˜ì˜ ì• ê¸¸ì— ì¢‹ì€ ì¼ë§Œ ê°€ë“í•˜ê¸¸ ë°”ëë‹ˆë‹¤.";
+                int sender = GlobalValue.userData.no;     // ë¦¬ë”
+                int[] receiver = new int[1];   // ì¶”ë°©ë‹¹í•œ ì´
                 receiver[0] = userNo;
                 FindObjectOfType<GlobalValue>().DelegateSendMail(title, content, sender, receiver);
 

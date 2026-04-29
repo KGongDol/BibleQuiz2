@@ -1,4 +1,5 @@
 // Copyright (c) Scott Doxey. All Rights Reserved. Licensed under the MIT License. See LICENSE in the project root for license information.
+// Modified: Replaced .aar dependency with direct VibrationEffect API calls for Android 12+ compatibility.
 
 using UnityEngine;
 
@@ -49,31 +50,97 @@ namespace CandyCoded.HapticFeedback.Android
     public static class HapticFeedback
     {
 
-        private static AndroidJavaObject _androidPlugin;
+        // android.os.VibrationEffect predefined constants (API 29+)
+        private const int EFFECT_CLICK       = 0;
+        private const int EFFECT_TICK        = 2;
+        private const int EFFECT_HEAVY_CLICK = 5;
 
-        private static AndroidJavaObject androidPlugin
+        private static AndroidJavaObject _vibrator;
+        private static AndroidJavaClass  _vibrationEffectClass;
+        private static int               _sdkInt = -1;
+
+        private static int SdkInt
         {
             get
             {
-                if (_androidPlugin != null)
+                if (_sdkInt < 0)
                 {
-                    return _androidPlugin;
+                    using (var version = new AndroidJavaClass("android.os.Build$VERSION"))
+                        _sdkInt = version.GetStatic<int>("SDK_INT");
                 }
+                return _sdkInt;
+            }
+        }
 
-                var javaUnityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+        private static AndroidJavaObject Vibrator
+        {
+            get
+            {
+                if (_vibrator != null) return _vibrator;
 
-                var currentActivity = javaUnityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
+                using (var unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                using (var activity    = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity"))
+                {
+                    _vibrator = activity.Call<AndroidJavaObject>("getSystemService", "vibrator");
+                }
+                return _vibrator;
+            }
+        }
 
-                _androidPlugin =
-                    new AndroidJavaObject("com.candycoded.hapticfeedbacklibrary.AndroidPlugin", currentActivity);
-
-                return _androidPlugin;
+        private static AndroidJavaClass VibrationEffectClass
+        {
+            get
+            {
+                if (_vibrationEffectClass != null) return _vibrationEffectClass;
+                if (SdkInt >= 26)
+                    _vibrationEffectClass = new AndroidJavaClass("android.os.VibrationEffect");
+                return _vibrationEffectClass;
             }
         }
 
         public static void PerformHapticFeedback(HapticFeedbackConstants hapticFeedbackConstants)
         {
-            androidPlugin.Call("PerformHapticFeedback", (int)hapticFeedbackConstants);
+            try
+            {
+                if (SdkInt >= 29) // Android 10+ : 미리 정의된 햅틱 패턴 사용
+                {
+                    int effectId;
+                    switch (hapticFeedbackConstants)
+                    {
+                        case HapticFeedbackConstants.LONG_PRESS:
+                            effectId = EFFECT_HEAVY_CLICK;
+                            break;
+                        case HapticFeedbackConstants.CONTEXT_CLICK:
+                            effectId = EFFECT_TICK;
+                            break;
+                        default:
+                            effectId = EFFECT_CLICK;
+                            break;
+                    }
+
+                    using (var effect = VibrationEffectClass.CallStatic<AndroidJavaObject>("createPredefined", effectId))
+                    {
+                        Vibrator.Call("vibrate", effect);
+                    }
+                }
+                else if (SdkInt >= 26) // Android 8.0+ : 단순 진동
+                {
+                    long duration = (hapticFeedbackConstants == HapticFeedbackConstants.LONG_PRESS) ? 100L : 50L;
+                    using (var effect = VibrationEffectClass.CallStatic<AndroidJavaObject>("createOneShot", duration, -1))
+                    {
+                        Vibrator.Call("vibrate", effect);
+                    }
+                }
+                else // Android 8.0 미만 (레거시)
+                {
+                    long duration = (hapticFeedbackConstants == HapticFeedbackConstants.LONG_PRESS) ? 100L : 50L;
+                    Vibrator.Call("vibrate", duration);
+                }
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning("[HapticFeedback] Android vibration error: " + e.Message);
+            }
         }
 
     }

@@ -49,7 +49,7 @@ public class ClosetThemeInit : MonoBehaviour
 
     private void Start()
     {
-        // ·¹º§¾÷ ¿äÃ» ¹öÆ°
+        // ë ˆë²¨ì—… ìš”ì²­ ë²„íŠ¼
         levelUpBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             StartCoroutine(IRequestUpgradeTheme());
@@ -57,7 +57,7 @@ public class ClosetThemeInit : MonoBehaviour
 
         });
 
-        // Å×¸¶ ±³Ã¼ ¿äÃ» ¹öÆ°
+        // í…Œë§ˆ êµì²´ ìš”ì²­ ë²„íŠ¼
         applyBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             StartCoroutine(IRequestEquipTheme());
@@ -85,17 +85,17 @@ public class ClosetThemeInit : MonoBehaviour
         });
     }
 
-    public bool CheckTheme(int idx, bool isNext) // isNext°¡ false¸é PrevTheme, true¸é NextTheme
+    public bool CheckTheme(int idx, bool isNext) // isNextê°€ falseë©´ PrevTheme, trueë©´ NextTheme
     {
-        // ¸¶Áö¸· ÀÎµ¦½º¶ó¸é 
+        // ë§ˆì§€ë§‰ ì¸ë±ìŠ¤ë¼ë©´ 
         if (idx <= 0 && isNext == false)
             return false;
 
         if (idx >= themeViews.Count-1 && isNext == true)
             return false;
 
-        // ÀåÂøµÇ¾î ÀÖ´Â°Å º¸¿©ÁÖ°í ½ÃÀÛÇÏ¸é ÁÁÀ»µí.
-        // °¢ Å×¸¶ÀÇ Á¤º¸´Â ¾î¶»°Ô ¾ò¾î¿Ã°ÍÀÎ°¡?
+        // ì¥ì°©ë˜ì–´ ìˆëŠ”ê±° ë³´ì—¬ì£¼ê³  ì‹œì‘í•˜ë©´ ì¢‹ì„ë“¯.
+        // ê° í…Œë§ˆì˜ ì •ë³´ëŠ” ì–´ë–»ê²Œ ì–»ì–´ì˜¬ê²ƒì¸ê°€?
         int checkIdx = idx;
         if (isNext)
             checkIdx++;
@@ -105,10 +105,10 @@ public class ClosetThemeInit : MonoBehaviour
         ThemeUI themeUI = themeViews[checkIdx].GetComponentInChildren<ThemeUI>();
         Theme theme = themeUI.InitTheme();
 
-        // À¯Àú°¡ ÇØ´ç themeÀ» °¡Áö°í ÀÖÁö ¾Ê´Ù¸é null
+        // ìœ ì €ê°€ í•´ë‹¹ themeì„ ê°€ì§€ê³  ìˆì§€ ì•Šë‹¤ë©´ null
         if (theme == null)
         {
-            // ÇÑ ´Ü°è ÀÌÀüÀÌ³ª ´ÙÀ½ °ÍÀ» °Ë»ç.
+            // í•œ ë‹¨ê³„ ì´ì „ì´ë‚˜ ë‹¤ìŒ ê²ƒì„ ê²€ì‚¬.
             return CheckTheme(checkIdx, isNext);
         }
         else
@@ -131,11 +131,11 @@ public class ClosetThemeInit : MonoBehaviour
         for(int i =0; i < GlobalValue.themeList.Count; i++)
         {
             int themeIdx = i;
-            Debug.LogWarning("¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ¤Ğ");
+            Debug.LogWarning("ã… ã… ã… ã… ã… ã… ã… ã… ã… ã… ã… ã… ã… ã… ã… ã… ã… ã… ");
 
             Addressables.InstantiateAsync("ThemeUI/UIView-" + GlobalValue.themeList[themeIdx].name + ".prefab", themeListTr).Completed += (obj) =>
             {
-                Debug.LogWarning("-------------------------------------------¿Ö¿Û");
+                Debug.LogWarning("-------------------------------------------ì™œì™±");
                 themeViews.Add(obj.Result.GetComponent<UIView>());
                 obj.Result.GetComponentInChildren<ThemeUI>().isCloset = true;
                 InitTheme();
@@ -143,7 +143,7 @@ public class ClosetThemeInit : MonoBehaviour
         }
     }
 
-    public void InitTheme() // ¿ÊÀå ÁøÀÔ½Ã ÀåÂøÇÑ Å×¸¶ º¸¿©ÁÖ±â
+    public void InitTheme() // ì˜·ì¥ ì§„ì…ì‹œ ì¥ì°©í•œ í…Œë§ˆ ë³´ì—¬ì£¼ê¸°
     {
         if (themeViews != null)
         { 
@@ -163,7 +163,7 @@ public class ClosetThemeInit : MonoBehaviour
                         selectedThemeId = themeUI.userTheme.no;
                         levelGaugeImg.fillAmount = (float)themeUI.userTheme.level / (float)themeUI.maxLevel;
 
-                        applyBtn.TextMeshProLabel.text = "Àû¿ëÁß";
+                        applyBtn.TextMeshProLabel.text = LocalizationTable.Get("game.theme.applying");
                         applyBtn.Interactable = false;
                         applyBtn.TextMeshProLabel.color = Color.blue;
 
@@ -190,22 +190,22 @@ public class ClosetThemeInit : MonoBehaviour
 
         if(themeUI.userTheme.isEquip)
         {
-            applyBtn.TextMeshProLabel.text = "Àû¿ëÁß";
+            applyBtn.TextMeshProLabel.text = LocalizationTable.Get("game.theme.applying");
             applyBtn.TextMeshProLabel.color = Color.blue;
             applyBtn.Interactable = false;
         }
         else
         {
-            applyBtn.TextMeshProLabel.text = "Å×¸¶Àû¿ë";
+            applyBtn.TextMeshProLabel.text = LocalizationTable.Get("game.theme.apply");
             applyBtn.Interactable = true;
             applyBtn.TextMeshProLabel.color = Color.black;
         }
 
         for (int i = 0; i < themeViews.Count; i++)
         {
-            // À¯Àú°¡ °¡Áö°í ÀÖÁö ¾ÊÀº Å×¸¶¶ó¸é ½ºÅµ.
+            // ìœ ì €ê°€ ê°€ì§€ê³  ìˆì§€ ì•Šì€ í…Œë§ˆë¼ë©´ ìŠ¤í‚µ.
 
-            // ¼±ÅÃÇÑ View º¸¿©ÁÖ±â
+            // ì„ íƒí•œ View ë³´ì—¬ì£¼ê¸°
             if (idx == i)
             {
                 themeViews[i].Show();
@@ -213,7 +213,7 @@ public class ClosetThemeInit : MonoBehaviour
                 // UpgradeInit
                 ThemeUpgradeInit(themeUI.userTheme);
             }
-            else // ³ª¸ÓÁö View ¼û±â±â
+            else // ë‚˜ë¨¸ì§€ View ìˆ¨ê¸°ê¸°
             {
                 themeViews[i].Hide();
             }
@@ -232,22 +232,22 @@ public class ClosetThemeInit : MonoBehaviour
 
         if (themeUI.userTheme.isEquip)
         {
-            applyBtn.TextMeshProLabel.text = "Àû¿ëÁß";
+            applyBtn.TextMeshProLabel.text = LocalizationTable.Get("game.theme.applying");
             applyBtn.TextMeshProLabel.color = Color.blue;
             applyBtn.Interactable = false;
         }
         else
         {
-            applyBtn.TextMeshProLabel.text = "Å×¸¶Àû¿ë";
+            applyBtn.TextMeshProLabel.text = LocalizationTable.Get("game.theme.apply");
             applyBtn.Interactable = true;
             applyBtn.TextMeshProLabel.color = Color.black;
         }
 
         for (int i = 0; i < themeViews.Count; i++)
         {
-            // À¯Àú°¡ °¡Áö°í ÀÖÁö ¾ÊÀº Å×¸¶¶ó¸é ½ºÅµ.
+            // ìœ ì €ê°€ ê°€ì§€ê³  ìˆì§€ ì•Šì€ í…Œë§ˆë¼ë©´ ìŠ¤í‚µ.
 
-            // ¼±ÅÃÇÑ View º¸¿©ÁÖ±â
+            // ì„ íƒí•œ View ë³´ì—¬ì£¼ê¸°
             if (idx == i)
             {
                 themeViews[i].Show();
@@ -255,14 +255,14 @@ public class ClosetThemeInit : MonoBehaviour
                 // UpgradeInit
                 ThemeUpgradeInit(themeUI.userTheme);
             }
-            else // ³ª¸ÓÁö View ¼û±â±â
+            else // ë‚˜ë¨¸ì§€ View ìˆ¨ê¸°ê¸°
             {
                 themeViews[i].Hide();
             }
         }
     }
 
-    // Å×¸¶ ±³Ã¼ ¿äÃ»
+    // í…Œë§ˆ êµì²´ ìš”ì²­
     IEnumerator IRequestEquipTheme()
     {
         WWWForm form = new WWWForm();
@@ -281,14 +281,14 @@ public class ClosetThemeInit : MonoBehaviour
             if (sz.Contains("Success"))
             {
                 StartCoroutine(IGetUserTheme());
-                applyBtn.TextMeshProLabel.text = "Àû¿ëÁß";
+                applyBtn.TextMeshProLabel.text = LocalizationTable.Get("game.theme.applying");
                 applyBtn.TextMeshProLabel.color = Color.blue;
                 applyBtn.Interactable = false;
             }
         }
     }
 
-    // À¯Àú°¡ °¡Áö°í ÀÖ´Â Å×¸¶Á¤º¸ °¡Á®¿À±â.
+    // ìœ ì €ê°€ ê°€ì§€ê³  ìˆëŠ” í…Œë§ˆì •ë³´ ê°€ì ¸ì˜¤ê¸°.
     IEnumerator IGetUserTheme()
     {
         WWWForm form = new WWWForm();
@@ -333,11 +333,11 @@ public class ClosetThemeInit : MonoBehaviour
 
                 StartCoroutine(IGetUserData());
             }
-            // Å×¸¶ ÀåÂøÇÏ±â
+            // í…Œë§ˆ ì¥ì°©í•˜ê¸°
         }
     }
 
-    #region Å×¸¶ ¾÷±×·¹ÀÌµå ºÎºĞ
+    #region í…Œë§ˆ ì—…ê·¸ë ˆì´ë“œ ë¶€ë¶„
     int curUserThemeID = -1;
     int themeUpgradePrice = -1;
     int themeUpgradePayment = -1;
@@ -345,12 +345,12 @@ public class ClosetThemeInit : MonoBehaviour
 
     void ThemeUpgradeInit(UserTheme userTheme)
     {
-        int themeLevel = 0;         // ÇöÀç ·¹º§
-        curUserThemeID = -1;        // Theme °íÀ¯ ¾ÆÀÌµğ
-        themeUpgradePrice = -1;     // ¾÷±×·¹ÀÌµå °¡°İ
-        themeUpgradePayment = -1;   // ÀçÈ­ÀÇ Á¾·ù ¿©ºÎ Int°ª
+        int themeLevel = 0;         // í˜„ì¬ ë ˆë²¨
+        curUserThemeID = -1;        // Theme ê³ ìœ  ì•„ì´ë””
+        themeUpgradePrice = -1;     // ì—…ê·¸ë ˆì´ë“œ ê°€ê²©
+        themeUpgradePayment = -1;   // ì¬í™”ì˜ ì¢…ë¥˜ ì—¬ë¶€ Intê°’
 
-        // ÇöÀç º¸°í ÀÖ´Â Å×¸¶ÀÇ ¾÷±×·¹ÀÌµå Á¤º¸¸¦ º¸¿©ÁÜ.
+        // í˜„ì¬ ë³´ê³  ìˆëŠ” í…Œë§ˆì˜ ì—…ê·¸ë ˆì´ë“œ ì •ë³´ë¥¼ ë³´ì—¬ì¤Œ.
         themeLevel = userTheme.level;
         //themeLevelText.text = "Lv " + themeLevel;
         curUserThemeID = userTheme.no;
@@ -366,13 +366,13 @@ public class ClosetThemeInit : MonoBehaviour
             if (GlobalValue.userData.talent >= themeUpgradePrice)
             {
                 levelUpBtn.Interactable = true;
-                levelUpBtn.TextMeshProLabel.text = "·¹º§¾÷";
+                levelUpBtn.TextMeshProLabel.text = LocalizationTable.Get("friend.levelup_btn");
                 levelUpBtn.TextMeshProLabel.color = Color.black;
             }
             else
             {
                 levelUpBtn.Interactable = false;
-                levelUpBtn.TextMeshProLabel.text = "ÀçÈ­ºÎÁ·";
+                levelUpBtn.TextMeshProLabel.text = LocalizationTable.Get("game.label.insufficient_funds");
                 levelUpBtn.TextMeshProLabel.color = Color.red;
             }
         }
@@ -387,13 +387,13 @@ public class ClosetThemeInit : MonoBehaviour
             if (GlobalValue.userData.talent >= themeUpgradePrice)
             {
                 levelUpBtn.Interactable = true;
-                levelUpBtn.TextMeshProLabel.text = "·¹º§¾÷";
+                levelUpBtn.TextMeshProLabel.text = LocalizationTable.Get("friend.levelup_btn");
                 levelUpBtn.TextMeshProLabel.color = Color.black;
             }
             else
             {
                 levelUpBtn.Interactable = false;
-                levelUpBtn.TextMeshProLabel.text = "ÀçÈ­ºÎÁ·";
+                levelUpBtn.TextMeshProLabel.text = LocalizationTable.Get("game.label.insufficient_funds");
                 levelUpBtn.TextMeshProLabel.color = Color.red;
             }
         }
@@ -408,13 +408,13 @@ public class ClosetThemeInit : MonoBehaviour
             if (GlobalValue.userData.talent >= themeUpgradePrice)
             {
                 levelUpBtn.Interactable = true;
-                levelUpBtn.TextMeshProLabel.text = "·¹º§¾÷";
+                levelUpBtn.TextMeshProLabel.text = LocalizationTable.Get("friend.levelup_btn");
                 levelUpBtn.TextMeshProLabel.color = Color.black;
             }
             else
             {
                 levelUpBtn.Interactable = false;
-                levelUpBtn.TextMeshProLabel.text = "ÀçÈ­ºÎÁ·";
+                levelUpBtn.TextMeshProLabel.text = LocalizationTable.Get("game.label.insufficient_funds");
                 levelUpBtn.TextMeshProLabel.color = Color.red;
             }
         }
@@ -429,13 +429,13 @@ public class ClosetThemeInit : MonoBehaviour
             if (GlobalValue.userData.talent >= themeUpgradePrice)
             {
                 levelUpBtn.Interactable = true;
-                levelUpBtn.TextMeshProLabel.text = "·¹º§¾÷";
+                levelUpBtn.TextMeshProLabel.text = LocalizationTable.Get("friend.levelup_btn");
                 levelUpBtn.TextMeshProLabel.color = Color.black;
             }
             else
             {
                 levelUpBtn.Interactable = false;
-                levelUpBtn.TextMeshProLabel.text = "ÀçÈ­ºÎÁ·";
+                levelUpBtn.TextMeshProLabel.text = LocalizationTable.Get("game.label.insufficient_funds");
                 levelUpBtn.TextMeshProLabel.color = Color.red;
             }
         }
@@ -447,12 +447,12 @@ public class ClosetThemeInit : MonoBehaviour
             levelUpExpenseText.text = "Lv Max";
 
             levelUpBtn.Interactable = false;
-            levelUpBtn.TextMeshProLabel.text = "ÃÖ´ë·¹º§";
+            levelUpBtn.TextMeshProLabel.text = LocalizationTable.Get("game.label.max_level");
             levelUpBtn.TextMeshProLabel.color = Color.blue;
         }
     }
 
-    // ¼­¹ö¿¡ Å×¸¶ ¾÷±×·¹ÀÌµå ¿äÃ»ÇÏ±â.
+    // ì„œë²„ì— í…Œë§ˆ ì—…ê·¸ë ˆì´ë“œ ìš”ì²­í•˜ê¸°.
     IEnumerator IRequestUpgradeTheme()
     {
         if (isNetworking == true)
@@ -487,7 +487,7 @@ public class ClosetThemeInit : MonoBehaviour
 
             if (sz.Contains("Success"))
             {
-                // Å×¸¶ Á¤º¸ ´Ù½Ã ¹Ş¾Æ¿À±â -> À¯Àú µ· ¹Ş¾Æ¿À±â
+                // í…Œë§ˆ ì •ë³´ ë‹¤ì‹œ ë°›ì•„ì˜¤ê¸° -> ìœ ì € ëˆ ë°›ì•„ì˜¤ê¸°
                 StartCoroutine(IGetUserTheme());
             }
             else
@@ -531,7 +531,7 @@ public class ClosetThemeInit : MonoBehaviour
             else
                 isNetworking = false;
 
-            // ÀçÈ­, ·¹º§, °æÇèÄ¡ »õ·Î°íÄ§
+            // ì¬í™”, ë ˆë²¨, ê²½í—˜ì¹˜ ìƒˆë¡œê³ ì¹¨
             FindObjectOfType<Closet>().RefreshUserMoney();
             GlobalValue.NotifyCurrencyUpdated();
             //ThemeUpgradeInit();

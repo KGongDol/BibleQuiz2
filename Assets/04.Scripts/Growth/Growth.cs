@@ -106,7 +106,7 @@ public class Growth : MonoBehaviour
         {
             UserTheme userTheme = GlobalValue.userThemeList[i];
 
-            // Âø¿ëÁßÀÎ Å×¸¶¶ó¸é...
+            // ì°©ìš©ì¤‘ì¸ í…Œë§ˆë¼ë©´...
             if(userTheme.isEquip)
             {
                 themeLevel = userTheme.level;
@@ -244,11 +244,11 @@ public class Growth : MonoBehaviour
         { 
             if(GlobalValue.userData.level >= curDeskCount * 10)
             {
-                buyConditionText.text = "±¸¸ÅÁ¶°Ç <color=green>Lv " + (curDeskCount * 10) + "</color>";
+                buyConditionText.text = LocalizationTable.Get("friend.buy_condition_label") + " <color=green>Lv " + (curDeskCount * 10) + "</color>";
             }
             else
             {
-                buyConditionText.text = "±¸¸ÅÁ¶°Ç <color=red>Lv " + (curDeskCount * 10) + "</color>";
+                buyConditionText.text = LocalizationTable.Get("friend.buy_condition_label") + " <color=red>Lv " + (curDeskCount * 10) + "</color>";
             }
         }
         else
@@ -332,7 +332,7 @@ public class Growth : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // Å×¸¶ Á¤º¸ ´Ù½Ã ¹Ş¾Æ¿À±â -> À¯Àú µ· ¹Ş¾Æ¿À±â
+                // í…Œë§ˆ ì •ë³´ ë‹¤ì‹œ ë°›ì•„ì˜¤ê¸° -> ìœ ì € ëˆ ë°›ì•„ì˜¤ê¸°
                 StartCoroutine(IGetUserTheme());
             }
             else
@@ -430,7 +430,7 @@ public class Growth : MonoBehaviour
             else
                 isNetworking = false;
 
-            // ÀçÈ­, ·¹º§, °æÇèÄ¡ »õ·Î°íÄ§
+            // ì¬í™”, ë ˆë²¨, ê²½í—˜ì¹˜ ìƒˆë¡œê³ ì¹¨
             userTalentText.text = GlobalValue.userData.talent.ToString("#,##0");
             userHeartText.text = GlobalValue.userData.heart.ToString("#,##0");
             GlobalValue.NotifyCurrencyUpdated();

@@ -35,7 +35,7 @@ public class DeleteAccount : MonoBehaviour
 
     void Update()
     {
-        if (inputField.text == "°èÁ¤»èÁ¦µ¿ÀÇ")
+        if (inputField.text == "ê³„ì •ì‚­ì œë™ì˜")
         {
             okBtn.Interactable = true;
         }
@@ -62,7 +62,7 @@ public class DeleteAccount : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // °èÁ¤»èÁ¦¿¡ ¼º°øÇß½À´Ï´Ù. ÆË¾÷¶ç¿ì±â
+                // ê³„ì •ì‚­ì œì— ì„±ê³µí–ˆìŠµë‹ˆë‹¤. íŒì—…ë„ìš°ê¸°
                 UIPopup popup = UIPopup.GetPopup("DeleteAccountAlarm");
                 if(popup != null)
                 {
@@ -71,7 +71,7 @@ public class DeleteAccount : MonoBehaviour
             }
             else
             {
-                // ½ÇÆĞÇß½À´Ï´Ù. ¸Ş¼¼Áö ¶ç¿ì±â
+                // ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤. ë©”ì„¸ì§€ ë„ìš°ê¸°
             }
         }
         else

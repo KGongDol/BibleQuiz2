@@ -23,7 +23,7 @@ public class ReviewPopup : MonoBehaviour
 #if UNITY_ANDROID
             GoogleReview.Instance?.GooglePlayReview();
 #elif UNITY_IOS
-            Application.OpenURL("https://apps.apple.com/app/id<YOUR_APP_ID>");
+            Application.OpenURL("https://apps.apple.com/app/id6762119440");
 #endif
 
             string prevVal = GameManager.Instance.heartText.text;
@@ -34,7 +34,7 @@ public class ReviewPopup : MonoBehaviour
                 GameManager.Instance.GetQuizHeart(50, GameManager.Instance.lobbyHeartImg.transform, GameManager.Instance.heartText, result, GameManager.Instance.quizTalentEmitterPos);
             }
 
-            // ���
+            // 기록
             PlayerPrefs.SetInt("Review", 1);
 
             popup.Hide();

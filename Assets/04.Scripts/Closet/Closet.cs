@@ -29,7 +29,7 @@ public class Closet : MonoBehaviour
     public UIButton shirtBtn;
     public UIButton pantsBtn;
     public UIButton shoesBtn;
-    public UIButton applyBtn; // �� �ٲ۰� �����ϴ� ��ư
+    public UIButton applyBtn; // 옷 바꾼거 적용하는 버튼
     public UIButton accessoryBtn;
     public UIButton effectBtn;
 
@@ -75,10 +75,10 @@ public class Closet : MonoBehaviour
     public Sprite[] friendOnOffSprites;
     public Sprite[] profileOnOffSprites;
 
-    [Header("��ü ��ư ��������Ʈ")]
+    [Header("교체 버튼 스프라이트")]
     public Sprite[] changeButtonSprites;
 
-    [Header("Dummy �� Image")]
+    [Header("Dummy 옷 Image")]
     public Image eyeImage;
     public Image lipImage;
     public Image hairImage;
@@ -93,7 +93,7 @@ public class Closet : MonoBehaviour
 
     public RectTransform bodyRect;
 
-    [Header("�Ǻ� Image")]
+    [Header("피부 Image")]
     public Image headImage;
     public Image bodyImage;
     public Image legImage;
@@ -119,7 +119,7 @@ public class Closet : MonoBehaviour
     public Image eyeColorBtnImg;
     public Image lipColorBtnImg;
 
-    [Header("���� ����")]
+    [Header("유저 정보")]
     public TextMeshProUGUI nickName;
     public Image expGague;
     public TextMeshProUGUI levelText;
@@ -127,7 +127,7 @@ public class Closet : MonoBehaviour
     public TextMeshProUGUI talentText;
     public TextMeshProUGUI commuText;
 
-    [Header("������ �̹���")]
+    [Header("프로필 이미지")]
     public Image headSkinImg;
     public Image bodySkinImg;
 
@@ -140,25 +140,25 @@ public class Closet : MonoBehaviour
     public Image eyeProfileImg;
     public Image lipProfileImg;
 
-    // �Ǻλ�
+    // 피부색
     int skinColor = 1;
-    // ȫä��
+    // 홍채색
     int eyeColor = 1;
-    // �Լ���
+    // 입술색
     int lipColor = 1;
 
-    [Header("��Ÿ")]
+    [Header("기타")]
     public GameObject characterCardPrefab;
     public RectTransform itemContent;
 
-    // Dummy�� ������ ������ ���� �Ÿ����ϱ�
-    public RectTransform clothViewBackRect; // �Ƿ� ����Ʈ ����� Rect
-    public RectTransform skinColorListRect; // �Ǻμ��� ��ũ���� Rect
+    // Dummy의 사이즈 조절을 위한 거리구하기
+    public RectTransform clothViewBackRect; // 의류 리스트 배경의 Rect
+    public RectTransform skinColorListRect; // 피부선택 스크롤의 Rect
     public RectTransform dummyTr;
     internal List<UserItem> selectedItemList = new List<UserItem>();
-    internal List<int> releasedItemList = new List<int>();  // �ٸ� ������ ����, ���Ǵ� ���� �״�� �����ϱ�.
+    internal List<int> releasedItemList = new List<int>();  // 다른 성별의 상의, 하의는 착용 그대로 유지하기.
 
-    bool isFirstEnt = true; // Closet ��������
+    bool isFirstEnt = true; // Closet 최초진입
 
     ItemType selType = ItemType.hair;
 
@@ -166,7 +166,7 @@ public class Closet : MonoBehaviour
 
     public GameAbilityText abt;
 
-    bool selGender = GlobalValue.userData.gender; // ������ �ǻ� ���� (true�� ����, false�� ����) ó�� ���۽ÿ��� ������ �ǻ���
+    bool selGender = GlobalValue.userData.gender; // 선택한 의상 성별 (true면 남자, false면 여자) 처음 시작시에는 착용한 의상설정
 
     List<GameObject> effectList = new List<GameObject>();
 
@@ -174,7 +174,7 @@ public class Closet : MonoBehaviour
     {
         DummySizeInit();
 
-        selGender = GlobalValue.userData.gender; // ������ �ǻ� ���� (true�� ����, false�� ����) ó�� ���۽ÿ��� ������ �ǻ���
+        selGender = GlobalValue.userData.gender; // 선택한 의상 성별 (true면 남자, false면 여자) 처음 시작시에는 착용한 의상설정
 
         RefreshUserMoney();
         ProfileInit();
@@ -190,7 +190,7 @@ public class Closet : MonoBehaviour
         selectedItemList = new List<UserItem>();
         RefreshItemList();
 
-        // ���Խ� ��������
+        // 진입시 젠더설정
         skinColor = GlobalValue.userData.skinColor;
         ChangeSkinColor(GlobalValue.userData.skinColor, selGender);
 
@@ -203,12 +203,16 @@ public class Closet : MonoBehaviour
         closetGraphCtrl.GoToNodeByName("Item");
 
         if(!GlobalValue.userData.removeAd)
+#if !UNITY_IOS
             transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, GoogleAdmob.bannerHeight);
+#else
+            transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
+#endif
         else
             transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
     }
 
-    // ���Ǹ� �����ϰ� ���� ī�װ����� �Ѿ�µ� ���� �̸����Ⱑ ��ҵǴ� ���
+    // 상의를 선택하고 하의 카테고리로 넘어갔는데 상의 미리보기가 취소되는 경우
 
     private void Start()
     {
@@ -252,7 +256,7 @@ public class Closet : MonoBehaviour
             }
         });
 
-        #region ��ư ����Լ�
+        #region 버튼 대기함수
         skinBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             skinOnOffImg.sprite = skinOnOffSprites[1];
@@ -351,8 +355,8 @@ public class Closet : MonoBehaviour
                 itemList[i] = selectedItemList[i].no;
             }
 
-            // selGender�� �ƹ�Ÿ �����ϱ�.
-            // ���ǿ� ���Ǵ� ���� �������� �ƴ� ������ �������� �������� �ѱ��
+            // selGender로 아바타 설정하기.
+            // 상의와 하의는 현재 선택중이 아닌 성별의 착용중인 아이템을 넘기기
 
             applyBtn.gameObject.SetActive(false);
             StartCoroutine(IUpdateEquipCloth(itemList, releasedItemList));
@@ -466,11 +470,11 @@ public class Closet : MonoBehaviour
     //    }
     //}
 
-    // ȭ�� ũ�⿡ ���߾� ���� ������ ����
+    // 화면 크기에 맞추어 더미 사이즈 조절
     void DummySizeInit()
     {
-        // �ϴ��� �Ƿ���� ����� ������κ��� �Ǻ� ���򸮽�Ʈ �ϴܱ����� �Ÿ�
-        //float factor = Screen.height / 1920; // MasterCanvas�� CanvasScaler Ref Resolution ���ذ��� FHD �̹Ƿ� ���� �ػ󵵿� �°� ������� ����
+        // 하단의 의류목록 배경의 상단으로부터 피부 색깔리스트 하단까지의 거리
+        //float factor = Screen.height / 1920; // MasterCanvas의 CanvasScaler Ref Resolution 기준값이 FHD 이므로 현재 해상도에 맞게 계수값을 구함
         float canvasHeight = GameObject.Find("MasterCanvas").GetComponent<RectTransform>().sizeDelta.y;
         float dist = (canvasHeight + skinColorListRect.anchoredPosition.y - clothViewBackRect.rect.yMax);
         float size = dist * 0.7f;
@@ -485,17 +489,17 @@ public class Closet : MonoBehaviour
         commuText.text = GlobalValue.userData.church;
     }
 
-    #region ī�װ��� ��ư �׷� ��������Ʈ ����ġ �Լ���
-    // �Ǻ� ���� ��ư �׷��� ��������Ʈ ����ġ.
+    #region 카테고리 버튼 그룹 스프라이트 스위치 함수들
+    // 피부 색상값 버튼 그룹의 스프라이트 스위치.
     void SkinColorBtnsSpriteSwitch(ItemType itemType)
     {
         // Skin Color Set
         if (itemType == ItemType.hair)
         {
-            // ��ư ǥ�� On/Off
+            // 버튼 표시 On/Off
             skinColorBtnImg.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
 
-            // ���� ǥ�� On/Off
+            // 부위 표시 On/Off
             skinColorImg.sprite = hairSprs[1];
         }
         else
@@ -507,10 +511,10 @@ public class Closet : MonoBehaviour
         // Eye Color Set
         if (itemType == ItemType.eye)
         {
-            // ��ư ǥ�� On/Off
+            // 버튼 표시 On/Off
             eyeColorBtnImg.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
 
-            // ���� ǥ�� On/Off
+            // 부위 표시 On/Off
             eyeColorImg.sprite = eyeSprs[1];
         }
         else
@@ -522,10 +526,10 @@ public class Closet : MonoBehaviour
         // Lip Color Set
         if (itemType == ItemType.lip)
         {
-            // ��ư ǥ�� On/Off
+            // 버튼 표시 On/Off
             lipColorBtnImg.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
 
-            // ���� ǥ�� On/Off
+            // 부위 표시 On/Off
             lipColorImg.sprite = lipSprs[1];
         }
         else
@@ -535,15 +539,15 @@ public class Closet : MonoBehaviour
         }
     }
 
-    // �Ƿ� ī�װ��� ��ư �׷��� ��������Ʈ�� ����ġ�ϱ�.
+    // 의류 카테고리 버튼 그룹의 스프라이트를 스위치하기.
     void BtnsSpriteSwitch(ItemType itemType)
     {
         if(itemType == ItemType.eye)
         {
-            // ��ư ǥ�� On/Off
+            // 버튼 표시 On/Off
             eyeBtnImg.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
 
-            // ���� ǥ�� On/Off
+            // 부위 표시 On/Off
             eyeImg.sprite = eyeSprs[1];
         }
         else
@@ -631,7 +635,7 @@ public class Closet : MonoBehaviour
     }
     #endregion
 
-    #region �Ǻ�/��/�Լ� ���� ���� �Լ�
+    #region 피부/눈/입술 색깔 변경 함수
     void ChangeSkinColor(int skinColor, bool gender)
     {
         string genderPath = "Male";
@@ -639,13 +643,13 @@ public class Closet : MonoBehaviour
 
         if (gender == true)
         {
-            // �����ϰ��
+            // 남자일경우
             genderPath = "Male";
         }
         else
             genderPath = "Female";
 
-        // �Ӹ� ����
+        // 머리 설정
         bodyPath = "Skin/Stand/Head/Head_" + skinColor + ".png";
         Addressables.LoadAssetAsync<Sprite>(bodyPath).Completed += (spr) =>
         {
@@ -655,7 +659,7 @@ public class Closet : MonoBehaviour
             headImage.sprite = spr.Result;
         };
 
-        // ��ü ����
+        // 상체 설정
         bodyPath = "Skin/Stand/" + genderPath + "/Body/Body_" + skinColor + ".png";
         Addressables.LoadAssetAsync<Sprite>(bodyPath).Completed += (spr) =>
         {
@@ -665,7 +669,7 @@ public class Closet : MonoBehaviour
             bodyImage.sprite = spr.Result;
         };
 
-        // ��ü ����
+        // 하체 설정
         bodyPath = "Skin/Stand/" + genderPath + "/Leg/Leg_" + skinColor + ".png";
         Addressables.LoadAssetAsync<Sprite>(bodyPath).Completed += (spr) =>
         {
@@ -764,7 +768,7 @@ public class Closet : MonoBehaviour
 
         int child = itemContent.childCount;
         releasedItemList.Clear();
-        // �κ��丮 �ʱ�ȭ
+        // 인벤토리 초기화
         for(int i =0; i < child; i++)
         {
             Destroy(itemContent.GetChild(i).gameObject);
@@ -776,29 +780,29 @@ public class Closet : MonoBehaviour
 
             ItemCardNode node = null;
 
-            // ������ ī��� ������ ī�װ����� ��ġ�� ����...
-            if (userItem.itemType == selType || (selType == ItemType.shirt && userItem.itemType == ItemType.tightShirt)) // ���⼭�� �Ǽ��縮 ����
+            // 아이템 카드는 선택한 카테고리와 일치할 때만...
+            if (userItem.itemType == selType || (selType == ItemType.shirt && userItem.itemType == ItemType.tightShirt)) // 여기서는 악세사리 제외
             {
-                // ���ǿ� ������ ��쿡��...
+                // 상의와 하의의 경우에는...
                 if(selType == ItemType.shirt || selType == ItemType.pants)
                 {
-                    // ������ �����Ͽ� �ν��Ͻ�
+                    // 성별을 구분하여 인스턴싱
                     if (GlobalValue.userItemList[i].gender == selGender)
                     {
-                        // ������ ī�� �ν��Ͻ�
+                        // 아이템 카드 인스턴스
                         node = Instantiate(characterCardPrefab, itemContent).GetComponent<ItemCardNode>();
                         node.userItem = userItem;
                     }
                 }
-                else // �������� ��� ������ �������� �ʰ� �ν��Ͻ�
+                else // 나머지의 경우 성별을 구분하지 않고 인스턴스
                 {
-                    // ������ ī�� �ν��Ͻ� (����Ʈ�� ���⿡ ����)
+                    // 아이템 카드 인스턴스 (이펙트도 여기에 포함)
                     node = Instantiate(characterCardPrefab, itemContent).GetComponent<ItemCardNode>();
 
                     node.userItem = userItem;
                 }
 
-                // ���� ����
+                // 장착 여부
                 if(node != null)
                 {
                     if(node.userItem.isEquip)
@@ -808,14 +812,14 @@ public class Closet : MonoBehaviour
                 }
             }
 
-            // �Ǽ����� ����
+            // 악세서리 범위
             if (selType == ItemType.accessory && ((int)userItem.itemType > 10 && (int)userItem.itemType < 20))
             {
-                // ������ ī�� �ν��Ͻ�
+                // 아이템 카드 인스턴스
                 node = Instantiate(characterCardPrefab, itemContent).GetComponent<ItemCardNode>();
                 node.userItem = userItem;
 
-                // ���� ����
+                // 장착 여부
                 if (node.userItem.isEquip)
                     node.equipmentText.gameObject.SetActive(true);
                 else
@@ -824,7 +828,7 @@ public class Closet : MonoBehaviour
 
             Item matchingItem = new Item();
 
-            // ���������ۿ� �ش��ϴ� "������ ����" ã��
+            // 유저아이템에 해당하는 "아이템 정보" 찾기
             for (int j =0; j < GlobalValue.productList.Count; j++)
             {
                 if(userItem.itemId == GlobalValue.productList[j].no)
@@ -842,7 +846,7 @@ public class Closet : MonoBehaviour
                 }
             }
 
-            // ���ҽ� ������ ��� ���ϱ�
+            // 리소스 가져올 경로 정하기
             string typePath = "";
             Image tempImg = null;
 
@@ -897,7 +901,7 @@ public class Closet : MonoBehaviour
                 tempImg = lipImage;
             }
 
-            // ��������Ʈ ���ҽ� ��������
+            // 스프라이트 리소스 가져오기
             string itemPath = GlobalValue.charStandPath + typePath + matchingItem.path;
 
             if(matchingItem.itemType == ItemType.eye)
@@ -909,7 +913,7 @@ public class Closet : MonoBehaviour
                 itemPath += "_" + lipColor;
             }
 
-            // ������ ī��
+            // 아이템 카드
             if (node != null)
             {
                 if(matchingItem.itemType != ItemType.effect)
@@ -927,9 +931,9 @@ public class Closet : MonoBehaviour
                     node.headImg.SetActive(false);
                     node.bodyImg.SetActive(false);
                     node.legImg.SetActive(false);
-                    // ����Ʈ�� ���
+                    // 이펙트일 경우
                     GlobalValue globalValue = FindObjectOfType<GlobalValue>();
-                    node.itemImage.gameObject.SetActive(false); // ���� �̹��� ����
+                    node.itemImage.gameObject.SetActive(false); // 기존 이미지 끄기
 
                     foreach (AssetReferenceGameObject effect in globalValue.effectUI_Front_Prefabs_Ref)
                     {
@@ -1000,14 +1004,14 @@ public class Closet : MonoBehaviour
                 node.type = matchingItem.itemType;
             }
 
-            // �԰��ִ� ������ �ƹ�Ÿ ����
-            // But!! �̹� selectedItemList�� ���� ������ �������� �ִٸ� �߰����� �ʴ´�.
+            // 입고있던 옷으로 아바타 설정
+            // But!! 이미 selectedItemList에 같은 유형의 아이템이 있다면 추가하지 않는다.
             if (userItem.isEquip)
             {
-                bool isDo = true;    // ����Ƽ�忡 �̹� ���� ������ �׸��� �ִ���
-                bool isExist = false; // ����Ƽ�忡 �̹� �ش� �׸��� �ִ���
+                bool isDo = true;    // 셀렉티드에 이미 같은 유형의 항목이 있는지
+                bool isExist = false; // 셀렉티드에 이미 해당 항목이 있는지
 
-                // �̹� ���� �����ε� �ٸ� �������� ���õǾ� �ִ��� �˻�
+                // 이미 같은 유형인데 다른 아이템이 선택되어 있는지 검사
                 for (int j =0; j<selectedItemList.Count; j++)
                 {
                     if(selectedItemList[j].itemType == userItem.itemType || (selectedItemList[j].itemType == ItemType.shirt && userItem.itemType == ItemType.tightShirt)
@@ -1015,7 +1019,7 @@ public class Closet : MonoBehaviour
                     {
                         if(userItem.no != selectedItemList[j].no)
                         {
-                            isDo = false; // false��� �ƹ�Ÿ�� �� ���������� �ٲ��ְų� ���õƴٴ� �׵θ� ǥ�ø� ���ѵ� �ȴ�.
+                            isDo = false; // false라면 아바타를 이 아이템으로 바꿔주거나 선택됐다는 테두리 표시를 안켜도 된다.
                         }
 
                         isExist = true;
@@ -1024,7 +1028,7 @@ public class Closet : MonoBehaviour
 
                 if (tempImg != null || matchingItem.itemType == ItemType.effect)
                 {
-                    // ���ǿ� ������ ��� ���� �����ؼ� �Ա�.
+                    // 상의와 하의인 경우 성별 구분해서 입기.
                     if (userItem.itemType == ItemType.shirt || userItem.itemType == ItemType.tightShirt || userItem.itemType == ItemType.pants)
                     {
                         if(selGender == userItem.gender && isDo)
@@ -1037,19 +1041,19 @@ public class Closet : MonoBehaviour
                                 tempImg.sprite = spr.Result;
                             };
                         }
-                        // �ٸ� ������ ���� ���Ǵ� ������ �����ϱ� ����.
+                        // 다른 성별의 상의 하의는 장착을 유지하기 위함.
                         else if(selGender != userItem.gender)
                         {
                             releasedItemList.Add(userItem.no);
                         }
 
-                        // Ÿ��Ʈ ������ �������� ���� �ö�;� ��.
+                        // 타이트 셔츠가 바지보다 위로 올라와야 함.
                         if (userItem.itemType == ItemType.tightShirt && userItem.isEquip && selGender == userItem.gender && isDo)
                         {
                             bodyRect.SetSiblingIndex(2);
                         }
 
-                        // �׳� ������ �������� �Ʒ��� �������� ��.
+                        // 그냥 셔츠가 바지보다 아래로 내려가야 함.
                         if (userItem.itemType == ItemType.shirt && userItem.isEquip && selGender == userItem.gender && isDo)
                         {
                             bodyRect.SetSiblingIndex(3);
@@ -1057,7 +1061,7 @@ public class Closet : MonoBehaviour
                     }
                     else
                     { 
-                        // ������ ��� ��忡 ��������Ʈ �ֱ�
+                        // 아이템 목록 노드에 스프라이트 넣기
                         if (isDo)
                         {
                             if ((int)userItem.itemType >= 10 && (int)userItem.itemType < 20)
@@ -1105,7 +1109,7 @@ public class Closet : MonoBehaviour
                                                 string key = handle.Result[i].PrimaryKey;
 
                                                 if(key.Contains(matchingItem.path + "_Front"))
-                                                {
+                                                { 
                                                     Addressables.InstantiateAsync(key, effectFront).Completed += (obj) =>
                                                     {
                                                         if (obj.Status != AsyncOperationStatus.Succeeded) return;
@@ -1190,13 +1194,13 @@ public class Closet : MonoBehaviour
                     }
                 }
 
-                // ������ ��� ����Ƽ�忡 �ڵ����� �־��ִ� ���.
-                // - ó�� ���忡 ������ ���.
-                // - ������ �ٲ۰��.
+                // 장착된 장비를 셀렉티드에 자동으로 넣어주는 경우.
+                // - 처음 옷장에 진입한 경우.
+                // - 성별을 바꾼경우.
                 if(isExist == false)
                 {
-                    // �׼�����, ����Ʈ�� ������ �������� �ǻ��� ������� ���ø�Ͽ� �ֱ� ( 0=���, 1=����, 2=����, 3=�Ź� )
-                    // But!! �̹� selectedItemList�� ���� ������ �������� �ִٸ� �߰����� �ʴ´�.
+                    // 액세서리, 이펙트를 제외한 장착중인 의상은 순서대로 선택목록에 넣기 ( 0=헤어, 1=상의, 2=하의, 3=신발 )
+                    // But!! 이미 selectedItemList에 같은 유형의 아이템이 있다면 추가하지 않는다.
                     if ((selectedItemList.Count > (int)userItem.itemType || (userItem.itemType == ItemType.tightShirt && selectedItemList.Count > 1)) && userItem.itemType != ItemType.accessory 
                         && userItem.itemType != ItemType.glasses && userItem.itemType != ItemType.earing && userItem.itemType != ItemType.painting &&
                         userItem.itemType != ItemType.lip && userItem.itemType != ItemType.eye
@@ -1232,7 +1236,7 @@ public class Closet : MonoBehaviour
                         else
                         {
                             if(isFirstEnt)
-                                selectedItemList.Add(userItem); // �׼������� �׳� ���� ...
+                                selectedItemList.Add(userItem); // 액세서리는 그냥 넣자 ...
                         }
                     }
 
@@ -1257,7 +1261,7 @@ public class Closet : MonoBehaviour
         isFirstEnt = false;
     }
 
-    // ������ ī�� ������ ��� �׵θ� ����� ����Ʈ ����
+    // 아이템 카드 선택할 경우 테두리 변경과 리스트 변경
     public bool ModifySelectedItemList(ItemCardNode cardNode)
     {
         bool isFind = false;
@@ -1272,14 +1276,14 @@ public class Closet : MonoBehaviour
 
         for (int i = 0; i < selectedItemList.Count; i++)
         {
-            // �̹� ������ �׼������� ȿ���� �ٽ� ������ ���� ���� �����ϱ�
+            // 이미 선택한 액세서리나 효과를 다시 눌렀을 때는 착용 해제하기
             if(selectedItemList[i] == cardNode.userItem && (int)cardNode.userItem.itemType > 10)
             {
-                // ������ �׵θ� ����
+                // 아이템 테두리 끄기
                 cardNode.selectedBorder.SetActive(false);
                 selectedItemList.RemoveAt(i);
 
-                // �Ǽ����� �� ȿ�� ������Ʈ ����
+                // 악세서리 및 효과 오브젝트 끄기
                 if (cardNode.userItem.itemType == ItemType.glasses)
                 {
                     glassesImage.sprite = null;
@@ -1312,12 +1316,12 @@ public class Closet : MonoBehaviour
                 return true;
             }
 
-            // ���� ������ ������ ã��
+            // 같은 종류의 아이템 찾기
             if (selectedItemList[i].itemType == cardNode.userItem.itemType ||
                 ((int)selectedItemList[i].itemType == 1 && (int)cardNode.userItem.itemType == 4) ||
                 ((int)selectedItemList[i].itemType == 4 && (int)cardNode.userItem.itemType == 1))
             {
-                // ã�Ҵٸ� ���� ���õ� ������ �׵θ� ����
+                // 찾았다면 기존 선택된 아이템 테두리 끄기
                 int cardCount = itemContent.childCount;
 
                 for (int j = 0; j < cardCount; j++)
@@ -1326,15 +1330,15 @@ public class Closet : MonoBehaviour
                     node.selectedBorder.SetActive(false);
                 }
 
-                // ������ ������ �׵θ� �ѱ�
+                // 선택한 아이템 테두리 켜기
                 cardNode.selectedBorder.SetActive(true);
                 isFind = true;
 
-                // ����Ʈ ����
+                // 리스트 변경
                 selectedItemList[i] = cardNode.userItem;
             }
         }
-        // ��ü ����
+        // 상체 설정
         bodyPath = "Skin/Stand/" + genderPath + "/Body/Body_" + skinColor + ".png";
         Addressables.LoadAssetAsync<Sprite>(bodyPath).Completed += (spr) =>
         {
@@ -1343,7 +1347,7 @@ public class Closet : MonoBehaviour
                 Addressables.Release(bodyImage.sprite);
             bodyImage.sprite = spr.Result;
         };
-        // ��ü ����
+        // 하체 설정
         bodyPath = "Skin/Stand/" + genderPath + "/Leg/Leg_" + skinColor + ".png";
         Addressables.LoadAssetAsync<Sprite>(bodyPath).Completed += (spr) =>
         {
@@ -1353,12 +1357,12 @@ public class Closet : MonoBehaviour
             legImage.sprite = spr.Result;
         };
 
-        // ���� �������� �������� ��� ����Ʈ���� ī�װ����� ã�� ���ߴٸ� ���� �߰��ϱ�
+        // 만약 착용중인 아이템이 없어서 리스트에서 카테고리를 찾지 못했다면 새로 추가하기
         if (!isFind)
         {
             selectedItemList.Add(cardNode.userItem);
 
-            // �׵θ� �ѱ�
+            // 테두리 켜기
             cardNode.selectedBorder.SetActive(true);
         }
 
@@ -1367,16 +1371,16 @@ public class Closet : MonoBehaviour
         return false;
     }
 
-    // ������ �� �� ������� ���� ��� ���� ��ư Ȱ��ȭ
+    // 선택한 옷 중 변경사항 있을 경우 적용 버튼 활성화
     public void CheckChanges()
     {
         bool existChanges = false;
 
-        // ĳ������ ������ �����ߴٸ�...
+        // 캐릭터의 성별을 변경했다면...
         if (GlobalValue.userData.gender != selGender)
             existChanges = true;
 
-        // ���� ������ ������ ����� ���������� ���� �������� �ִٸ� ���� ��ư Ȱ��ȭ
+        // 만약 선택한 아이템 목록중 장착중이지 않은 아이템이 있다면 적용 버튼 활성화
         foreach (UserItem node in selectedItemList)
         {
             if(!node.isEquip)
@@ -1386,15 +1390,15 @@ public class Closet : MonoBehaviour
             }
         }
 
-        // Ȥ�� �������� �������� ���ø�Ͽ� ���ٸ� ���� ��ư Ȱ��ȭ
+        // 혹은 장착중인 아이템이 선택목록에 없다면 적용 버튼 활성화
         foreach(UserItem node in GlobalValue.userItemList)
         {
-            // ���� ���� ��������
+            // 장착 중인 아이템이
             if (node.isEquip)
             {
                 bool isExist = false;
 
-                // ���ø�� ��
+                // 선택목록 중
                 for (int i =0; i< selectedItemList.Count; i++)
                 {
                     if(node.no == selectedItemList[i].no)
@@ -1411,7 +1415,7 @@ public class Closet : MonoBehaviour
                     }
                 }
 
-                // ���ٸ�
+                // 없다면
                 if(isExist == false)
                 {
                     existChanges = true;
@@ -1580,22 +1584,22 @@ public class Closet : MonoBehaviour
         }
     }
 
-    // ���� ���� �ǻ� ������Ʈ �ϱ� ( ���� ������ ������ ���̵� ��� �������� )
-    public IEnumerator IUpdateEquipCloth(int[] itemId, List<int> released) // released�� ���� ������ ���� �ݴ����� ����, ���Ǵ�. ��ü ���� �����ϰ� �ٽ� �����ϴ� ����.
+    // 유저 착용 의상 업데이트 하기 ( 현재 적용할 아이템 아이디 모두 가져오기 )
+    public IEnumerator IUpdateEquipCloth(int[] itemId, List<int> released) // released는 현재 선택한 성별 반대쪽의 상의, 하의다. 전체 착용 해제하고 다시 착용하는 원리.
     {
 
         WWWForm form = new WWWForm();
-        // ���� Identity
+        // 유저 Identity
         form.AddField("Input_userNo", GlobalValue.userData.no);
         form.AddField("Input_count", itemId.Length);
         form.AddField("Input_eyeColor", eyeColor);
         form.AddField("Input_lipColor", lipColor);
         form.AddField("Input_skinColor", skinColor);
 
-        // false�� ���� -> 1
+        // false면 여자 -> 1
         if (selGender == false)
             form.AddField("Input_SelGender", 1);
-        else // true�� ���� -> 0
+        else // true면 남자 -> 0
             form.AddField("Input_SelGender", 0);
 
         for (int i =0; i<itemId.Length; i++)
@@ -1606,16 +1610,16 @@ public class Closet : MonoBehaviour
         }
 
         form.AddField("Input_releaseCount", released.Count);
-        // ������ ������
+        // 해제할 아이템
         for(int i =0; i < released.Count; i++)
         {
             string tempFieldStr = "Input_released_" + i;
             form.AddField(tempFieldStr, released[i]);
         }
 
-        // ���� ������ �� ĳ���� �������� isEquip�� ��� ���� (0)
+        // 유저 아이템 중 캐릭터 아이템의 isEquip을 모두 해제 (0)
 
-        // �ش� �������� isEquip�� 1�� ����
+        // 해당 아이템의 isEquip을 1로 설정
 
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.UpdateEquipClothUrl, form);
 
@@ -1650,7 +1654,7 @@ public class Closet : MonoBehaviour
                 }
 
                 RefreshItemList();
-                // ��������Ʈ ��ü
+                // 스프라이트 교체
                 //GlobalValue.myCharName = spriteName;
                 //GameObject.Find("GameManager").GetComponent<GameManager>().SetCharacterSprite();
                 GlobalValue.userData.eyeColor = eyeColor;

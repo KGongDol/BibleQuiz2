@@ -8,11 +8,12 @@ using UnityEngine.Networking;
 using SimpleJSON;
 using System.Text.RegularExpressions;
 
+#if UNITY_ANDROID
 using Google.Play.AppUpdate;
 using Google.Play.Common;
-
 using GooglePlayGames;
 using GooglePlayGames.BasicApi;
+#endif
 
 using UnityEngine.AddressableAssets;
 using System.Linq;
@@ -21,7 +22,9 @@ using System.IO;
 public class TitleManager : MonoBehaviour
 {
     // 구글 스토어 업데이트 자동감지
+#if UNITY_ANDROID
     AppUpdateManager appUpdateManager;
+#endif
 
     public UIButton bellBtn;
 
@@ -133,6 +136,9 @@ public class TitleManager : MonoBehaviour
     internal string email;
     internal AccountType acType;
 
+    [Header("언어 선택 오버레이")]
+    public GameObject selectLanguageOverlay;
+
     [Header("Label")]
     public GameObject dlcPatchPanel;
     public TextMeshProUGUI patchSizeText;
@@ -164,6 +170,10 @@ public class TitleManager : MonoBehaviour
 
     bool isAddressableServer = true;
 
+    // 씬 전환 후 비동기 콜백이 발화하지 않도록 하는 guard 플래그
+    bool _titleSceneAlive = true;
+    void OnDestroy() { _titleSceneAlive = false; }
+
     private void OnApplicationPause(bool pause)
     {
         if (pause)
@@ -191,6 +201,9 @@ public class TitleManager : MonoBehaviour
         dlcPatchPanel.SetActive(false);
         dlcDownloadStatePanel.SetActive(false);
         #endregion
+
+        if (selectLanguageOverlay != null)
+            selectLanguageOverlay.SetActive(PlayerPrefs.GetInt("Language", (int)Language.None) == (int)Language.None);
     }
 
     private void Start()
@@ -258,7 +271,7 @@ public class TitleManager : MonoBehaviour
 
         assignNickNameBtn.onClick.AddListener(() =>
         {
-            // 계정 등록 절차
+            Debug.Log("[DEBUG] 버튼 클릭됨. 코루틴 시작 시도!");
             StartCoroutine(IRegistAccountNew(id, acType, nickNameIF.text, email));
         });
 
@@ -507,7 +520,7 @@ public class TitleManager : MonoBehaviour
     IEnumerator RefreshCatalogsThenCheck()
     {
         dlcDownloadStatePanel.SetActive(true);
-        downloadPercentageText.text = "업데이트 확인 중...";
+        downloadPercentageText.text = LocalizationTable.Get("title.download.checking");
         downloadGaugeImg.fillAmount = 0f;
 
         // 1. 서버 카탈로그 해시 변경 여부 확인
@@ -518,7 +531,7 @@ public class TitleManager : MonoBehaviour
             && checkHandle.Result != null && checkHandle.Result.Count > 0)
         {
             Debug.Log($"[Addressable] 카탈로그 {checkHandle.Result.Count}개 변경 감지 → 업데이트");
-            downloadPercentageText.text = "콘텐츠 업데이트 중...";
+            downloadPercentageText.text = LocalizationTable.Get("title.download.updating");
 
             // 2. 변경된 카탈로그만 내려받아 적용 (에셋 번들 자체는 아직 X)
             var updateHandle = Addressables.UpdateCatalogs(checkHandle.Result, false);
@@ -579,7 +592,7 @@ public class TitleManager : MonoBehaviour
             // 추가 패키지 다운로드 패널 띄우기
             dlcPatchPanel.SetActive(true);
             Debug.Log("Download Size: " + patchSize);
-            patchSizeText.text = "추가 리소스 크기: " + GetFileSize(patchSize);
+            patchSizeText.text = LocalizationTable.Get("title.download.size_fmt", GetFileSize(patchSize));
         }
         else
         {
@@ -662,18 +675,16 @@ public class TitleManager : MonoBehaviour
     {
         Debug.LogWarning("패치중...");
 
-        var total = 0f;
-
         while (true)
         {
-            total += patchMap.Sum(tmp => tmp.Value);
-            Debug.Log("patchMap = " + patchMap.Sum(tmp => tmp.Value));
-            Debug.Log("Total = " + total);
-            
+            long downloaded = patchMap.Sum(tmp => tmp.Value);
+
             // 다운로드 게이지와 퍼센트 텍스트
-            downloadGaugeImg.fillAmount = total / patchSize;
-            downloadPercentageText.text = (int)((total / patchSize) * 100.0f) + " %";
-            if (total == patchSize)
+            float ratio = patchSize > 0 ? (float)downloaded / patchSize : 1f;
+            downloadGaugeImg.fillAmount = ratio;
+            downloadPercentageText.text = (int)(ratio * 100f) + " %";
+
+            if (downloaded >= patchSize)
             {
                 // 패치 완료 -> 로그인으로...
                 dlcDownloadStatePanel.SetActive(false);
@@ -682,13 +693,13 @@ public class TitleManager : MonoBehaviour
                 break;
             }
 
-            total = 0f;
             yield return new WaitForEndOfFrame();
         }
     }
 #endregion
 
 #region 업데이트 확인
+#if UNITY_ANDROID
     IEnumerator CheckForUpdate()
     {
         appUpdateManager = new AppUpdateManager();
@@ -765,6 +776,7 @@ public class TitleManager : MonoBehaviour
         }
 
     }
+#endif // UNITY_ANDROID
 #endregion
 
     // 모든 플랫폼 로그인 세팅
@@ -945,7 +957,15 @@ public class TitleManager : MonoBehaviour
 #region Apple 로그인
     void InitializeAppleLogin()
     {
-        AppleSignInManager.Instance?.Initialize();
+        if (AppleSignInManager.Instance == null)
+        {
+            Debug.LogError("[Apple] AppleSignInManager가 씬에 없습니다.");
+            if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(true);
+            if (signGoogleBtn != null) signGoogleBtn.gameObject.SetActive(false);
+            return;
+        }
+
+        AppleSignInManager.Instance.Initialize();
 
         AppleSignInManager.Instance.OnLoginSuccess = (userId, identityToken) =>
         {
@@ -961,8 +981,24 @@ public class TitleManager : MonoBehaviour
         {
             AppleSignInManager.Instance.TryQuickLogin(
                 savedId,
-                onSuccess: () => { if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(false); },
-                onFail: () => { if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(true); }
+                onSuccess: () =>
+                {
+                    // 비동기 콜백이 씬 전환 후 발화할 수 있으므로 guard 확인
+                    if (!_titleSceneAlive) return;
+
+                    Debug.Log("[Apple] 자동로그인: 저장된 ID로 계정 체크");
+                    id     = savedId;
+                    acType = AccountType.Apple;
+                    GlobalValue.userData.id     = id;
+                    GlobalValue.userData.acType = acType;
+                    if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(false);
+                    StartCoroutine(IAccountCheck(id, AccountType.Apple));
+                },
+                onFail: () =>
+                {
+                    if (!_titleSceneAlive) return;
+                    if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(true);
+                }
             );
         }
         else
@@ -987,16 +1023,18 @@ public class TitleManager : MonoBehaviour
             string sz = enc.GetString(www.downloadHandler.data);
             Debug.Log("[Apple] 서버 응답: " + sz);
 
-            if (sz.Contains("Success"))
+            if (sz.Contains("Token is Valid"))
             {
                 var N = SimpleJSON.JSON.Parse(sz);
-                id    = N["data"]["id"];
-                email = N["data"]["email"];
+                id     = N["apple_user_id"];
+                email  = N["email"];
+                acType = AccountType.Apple;
+                GlobalValue.userData.acType = acType;
                 StartCoroutine(IAccountCheck(id, AccountType.Apple));
             }
             else
             {
-                Debug.LogError("[Apple] 토큰 검증 실패");
+                Debug.LogError("[Apple] 토큰 검증 실패: " + sz);
                 if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(true);
             }
         }
@@ -1043,12 +1081,15 @@ public class TitleManager : MonoBehaviour
 
 #if UNITY_IOS
                 if (signAppleBtn != null) signAppleBtn.gameObject.SetActive(false);
+                PlayerPrefs.SetInt("AutoLogin", 1);
 #else
                 signGoogleBtn.gameObject.SetActive(false);
 #endif
 
                 // 닉네임 가져오기
                 var N                           = JSON.Parse(sz);
+                GlobalValue.userData.id         = id;
+                GlobalValue.userData.acType     = acType;
                 GlobalValue.userData.nickName   = N["data"]["nickname"];
                 GlobalValue.userData.no         = N["data"]["no"];
                 string getNick = N["data"]["nickname"];
@@ -1063,8 +1104,8 @@ public class TitleManager : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning("startBtn true");
-                    startBtn.gameObject.SetActive(true);
+                    Debug.LogWarning("로그인 완료 → 게임씬 진입");
+                    LoadingSceneManager.LoadScene("03.Game");
                 }
             }
             else if(sz.Contains("UnRegistered"))
@@ -1096,10 +1137,18 @@ public class TitleManager : MonoBehaviour
                 }
             }
             else
-                Instantiate(accessErrorInfo, canvasTr);
+            {
+                Debug.LogError("[AccountCheck] 예상 외 응답 (code=" + www.responseCode + "): " + sz);
+                AccessErrorMsg aem = Instantiate(accessErrorInfo, canvasTr).GetComponent<AccessErrorMsg>();
+                aem.message = "서버 오류가 발생했습니다.\n(" + www.responseCode + ")\n" + sz.Substring(0, Mathf.Min(sz.Length, 100));
+            }
         }
         else
-            Instantiate(accessErrorInfo, canvasTr);
+        {
+            Debug.LogError("[AccountCheck] 네트워크 오류: " + www.error + " (code=" + www.responseCode + ")");
+            AccessErrorMsg aem = Instantiate(accessErrorInfo, canvasTr).GetComponent<AccessErrorMsg>();
+            aem.message = "서버 오류 " + www.responseCode + "\n" + www.error;
+        }
     }
 
 #region 로그인
@@ -1221,7 +1270,7 @@ public class TitleManager : MonoBehaviour
             {
                 // 정규식 닉네임 매치되지 않는 경우
                 nickNameWarningTxt.gameObject.SetActive(true);
-                nickNameWarningTxt.text = "너무 짧습니다.";
+                nickNameWarningTxt.text = LocalizationTable.Get("nickname.too_short");
                 nickNameIF.image.color = disableColor;
                 return false;
             }
@@ -1229,7 +1278,7 @@ public class TitleManager : MonoBehaviour
             {
                 // 정규식 닉네임 매치되지 않는 경우
                 nickNameWarningTxt.gameObject.SetActive(true);
-                nickNameWarningTxt.text = "너무 깁니다.";
+                nickNameWarningTxt.text = LocalizationTable.Get("nickname.too_long");
                 nickNameIF.image.color = disableColor;
                 return false;
             }
@@ -1251,7 +1300,7 @@ public class TitleManager : MonoBehaviour
             {
                 // 정규식 닉네임 매치되지 않는 경우
                 nickNameWarningTxt.gameObject.SetActive(true);
-                nickNameWarningTxt.text = "숫자로 시작하지 않는 한글 및 영문 대소문자";
+                nickNameWarningTxt.text = LocalizationTable.Get("nickname.invalid");
                 nickNameIF.image.color = disableColor;
                 return false;
             }
@@ -1262,9 +1311,10 @@ public class TitleManager : MonoBehaviour
 
     IEnumerator IRegistAccountNew(string id, AccountType acType, string nickName, string email)
     {
+        Debug.Log("[DEBUG] IRegistAccountNew 시작됨!"); // <--- 이거 추가!
         if (string.IsNullOrWhiteSpace(nickName))
         {
-            Instantiate(warningMsgPrefab, canvasTr).GetComponent<WarningMessageFade>().warningMsg.text = "부적절한 닉네임입니다.";
+            Instantiate(warningMsgPrefab, canvasTr).GetComponent<WarningMessageFade>().warningMsg.text = LocalizationTable.Get("nickname.inappropriate");
             yield break;
         }
 
@@ -1273,7 +1323,10 @@ public class TitleManager : MonoBehaviour
         form.AddField("Input_Id", id);
         form.AddField("Input_AcType", (int)acType);
         form.AddField("Input_NickName", nickName);
-        form.AddField("Input_Email", email);
+
+        string finalEmail = string.IsNullOrEmpty(email) ? "no_email@apple.com" : email;
+        form.AddField("Input_Email", finalEmail);
+        Debug.Log("[DEBUG] 서버로 전송할 이메일: " + finalEmail);
 
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.registAccountNewUrl, form);
 
@@ -1286,35 +1339,44 @@ public class TitleManager : MonoBehaviour
 
             if(sz.Contains("Regist Account Successfully"))
             {
+                Debug.Log("[DEBUG] 계정등록 성공!");
                 var N = JSON.Parse(sz);
 
                 // 유저 등록 성공
                 nickNamePanel.SetActive(false);
 
-                WarningMessageFade wmsg = Instantiate(warningMsgPrefab, GameObject.Find("Canvas").transform).GetComponent<WarningMessageFade>();
-                wmsg.warningMsg.text = "계정 등록에 성공했습니다.\n버튼을 눌러 시작해주세요!";
                 GlobalValue.userData.nickName = nickName;
                 GlobalValue.userData.id = id;
                 GlobalValue.userData.no = N["data"].AsInt;
-                startBtn.gameObject.SetActive(true);
+                LoadingSceneManager.LoadScene("03.Game");
             }
             else if(sz.Contains("Override"))
             {
+                Debug.Log("[DEBUG] 닉네임 중복 ㅠ");
+
                 // 닉네임 중복
                 WarningMessageFade wmsg = Instantiate(warningMsgPrefab, GameObject.Find("Canvas").transform).GetComponent<WarningMessageFade>();
-                wmsg.warningMsg.text = "닉네임이 중복되었습니다!";
+                wmsg.warningMsg.text = LocalizationTable.Get("nickname.duplicate");
             }
             else if(sz.Contains("Nick is empty"))
             {
+                Debug.Log("[DEBUG] 닉네임 비어있어요!");
+
                 WarningMessageFade wmsg = Instantiate(warningMsgPrefab, GameObject.Find("Canvas").transform).GetComponent<WarningMessageFade>();
-                wmsg.warningMsg.text = "죄송합니다.\n닉네임을 등록하는 과정에서 오류가 발생했습니다.\n다시 시도해주시기 바랍니다.";
+                wmsg.warningMsg.text = LocalizationTable.Get("error.nickname_register");
             }
             else
             {
+                Debug.Log("[DEBUG] 오류: " + sz.ToString());
+
                 // 유저 등록 실패
                 WarningMessageFade wmsg = Instantiate(warningMsgPrefab, GameObject.Find("Canvas").transform).GetComponent<WarningMessageFade>();
-                wmsg.warningMsg.text = "계정등록 중 오류가 발생했습니다.\n다시 시도해주세요!";
+                wmsg.warningMsg.text = LocalizationTable.Get("error.account");
             }
+        }
+        else
+        {
+            Debug.Log("[Debug] " + www.error.ToString() );
         }
     }
 
@@ -1410,7 +1472,7 @@ public class TitleManager : MonoBehaviour
             if (sz.Contains("NickName already exist"))
             {
                 // 중복되는 닉네임일 경우
-                nickNameWarningTxt.text = "이미 존재하는 닉네임 입니다.";
+                nickNameWarningTxt.text = LocalizationTable.Get("nickname.duplicate");
                 nickNameIF.image.color = disableColor;
                 isOverlapNick = true;
                 nickCheckCo = null;
@@ -1419,7 +1481,7 @@ public class TitleManager : MonoBehaviour
             else if (sz.Contains("It is usable NickName"))
             {
                 // 사용가능한 닉네임일 경우
-                nickNameWarningTxt.text = "사용 가능한 닉네임 입니다.";
+                nickNameWarningTxt.text = LocalizationTable.Get("nickname.available");
                 nickNameIF.image.color = enableColor;
                 isOverlapNick = false;
                 nickCheckCo = null;

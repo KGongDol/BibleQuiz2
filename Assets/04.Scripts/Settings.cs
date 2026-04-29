@@ -13,7 +13,7 @@ using SimpleJSON;
 
 public class Settings : MonoBehaviour
 {
-    [Header("ī�װ��� ��ư")]
+    [Header("카테고리 버튼")]
     public UIButton gameSettingBtn;
     public UIButton accountSettingBtn;
     public Sprite selectedSpr;
@@ -21,9 +21,16 @@ public class Settings : MonoBehaviour
     public GameObject gameSettingObj;
     public GameObject accountSettingObj;
 
-    [Header("���� ���� �κ�")]
+    [Header("게임 설정 부분")]
     public UIButton muteToggle;
     public GameObject muteCheckMark;
+
+    [Header("언어 설정")]
+    public GameObject languageGroup;
+    public UIButton langKoreanBtn;
+    public UIButton langEnglishBtn;
+    public UIButton langChineseBtn;
+    public UIButton langJapaneseBtn;
 
     public RectTransform contentRect;
 
@@ -47,19 +54,21 @@ public class Settings : MonoBehaviour
 
     public GameObject fontSizeGroup;
 
-    [Header("���� ���� �κ�")]
+    [Header("계정 설정 부분")]
     public TextMeshProUGUI userCodeText;
     public UIButton userCodeCopyBtn;
     public UIButton logoutBtn;
     public UIButton deleteAccountBtn;
 
+#if !UNITY_IOS
     public TMP_InputField couponIF;
     public UIButton couponSubmitBtn;
+#endif
 
-    public UIButton helpBtn;        // ����
-    public UIButton inquiryBtn;     // ���ǻ���
-    public UIButton privacyBtn;     // ��������ó����ħ
-    public UIButton serviceTermBtn; // �����̿���
+    public UIButton helpBtn;        // 도움말
+    public UIButton inquiryBtn;     // 문의사항
+    public UIButton privacyBtn;     // 개인정보처리방침
+    public UIButton serviceTermBtn; // 서비스이용약관
 
     public GameObject msgPanel;
 
@@ -74,7 +83,7 @@ public class Settings : MonoBehaviour
 
     private void Start()
     {
-        // �ʱ�ȭ
+        // 초기화
         gameSettingObj.SetActive(true);
         accountSettingObj.SetActive(false);
         gameSettingBtn.GetComponent<Image>().sprite = selectedSpr;
@@ -82,7 +91,7 @@ public class Settings : MonoBehaviour
         gameSettingBtn.TextMeshProLabel.color = Color.white;
         accountSettingBtn.TextMeshProLabel.color = new Color(45/255.0f, 45/255.0f, 48/255.0f);
 
-        userCodeText.text = "�����ڵ�: " + GlobalValue.userData.id;
+        userCodeText.text = "유저코드: " + GlobalValue.userData.id;
 
         helpBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
@@ -122,19 +131,19 @@ public class Settings : MonoBehaviour
         });
 
         HeartGenerator heartGenerator = FindObjectOfType<HeartGenerator>();
+        bool isInQuiz = false;
         if (heartGenerator != null)
         {
-            if (heartGenerator.graphCtrl.GraphModel.ActiveNode.Name == "Lobby" || FindObjectOfType<HeartGenerator>().graphCtrl.GraphModel.ActiveNode.Name == "Main")
-            {
-                quizStopBtn.gameObject.SetActive(false);
-            }
-            else if (heartGenerator.graphCtrl.GraphModel.ActiveNode.Name == "Quiz")
-            {
-                quizStopBtn.gameObject.SetActive(true);
-            }
+            string nodeName = heartGenerator.graphCtrl.GraphModel.ActiveNode.Name;
+            isInQuiz = nodeName == "Quiz";
+
+            quizStopBtn.gameObject.SetActive(isInQuiz);
         }
         else
             quizStopBtn.gameObject.SetActive(false);
+
+        if (languageGroup != null)
+            languageGroup.SetActive(!isInQuiz);
 
         quizStopBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
@@ -196,7 +205,7 @@ public class Settings : MonoBehaviour
             AppleSignInManager.Instance?.Logout();
 #endif
 
-            // id 초기화
+            // id 변수 비우기
             TitleManager titleManager = FindObjectOfType<TitleManager>();
             if (titleManager != null)
             {
@@ -227,13 +236,13 @@ public class Settings : MonoBehaviour
         {
             if (!GlobalValue.g_MuteAudio)
             {
-                // ���Ұ�
+                // 음소거
                 GlobalValue.g_MuteAudio = true;
                 muteCheckMark.SetActive(true);
             }
             else
             {
-                // ���Ұ� ����
+                // 음소거 해제
                 GlobalValue.g_MuteAudio = false;
                 muteCheckMark.SetActive(false);
             }
@@ -264,7 +273,7 @@ public class Settings : MonoBehaviour
 
             SetVolume();
 
-            // BGM�� BGM ���̱�
+            // BGM의 BGM 줄이기
             PlayerPrefs.SetFloat("BgmVolume", GlobalValue.g_BgmVolume);
         });
 
@@ -315,12 +324,18 @@ public class Settings : MonoBehaviour
             PlayerPrefs.SetInt("QuizFontSize", GlobalValue.g_FontSize);
         });
 
+        // 언어 버튼
+        langKoreanBtn.OnClick.OnTrigger.Event.AddListener(()  => SetLanguage(Language.Korean));
+        langEnglishBtn.OnClick.OnTrigger.Event.AddListener(() => SetLanguage(Language.English));
+        langChineseBtn.OnClick.OnTrigger.Event.AddListener(()  => SetLanguage(Language.ChineseTraditional));
+        langJapaneseBtn.OnClick.OnTrigger.Event.AddListener(() => SetLanguage(Language.Japanese));
+
         vibrationBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // ������ �����ִٸ�...
+            // 진동이 켜져있다면...
             if(GlobalValue.g_Vibration)
             {
-                // ��������
+                // 진동끄기
                 vibrationHandle.anchoredPosition = new Vector2(-69, vibrationHandle.anchoredPosition.y);
                 vibrationFilled.SetActive(false);
                 GlobalValue.g_Vibration = false;
@@ -328,7 +343,7 @@ public class Settings : MonoBehaviour
             }
             else
             {
-                // �����ѱ�
+                // 진동켜기
                 vibrationHandle.anchoredPosition = new Vector2(69, vibrationHandle.anchoredPosition.y);
                 vibrationFilled.SetActive(true);
                 GlobalValue.g_Vibration = true;
@@ -346,10 +361,12 @@ public class Settings : MonoBehaviour
             }
         });
 
+#if !UNITY_IOS
         couponSubmitBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             StartCoroutine(ISubmitCoupon());
         });
+#endif
 
         privacyBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
@@ -392,6 +409,36 @@ public class Settings : MonoBehaviour
             vibrationHandle.anchoredPosition = new Vector2(-69, vibrationHandle.anchoredPosition.y);
             vibrationFilled.SetActive(false);
         }
+
+        RefreshLangButtons(GlobalValue.g_Language);
+    }
+
+    void SetLanguage(Language lang)
+    {
+        LanguageManager.SetLanguage(lang);
+        RefreshLangButtons(lang);
+        var gv = FindObjectOfType<GlobalValue>();
+        if (gv != null) gv.StartCoroutine(gv.IGetBibleQuizRequest());
+    }
+
+    void RefreshLangButtons(Language lang)
+    {
+        if (langKoreanBtn == null || langEnglishBtn == null || langChineseBtn == null || langJapaneseBtn == null)
+            return;
+
+        SetLangBtnState(langKoreanBtn,  lang == Language.Korean);
+        SetLangBtnState(langEnglishBtn, lang == Language.English);
+        SetLangBtnState(langChineseBtn, lang == Language.ChineseTraditional);
+        SetLangBtnState(langJapaneseBtn,lang == Language.Japanese);
+    }
+
+    void SetLangBtnState(UIButton btn, bool selected)
+    {
+        var img = btn.GetComponent<UnityEngine.UI.Image>();
+        if (img != null) img.sprite = selected ? selectedSpr : unselectedSpr;
+
+        var label = btn.GetComponentInChildren<TMPro.TMP_Text>();
+        if (label != null) label.color = selected ? Color.white : new Color(45/255f, 45/255f, 48/255f);
     }
 
     void SetVolume()
@@ -400,7 +447,7 @@ public class Settings : MonoBehaviour
         {
             if(globalValue != null)
             {
-                // ������ ����
+                // 마스터 볼륨
                 globalValue.bcMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
                 globalValue.doozyMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
                 // BGM
@@ -411,7 +458,7 @@ public class Settings : MonoBehaviour
             }
             else
             {
-                // ������ ����
+                // 마스터 볼륨
                 bcMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
                 doozyMixer.SetFloat("Master", GlobalValue.g_MasterVolume);
                 // BGM
@@ -425,7 +472,7 @@ public class Settings : MonoBehaviour
         {
             if(globalValue != null)
             {
-                // ������ ����
+                // 마스터 볼륨
                 globalValue.bcMixer.SetFloat("Master", -80.0f);
                 globalValue.doozyMixer.SetFloat("Master", -80.0f);
                 // BGM
@@ -436,7 +483,7 @@ public class Settings : MonoBehaviour
             }
             else
             {
-                // ������ ����
+                // 마스터 볼륨
                 bcMixer.SetFloat("Master", -80.0f);
                 doozyMixer.SetFloat("Master", -80.0f);
                 // BGM
@@ -448,6 +495,7 @@ public class Settings : MonoBehaviour
         }
     }
 
+#if !UNITY_IOS
     IEnumerator ISubmitCoupon()
     {
         WWWForm form = new WWWForm();
@@ -469,55 +517,56 @@ public class Settings : MonoBehaviour
 
             if(sz.Contains("RemoveAd"))
             {
-                // ���������� ���
+                // 광고제거의 경우
                 couponIF.text = "";
 
-                // �������Ű� �Ϸ�Ǿ����� Ÿ��Ʋ ȭ������ ����
+                // 광고제거가 완료되었으며 타이틀 화면으로 가기
                 UIPopup popup = UIPopup.GetPopup("RemoveAdConfirm");
                 if(popup != null)
                 {
                     popup.Show();
                     RemoveAdConfirm confirm = popup.GetComponent<RemoveAdConfirm>();
-                    confirm.titleText.text = "�������� �Ϸ�!";
-                    confirm.guideText.text = "�������Ű� �Ϸ�Ǿ����ϴ�.\n�������� ��� ������ ���ŵ˴ϴ�.\nȮ�ι�ư�� ������ ���� ������Ʈ�� ���� Ÿ��Ʋ ȭ������ �̵��մϴ�.";
+                    confirm.titleText.text = "광고제거 완료!";
+                    confirm.guideText.text = "광고제거가 완료되었습니다.\n이제부터 모든 광고가 제거됩니다.\n확인버튼을 누르면 계정 업데이트를 위해 타이틀 화면으로 이동합니다.";
                 }
             }
             else if(sz.Contains("Success"))
             {
-                // �Ϲ� ����
+                // 일반 보상
                 couponIF.text = "";
 
-                // ��ƼŬ ����Ʈ & ���� ���� ����(�ǻ�, ģ��)
+                // 파티클 이펙트 & 유저 정보 갱신(의상, 친구)
                 StartCoroutine(IGetUserData());
                 WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-                wm.message = "���� ������ ���޵Ǿ����ϴ�.";
+                wm.message = "쿠폰 보상이 지급되었습니다.";
             }
             else if(sz.Contains("Alreay Removed"))
             {
-                // ���� ���Ű� �̹� �� ����
+                // 광고 제거가 이미 된 상태
                 WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-                wm.message = "�̹� ������ ���ŵ� �����̹Ƿ� ���� ����� ��ҵǾ����ϴ�.";
+                wm.message = "이미 광고가 제거된 계정이므로 쿠폰 사용이 취소되었습니다.";
             }
             else if(sz.Contains("Wrong Serial"))
             {
-                // �߸��� �ø��� �ѹ�
+                // 잘못된 시리얼 넘버
                 WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-                wm.message = "�߸��� �����ڵ� �Դϴ�.";
+                wm.message = "잘못된 쿠폰코드 입니다.";
             }
             else if(sz.Contains("Expired Coupon"))
             {
-                // ������ ��� ������ ����
+                // 쿠폰이 모두 소진된 상태
                 WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-                wm.message = "����� �����Դϴ�.";
+                wm.message = "만료된 쿠폰입니다.";
             }
             else if(sz.Contains("Already Used"))
             {
-                // ������ ��� ������ ����
+                // 쿠폰이 모두 소진된 상태
                 WarningMassege wm = Instantiate(msgPanel, GameObject.Find("PopupCanvas").transform).GetComponent<WarningMassege>();
-                wm.message = "�̹� ����� �����Դϴ�.";
+                wm.message = "이미 등록한 쿠폰입니다.";
             }
         }
     }
+#endif
 
     IEnumerator IGetUserData()
     {

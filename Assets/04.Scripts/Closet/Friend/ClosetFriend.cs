@@ -38,15 +38,15 @@ public class ClosetFriend : MonoBehaviour
     [Header("Friend Page Obj Prefab")]
     public GameObject friendPageObjPrefab;
 
-    [Header("¹èÄ¡µÈ Ä£±¸µé ¼ıÀÚ ÅØ½ºÆ®")]
+    [Header("ë°°ì¹˜ëœ ì¹œêµ¬ë“¤ ìˆ«ì í…ìŠ¤íŠ¸")]
     public TextMeshProUGUI assignedFriendNum;
 
     List<GameObject> friendPageObjList;
     List<Image> indicatorList;
 
-    public int pagePerFriend = 8; // ÆäÀÌÁöº° Ä£±¸ Ä«µå ¼ö
+    public int pagePerFriend = 8; // í˜ì´ì§€ë³„ ì¹œêµ¬ ì¹´ë“œ ìˆ˜
 
-    [Header("Ã¥»ó ±¸¸Å °ü·Ã º¯¼ö")]
+    [Header("ì±…ìƒ êµ¬ë§¤ ê´€ë ¨ ë³€ìˆ˜")]
     public TextMeshProUGUI deskPriceText;
     public GameObject[] deskCountGauge;
     public UIButton buyDeskBtn;
@@ -57,13 +57,13 @@ public class ClosetFriend : MonoBehaviour
 
     private void OnEnable()
     {
-        // »ó´Ü ¼¿·ºÆ®³ëµå ¼ÂÆÃ
+        // ìƒë‹¨ ì…€ë ‰íŠ¸ë…¸ë“œ ì…‹íŒ…
         InitSelectNode();
 
-        // Ä£±¸µé Ä«µå ¼ÂÆÃ
+        // ì¹œêµ¬ë“¤ ì¹´ë“œ ì…‹íŒ…
         InitFriendCardNode();
 
-        // Ã¥»ó ±¸¸Å °¡´ÉÇÑÁö ¼³Á¤
+        // ì±…ìƒ êµ¬ë§¤ ê°€ëŠ¥í•œì§€ ì„¤ì •
         DeskInit();
     }
 
@@ -92,7 +92,7 @@ public class ClosetFriend : MonoBehaviour
 
     private void Update()
     {
-        // ¹èÄ¡µÈ Ä£±¸µé ¼ıÀÚ ÅØ½ºÆ®
+        // ë°°ì¹˜ëœ ì¹œêµ¬ë“¤ ìˆ«ì í…ìŠ¤íŠ¸
         if (selectContentTr.childCount < GlobalValue.userData.deskCount-1)
         {
             assignedFriendNum.text = "<color=yellow>" + selectContentTr.childCount + "</color> / " + (GlobalValue.userData.deskCount-1).ToString("#,##0");
@@ -120,7 +120,7 @@ public class ClosetFriend : MonoBehaviour
             {
                 obj.Result.GetComponentInChildren<ThemeUI>().isCloset = false;
                 ThemeRefresh();
-                // ¹èÄ¡µÈ Ä£±¸µé Å×¸¶¿¡ ³Ö±â
+                // ë°°ì¹˜ëœ ì¹œêµ¬ë“¤ í…Œë§ˆì— ë„£ê¸°
                 if (themeIdx == GlobalValue.themeList.Count-1)
                     InitFriendAtClass();
             };
@@ -129,10 +129,10 @@ public class ClosetFriend : MonoBehaviour
 
     public void DeskInit()
     {
-        // ClosetFriend°¡ Enable µÉ ¶§¸¶´Ù È£Ãâ
-        // Ã¥»ó ±¸¸Å½Ã¸¶´Ù È£Ãâ
+        // ClosetFriendê°€ Enable ë  ë•Œë§ˆë‹¤ í˜¸ì¶œ
+        // ì±…ìƒ êµ¬ë§¤ì‹œë§ˆë‹¤ í˜¸ì¶œ
 
-        // ---------------------------------------------------------------------            Ã¥»óÀÌ ÇöÀç ¸î °³ÀÌ°í ¸î °³±îÁö ±¸¸Å °¡´ÉÇÑÁö ¾Ë·ÁÁÖ´Â °ÔÀÌÁö
+        // ---------------------------------------------------------------------            ì±…ìƒì´ í˜„ì¬ ëª‡ ê°œì´ê³  ëª‡ ê°œê¹Œì§€ êµ¬ë§¤ ê°€ëŠ¥í•œì§€ ì•Œë ¤ì£¼ëŠ” ê²Œì´ì§€
         for (int i = 0; i < deskCountGauge.Length; i++)
         {
             deskCountGauge[i].SetActive(false);
@@ -143,7 +143,7 @@ public class ClosetFriend : MonoBehaviour
             deskCountGauge[i].SetActive(true);
         }
 
-        // ---------------------------------------------------------------------            Ã¥»ó °¡°İ ¼³Á¤
+        // ---------------------------------------------------------------------            ì±…ìƒ ê°€ê²© ì„¤ì •
         if (GlobalValue.userData.deskCount < 11)
         {
             int price = (1000 * GlobalValue.userData.deskCount );
@@ -179,7 +179,7 @@ public class ClosetFriend : MonoBehaviour
             }
         }
 
-        //---------------------------------------------------------------------            Ã¥»ó±¸¸Å ·¹º§ Á¦ÇÑ °É±â
+        //---------------------------------------------------------------------            ì±…ìƒêµ¬ë§¤ ë ˆë²¨ ì œí•œ ê±¸ê¸°
         if (GlobalValue.userData.level >= GlobalValue.userData.deskCount * 10)
         {
             deskPriceText.color = Color.black;
@@ -187,12 +187,12 @@ public class ClosetFriend : MonoBehaviour
         }
         else
         {
-            deskPriceText.text = "±¸¸ÅÁ¶°Ç Lv "+ (GlobalValue.userData.deskCount * 10);
+            deskPriceText.text = LocalizationTable.Get("friend.buy_condition_fmt", GlobalValue.userData.deskCount * 10);
             deskPriceText.color = Color.red;
             buyDeskBtn.Interactable = false;
         }
 
-        //---------------------------------------------------------------------            Max Ç¥±â
+        //---------------------------------------------------------------------            Max í‘œê¸°
         if (GlobalValue.userData.deskCount == 14)
         {
             deskPriceText.text = "Max";
@@ -205,7 +205,7 @@ public class ClosetFriend : MonoBehaviour
 
     public void InitFriendCardNode()
     {
-        // ±âÁ¸¿¡ ÀÖ´ø View »èÁ¦
+        // ê¸°ì¡´ì— ìˆë˜ View ì‚­ì œ
         int child = cardContentTr.childCount;
         for (int i = 0; i < child; i++)
         {
@@ -234,7 +234,7 @@ public class ClosetFriend : MonoBehaviour
             friendPageObjList.Add(nodeObj);
             nodeObj.gameObject.SetActive(false);
 
-            int index = 0; // ÆäÀÌÁö »óÇ° ¼ö (¸¶Áö¸· ÆäÀÌÁö´Â »óÇ°¼ö°¡ ´Ù¸¦ ¼ö ÀÖ±â ¶§¹®¿¡)
+            int index = 0; // í˜ì´ì§€ ìƒí’ˆ ìˆ˜ (ë§ˆì§€ë§‰ í˜ì´ì§€ëŠ” ìƒí’ˆìˆ˜ê°€ ë‹¤ë¥¼ ìˆ˜ ìˆê¸° ë•Œë¬¸ì—)
 
             for (int j = 0; j < pagePerFriend; j++)
             {
@@ -243,7 +243,7 @@ public class ClosetFriend : MonoBehaviour
                 index++;
             }
 
-            // ÇÑ ÆäÀÌÁö¿¡ ÇÒ´çµÈ ¼ö¸¸Å­ Ä£±¸Ä«µå Á¤º¸ ¼³Á¤
+            // í•œ í˜ì´ì§€ì— í• ë‹¹ëœ ìˆ˜ë§Œí¼ ì¹œêµ¬ì¹´ë“œ ì •ë³´ ì„¤ì •
             for(int j =0; j < index; j++)
             {
                 FriendCardNode cardNode = Instantiate(cardNodePrefab, nodeObj.transform).GetComponent<FriendCardNode>();
@@ -264,7 +264,7 @@ public class ClosetFriend : MonoBehaviour
                 }
             }
 
-            // Â¦¼öÀÇ °æ¿ì
+            // ì§ìˆ˜ì˜ ê²½ìš°
             if (totalPage % 2 == 0)
             {
                 int pos = (spacing / 2) - ((totalPage / 2) * spacing) + (spacing * i);
@@ -275,7 +275,7 @@ public class ClosetFriend : MonoBehaviour
                 if (i == 0)
                     rect.GetComponent<Image>().sprite = indicatorSprites[1];
             }
-            // È¦¼öÀÇ °æ¿ì
+            // í™€ìˆ˜ì˜ ê²½ìš°
             else
             {
                 int pos = ((totalPage - 1) / (-2) * spacing) + (spacing * i);
@@ -310,15 +310,15 @@ public class ClosetFriend : MonoBehaviour
 
         for (int i = 0; i < childCount; i++)
         {
-            // themeUI ¾ò¾î¿À±â
+            // themeUI ì–»ì–´ì˜¤ê¸°
             ThemeUI themeUI = themesContentTr.GetChild(i).GetComponentInChildren<ThemeUI>();
             themeUI.InitTheme();
-            if (themesContentTr.GetChild(i).gameObject.activeSelf == true) // ÇöÀç Àû¿ëÁßÀÎ Å×¸¶¶ó¸é...
+            if (themesContentTr.GetChild(i).gameObject.activeSelf == true) // í˜„ì¬ ì ìš©ì¤‘ì¸ í…Œë§ˆë¼ë©´...
             {
                 if (themeUI != null)
                 {
 
-                    // ±âÁ¸ ÇĞ»ı Á¦°Å
+                    // ê¸°ì¡´ í•™ìƒ ì œê±°
                     int deskIndex = themeUI.deskGroup.childCount;
                     
                     for (int j = 0; j < sitFriendSpr.Count; j++)
@@ -333,7 +333,7 @@ public class ClosetFriend : MonoBehaviour
                             Destroy(prevFriend.gameObject);
                     }
 
-                    // DeskIndex°¡ 1º¸´Ù Å« ÇĞ»ıµé ¹èÄ¡ÇÏ±â
+                    // DeskIndexê°€ 1ë³´ë‹¤ í° í•™ìƒë“¤ ë°°ì¹˜í•˜ê¸°
                     for(int j = 0; j < GlobalValue.userFriendList.Count; j++)
                     {
                         if(GlobalValue.userFriendList[j].deskIndex > 1)
@@ -370,7 +370,7 @@ public class ClosetFriend : MonoBehaviour
 
     public void InitSelectNode()
     {
-        // ±âÁ¸ ¼¿·º ³ëµå Áö¿ì±â
+        // ê¸°ì¡´ ì…€ë ‰ ë…¸ë“œ ì§€ìš°ê¸°
         int childCount = selectContentTr.childCount;
 
         for (int i = 0; i < opSelectNode.Count; i++)
@@ -516,7 +516,7 @@ public class ClosetFriend : MonoBehaviour
             else
                 isNetworking = false;
 
-            // ÀçÈ­, ·¹º§, °æÇèÄ¡ »õ·Î°íÄ§
+            // ì¬í™”, ë ˆë²¨, ê²½í—˜ì¹˜ ìƒˆë¡œê³ ì¹¨
             Closet closet = FindObjectOfType<Closet>();
             closet.talentText.text = GlobalValue.userData.talent.ToString("#,##0");
             closet.heartText.text = GlobalValue.userData.heart.ToString("#,##0");

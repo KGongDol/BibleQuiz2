@@ -41,11 +41,11 @@ public class MailContent : MonoBehaviour
 
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // Ã·ºÎÆÄÀÏÀÌ ÀÖ´Ù¸é && ÀĞÁö ¾Ê¾Ò´Ù¸é : ¼ö·ÉÇÏ±â -> È®ÀÎ
-            // Ã·ºÎÆÄÀÏÀÌ ÀÖ´Ù¸é && ÀĞ¾ú´Ù¸é      : È®ÀÎ
-            // Ã·ºÎÆÄÀÏÀÌ ¾ø´Ù¸é                  : È®ÀÎ
+            // ì²¨ë¶€íŒŒì¼ì´ ìˆë‹¤ë©´ && ì½ì§€ ì•Šì•˜ë‹¤ë©´ : ìˆ˜ë ¹í•˜ê¸° -> í™•ì¸
+            // ì²¨ë¶€íŒŒì¼ì´ ìˆë‹¤ë©´ && ì½ì—ˆë‹¤ë©´      : í™•ì¸
+            // ì²¨ë¶€íŒŒì¼ì´ ì—†ë‹¤ë©´                  : í™•ì¸
 
-            // ÀÌ ¹öÆ°À» ´­·¶´Ù¸é ¹«Á¶°Ç isRead -> true·Î ¾÷µ¥ÀÌÆ® ÇÏ±â
+            // ì´ ë²„íŠ¼ì„ ëˆŒë €ë‹¤ë©´ ë¬´ì¡°ê±´ isRead -> trueë¡œ ì—…ë°ì´íŠ¸ í•˜ê¸°
             if(!isRead)
                 StartCoroutine(IUpdateMailRead());
             else
@@ -66,7 +66,7 @@ public class MailContent : MonoBehaviour
 
         form.AddField("Input_MailNo", mailNo);
         form.AddField("Input_UserNo", GlobalValue.userData.no);
-        // Ã·ºÎµÈ ¾ÆÀÌÅÛ...
+        // ì²¨ë¶€ëœ ì•„ì´í…œ...
 
         // talent
         form.AddField("Input_Talent", talent);
@@ -104,19 +104,19 @@ public class MailContent : MonoBehaviour
             if(sz.Contains("Success"))
             {
                 isRead = true;
-                // ÀĞ¾ú´Ù¸é ¸ŞÀÏPopup ¸ŞÀÏ ¸®½ºÆ® ´Ù½ÃÇÏ±â.
+                // ì½ì—ˆë‹¤ë©´ ë©”ì¼Popup ë©”ì¼ ë¦¬ìŠ¤íŠ¸ ë‹¤ì‹œí•˜ê¸°.
                 MailPopup mailPop = FindObjectOfType<MailPopup>();
                 if(mailPop != null)
                 {
                     StartCoroutine(mailPop.IGetMyMail());
                 }
 
-                // ÇöÀç ÆË¾÷ÀÇ Ã·ºÎ¸®½ºÆ® È®ÀÎÇ¥½Ã Ãâ·ÂÇÏ±â.
+                // í˜„ì¬ íŒì—…ì˜ ì²¨ë¶€ë¦¬ìŠ¤íŠ¸ í™•ì¸í‘œì‹œ ì¶œë ¥í•˜ê¸°.
                 ChangeAttachCheck();
                 OKBtnInit();
                 GameManager.Instance.NewAlarmConfirm();
 
-                // Á¤º¸ ´Ù½Ã °¡Á®¿À±â´Â Ã·ºÎ¾ÆÀÌÅÛÀÌ ÀÖÀ» ¶§¸¸...
+                // ì •ë³´ ë‹¤ì‹œ ê°€ì ¸ì˜¤ê¸°ëŠ” ì²¨ë¶€ì•„ì´í…œì´ ìˆì„ ë•Œë§Œ...
                 if (talent > 0 || heart > 0 || (clothes != null && clothes.Length > 0) || (friends != null && friends.Length > 0) )
                     StartCoroutine(IGetUserData());
                 else
@@ -278,8 +278,8 @@ public class MailContent : MonoBehaviour
     {
         int childCount = contentTr.childCount;
         if (childCount > 0 && !isRead)
-            okBtn.TextMeshProLabel.text = "¸ğµÎ ¼ö·É";
+            okBtn.TextMeshProLabel.text = LocalizationTable.Get("mail.receive_all");
         else
-            okBtn.TextMeshProLabel.text = "È®ÀÎ";
+            okBtn.TextMeshProLabel.text = LocalizationTable.Get("common.confirm");
     }
 }

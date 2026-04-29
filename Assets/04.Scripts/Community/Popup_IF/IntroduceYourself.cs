@@ -21,7 +21,7 @@ public class IntroduceYourself : MonoBehaviour
     {
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // ÀÚ±â¼Ò°³ ¹öÆ°¿¡ ÅØ½ºÆ® ³Ö±â
+            // ìê¸°ì†Œê°œ ë²„íŠ¼ì— í…ìŠ¤íŠ¸ ë„£ê¸°
             commuInfo.introduceYourselfTxt.text = introduceText.text;
             commuInfo.introduceYourselfTxt.color = Color.black;
             GetComponent<UIPopup>().Hide();
@@ -40,7 +40,7 @@ public class IntroduceYourself : MonoBehaviour
 
         introduceField.onSubmit.AddListener(delegate
         {
-            // ÀÚ±â¼Ò°³ ¹öÆ°¿¡ ÅØ½ºÆ® ³Ö±â
+            // ìê¸°ì†Œê°œ ë²„íŠ¼ì— í…ìŠ¤íŠ¸ ë„£ê¸°
             commuInfo.introduceYourselfTxt.text = introduceText.text;
             commuInfo.introduceYourselfTxt.color = Color.black;
             GetComponent<UIPopup>().Hide();

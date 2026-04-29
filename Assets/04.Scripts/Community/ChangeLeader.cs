@@ -24,7 +24,7 @@ public class ChangeLeader : MonoBehaviour
     }
     void Start()
     {
-        guideText.text = "Á¤¸»·Î <color=green>" + nickName + "</color>´Ô¿¡°Ô <color=green>" + commuName + "</color> °øµ¿Ã¼ÀÇ ¸®´õ±ÇÇÑÀ» <color=red>À§ÀÓ</color>ÇÏ½Ã°Ú½À´Ï±î?";
+        guideText.text = "ì •ë§ë¡œ <color=green>" + nickName + "</color>ë‹˜ì—ê²Œ <color=green>" + commuName + "</color> ê³µë™ì²´ì˜ ë¦¬ë”ê¶Œí•œì„ <color=red>ìœ„ì„</color>í•˜ì‹œê² ìŠµë‹ˆê¹Œ?";
 
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
@@ -55,7 +55,7 @@ public class ChangeLeader : MonoBehaviour
 
             if (sz.Contains("Success"))
             {
-                // ¸â¹ö Á¤º¸ ¾÷µ¥ÀÌÆ® ÇÏ±â
+                // ë©¤ë²„ ì •ë³´ ì—…ë°ì´íŠ¸ í•˜ê¸°
                 ManageCommunity manageCommu = FindObjectOfType<ManageCommunity>();
                 if (manageCommu != null)
                     manageCommu.DelegateGetMemberDataCo();

@@ -10,8 +10,8 @@ public class ThemeUI : MonoBehaviour
     internal int curLevel = 3;
     public int maxLevel = 5;
 
-    public GameObject[] levelObject; // ·¹º§¿¡ µû¶ó ÇØ±İµÇ´Â ¿ÀºêÁ§Æ®
-    public Transform[] byDeskObject; // Ã¥»ó¿¡ µû¶ó ÇØ±İµÇ´Â ¿ÀºêÁ§Æ® (»óÀ§ ¿ÀºêÁ§Æ®ÀÎ ·¹º§ ¿ÀºêÁ§Æ®¿¡ ¿µÇâÀ» ¹ŞÀ½ )
+    public GameObject[] levelObject; // ë ˆë²¨ì— ë”°ë¼ í•´ê¸ˆë˜ëŠ” ì˜¤ë¸Œì íŠ¸
+    public Transform[] byDeskObject; // ì±…ìƒì— ë”°ë¼ í•´ê¸ˆë˜ëŠ” ì˜¤ë¸Œì íŠ¸ (ìƒìœ„ ì˜¤ë¸Œì íŠ¸ì¸ ë ˆë²¨ ì˜¤ë¸Œì íŠ¸ì— ì˜í–¥ì„ ë°›ìŒ )
     public Transform deskGroup;
     public ThemeKind themeKind;
 
@@ -20,24 +20,24 @@ public class ThemeUI : MonoBehaviour
     public float friendScaleX = 1.0f;
     public float friendScaleY = 1.0f;
     internal UserTheme userTheme;
-    // Growth.cs¿¡¼­µµ Å×¸¶ ¾÷±×·¹ÀÌµå½Ã InitThemeÀ» È£ÃâÇØÁÖ±â ¶§¹®¿¡ ¿ÊÀåÀÎ »óÅÂ¿Í ¾Æ´Ñ »óÅÂ¿¡¼­ °¢°¢ ÇÊ¿äÇÑ ÄÚµå¸¦ ½ÇÇà½ÃÅ°±â À§ÇØ.
+    // Growth.csì—ì„œë„ í…Œë§ˆ ì—…ê·¸ë ˆì´ë“œì‹œ InitThemeì„ í˜¸ì¶œí•´ì£¼ê¸° ë•Œë¬¸ì— ì˜·ì¥ì¸ ìƒíƒœì™€ ì•„ë‹Œ ìƒíƒœì—ì„œ ê°ê° í•„ìš”í•œ ì½”ë“œë¥¼ ì‹¤í–‰ì‹œí‚¤ê¸° ìœ„í•´.
     public bool isCloset = true;
 
     public UIView myView;
-    // Å×¸¶ ¼¼ÆÃÇÏ±â.
+    // í…Œë§ˆ ì„¸íŒ…í•˜ê¸°.
     public Theme InitTheme()
     {
-        // À¯Àú°¡ °¡Áö°í ÀÖ´Â Å×¸¶ÀÎÁö Á¶»ç
+        // ìœ ì €ê°€ ê°€ì§€ê³  ìˆëŠ” í…Œë§ˆì¸ì§€ ì¡°ì‚¬
         bool isExist = false;
         Theme theme = null;
         for (int i = 0; i < GlobalValue.userThemeList.Count; i++)
         {
             for (int j = 0; j < GlobalValue.themeList.Count; j++)
             {
-                // À¯Àú°¡ °¡Áö°í ÀÖ´Â Å×¸¶¶ó¸é...
+                // ìœ ì €ê°€ ê°€ì§€ê³  ìˆëŠ” í…Œë§ˆë¼ë©´...
                 if (GlobalValue.userThemeList[i].themeId == GlobalValue.themeList[j].no)
                 {
-                    // ¾î¶² Å×¸¶ÀÎÁö...
+                    // ì–´ë–¤ í…Œë§ˆì¸ì§€...
                     if (GlobalValue.themeList[j].name == themeKind.ToString())
                     {
                         theme = GlobalValue.themeList[j];
@@ -45,10 +45,10 @@ public class ThemeUI : MonoBehaviour
                         userTheme = GlobalValue.userThemeList[i];
                         curLevel = userTheme.level;
 
-                        // ÀåÂøÁßÀÎ Å×¸¶¶ó¸é...
+                        // ì¥ì°©ì¤‘ì¸ í…Œë§ˆë¼ë©´...
                         if (userTheme.isEquip)
                         {
-                            // ClosetFriend¿¡¼­ È£ÃâÇß´Ù¸é...
+                            // ClosetFriendì—ì„œ í˜¸ì¶œí–ˆë‹¤ë©´...
                             if (!isCloset)
                             {
                                 myView.Show();
@@ -57,7 +57,7 @@ public class ThemeUI : MonoBehaviour
                         }
                         else
                         {
-                            // ClosetFriend¿¡¼­ È£ÃâÇß´Ù¸é...
+                            // ClosetFriendì—ì„œ í˜¸ì¶œí–ˆë‹¤ë©´...
                             if (!isCloset)
                             {
                                 myView.Hide();
@@ -73,7 +73,7 @@ public class ThemeUI : MonoBehaviour
             }
         }
 
-        // °¡Áö°í ÀÖÁö ¾ÊÀº Å×¸¶¶ó¸é º¸¿©ÁÖÁö ¾Ê´Â´Ù.
+        // ê°€ì§€ê³  ìˆì§€ ì•Šì€ í…Œë§ˆë¼ë©´ ë³´ì—¬ì£¼ì§€ ì•ŠëŠ”ë‹¤.
         if (isExist == false)
         {
             //gameObject.SetActive(false);

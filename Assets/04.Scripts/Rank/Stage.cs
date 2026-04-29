@@ -32,7 +32,7 @@ public class Stage : MonoBehaviour
     float timer = 1.0f;
     bool isTurnOff = true;
 
-    internal int rankerLength = 0; // ÇÒ´ç ¾ÈµÈ ¼øÀ§´Â ¾Æ¿¹ »çÁø ²¨³õ°Ô
+    internal int rankerLength = 0; // í• ë‹¹ ì•ˆëœ ìˆœìœ„ëŠ” ì•„ì˜ˆ ì‚¬ì§„ êº¼ë†“ê²Œ
     private void Start()
     {
         timer = 1.0f;

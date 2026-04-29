@@ -79,11 +79,11 @@ public class CreateCommunity : MonoBehaviour
 
         if (conditionType == true)
         {
-            conditionTypeText.text = "Áï½Ã °¡ÀÔ";
+            conditionTypeText.text = LocalizationTable.Get("community.join.immediate");
         }
         else
         {
-            conditionTypeText.text = "½ÂÀÎ °¡ÀÔ";
+            conditionTypeText.text = LocalizationTable.Get("community.join.approval");
         }
 
         typeText.text = typeKor.ToString();
@@ -152,11 +152,11 @@ public class CreateCommunity : MonoBehaviour
             conditionType = !conditionType;
             if (conditionType == true)
             {
-                conditionTypeText.text = "Áï½Ã °¡ÀÔ";
+                conditionTypeText.text = LocalizationTable.Get("community.join.immediate");
             }
             else
             {
-                conditionTypeText.text = "½ÂÀÎ °¡ÀÔ";
+                conditionTypeText.text = LocalizationTable.Get("community.join.approval");
             }
         });
 
@@ -165,11 +165,11 @@ public class CreateCommunity : MonoBehaviour
             conditionType = !conditionType;
             if (conditionType == true)
             {
-                conditionTypeText.text = "Áï½Ã °¡ÀÔ";
+                conditionTypeText.text = LocalizationTable.Get("community.join.immediate");
             }
             else
             {
-                conditionTypeText.text = "½ÂÀÎ °¡ÀÔ";
+                conditionTypeText.text = LocalizationTable.Get("community.join.approval");
             }
         });
 
@@ -203,19 +203,19 @@ public class CreateCommunity : MonoBehaviour
         isNetworking = true;
         WWWForm form = new WWWForm();
 
-        // ¸¸µå´Â»ç¶÷
+        // ë§Œë“œëŠ”ì‚¬ëŒ
         form.AddField("Input_UserNo", GlobalValue.userData.no);
         form.AddField("Input_Price", createPrice);
-        // ¸¶Å©
+        // ë§ˆí¬
         form.AddField("Input_Mark", markIdx);
 
-        // ÀÌ¸§ (°¡¼­ °Ë»çÇÏ±â)
+        // ì´ë¦„ (ê°€ì„œ ê²€ì‚¬í•˜ê¸°)
         form.AddField("Input_CommuName", nameText.text);
 
-        // Å¸ÀÔ
+        // íƒ€ì…
         form.AddField("Input_CommuType", ((CommuType)typeKor).ToString());
 
-        // °¡ÀÔ À¯Çü
+        // ê°€ì… ìœ í˜•
         int conditionIndex = 0;
         if (conditionType)
             conditionIndex = 1;
@@ -223,7 +223,7 @@ public class CreateCommunity : MonoBehaviour
             conditionIndex = 0;
         form.AddField("Input_ConditionType", conditionIndex);
 
-        // ¼Ò°³
+        // ì†Œê°œ
         form.AddField("Input_Introduce", introduceText.text);
 
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.CreateCommunityUrl, form);
@@ -238,13 +238,13 @@ public class CreateCommunity : MonoBehaviour
 
             if(sz.Contains("Success"))
             {
-                // ³» Á¤º¸ ¹Ş¾Æ¿À±â ( °øµ¿Ã¼ ¾÷µ¥ÀÌÆ®, ÀçÈ­ ¾÷µ¥ÀÌÆ® )
+                // ë‚´ ì •ë³´ ë°›ì•„ì˜¤ê¸° ( ê³µë™ì²´ ì—…ë°ì´íŠ¸, ì¬í™” ì—…ë°ì´íŠ¸ )
                 StartCoroutine(IGetUserData());
             }
             else if(sz.Contains("OverlapName"))
             {
-                // Áßº¹
-                Instantiate(warningMsgPrefab, transform).GetComponent<WarningMessageFade>().warningMsg.text = "ÁË¼ÛÇÕ´Ï´Ù. ÀÌ¹Ì ÇØ´çÇÏ´Â ÀÌ¸§ÀÇ °øµ¿Ã¼°¡ ÀÖ½À´Ï´Ù. ÀÌ¸§À» ´Ù½Ã ÁöÁ¤ÇØÁÖ¼¼¿ä.";
+                // ì¤‘ë³µ
+                Instantiate(warningMsgPrefab, transform).GetComponent<WarningMessageFade>().warningMsg.text = "ì£„ì†¡í•©ë‹ˆë‹¤. ì´ë¯¸ í•´ë‹¹í•˜ëŠ” ì´ë¦„ì˜ ê³µë™ì²´ê°€ ìˆìŠµë‹ˆë‹¤. ì´ë¦„ì„ ë‹¤ì‹œ ì§€ì •í•´ì£¼ì„¸ìš”.";
                 isNetworking = false;
             }
             else
@@ -281,16 +281,16 @@ public class CreateCommunity : MonoBehaviour
                 GlobalValue.userData.churchNo   = N["data"]["churchNo"].AsInt;
             }
 
-            // ³» °øµ¿Ã¼ & ¸ŞÀÎ¸Ş´º ÀçÈ­ ¾÷µ¥ÀÌÆ®
+            // ë‚´ ê³µë™ì²´ & ë©”ì¸ë©”ë‰´ ì¬í™” ì—…ë°ì´íŠ¸
             GameManager.Instance.churchTxt.text = GlobalValue.userData.church;
             GlobalValue.NotifyCurrencyUpdated();
 
-            // ³» Ä¿¹Â´ÏÆ¼·Î ³Ñ¾î°¡±â
+            // ë‚´ ì»¤ë®¤ë‹ˆí‹°ë¡œ ë„˜ì–´ê°€ê¸°
             CommunityView tempView = FindObjectOfType<CommunityView>();
             tempView.myCommunityView.Show();
             tempView.myCommuBtn.Interactable = true;
 
-            // ÇöÀç ÆË¾÷ ´İ±â
+            // í˜„ì¬ íŒì—… ë‹«ê¸°
             GetComponent<UIPopup>().Hide();
         }
     }

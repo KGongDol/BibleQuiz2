@@ -51,13 +51,13 @@ public class SearchCommunity : MonoBehaviour
             realBack.color = Color.white;
         if (searchField.isFocused)
             isFocused = true;
-        // ÀÎÇ²ÇÊµå Áï½Ã ¹İÀÀ ¿À°Ô ¸¸µå´Â ¹æ¹ı : searchField¿Í searchText¸¦ µÑ ´Ù È°¿ëÇØ¾ß ÇÔ.
+        // ì¸í’‹í•„ë“œ ì¦‰ì‹œ ë°˜ì‘ ì˜¤ê²Œ ë§Œë“œëŠ” ë°©ë²• : searchFieldì™€ searchTextë¥¼ ë‘˜ ë‹¤ í™œìš©í•´ì•¼ í•¨.
         if (prevSearchWord != searchText.text)
         {
             searchField.text = searchField.text.Trim();
 
-            Regex regex = new Regex(@"[°¡-ÆRa-zA-Z0-9]{2,12}$"); // 2±ÛÀÚÀÌ»ó 12±ÛÀÚÀÌÇÏ
-            myStr = Regex.Replace(searchText.text, @"[^°¡-ÆRa-zA-Z0-9¤¡-¤¾¤¿-¤Ó<u></u>]", string.Empty, RegexOptions.Singleline);
+            Regex regex = new Regex(@"[ê°€-í£a-zA-Z0-9]{2,12}$"); // 2ê¸€ìì´ìƒ 12ê¸€ìì´í•˜
+            myStr = Regex.Replace(searchText.text, @"[^ê°€-í£a-zA-Z0-9ã„±-ã…ã…-ã…£<u></u>]", string.Empty, RegexOptions.Singleline);
             myStr = myStr.Replace("<u>", string.Empty);
             myStr = myStr.Replace("</u>", string.Empty);
 

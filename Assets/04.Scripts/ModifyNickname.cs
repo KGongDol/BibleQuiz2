@@ -96,7 +96,7 @@ public class ModifyNickname : MonoBehaviour
             {
                 // 정규식 닉네임 매치되지 않는 경우
                 nickNameWarningTxt.gameObject.SetActive(true);
-                nickNameWarningTxt.text = "너무 짧습니다.";
+                nickNameWarningTxt.text = LocalizationTable.Get("nickname.too_short");
                 nickNameWarningTxt.color = disableColor;
                 assignNickNameBtn.interactable = false;
                 return false;
@@ -105,7 +105,7 @@ public class ModifyNickname : MonoBehaviour
             {
                 // 정규식 닉네임 매치되지 않는 경우
                 nickNameWarningTxt.gameObject.SetActive(true);
-                nickNameWarningTxt.text = "너무 깁니다.";
+                nickNameWarningTxt.text = LocalizationTable.Get("nickname.too_long");
                 nickNameWarningTxt.color = disableColor;
                 assignNickNameBtn.interactable = false;
                 return false;
@@ -127,7 +127,7 @@ public class ModifyNickname : MonoBehaviour
             {
                 // 정규식 닉네임 매치되지 않는 경우
                 nickNameWarningTxt.gameObject.SetActive(true);
-                nickNameWarningTxt.text = "숫자로 시작하지 않는 한글 및 영문 대소문자";
+                nickNameWarningTxt.text = LocalizationTable.Get("nickname.invalid");
                 nickNameWarningTxt.color = disableColor;
                 assignNickNameBtn.interactable = false;
                 return false;
@@ -147,7 +147,7 @@ public class ModifyNickname : MonoBehaviour
 
         if (string.IsNullOrWhiteSpace(nickName))
         {
-            Instantiate(warningMsgPrefab, canvasTr).GetComponent<WarningMessageFade>().warningMsg.text = "부적절한 닉네임입니다.";
+            Instantiate(warningMsgPrefab, canvasTr).GetComponent<WarningMessageFade>().warningMsg.text = LocalizationTable.Get("nickname.inappropriate");
             yield break;
         }
         UnityWebRequest www = UnityWebRequest.Post(GlobalValue.ModifyNicknameUrl, form);
@@ -163,29 +163,25 @@ public class ModifyNickname : MonoBehaviour
             {
                 // 유저 등록 성공
 
-                WarningMessageFade wmsg = Instantiate(warningMsgPrefab, GameObject.Find("Canvas").transform).GetComponent<WarningMessageFade>();
-                wmsg.warningMsg.text = "닉네임이 성공적으로 등록되었습니다.\n시작버튼을 눌러 시작해주세요!";
                 GlobalValue.userData.nickName = nickName;
                 GlobalValue.userData.id = userId;
                 GlobalValue.userData.no = userNo;
 
-                // 타이틀 씬의 시작버튼 활성화 시키기
-                FindObjectOfType<TitleManager>().startBtn.gameObject.SetActive(true);
-
                 // 현재 팝업창 닫기
                 Destroy(gameObject);
+                LoadingSceneManager.LoadScene("03.Game");
             }
             else if (sz.Contains("Override"))
             {
                 // 닉네임 중복
                 WarningMessageFade wmsg = Instantiate(warningMsgPrefab, GameObject.Find("Canvas").transform).GetComponent<WarningMessageFade>();
-                wmsg.warningMsg.text = "닉네임이 중복되었습니다!";
+                wmsg.warningMsg.text = LocalizationTable.Get("nickname.duplicate");
             }
             else
             {
                 // 유저 등록 실패
                 WarningMessageFade wmsg = Instantiate(warningMsgPrefab, GameObject.Find("Canvas").transform).GetComponent<WarningMessageFade>();
-                wmsg.warningMsg.text = "계정등록 중 오류가 발생했습니다.\n다시 시도해주세요!";
+                wmsg.warningMsg.text = LocalizationTable.Get("error.account");
             }
         }
     }
@@ -209,7 +205,7 @@ public class ModifyNickname : MonoBehaviour
             if (sz.Contains("NickName already exist"))
             {
                 // 중복되는 닉네임일 경우
-                nickNameWarningTxt.text = "이미 존재하는 닉네임 입니다.";
+                nickNameWarningTxt.text = LocalizationTable.Get("nickname.duplicate");
                 nickNameWarningTxt.color = disableColor;
                 isOverlapNick = true;
                 nickCheckCo = null;
@@ -219,7 +215,7 @@ public class ModifyNickname : MonoBehaviour
             else if (sz.Contains("It is usable NickName"))
             {
                 // 사용가능한 닉네임일 경우
-                nickNameWarningTxt.text = "사용 가능한 닉네임 입니다.";
+                nickNameWarningTxt.text = LocalizationTable.Get("nickname.available");
                 nickNameWarningTxt.color = enableColor;
                 isOverlapNick = false;
                 nickCheckCo = null;

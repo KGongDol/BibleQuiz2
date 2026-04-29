@@ -41,7 +41,7 @@ public class ThemeProduct : MonoBehaviour
         myBtn = GetComponent<UIButton>();
         myBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // ÇÁ¸®ºä ¶ç¿ì±â
+            // í”„ë¦¬ë·° ë„ìš°ê¸°
             shelfView.RefreshThemePreview(maskObj.gameObject, theme);
             GlobalValue.HapticVibration();
         });
@@ -54,7 +54,7 @@ public class ThemeProduct : MonoBehaviour
         {
             if (GlobalValue.userThemeList[i].themeId == theme.no)
             {
-                // ±¸¸Å»óÅÂÀÇ °æ¿ì (SoldOutÇ¥±â)
+                // êµ¬ë§¤ìƒíƒœì˜ ê²½ìš° (SoldOutí‘œê¸°)
                 isBrought = true;
                 soldOutObj.gameObject.SetActive(true);
             }

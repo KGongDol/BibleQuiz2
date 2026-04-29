@@ -10,20 +10,20 @@ using AssetKits.ParticleImage;
 public enum AchieveType
 {
     Level   = 0,
-    Desk    = 1,    // Ã¥»ó º¸À¯¼ö
-    Theme   = 2,    // Å×¸¶ º¸À¯¼ö
-    Friend  = 3,    // Ä£±¸ º¸À¯¼ö
-    Cloth   = 4,    // ÀÇ»ó º¸À¯¼ö
+    Desk    = 1,    // ì±…ìƒ ë³´ìœ ìˆ˜
+    Theme   = 2,    // í…Œë§ˆ ë³´ìœ ìˆ˜
+    Friend  = 3,    // ì¹œêµ¬ ë³´ìœ ìˆ˜
+    Cloth   = 4,    // ì˜ìƒ ë³´ìœ ìˆ˜
     
-    Quiz    = 5,    // ÀüÃ¼ Ç¬ ¹®Á¦¼ö (ÀüÃ¼, ¼¼ºÎ) -> ¼¼ºÎ Ä«Å×°í¸® ÀÌ¿ëÇÏ±â
-    MCL     = 6,    // ÃÖ´ëµµÀü·¹º§
+    Quiz    = 5,    // ì „ì²´ í‘¼ ë¬¸ì œìˆ˜ (ì „ì²´, ì„¸ë¶€) -> ì„¸ë¶€ ì¹´í…Œê³ ë¦¬ ì´ìš©í•˜ê¸°
+    MCL     = 6,    // ìµœëŒ€ë„ì „ë ˆë²¨
 
-    Community = 7,  // °øµ¿Ã¼ °¡ÀÔ ¿©ºÎ
+    Community = 7,  // ê³µë™ì²´ ê°€ì… ì—¬ë¶€
 
-    // (ÀÏÀÏ µµÀü°úÁ¦Çü)
-    DailyPlayTime,         // Á¢¼Ó½Ã°£
-    DailyQuiz,                     // ¿À´Ã Ç¬ ¹«Á¦ ¼ö
-    DailyPass,                     // ¿À´Ã ÄûÁîÅë°ú È½¼ö
+    // (ì¼ì¼ ë„ì „ê³¼ì œí˜•)
+    DailyPlayTime,         // ì ‘ì†ì‹œê°„
+    DailyQuiz,                     // ì˜¤ëŠ˜ í‘¼ ë¬´ì œ ìˆ˜
+    DailyPass,                     // ì˜¤ëŠ˜ í€´ì¦ˆí†µê³¼ íšŸìˆ˜
 }
 
 public enum RewardType
@@ -69,13 +69,13 @@ public class AchieveData
 
     internal int rewardId;
 
-    internal bool isDaily; // false(0)ÀÌ¸é ¿µ±¸ true(1)ÀÌ¸é ÀÏÀÏ
+    internal bool isDaily; // false(0)ì´ë©´ ì˜êµ¬ true(1)ì´ë©´ ì¼ì¼
 }
 
 public class Achievement : MonoBehaviour
 {
-    public UIButton dailyAchieveBtn; // ÀÏÀÏ µµÀü°úÁ¦
-    public UIButton achievementBtn;  // Áö¼Ó µµÀü°úÁ¦
+    public UIButton dailyAchieveBtn; // ì¼ì¼ ë„ì „ê³¼ì œ
+    public UIButton achievementBtn;  // ì§€ì† ë„ì „ê³¼ì œ
 
     public TextMeshProUGUI talentText;
     public TextMeshProUGUI heartText;
@@ -110,7 +110,11 @@ public class Achievement : MonoBehaviour
         heartText.text = GlobalValue.userData.heart.ToString("#,##0");
 
         if (!GlobalValue.userData.removeAd)
+#if !UNITY_IOS
             transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, GoogleAdmob.bannerHeight);
+#else
+            transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
+#endif
         else
             transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
     }
@@ -129,7 +133,7 @@ public class Achievement : MonoBehaviour
             completedBtn.gameObject.SetActive(false);
             progressBtn.gameObject.SetActive(false);
 
-            titleText.text = "ÀÏÀÏ µµÀü";
+            titleText.text = LocalizationTable.Get("achievement.tab.daily");
         });
 
         achievementBtn.OnClick.OnTrigger.Event.AddListener(() =>
@@ -139,7 +143,7 @@ public class Achievement : MonoBehaviour
             completedBtn.gameObject.SetActive(true);
             progressBtn.gameObject.SetActive(true);
 
-            titleText.text = "¿µ±¸ µµÀü";
+            titleText.text = LocalizationTable.Get("achievement.tab.permanent");
         });
 
         progressBtn.OnClick.OnTrigger.Event.AddListener(() =>
@@ -154,7 +158,7 @@ public class Achievement : MonoBehaviour
             GlobalValue.HapticVibration();
         });
 
-        titleText.text = "ÀÏÀÏ µµÀü";
+        titleText.text = LocalizationTable.Get("achievement.tab.daily");
     }
 
     private void Update()
@@ -172,7 +176,7 @@ public class Achievement : MonoBehaviour
         }
     }
 
-    // ¹Ì¿Ï·áµÈ µµÀü°úÁ¦ (¿Ï·áµÆÁö¸¸ º¸»ó ¼ö·ÉÇÏÁö ¾ÊÀº°Å Æ÷ÇÔ)
+    // ë¯¸ì™„ë£Œëœ ë„ì „ê³¼ì œ (ì™„ë£Œëì§€ë§Œ ë³´ìƒ ìˆ˜ë ¹í•˜ì§€ ì•Šì€ê±° í¬í•¨)
     public void InitProgressAchievePrefab(bool isDaily)
     {
         int childCount = contentTr.childCount;
@@ -188,14 +192,14 @@ public class Achievement : MonoBehaviour
             AchieveData data = GlobalValue.achieveDataList[i];
             bool isDone = false;
 
-            // °°Àº Å¸ÀÔÀº °¡Àå °¡±î¿î ¸ñÇ¥¸¸
+            // ê°™ì€ íƒ€ì…ì€ ê°€ì¥ ê°€ê¹Œìš´ ëª©í‘œë§Œ
             if (isExist[(int)data.achievetype] == true)
                 continue;
 
             if (data.isDaily != isDaily)
                 continue;
 
-            // ÀÌ¹Ì º¸»óÀ» ¼ö·ÉÇÑ µµÀü°úÁ¦µéÀº ³Ñ±â±â
+            // ì´ë¯¸ ë³´ìƒì„ ìˆ˜ë ¹í•œ ë„ì „ê³¼ì œë“¤ì€ ë„˜ê¸°ê¸°
             for (int j =0; j < GlobalValue.userData.achievementList.Length; j++)
             {
                 if(GlobalValue.userData.achievementList[j] == data.no)
@@ -236,7 +240,7 @@ public class Achievement : MonoBehaviour
             node.rewardType = data.rewardType;
             node.rewardCountValue = data.rewardCount;
 
-            // ¿Ï·áµÈ ¹Ì¼ÇÀÏ °æ¿ì ¸Ç À§·Î º¸³»±â
+            // ì™„ë£Œëœ ë¯¸ì…˜ì¼ ê²½ìš° ë§¨ ìœ„ë¡œ ë³´ë‚´ê¸°
             if ((progressValue / data.achieveGoal) >= 1)
             {
                 node.transform.SetAsFirstSibling();
@@ -246,7 +250,7 @@ public class Achievement : MonoBehaviour
         }
     }
 
-    void InitCompletedAchievePrefab() // ¿Ï·áµÈ µµÀü°úÁ¦
+    void InitCompletedAchievePrefab() // ì™„ë£Œëœ ë„ì „ê³¼ì œ
     {
         int childCount = contentTr.childCount;
         for(int i =0; i< childCount; i++)
@@ -317,7 +321,7 @@ public class Achievement : MonoBehaviour
                 break;
             case RewardType.Desk:
                 node.rewardImg.sprite = rewardSprites[2];
-                node.rewardCount.text = "Å¡ï¿½ï¿½";
+                node.rewardCount.text = LocalizationTable.Get("achievement.reward.desk");
                 break;
             case RewardType.Hair:
             case RewardType.Shirt:
@@ -369,8 +373,8 @@ public class Achievement : MonoBehaviour
         }
     }
 
-    #region ´Ş¶õÆ® ÀÌÆåÆ®
-    // 1. ¹Ş±â ½ÃÀÛ (ÆÄÆ¼Å¬ ÀÌÆåÆ® Àç»ı)
+    #region ë‹¬ë€íŠ¸ ì´í™íŠ¸
+    // 1. ë‹¬ë¦¬ê¸° ì´í™íŠ¸ (íŒŒí‹°í´ ì´í™íŠ¸ ìš©)
     public void GetTalent(int value)
     {
         int under100 = value % 100;
@@ -384,7 +388,7 @@ public class Achievement : MonoBehaviour
 
         if(under100 > 0)
         {
-            // °ªÀ» ¹Ş¾Æ ±× ¼ıÀÚ¸¸Å­ ¿Ã¸®´Â ¿¬Ãâ
+            // ê°’ì„ ë°›ì•„ ê·¸ ìˆ«ìë§Œí¼ ì˜¬ë¦¬ëŠ” ì—°ì¶œ
             ParticleImage particle = particleGetTalent.GetComponent<ParticleImage>();
             particle.SetBurst(0, 0, under100);
             particle.attractorTarget = talentImgTr;
@@ -407,7 +411,7 @@ public class Achievement : MonoBehaviour
         
         if(upper100 > 0)
         {
-            // °ªÀ» ¹Ş¾Æ ±× ¼ıÀÚ¸¸Å­ ¿Ã¸®´Â ¿¬Ãâ
+            // ê°’ì„ ë°›ì•„ ê·¸ ìˆ«ìë§Œí¼ ì˜¬ë¦¬ëŠ” ì—°ì¶œ
             ParticleImage particle = particleGetTalent100.GetComponent<ParticleImage>();
             particle.SetBurst(0, 0, upper100);
             particle.attractorTarget = talentImgTr;
@@ -429,7 +433,7 @@ public class Achievement : MonoBehaviour
         }
     }
 
-    // 2. ÆÄÆ¼Å¬ ³¡³¯ ¶§¸¶´Ù ¿¬Ãâ
+    // 2. íŒŒí‹°í´ ëë‚  ë•Œë§ˆë‹¤ ì—°ì¶œ
     void TalentIncreaseEffect()
     {
         AddMoneyText(1);
@@ -459,17 +463,17 @@ public class Achievement : MonoBehaviour
         addTalentList.Add(addVal);    
     }
 
-    // 3. ÆÄÆ¼Å¬ Á¾·á ½ÅÈ£
+    // 3. íŒŒí‹°í´ ì¢…ë£Œ ì‹ í˜¸
     public void EndTalentIncreaseEffect()
     {
         StartCoroutine(IGetUserData());
     }
     #endregion
 
-    #region ÇÏÆ® ÀÌÆåÆ®
+    #region í•˜íŠ¸ ì´í™íŠ¸
     public void GetHeart(int value)
     {
-        // °ªÀ» ¹Ş¾Æ ±× ¼ıÀÚ¸¸Å­ ¿Ã¸®´Â ¿¬Ãâ
+        // ê°’ì„ ë°›ì•„ ê·¸ ìˆ«ìë§Œí¼ ì˜¬ë¦¬ëŠ” ì—°ì¶œ
         ParticleImage particle = particleGetHeart.GetComponent<ParticleImage>();
         if (value > 80)
             value = 80;
@@ -490,7 +494,7 @@ public class Achievement : MonoBehaviour
 
         particle.Play();
     }
-    // 2. ÆÄÆ¼Å¬ ³¡³¯ ¶§¸¶´Ù ¿¬Ãâ
+    // 2. íŒŒí‹°í´ ëë‚  ë•Œë§ˆë‹¤ ì—°ì¶œ
     void HeartIncreaseEffect()
     {
         string temp = heartText.text.Replace(",", "");
@@ -501,14 +505,14 @@ public class Achievement : MonoBehaviour
         GlobalValue.HapticVibration();
     }
 
-    // 3. ÆÄÆ¼Å¬ Á¾·á ½ÅÈ£
+    // 3. íŒŒí‹°í´ ì¢…ë£Œ ì‹ í˜¸
     public void EndHeartIncreaseEffect()
     {
         StartCoroutine(IGetUserData());
     }
     #endregion
 
-    // 4. Á¤º¸ ¹Ş¾Æ¿À±â
+    // 4. ì •ë³´ ë°›ì•„ì˜¤ê¸°
     IEnumerator IGetUserData()
     {
         WWWForm form = new WWWForm();

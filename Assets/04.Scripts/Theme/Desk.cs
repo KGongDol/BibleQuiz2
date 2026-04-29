@@ -6,12 +6,12 @@ using TMPro;
 
 public class Desk : MonoBehaviour
 {
-    internal bool           isFilled = false;       // ÀÚ¸®¿¡ À¯Àú°¡ ¾É¾ÆÀÖ´ÂÁö
+    internal bool           isFilled = false;       // ìë¦¬ì— ìœ ì €ê°€ ì•‰ì•„ìˆëŠ”ì§€
     internal int            deskIdx;
-    internal float          distance = -1;          // Ä¥ÆÇ°úÀÇ °Å¸® (¾ÕÀÚ¸®ºÎÅÍ Ã¤¿ì±â À§ÇØ)
+    internal float          distance = -1;          // ì¹ íŒê³¼ì˜ ê±°ë¦¬ (ì•ìë¦¬ë¶€í„° ì±„ìš°ê¸° ìœ„í•´)
     internal Vector2        position;
-    internal string         stPart = "";            // ºÎ¼­
-    internal string         stName = "";            // ÀÌ¸§
+    internal string         stPart = "";            // ë¶€ì„œ
+    internal string         stName = "";            // ì´ë¦„
     internal int actNr = -1;
     TextMeshProUGUI textFilled;
 

@@ -246,37 +246,37 @@ public class RankUserData : MonoBehaviour
                 expGaugeImg.fillAmount = (n["exp"].AsFloat / (float)GlobalValue.needExpArray[n["level"].AsInt - 1]);
 
 
-                totalQuizNumText.text = n["totalQuizNum"].AsInt + " ∞≥";
-                totalQuizNumRankText.text = n["totalQuizNumRank"].AsInt + " ¿ß";
+                totalQuizNumText.text = n["totalQuizNum"].AsInt + " Í∞ú";
+                totalQuizNumRankText.text = n["totalQuizNumRank"].AsInt + " ÏúÑ";
 
                 if (n["totalQuizNum"].AsInt <= 0 || n["totalQuizNumRank"].AsInt > 10000)
                 {
-                    totalQuizNumRankText.text = "º¯¿ß±« π€";
+                    totalQuizNumRankText.text = LocalizationTable.Get("rank.out_of_ranking");
                 }
 
-                totalScoreText.text = n["totalScore"].AsInt + " ¡°";
-                totalRankText.text = n["totalScoreRank"].AsInt + " ¿ß";
+                totalScoreText.text = CurrencyFormatter.Format(n["totalScore"].AsLong) + " Ï†ê";
+                totalRankText.text = n["totalScoreRank"].AsInt + " ÏúÑ";
 
                 if (n["totalScore"].AsInt <= 0 || n["totalScoreRank"].AsInt > 10000)
                 {
-                    totalRankText.text = "º¯¿ß±« π€";
+                    totalRankText.text = LocalizationTable.Get("rank.out_of_ranking");
                 }
 
-                weekQuizNumText.text = n["weeklyQuizNum"].AsInt + " ∞≥";
-                weekQuizNumRankText.text = n["weeklyQuizNumRank"].AsInt + " ¿ß";
+                weekQuizNumText.text = n["weeklyQuizNum"].AsInt + " Í∞ú";
+                weekQuizNumRankText.text = n["weeklyQuizNumRank"].AsInt + " ÏúÑ";
 
                 if (n["weeklyQuizNum"].AsInt <= 0 || n["weeklyQuizNumRank"].AsInt > 10000)
                 {
-                    weekQuizNumRankText.text = "º¯¿ß±« π€";
+                    weekQuizNumRankText.text = LocalizationTable.Get("rank.out_of_ranking");
                 }
 
-                weekScoreText.text = n["weeklyScore"].AsInt + " ¡°";
-                weekRankText.text = n["weeklyScoreRank"].AsInt + " ¿ß";
+                weekScoreText.text = CurrencyFormatter.Format(n["weeklyScore"].AsLong) + " Ï†ê";
+                weekRankText.text = n["weeklyScoreRank"].AsInt + " ÏúÑ";
 
 
                 if (n["weeklyScore"].AsInt <= 0 || n["weeklyScoreRank"].AsInt > 10000)
                 {
-                    weekRankText.text = "º¯¿ß±« π€";
+                    weekRankText.text = LocalizationTable.Get("rank.out_of_ranking");
                 }
 
                 int MCL = n["MCL"].AsInt;
@@ -451,7 +451,7 @@ public class RankUserData : MonoBehaviour
                                     };
                                     break;
                                 case ItemType.effect:
-                                    #region ¿Ã∆Â∆Æ
+                                    #region Ïù¥ÌéôÌä∏
                                     effectNodeText.text = item.name;
                        
                                     GlobalValue globalValue = FindObjectOfType<GlobalValue>();
@@ -474,14 +474,14 @@ public class RankUserData : MonoBehaviour
                                                             GameObject effectClothInfo = obj2.Result;
                                                             EffectData effectData = effect.GetComponent<EffectData>();
 
-                                                            // Default ≈©±‚ ¡∂¿˝
+                                                            // Default ÌÅ¨Í∏∞ Ï°∞Ï†à
                                                             Vector2 size = new Vector2(headSkinImg.rectTransform.rect.width, headSkinImg.rectTransform.rect.height);
                                                             float rate = size.x / 320.0f;
                                                             RectTransform rect = effect.GetComponent<RectTransform>();
                                                             rect.offsetMin = new Vector2(rect.offsetMin.x * rate, rect.offsetMin.y * rate);
                                                             rect.offsetMax = new Vector2(rect.offsetMax.x * rate, rect.offsetMax.y * rate);
 
-                                                            // ClothInfo ≈©±‚ ¡∂¿˝
+                                                            // ClothInfo ÌÅ¨Í∏∞ Ï°∞Ï†à
                                                             Vector2 sizeClothInfo = new Vector2(headSkinClothImg.rectTransform.rect.width, headSkinClothImg.rectTransform.rect.height);
                                                             float rateClothInfo = sizeClothInfo.x / 320.0f;
                                                             RectTransform rectClothInfo = effectClothInfo.GetComponent<RectTransform>();
@@ -538,14 +538,14 @@ public class RankUserData : MonoBehaviour
                                                             GameObject effectClothInfo = obj.Result;
                                                             EffectData effectData = effect.GetComponent<EffectData>();
 
-                                                            // Default ≈©±‚ ¡∂¿˝
+                                                            // Default ÌÅ¨Í∏∞ Ï°∞Ï†à
                                                             Vector2 size = new Vector2(headSkinImg.rectTransform.rect.width, headSkinImg.rectTransform.rect.height);
                                                             float rate = size.x / 320.0f;
                                                             RectTransform rect = effect.GetComponent<RectTransform>();
                                                             rect.offsetMin = new Vector2(rect.offsetMin.x * rate, rect.offsetMin.y * rate);
                                                             rect.offsetMax = new Vector2(rect.offsetMax.x * rate, rect.offsetMax.y * rate);
 
-                                                            // ClothInfo ≈©±‚ ¡∂¿˝
+                                                            // ClothInfo ÌÅ¨Í∏∞ Ï°∞Ï†à
                                                             Vector2 sizeClothInfo = new Vector2(headSkinClothImg.rectTransform.rect.width, headSkinClothImg.rectTransform.rect.height);
                                                             float rateClothInfo = sizeClothInfo.x / 320.0f;
                                                             RectTransform rectClothInfo = effectClothInfo.GetComponent<RectTransform>();

@@ -44,15 +44,15 @@ public class KeywordBalloon : MonoBehaviour
         }
     }
 
-    public void ExplosionCorrect(TextMeshProUGUI keyword) // ¸Â´Â Ç³¼±
+    public void ExplosionCorrect(TextMeshProUGUI keyword) // ë§ëŠ” í’ì„ 
     {
-        // Ã¹¹øÂ° ÀÎÀÚ¿¡´Â Á¤´ä UI ³×¸ğÀÇ ¿ùµå À§Ä¡¸¦ ±¸ÇØ¾ßÇÔ
+        // ì²«ë²ˆì§¸ ì¸ìì—ëŠ” ì •ë‹µ UI ë„¤ëª¨ì˜ ì›”ë“œ ìœ„ì¹˜ë¥¼ êµ¬í•´ì•¼í•¨
         childCtrl.MoveCorrect(keyword, transform.position + new Vector3(0, 0.23f, 0));
         SoundManager.instance.PlaySFXSound(SFX.pop);
         animator.Play("Explosion");
     }
 
-    public void ExplosionInCorrect() // Æ²¸°Ç³¼±
+    public void ExplosionInCorrect() // í‹€ë¦°í’ì„ 
     {
         SoundManager.instance.PlaySFXSound(SFX.pop);
         animator.Play("Explosion");

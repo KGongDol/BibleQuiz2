@@ -86,8 +86,8 @@ public class Store : MonoBehaviour
 
         profileOnOffImg.sprite = profileOnOffSprites[0];
 
-        // viewÀÇ ÀÎ½ºÆåÅÍºä¿¡¼­ ½ÃÀÛ¼³Á¤À» hide·Î ÇØ³õ°í ¿©±â¼­ Show¸¦ ÇØÁàµµ ÀÌ ÇÔ¼öº¸´Ù viewÀÇ hide°¡ ´Ê°Ô È£ÃâµÇ±â ¶§¹®¿¡ ¼û°ÜÁø´Ù.
-        // µû¶ó¼­ µÚ´Ê°Ô Show¸¦ ÇØÁÖµµ·Ï ÇÑ´Ù.
+        // viewì˜ ì¸ìŠ¤í™í„°ë·°ì—ì„œ ì‹œì‘ì„¤ì •ì„ hideë¡œ í•´ë†“ê³  ì—¬ê¸°ì„œ Showë¥¼ í•´ì¤˜ë„ ì´ í•¨ìˆ˜ë³´ë‹¤ viewì˜ hideê°€ ëŠ¦ê²Œ í˜¸ì¶œë˜ê¸° ë•Œë¬¸ì— ìˆ¨ê²¨ì§„ë‹¤.
+        // ë”°ë¼ì„œ ë’¤ëŠ¦ê²Œ Showë¥¼ í•´ì£¼ë„ë¡ í•œë‹¤.
         //view.Visibility = VisibilityState.NotVisible;
         //view.Show();
 
@@ -99,7 +99,11 @@ public class Store : MonoBehaviour
         storeGraphCtrl.GoToNodeByName("Cloth");
 
         if (!GlobalValue.userData.removeAd)
+#if !UNITY_IOS
             transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, GoogleAdmob.bannerHeight);
+#else
+            transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
+#endif
         else
             transform.Find("Background").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
     }
@@ -184,7 +188,7 @@ public class Store : MonoBehaviour
         commuNameText.text = GlobalValue.userData.church;
     }
 
-    // ¾ÆÀÌÅÛ ±¸¸Å ÈÄ À¯Àú ÀçÈ­ ¾÷µ¥ÀÌÆ®
+    // ì•„ì´í…œ êµ¬ë§¤ í›„ ìœ ì € ì¬í™” ì—…ë°ì´íŠ¸
     public void RefreshUI()
     {
         talentText.text = GlobalValue.userData.talent.ToString("#,##0");
@@ -254,13 +258,13 @@ public class Store : MonoBehaviour
             upper100 -= 1;
         }
 
-        // ÇÏÆ® ÀÌÆåÆ® ¸ÕÀú -> ÀÌÆåÆ® ³¡³ª¸é À¯Àú Á¤º¸ °¡Á®¿À±â
+        // í•˜íŠ¸ ì´í™íŠ¸ ë¨¼ì € -> ì´í™íŠ¸ ëë‚˜ë©´ ìœ ì € ì •ë³´ ê°€ì ¸ì˜¤ê¸°
         if (under100 > 0)
         {
             ParticleImage particle = Instantiate(heartEffectPrefab, GameObject.Find("MasterCanvas").transform).GetComponent<ParticleImage>();
             particle.SetBurst(0, 0, under100);
 
-            // Attract´Â »óÁ¡ÀÇ ÇÏÆ®¶õ
+            // AttractëŠ” ìƒì ì˜ í•˜íŠ¸ë€
             if (userHeartImgTr != null)
             {
                 particle.attractorTarget = userHeartImgTr;
@@ -275,7 +279,7 @@ public class Store : MonoBehaviour
             });
             particle.onLastParticleFinished.AddListener(() =>
             {
-                // ³» Á¤º¸ °¡Á®¿À±â´Â ÀÌÆåÆ®°¡ ¸ğµÎ ³¡³ª¸é...
+                // ë‚´ ì •ë³´ ê°€ì ¸ì˜¤ê¸°ëŠ” ì´í™íŠ¸ê°€ ëª¨ë‘ ëë‚˜ë©´...
                 StartCoroutine(IGetUserData());
                 userHeartImgTr.GetComponent<ParticleReact>().DelegateStopGainEffectCo();
             });
@@ -298,20 +302,20 @@ public class Store : MonoBehaviour
             });
 
 
-            // À¯Àú ÇÏÆ® Ä¿Á³´Ù ÀÛ¾ÆÁ³´Ù ÇÏ´Â°Å ¿¬Ãâ
-            // À¯Àú ÇÏÆ® ¼ıÀÚ ¿Ã¶ó°¡´Â ¿¬Ãâ
+            // ìœ ì € í•˜íŠ¸ ì»¤ì¡Œë‹¤ ì‘ì•„ì¡Œë‹¤ í•˜ëŠ”ê±° ì—°ì¶œ
+            // ìœ ì € í•˜íŠ¸ ìˆ«ì ì˜¬ë¼ê°€ëŠ” ì—°ì¶œ
             particle100.onAnyParticleFinished.AddListener(() =>
             {
                 Heart100IncreaseEffect();
             });
 
-            // ³¡³ª¸é ÇÏÆ® Ä¿Á³´Ù ÀÛ¾ÆÁ³´Ù ÇÏ´Â ¿¬Ãâ Á¤Áö
-            // ³¡³ª¸é À¯Àú ÇÏÆ® ¼ıÀÚ ÃÖÁ¾ ¾÷µ¥ÀÌÆ®
+            // ëë‚˜ë©´ í•˜íŠ¸ ì»¤ì¡Œë‹¤ ì‘ì•„ì¡Œë‹¤ í•˜ëŠ” ì—°ì¶œ ì •ì§€
+            // ëë‚˜ë©´ ìœ ì € í•˜íŠ¸ ìˆ«ì ìµœì¢… ì—…ë°ì´íŠ¸
 
 
             particle100.onLastParticleFinished.AddListener(() =>
             {
-                // ³» Á¤º¸ °¡Á®¿À±â´Â ÀÌÆåÆ®°¡ ¸ğµÎ ³¡³ª¸é...
+                // ë‚´ ì •ë³´ ê°€ì ¸ì˜¤ê¸°ëŠ” ì´í™íŠ¸ê°€ ëª¨ë‘ ëë‚˜ë©´...
                 StartCoroutine(IGetUserData());
                 userHeartImgTr.GetComponent<ParticleReact>().DelegateStopGainEffectCo();
             });

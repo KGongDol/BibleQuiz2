@@ -54,7 +54,7 @@ public class ThemePreview : MonoBehaviour
             if (GlobalValue.userThemeList[i].themeId == theme.no)
             {
                 buyBtn.Interactable = false;
-                //priceText.text = "±¸¸Å¿Ï·á";
+                //priceText.text = "êµ¬ë§¤ì™„ë£Œ";
                 //paymentImg.gameObject.SetActive(false);
             }
         }
@@ -67,7 +67,7 @@ public class ThemePreview : MonoBehaviour
 
     public IEnumerator RequestBuyTheme()
     {
-        // ¿ì¼± µ·ÀÌ µÇ´ÂÁö °Ë»ç
+        // ìš°ì„  ëˆì´ ë˜ëŠ”ì§€ ê²€ì‚¬
         int userMoney = 0;
         if (theme.payment == Payment.talent)
             userMoney = GlobalValue.userData.talent;
@@ -76,7 +76,7 @@ public class ThemePreview : MonoBehaviour
 
         if (userMoney < theme.price)
         {
-            // ÀçÈ­ºÎÁ·
+            // ì¬í™”ë¶€ì¡±
             yield break;
         }
         WWWForm form = new WWWForm();
@@ -148,7 +148,7 @@ public class ThemePreview : MonoBehaviour
                     GlobalValue.userThemeList.Add(userTheme);
                 }
             }
-            // ±¸¸Å¿Ï·á ¿¬Ãâ
+            // êµ¬ë§¤ì™„ë£Œ ì—°ì¶œ
             ThemeProduct[] themeProducs = FindObjectsOfType<ThemeProduct>();
             for (int i = 0; i < themeProducs.Length; i++)
             {
@@ -189,13 +189,13 @@ public class ThemePreview : MonoBehaviour
                 GlobalValue.userData.church = N["data"]["church"];
             }
 
-            // ÀçÈ­, ·¹º§, °æÇèÄ¡ »õ·Î°íÄ§
+            // ì¬í™”, ë ˆë²¨, ê²½í—˜ì¹˜ ìƒˆë¡œê³ ì¹¨
             FindObjectOfType<Store>().RefreshUI();
             GlobalValue.NotifyCurrencyUpdated();
         }
     }
 
-    public void IsPointerOverUIObject() //UGUIÀÇ UIµéÀÌ ¸ÕÀú ÇÇÅ·µÇ´ÂÁö È®ÀÎÇÏ´Â ÇÔ¼ö
+    public void IsPointerOverUIObject() //UGUIì˜ UIë“¤ì´ ë¨¼ì € í”¼í‚¹ë˜ëŠ”ì§€ í™•ì¸í•˜ëŠ” í•¨ìˆ˜
     {
         a_EDCurPos = new PointerEventData(EventSystem.current);
 #if !UNITY_EDITOR && (UNITY_IPHONE || UNITY_ANDROID)

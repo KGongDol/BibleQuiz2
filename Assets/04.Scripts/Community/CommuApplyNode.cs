@@ -92,8 +92,8 @@ public class CommuApplyNode : MonoBehaviour
                 parentClass.DelegateInitApplyListCo();
                 FindObjectOfType<MyCommunity>().DelegateGetMemberDateCo();
 
-                string title = "°øµ¿Ã¼ °¡ÀÔ½ÂÀÎ ¾Ë¸²";
-                string content = GlobalValue.userData.church + " °øµ¿Ã¼¿¡ °¡ÀÔÇÏ½Å °ÍÀ» È¯¿µÇÕ´Ï´Ù!";
+                string title = "ê³µë™ì²´ ê°€ì…ìŠ¹ì¸ ì•Œë¦¼";
+                string content = GlobalValue.userData.church + " ê³µë™ì²´ì— ê°€ì…í•˜ì‹  ê²ƒì„ í™˜ì˜í•©ë‹ˆë‹¤!";
                 int sender = GlobalValue.userData.no;
                 int[] receiver = new int[1];
                 receiver[0] = userNo;

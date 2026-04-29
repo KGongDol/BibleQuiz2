@@ -17,7 +17,7 @@ public class NonsensePopup : MonoBehaviour
     {
         if(GlobalValue.userData.isNonsense == true)
         {
-            guideText.text = "¿À´Ã ÀÌ¹Ì ¼öÇàÇÑ ¹Ì¼ÇÀÔ´Ï´Ù.\n¹Ì¼ÇÀ» ÁøÇàÇÏ´õ¶óµµ º¸»óÀº ¾òÀ» ¼ö ¾ø½À´Ï´Ù.";
+            guideText.text = "ì˜¤ëŠ˜ ì´ë¯¸ ìˆ˜í–‰í•œ ë¯¸ì…˜ìž…ë‹ˆë‹¤.\në¯¸ì…˜ì„ ì§„í–‰í•˜ë”ë¼ë„ ë³´ìƒì€ ì–»ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.";
         }
 
         okBtn.OnClick.OnTrigger.Event.AddListener(() =>

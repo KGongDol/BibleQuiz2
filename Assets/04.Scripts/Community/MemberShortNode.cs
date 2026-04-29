@@ -12,9 +12,9 @@ public class MemberShortNode : MonoBehaviour
     public TextMeshProUGUI devotionText;
     public TextMeshProUGUI lastAccessText;
     
-    // Ãß¹æ¹öÆ°
+    // ì¶”ë°©ë²„íŠ¼
     public UIButton banBtn;
-    // À§ÀÓ¹öÆ°
+    // ìœ„ìž„ë²„íŠ¼
     public UIButton entrustBtn;
 
     internal int commuNo;

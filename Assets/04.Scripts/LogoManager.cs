@@ -17,7 +17,7 @@ public class LogoManager : MonoBehaviour
     {
         if (pause)
         {
-            // ¸®¼Ò½º Àç·Îµù ÄÚµå Æ¨±âÁö¾Ê°Ô
+            // ë¦¬ì†ŒìŠ¤ ìž¬ë¡œë”© ì½”ë“œ íŠ•ê¸°ì§€ì•Šê²Œ
             Resources.UnloadUnusedAssets();
         }
     }
@@ -25,7 +25,7 @@ public class LogoManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Application.targetFrameRate = 60;// °ÔÀÓ Æ¨±âÁö ¾Ê°Ô
+        Application.targetFrameRate = 60;// ê²Œìž„ íŠ•ê¸°ì§€ ì•Šê²Œ
     }
 
     // Update is called once per frame
@@ -47,7 +47,7 @@ public class LogoManager : MonoBehaviour
             return;
         }
 
-        // ¼øÅ¸ ·Î°í FadeIn Out
+        // ìˆœíƒ€ ë¡œê³  FadeIn Out
         if(index == 0)
         { 
             if (fadeIn)
@@ -81,7 +81,7 @@ public class LogoManager : MonoBehaviour
                 }
                 if(soonta.color.a <= 0.0f)
                 {
-                    // ´ÙÀ½ ·Î°í
+                    // ë‹¤ìŒ ë¡œê³ 
                     fadeIn = true;
                     index = 1;
                     speed = 1;
@@ -91,7 +91,7 @@ public class LogoManager : MonoBehaviour
             }
         }
 
-        // ±è¼øº¹ ·Î°í FadeIn Out
+        // ê¹€ìˆœë³µ ë¡œê³  FadeIn Out
         //if (index ==  1)
         //{
         //    if (fadeIn)
@@ -121,7 +121,7 @@ public class LogoManager : MonoBehaviour
         //        }
         //        if (gimpo.GetComponent<CanvasGroup>().alpha <= 0.0f)
         //        {
-        //            // ´ÙÀ½ ¾À
+        //            // ë‹¤ìŒ ì”¬
         //            UnityEngine.SceneManagement.SceneManager.LoadScene("02.Title");
         //        }
         //    }

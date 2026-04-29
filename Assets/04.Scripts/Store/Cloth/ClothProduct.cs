@@ -40,22 +40,22 @@ public class ClothProduct : MonoBehaviour
         paymentImg.sprite = paymentSprite[(int)item.payment];
         productBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // ¾ÆÀÌÅÛ ¹öÆ° Å¬¸¯½Ã ¹Ì¸®º¸±â ÇÏ°í Àå¹Ù±¸´Ï¿¡ ´ã±â
+            // ì•„ì´í…œ ë²„íŠ¼ í´ë¦­ì‹œ ë¯¸ë¦¬ë³´ê¸° í•˜ê³  ì¥ë°”êµ¬ë‹ˆì— ë‹´ê¸°
             ShelfView view = GameObject.Find("View - Cloth").GetComponent<ShelfView>();
             Store store = FindObjectOfType<Store>();
 
             bool isExist = false;
 
-            // Ä«Æ® ¼øÈ¸
+            // ì¹´íŠ¸ ìˆœíšŒ
             for(int i =0; i<view.clothCart.Count; i++)
             {
-                // // ÀÌ¹Ì ÇÑ ¹ø Å¬¸¯Çß´ø »óÇ°ÀÌ¶ó¸é ¼±ÅÃÇÑ ¸ñ·Ï¿¡¼­ »èÁ¦
+                // // ì´ë¯¸ í•œ ë²ˆ í´ë¦­í–ˆë˜ ìƒí’ˆì´ë¼ë©´ ì„ íƒí•œ ëª©ë¡ì—ì„œ ì‚­ì œ
                 if (view.clothCart[i].no == item.no)
                 {
-                    // ÆË¾÷ ¼û±â±â
+                    // íŒì—… ìˆ¨ê¸°ê¸°
                     //if (store.clothBuyPopup != null)
                     //{
-                    //    // ÀÖ´Ù¸é ¼û±â±â (¼û±â¸é ÀÚµ¿ »èÁ¦)
+                    //    // ìˆë‹¤ë©´ ìˆ¨ê¸°ê¸° (ìˆ¨ê¸°ë©´ ìë™ ì‚­ì œ)
                     //    store.clothBuyPopup.Hide();
                     //    store.clothBuyPopup = null;
                     //}
@@ -68,7 +68,7 @@ public class ClothProduct : MonoBehaviour
                     //if (view.clothCart.Count <= 0)
                     //    StartCoroutine(view.payGroup.IPlayAnimOff());
                 }
-                // ±âÁ¸ÀÇ ¼±ÅÃÇÑ ¸ñ·ÏÁß °°Àº Ä«Å×°í¸®°¡ ÀÖ´Ù¸é...
+                // ê¸°ì¡´ì˜ ì„ íƒí•œ ëª©ë¡ì¤‘ ê°™ì€ ì¹´í…Œê³ ë¦¬ê°€ ìˆë‹¤ë©´...
                 else if (view.clothCart[i].itemType == item.itemType 
                 || (view.clothCart[i].itemType == ItemType.tightShirt && item.itemType == ItemType.shirt) 
                 || (view.clothCart[i].itemType == ItemType.shirt && item.itemType == ItemType.tightShirt))

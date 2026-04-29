@@ -62,7 +62,7 @@ public class RankBanner : MonoBehaviour
 
                 prizeImg.sprite = prizeSpr[rank - 1];
                 nicknameText.text = "<rotate=90>"+N["data"]["nickname"];
-                prizeText.text = "¡÷∞£\n" + rank + "¿ß";
+                prizeText.text = LocalizationTable.Get("rank.banner.prize_fmt", rank);
             }
         }
     }

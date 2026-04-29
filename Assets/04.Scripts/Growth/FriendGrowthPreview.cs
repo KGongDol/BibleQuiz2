@@ -53,10 +53,10 @@ public class FriendGrowthPreview : MonoBehaviour
 
     void InitPrice()
     {
-        // ·¹º§ + ´É·Â (´Ş¶õÆ®ÀÇ °æ¿ì)
-        // 10 -> 11 : ·¹º§ºñ¿ë (Ä³¸¯ÅÍ ±¸¸Å ±İ¾×ÀÇ 20%) + ´É·Âºñ¿ë 1%´ç ( 500¿ø )
-        // 11 -> 12 : ·¹º§ºñ¿ë (Ä³¸¯ÅÍ ±¸¸Å ±İ¾×ÀÇ 20%) + ´É·Âºñ¿ë 1%´ç ( 500¿ø )
-        // Ä³¸¯ÅÍÀÇ ±¸¸ÅÀçÈ­°¡ ÇÏÆ®ÀÇ °æ¿ì -> 200% (ÃÖ´ë 3000¿ø)
+        // ë ˆë²¨ + ëŠ¥ë ¥ (ë‹¬ë€íŠ¸ì˜ ê²½ìš°)
+        // 10 -> 11 : ë ˆë²¨ë¹„ìš© (ìºë¦­í„° êµ¬ë§¤ ê¸ˆì•¡ì˜ 20%) + ëŠ¥ë ¥ë¹„ìš© 1%ë‹¹ ( 500ì› )
+        // 11 -> 12 : ë ˆë²¨ë¹„ìš© (ìºë¦­í„° êµ¬ë§¤ ê¸ˆì•¡ì˜ 20%) + ëŠ¥ë ¥ë¹„ìš© 1%ë‹¹ ( 500ì› )
+        // ìºë¦­í„°ì˜ êµ¬ë§¤ì¬í™”ê°€ í•˜íŠ¸ì˜ ê²½ìš° -> 200% (ìµœëŒ€ 3000ì›)
         int startPrice = 0;
         int abilityPrice = 0;
         if (userFriend.friend.payment == Payment.talent)
@@ -141,25 +141,26 @@ public class FriendGrowthPreview : MonoBehaviour
             {
                 GrowthFriendAbilityNode node = Instantiate(abilityNodePrefab, abilityContentTr).GetComponent<GrowthFriendAbilityNode>();
 
+                string abilityName = "";
                 switch (userFriend.friend.gameAbility[i].type)
                 {
                     case GameAbilityType.ExpBonus:
-                        node.abilityText.text = "°æÇèÄ¡ Ãß°¡ È¹µæ";
+                        abilityName = LocalizationTable.Get("friend.ability.exp_name");
                         break;
                     case GameAbilityType.TalentBonus:
-                        node.abilityText.text = "´Ş¶õÆ® Ãß°¡ È¹µæ";
+                        abilityName = LocalizationTable.Get("friend.ability.talent_name");
                         break;
                     case GameAbilityType.HeartBonus:
-                        node.abilityText.text = "ÇÏÆ®Ç³¼± ÃâÇö ºóµµ Áõ°¡";
+                        abilityName = LocalizationTable.Get("friend.ability.balloon_name");
                         break;
                     case GameAbilityType.ScoreBonus:
-                        node.abilityText.text = "ÄûÁî Á¡¼ö Ãß°¡ È¹µæ";
+                        abilityName = LocalizationTable.Get("friend.ability.score_name");
                         break;
                 }
 
                 float step = (userFriend.friend.gameAbility[i].endValue - userFriend.friend.gameAbility[i].startValue) / 9;
                 float curAbilityValue = (userFriend.friend.gameAbility[i].startValue + (step * (userFriend.level - 1))) / 100.0f;
-                node.abilityText.text += "  [ " + (curAbilityValue * 100).ToString("F1") + "% -> "+ (curAbilityValue+(step)/100.0f).ToString("F1") +"% ]";
+                node.abilityText.text = abilityName + "  [ " + (curAbilityValue * 100).ToString("F1") + "% -> "+ (curAbilityValue+(step)/100.0f).ToString("F1") +"% ]";
                 node.fullAbilityValue = userFriend.friend.gameAbility[i].endValue / 100.0f;
                 
                 node.curAbilityValue = curAbilityValue;
@@ -235,7 +236,7 @@ public class FriendGrowthPreview : MonoBehaviour
 
             if (sz.Contains("Success"))
             {
-                // À¯Àú µ· ´Ù½Ã ¹Ş¾Æ¿À±â
+                // ìœ ì € ëˆ ë‹¤ì‹œ ë°›ì•„ì˜¤ê¸°
                 StartCoroutine(IGetUserData());
             }
             else
@@ -274,13 +275,13 @@ public class FriendGrowthPreview : MonoBehaviour
             else
                 isNetworking = false;
 
-            // ÀçÈ­, ·¹º§, °æÇèÄ¡ »õ·Î°íÄ§
+            // ì¬í™”, ë ˆë²¨, ê²½í—˜ì¹˜ ìƒˆë¡œê³ ì¹¨
             Growth growth = FindObjectOfType<Growth>();
             growth.userTalentText.text = GlobalValue.userData.talent.ToString("#,##0");
             growth.userHeartText.text = GlobalValue.userData.heart.ToString("#,##0");
             GlobalValue.NotifyCurrencyUpdated();
 
-            // Ä£±¸ ¸ñ·Ï ´Ù½Ã ¹Ş¾Æ¿À±â
+            // ì¹œêµ¬ ëª©ë¡ ë‹¤ì‹œ ë°›ì•„ì˜¤ê¸°
             StartCoroutine(IGetUserFriend());
         }
         else
@@ -328,19 +329,19 @@ public class FriendGrowthPreview : MonoBehaviour
 
                     GlobalValue.userFriendList.Add(userFriend);
                 }
-                // ¸ŞÀÎÈ­¸é Ä£±¸µé ´Ù½Ã ¼³Á¤
+                // ë©”ì¸í™”ë©´ ì¹œêµ¬ë“¤ ë‹¤ì‹œ ì„¤ì •
                 FindObjectOfType<FriendManager>().InitFriend();
-                // ÇöÀç ¼ºÀå È­¸é Ä£±¸µé ´Ù½Ã ¼³Á¤
+                // í˜„ì¬ ì„±ì¥ í™”ë©´ ì¹œêµ¬ë“¤ ë‹¤ì‹œ ì„¤ì •
                 for(int i =0; i< GlobalValue.userFriendList.Count; i++)
                 {
                     if(GlobalValue.userFriendList[i].no == userFriend.no)
                     {
                         userFriend = GlobalValue.userFriendList[i];
-                        // °¡°İ ´Ù½Ã ¼³Á¤
+                        // ê°€ê²© ë‹¤ì‹œ ì„¤ì •
                         InitPrice();
-                        // ¹öÆ°µé(»ö±ò, ´©¸¦ ¼ö ÀÖ´ÂÁö) ´Ù½Ã ¼³Á¤
+                        // ë²„íŠ¼ë“¤(ìƒ‰ê¹”, ëˆ„ë¥¼ ìˆ˜ ìˆëŠ”ì§€) ë‹¤ì‹œ ì„¤ì •
                         InitGrowthPrivew();
-                        // ´É·ÂÄ¡ ´Ù½Ã ¼³Á¤
+                        // ëŠ¥ë ¥ì¹˜ ë‹¤ì‹œ ì„¤ì •
                         InitAbility();
                     }
                 }

@@ -13,12 +13,12 @@
 
 //    private void Awake()
 //    {
-//        //Æ÷Åæ Å¬¶ó¿ìµå ¼­¹ö Á¢¼Ó ¿©ºÎ È®ÀÎ(ÀÎ°ÔÀÓ¿¡¼­ ºüÁ®³ª¿Â °æ¿ì°¡ ÀÖ±â ¶§¹®¿¡...)
+//        //í¬í†¤ í´ë¼ìš°ë“œ ì„œë²„ ì ‘ì† ì—¬ë¶€ í™•ì¸(ì¸ê²Œì„ì—ì„œ ë¹ ì ¸ë‚˜ì˜¨ ê²½ìš°ê°€ ìˆê¸° ë•Œë¬¸ì—...)
 //        if (!PhotonNetwork.IsConnected)
 //        {
-//            //1¹ø, Æ÷Åæ Å¬¶ó¿ìµå¿¡ Á¢¼Ó
+//            //1ë²ˆ, í¬í†¤ í´ë¼ìš°ë“œì— ì ‘ì†
 //            PhotonNetwork.ConnectUsingSettings();
-//            //Æ÷Åæ ¼­¹ö¿¡ Á¢¼Ó½Ãµµ(Áö¿ª ¼­¹ö Á¢¼Ó) -> »ç¿ëÀÚ ÀÎÁõ -> ·Îºñ ÀÔÀå ÁøÇà
+//            //í¬í†¤ ì„œë²„ì— ì ‘ì†ì‹œë„(ì§€ì—­ ì„œë²„ ì ‘ì†) -> ì‚¬ìš©ì ì¸ì¦ -> ë¡œë¹„ ì…ì¥ ì§„í–‰
 //        }
 //    }
 
@@ -39,93 +39,93 @@
 //            UnityEngine.SceneManagement.SceneManager.LoadScene("Title");
 //        }
 //    }
-//    #region ·Îºñ Á¢¼Ó
-//    //-------------------------------------------------------------------------------------- ·ÎºñÁ¢¼Ó
+//    #region ë¡œë¹„ ì ‘ì†
+//    //-------------------------------------------------------------------------------------- ë¡œë¹„ì ‘ì†
 
-//    //2¹ø, ConnectUsingSettings() ÇÔ¼ö È£Ãâ¿¡ ´ëÇÑ ¼­¹ö Á¢¼ÓÀÌ ¼º°øÇÏ¸é È£ÃâµÇ´Â Äİ¹é ÇÔ¼ö
-//    //PhotonNetwork.LeaveRoom(); À¸·Î ¹æÀ» ¶°³¯ ¶§µµ ÀÌ ÇÔ¼ö°¡ ÀÚµ¿À¸·Î È£ÃâµÈ´Ù.
+//    //2ë²ˆ, ConnectUsingSettings() í•¨ìˆ˜ í˜¸ì¶œì— ëŒ€í•œ ì„œë²„ ì ‘ì†ì´ ì„±ê³µí•˜ë©´ í˜¸ì¶œë˜ëŠ” ì½œë°± í•¨ìˆ˜
+//    //PhotonNetwork.LeaveRoom(); ìœ¼ë¡œ ë°©ì„ ë– ë‚  ë•Œë„ ì´ í•¨ìˆ˜ê°€ ìë™ìœ¼ë¡œ í˜¸ì¶œëœë‹¤.
 //    public override void OnConnectedToMaster()
-//    {   //¿©±â¼­ Master´Â Æ÷ÅæÀÇ Áö¿ª ¼­¹ö¸¦ ÀÇ¹ÌÇÑ´Ù.
-//        Debug.Log("¼­¹ö Á¢¼Ó ¿Ï·á");
-//        //´Ü¼ø Æ÷Åæ ¼­¹ö Á¢¼Ó¸¸ µÈ »óÅÂ (ConnectedToMaster)
+//    {   //ì—¬ê¸°ì„œ MasterëŠ” í¬í†¤ì˜ ì§€ì—­ ì„œë²„ë¥¼ ì˜ë¯¸í•œë‹¤.
+//        Debug.Log("ì„œë²„ ì ‘ì† ì™„ë£Œ");
+//        //ë‹¨ìˆœ í¬í†¤ ì„œë²„ ì ‘ì†ë§Œ ëœ ìƒíƒœ (ConnectedToMaster)
 
-//        //3¹ø, ±Ô¸ğ°¡ ÀÛÀº °ÔÀÓ¿¡¼­´Â ·Îºñ°¡ º¸Åë ÇÏ³ªÀÌ°í...
+//        //3ë²ˆ, ê·œëª¨ê°€ ì‘ì€ ê²Œì„ì—ì„œëŠ” ë¡œë¹„ê°€ ë³´í†µ í•˜ë‚˜ì´ê³ ...
 //        PhotonNetwork.JoinLobby();
-//        //´ëÇü °ÔÀÓÀÎ °æ¿ì »ó±ŞÀÚ·Îºñ, Áß±ŞÀÚ·Îºñ, ÃÊº¸ÀÚ·Îºñ Ã³·³ 
-//        //·Îºñ°¡ ¿©·¯°³ÀÏ ¼ö ÀÖ´Ù. 
+//        //ëŒ€í˜• ê²Œì„ì¸ ê²½ìš° ìƒê¸‰ìë¡œë¹„, ì¤‘ê¸‰ìë¡œë¹„, ì´ˆë³´ìë¡œë¹„ ì²˜ëŸ¼ 
+//        //ë¡œë¹„ê°€ ì—¬ëŸ¬ê°œì¼ ìˆ˜ ìˆë‹¤. 
 //    }
 
-//    //4¹ø, PhotonNetwork.JoinLobby() ¼º°ø½Ã È£ÃâµÇ´Â ·Îºñ Á¢¼Ó Äİ¹éÇÔ¼ö
+//    //4ë²ˆ, PhotonNetwork.JoinLobby() ì„±ê³µì‹œ í˜¸ì¶œë˜ëŠ” ë¡œë¹„ ì ‘ì† ì½œë°±í•¨ìˆ˜
 //    public override void OnJoinedLobby()
 //    {
-//        Debug.Log("·ÎºñÁ¢¼Ó¿Ï·á");
+//        Debug.Log("ë¡œë¹„ì ‘ì†ì™„ë£Œ");
 //        PhotonNetwork.LocalPlayer.NickName = GlobalValue.userData.nickName;
 //        myPart.Add("MyPart", GlobalValue.myPart);
 //        PhotonNetwork.LocalPlayer.SetCustomProperties(myPart);
 
-//        //¹«ÀÛÀ§·Î ÃßÃâµÈ ¹æÀ¸·Î ÀÔÀå
+//        //ë¬´ì‘ìœ„ë¡œ ì¶”ì¶œëœ ë°©ìœ¼ë¡œ ì…ì¥
 //        //ExitGames.Client.Photon.Hashtable roomProperties =
 //        //new ExitGames.Client.Photon.Hashtable() { { "map", 1 }, { "minLevel", 10 } };
 //        //PhotonNetwork.JoinRandomRoom(roomProperties, 4);
 //        //PhotonNetwork.JoinRandomRoom();
 //    }
 
-//    //--------------------------------------------------------------------------------------- ¹æ Á¢¼Ó
+//    //--------------------------------------------------------------------------------------- ë°© ì ‘ì†
 
-//    public void ClickJoinRandomRoom()         //3¹ø ¹æ ÀÔÀå ¿äÃ» ¹öÆ° ´©¸§
+//    public void ClickJoinRandomRoom()         //3ë²ˆ ë°© ì…ì¥ ìš”ì²­ ë²„íŠ¼ ëˆ„ë¦„
 //    {
 //        //UnityEngine.SceneManagement.SceneManager.LoadScene("InGame");
 
-//        //·ÎÄÃ ÇÃ·¹ÀÌ¾îÀÇ ÀÌ¸§À» ¼³Á¤
-//        PhotonNetwork.LocalPlayer.NickName = "°³¹ßÀÚÈ÷È÷È£È£";
-//        //ÇÃ·¹ÀÌ¾î ÀÌ¸§À» ÀúÀå
+//        //ë¡œì»¬ í”Œë ˆì´ì–´ì˜ ì´ë¦„ì„ ì„¤ì •
+//        PhotonNetwork.LocalPlayer.NickName = "ê°œë°œìíˆíˆí˜¸í˜¸";
+//        //í”Œë ˆì´ì–´ ì´ë¦„ì„ ì €ì¥
 
-//        //5¹ø ¹«ÀÛÀ§·Î ÃßÃâµÈ ¹æÀ¸·Î ÀÔÀå
+//        //5ë²ˆ ë¬´ì‘ìœ„ë¡œ ì¶”ì¶œëœ ë°©ìœ¼ë¡œ ì…ì¥
 //        PhotonNetwork.JoinRandomRoom();
 //    }
 
-//    //PhotonNetwork.JoinRandomRoom() ÀÌ ÇÔ¼ö ½ÇÆĞÇÑ °æ¿ì È£ÃâµÇ´Â Äİ¹é ÇÔ¼ö
+//    //PhotonNetwork.JoinRandomRoom() ì´ í•¨ìˆ˜ ì‹¤íŒ¨í•œ ê²½ìš° í˜¸ì¶œë˜ëŠ” ì½œë°± í•¨ìˆ˜
 //    public override void OnJoinRandomFailed(short returnCode, string message)
 //    {
-//        Debug.Log("·£´ı ¹æ Âü°¡ ½ÇÆĞ (Âü°¡ÇÒ ¹æÀÌ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.)");
+//        Debug.Log("ëœë¤ ë°© ì°¸ê°€ ì‹¤íŒ¨ (ì°¸ê°€í•  ë°©ì´ ì¡´ì¬í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.)");
 
-//        //·ë »ı¼º
+//        //ë£¸ ìƒì„±
 //        PhotonNetwork.CreateRoom("MyRoom");
-//        // ¹æÀÌ ¾øÀ» ¶§´Â ³»°¡ ¹æÀ» ¸¸µé°í ÀÔÀåÇØ ¹ö¸°´Ù.
-//        // ( 5¹ø ·£´ı ·Î±×ÀÎ ½Ã¿¡ ¼­¹ö ¿ªÇÒÀ» ÇÏ°Ô µÉ Client´Â ÀÌÂÊÀ¸·Î µé¾î¿À°Ô µÉ °ÍÀÌ´Ù.)
+//        // ë°©ì´ ì—†ì„ ë•ŒëŠ” ë‚´ê°€ ë°©ì„ ë§Œë“¤ê³  ì…ì¥í•´ ë²„ë¦°ë‹¤.
+//        // ( 5ë²ˆ ëœë¤ ë¡œê·¸ì¸ ì‹œì— ì„œë²„ ì—­í• ì„ í•˜ê²Œ ë  ClientëŠ” ì´ìª½ìœ¼ë¡œ ë“¤ì–´ì˜¤ê²Œ ë  ê²ƒì´ë‹¤.)
 //    }
 
-//    //PhotonNetwork.CreateRoom() ÀÌ ÇÔ¼ö°¡ ¼º°øÇÏ¸é 2¹øÂ°·Î ÀÚµ¿À¸·Î È£ÃâµÇ´Â ÇÔ¼ö
-//    //PhotonNetwork.JoinRoom() ÇÔ¼ö°¡ ¼º°øÇØµµ ÀÚµ¿À¸·Î È£ÃâµÇ´Â ÇÔ¼ö
-//    //PhotonNetwork.JoinRandomRoom(); ÇÔ¼ö°¡ ¼º°øÇØµµ ÀÚµ¿À¸·Î È£ÃâµÇ´Â ÇÔ¼ö
+//    //PhotonNetwork.CreateRoom() ì´ í•¨ìˆ˜ê°€ ì„±ê³µí•˜ë©´ 2ë²ˆì§¸ë¡œ ìë™ìœ¼ë¡œ í˜¸ì¶œë˜ëŠ” í•¨ìˆ˜
+//    //PhotonNetwork.JoinRoom() í•¨ìˆ˜ê°€ ì„±ê³µí•´ë„ ìë™ìœ¼ë¡œ í˜¸ì¶œë˜ëŠ” í•¨ìˆ˜
+//    //PhotonNetwork.JoinRandomRoom(); í•¨ìˆ˜ê°€ ì„±ê³µí•´ë„ ìë™ìœ¼ë¡œ í˜¸ì¶œë˜ëŠ” í•¨ìˆ˜
 //    public override void OnJoinedRoom()
 //    {
-//        // ¼­¹ö¿ªÇÒÀÎ °æ¿ì         [6¹ø : ¹æÀÔÀå]
-//        // Å¬¶óÀÌ¾ğÆ® ¿ªÇÒÀÎ °æ¿ì  [5¹ø : ¹æÀÔÀå]
-//        Debug.Log("¹æ Âü°¡ ¿Ï·á");
+//        // ì„œë²„ì—­í• ì¸ ê²½ìš°         [6ë²ˆ : ë°©ì…ì¥]
+//        // í´ë¼ì´ì–¸íŠ¸ ì—­í• ì¸ ê²½ìš°  [5ë²ˆ : ë°©ì…ì¥]
+//        Debug.Log("ë°© ì°¸ê°€ ì™„ë£Œ");
 
-//        //¾ÀÀ» ÀÌµ¿ÇÏ´Â µ¿¾È Æ÷Åæ Å¬¶ó¿ìµå ¼­¹ö·ÎºÎÅÍ ³×Æ®¿öÅ© ¸Ş½ÃÁö ¼ö½Å Áß´Ü
+//        //ì”¬ì„ ì´ë™í•˜ëŠ” ë™ì•ˆ í¬í†¤ í´ë¼ìš°ë“œ ì„œë²„ë¡œë¶€í„° ë„¤íŠ¸ì›Œí¬ ë©”ì‹œì§€ ìˆ˜ì‹  ì¤‘ë‹¨
 //        PhotonNetwork.IsMessageQueueRunning = false;
-//        //·ë ¾ÀÀ¸·Î ÀÌµ¿ÇÏ´Â ÄÚ·çÆ¾ ½ÇÇà
-//        Time.timeScale = 1.0f;  //°ÔÀÓ¿¡ µé¾î°¥ ¶§´Â ¿ø·¡ ¼Óµµ·Î...
+//        //ë£¸ ì”¬ìœ¼ë¡œ ì´ë™í•˜ëŠ” ì½”ë£¨í‹´ ì‹¤í–‰
+//        Time.timeScale = 1.0f;  //ê²Œì„ì— ë“¤ì–´ê°ˆ ë•ŒëŠ” ì›ë˜ ì†ë„ë¡œ...
 //        LoadingSceneManager.LoadScene("Game");
 //        //StartCoroutine(this.LoadGameScene());
 //    }
 
-//    //(°°Àº ÀÌ¸§ÀÇ ¹æÀÌ ÀÖÀ» ¶§ ½ÇÆĞÇÔ)
+//    //(ê°™ì€ ì´ë¦„ì˜ ë°©ì´ ìˆì„ ë•Œ ì‹¤íŒ¨í•¨)
 //    public override void OnCreateRoomFailed(short returnCode, string message)
 //    {
 
 //    }
 
-//    //·ë ¾ÀÀ¸·Î ÀÌµ¿ÇÏ´Â ÄÚ·çÆ¾ ÇÔ¼ö
-//    //IEnumerator LoadGameScene() // ÃÖÁ¾ °ÔÀÓ ¾À ·Îµù --> 6¹ø or 5¹ø
+//    //ë£¸ ì”¬ìœ¼ë¡œ ì´ë™í•˜ëŠ” ì½”ë£¨í‹´ í•¨ìˆ˜
+//    //IEnumerator LoadGameScene() // ìµœì¢… ê²Œì„ ì”¬ ë¡œë”© --> 6ë²ˆ or 5ë²ˆ
 //    //{
-//    //    //¾ÀÀ» ÀÌµ¿ÇÏ´Â µ¿¾È Æ÷Åæ Å¬¶ó¿ìµå ¼­¹ö·ÎºÎÅÍ ³×Æ®¿öÅ© ¸Ş½ÃÁö ¼ö½Å Áß´Ü
+//    //    //ì”¬ì„ ì´ë™í•˜ëŠ” ë™ì•ˆ í¬í†¤ í´ë¼ìš°ë“œ ì„œë²„ë¡œë¶€í„° ë„¤íŠ¸ì›Œí¬ ë©”ì‹œì§€ ìˆ˜ì‹  ì¤‘ë‹¨
 //    //    PhotonNetwork.IsMessageQueueRunning = false;
-//    //    //¹é±×¶ó¿îµå·Î ¾À ·Îµù
+//    //    //ë°±ê·¸ë¼ìš´ë“œë¡œ ì”¬ ë¡œë”©
 
-//    //    Time.timeScale = 1.0f;  //°ÔÀÓ¿¡ µé¾î°¥ ¶§´Â ¿ø·¡ ¼Óµµ·Î...
+//    //    Time.timeScale = 1.0f;  //ê²Œì„ì— ë“¤ì–´ê°ˆ ë•ŒëŠ” ì›ë˜ ì†ë„ë¡œ...
 
 //    //    //AsyncOperation ao = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("Game");
 //    //    //UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("GameScene");
@@ -136,15 +136,15 @@
 //    //}
 //    #endregion
 
-//    #region ¹æ ¸®½ºÆ®
-//    // »ı¼ºµÈ ¹æ ¸ñ·ÏÀÌ º¯°æµÆÀ» ¶§ È£ÃâµÇ´Â Äİ¹é ÇÔ¼ö
-//    // ¹æ ¸®½ºÆ® °»½ÅÀº ·Îºñ¿¡¼­¸¸ °¡´ÉÇÏ´Ù.
-//    // ³»°¡ ·Îºñ·Î ÁøÀÔÇÒ ¶§µµ OnRoomListUpdate() ÇÔ¼ö¸¦ ¹Ş°í
-//    // ´©±º°¡ ¹æÀ» »õ·Î ¸¸µé°Å³ª ¹æÀÌ ÆÄ±«µÉ ¶§µµ OnRoomListUpdate() ÇÔ¼ö¸¦ ¹Ş´Â´Ù.
-//    // A°¡ ·Îºñ¿¡¼­ ´ë±âÇÏ°í ÀÖ´Âµ¥ B°¡ ¹æÀ» ¸¸µé°í µé¾î°¡¸é OnRoomListUpdate() °¡ ·Îºñ¿¡¼­ ´ë±âÇÏ°í ÀÖ¾ú´ø AÂÊ¿¡¼­ È£ÃâµÈ´Ù.
-//    // B°¡ ¹æÀ» ¸¸µé¸é¼­ µé¾î°¥ ¶§´Â roomList[i].RemoveFromList == false µÉ °ÍÀÌ´Ù.
-//    // B°¡ ¹æÀ» ¶°³ª¸é¼­ ¹æÀÌ Á¦°ÅµÇ¾ß ÇÒ ¶§ roomList[i].RemoveFromList == true°¡ µÉ °ÍÀÌ´Ù.
-//    // A°¡ ·Î±×¾Æ¿ô (Æ÷Åæ¼­¹ö¿¡ Á¢¼Ó²÷±â) Çß´Ù°¡ ´Ù½Ã ·Îºñ±îÁö µé¾î ¿Ã ¶§µµ OnRoomListUpdate() ÇÔ¼ö¸¦ ¹Ş°Ô µÈ´Ù.
+//    #region ë°© ë¦¬ìŠ¤íŠ¸
+//    // ìƒì„±ëœ ë°© ëª©ë¡ì´ ë³€ê²½ëì„ ë•Œ í˜¸ì¶œë˜ëŠ” ì½œë°± í•¨ìˆ˜
+//    // ë°© ë¦¬ìŠ¤íŠ¸ ê°±ì‹ ì€ ë¡œë¹„ì—ì„œë§Œ ê°€ëŠ¥í•˜ë‹¤.
+//    // ë‚´ê°€ ë¡œë¹„ë¡œ ì§„ì…í•  ë•Œë„ OnRoomListUpdate() í•¨ìˆ˜ë¥¼ ë°›ê³ 
+//    // ëˆ„êµ°ê°€ ë°©ì„ ìƒˆë¡œ ë§Œë“¤ê±°ë‚˜ ë°©ì´ íŒŒê´´ë  ë•Œë„ OnRoomListUpdate() í•¨ìˆ˜ë¥¼ ë°›ëŠ”ë‹¤.
+//    // Aê°€ ë¡œë¹„ì—ì„œ ëŒ€ê¸°í•˜ê³  ìˆëŠ”ë° Bê°€ ë°©ì„ ë§Œë“¤ê³  ë“¤ì–´ê°€ë©´ OnRoomListUpdate() ê°€ ë¡œë¹„ì—ì„œ ëŒ€ê¸°í•˜ê³  ìˆì—ˆë˜ Aìª½ì—ì„œ í˜¸ì¶œëœë‹¤.
+//    // Bê°€ ë°©ì„ ë§Œë“¤ë©´ì„œ ë“¤ì–´ê°ˆ ë•ŒëŠ” roomList[i].RemoveFromList == false ë  ê²ƒì´ë‹¤.
+//    // Bê°€ ë°©ì„ ë– ë‚˜ë©´ì„œ ë°©ì´ ì œê±°ë˜ì•¼ í•  ë•Œ roomList[i].RemoveFromList == trueê°€ ë  ê²ƒì´ë‹¤.
+//    // Aê°€ ë¡œê·¸ì•„ì›ƒ (í¬í†¤ì„œë²„ì— ì ‘ì†ëŠê¸°) í–ˆë‹¤ê°€ ë‹¤ì‹œ ë¡œë¹„ê¹Œì§€ ë“¤ì–´ ì˜¬ ë•Œë„ OnRoomListUpdate() í•¨ìˆ˜ë¥¼ ë°›ê²Œ ëœë‹¤.
 
 //    List<RoomInfo> myList = new List<RoomInfo>();
 //    public override void OnRoomListUpdate(List<RoomInfo> roomList)
@@ -153,50 +153,50 @@
 
 //        for(int i =0; i < roomCount; i++)
 //        {
-//            if(!roomList[i].RemovedFromList)    // Á¦°ÅµÉ ¹æÀÌ ¾Æ´Ï¶ó¸é ( À¯È¿ÇÑ ¹æÀÌ¶ó¸é )
+//            if(!roomList[i].RemovedFromList)    // ì œê±°ë  ë°©ì´ ì•„ë‹ˆë¼ë©´ ( ìœ íš¨í•œ ë°©ì´ë¼ë©´ )
 //            {
 //                if (!myList.Contains(roomList[i]))                      
-//                    myList.Add(roomList[i]);                            // ±âÁ¸¿¡ ¾ø´ø ¹æÀÌ¸é »õ·Î Ãß°¡
+//                    myList.Add(roomList[i]);                            // ê¸°ì¡´ì— ì—†ë˜ ë°©ì´ë©´ ìƒˆë¡œ ì¶”ê°€
 //                else
-//                    myList[myList.IndexOf(roomList[i])] = roomList[i];  // ±âÁ¸¿¡ ÀÖ´ø ¹æÀÌ¸é Á¤º¸ °»½Å
+//                    myList[myList.IndexOf(roomList[i])] = roomList[i];  // ê¸°ì¡´ì— ìˆë˜ ë°©ì´ë©´ ì •ë³´ ê°±ì‹ 
 //            }
-//            // À§ if¹®¿¡¼­ °É·¯Áö¸é ÀÚµ¿À¸·Î RemovedFromList°¡ true¶ó´Â ¶æÀÌ°í else if ÀÇ Á¶°Ç¹®Àº ±âÁ¸¿¡ ÀÖ´ø ¹æÀÎÁö¸¦ °Ë»çÇÏ´Â °ÍÀÌ´Ù.
-//            else if(myList.IndexOf(roomList[i]) != -1) // RemovedFromList°¡ trueÀÌ°í ±âÁ¸¿¡ ÀÖ´Â ¹æÀÌ¶ó¸é    ¸¸¾à ÀÎµ¦½º°ªÀÌ -1ÀÌ¶ó¸é ¸ñ·Ï¿¡ ¾ø´ø °Í.
+//            // ìœ„ ifë¬¸ì—ì„œ ê±¸ëŸ¬ì§€ë©´ ìë™ìœ¼ë¡œ RemovedFromListê°€ trueë¼ëŠ” ëœ»ì´ê³  else if ì˜ ì¡°ê±´ë¬¸ì€ ê¸°ì¡´ì— ìˆë˜ ë°©ì¸ì§€ë¥¼ ê²€ì‚¬í•˜ëŠ” ê²ƒì´ë‹¤.
+//            else if(myList.IndexOf(roomList[i]) != -1) // RemovedFromListê°€ trueì´ê³  ê¸°ì¡´ì— ìˆëŠ” ë°©ì´ë¼ë©´    ë§Œì•½ ì¸ë±ìŠ¤ê°’ì´ -1ì´ë¼ë©´ ëª©ë¡ì— ì—†ë˜ ê²ƒ.
 //            {
 //                myList.RemoveAt(myList.IndexOf(roomList[i]));
 //            }
 //        }
 
-//        // ¹æ ¸ñ·ÏÀ» ´Ù½Ã ¹Ş¾ÒÀ» ¶§ °»½ÅÇÏ±â À§ÇØ ±âÁ¸¿¡ »ı¼ºµÈ RoomItemÀ» »èÁ¦
+//        // ë°© ëª©ë¡ì„ ë‹¤ì‹œ ë°›ì•˜ì„ ë•Œ ê°±ì‹ í•˜ê¸° ìœ„í•´ ê¸°ì¡´ì— ìƒì„±ëœ RoomItemì„ ì‚­ì œ
 //        foreach (GameObject obj in GameObject.FindGameObjectsWithTag("RoomItem"))
 //            Destroy(obj);
 
-//        // ½ºÅ©·Ñ ¿µ¿ª ÃÊ±âÈ­
+//        // ìŠ¤í¬ë¡¤ ì˜ì—­ ì´ˆê¸°í™”
 //        contentObject.GetComponent<RectTransform>().sizeDelta = Vector2.zero;
 
 //        for(int i = 0; i<myList.Count; i++)
 //        {
 //            GameObject room = (GameObject)Instantiate(roomItem);
-//            // »ı¼ºÇÑ RoomItem ÇÁ¸®ÆËÀÇ Parent¸¦ ÁöÁ¤
+//            // ìƒì„±í•œ RoomItem í”„ë¦¬íŒì˜ Parentë¥¼ ì§€ì •
 //            room.transform.SetParent(contentObject.transform, false);
 
-//            // »ı¼ºÇÑ RoomItem¿¡ Ç¥½ÃÇÏ±â À§ÇÑ ÅØ½ºÆ® Á¤º¸ Àü´Ş
+//            // ìƒì„±í•œ RoomItemì— í‘œì‹œí•˜ê¸° ìœ„í•œ í…ìŠ¤íŠ¸ ì •ë³´ ì „ë‹¬
 //            RoomData roomData = room.GetComponent<RoomData>();
 //            roomData.roomName = myList[i].Name;
 //            roomData.connectPlayer = myList[i].PlayerCount;
 //            roomData.maxPlayer = myList[i].MaxPlayers;
 
-//            // ÅØ½ºÆ® Á¤º¸¸¦ Ç¥½Ã
+//            // í…ìŠ¤íŠ¸ ì •ë³´ë¥¼ í‘œì‹œ
 //             roomData.DisplayRoomData(myList[i].IsOpen);
-//             // RoomItemÀÇ Button ÄÄÆ÷³ÍÆ®¿¡ Å¬¸¯ ÀÌº¥Æ®¸¦ µ¿ÀûÀ¸·Î ¿¬°á
+//             // RoomItemì˜ Button ì»´í¬ë„ŒíŠ¸ì— í´ë¦­ ì´ë²¤íŠ¸ë¥¼ ë™ì ìœ¼ë¡œ ì—°ê²°
 //             // roomData.GetComponent<UnityEngine.UI.Button>().onClick.AddListener( delegate { OnClickRoomItem(roomData.roomName); } );
 //        }
 //    }
 
-//    // RoomItemÀÌ Å¬¸¯µÇ¸é È£ÃâµÉ ÀÌº¥Æ® ¿¬°á ÇÔ¼ö
+//    // RoomItemì´ í´ë¦­ë˜ë©´ í˜¸ì¶œë  ì´ë²¤íŠ¸ ì—°ê²° í•¨ìˆ˜
 //    public void OnClickRoomItem(string roomName)
 //    {
-//        // ´Ğ³×ÀÓ ¼³Á¤
+//        // ë‹‰ë„¤ì„ ì„¤ì •
 //        // PhotonNetwork.LocalPlayer.NickName = userId.text;
 
 //        PhotonNetwork.JoinRoom(roomName);
@@ -206,7 +206,7 @@
 //#if UNITY_EDITOR
 //    void OnGUI()
 //    {
-//        //ÇöÀç Æ÷ÅæÀÇ »óÅÂ¸¦ stringÀ¸·Î ¸®ÅÏÇØ ÁÖ´Â ÇÔ¼ö
+//        //í˜„ì¬ í¬í†¤ì˜ ìƒíƒœë¥¼ stringìœ¼ë¡œ ë¦¬í„´í•´ ì£¼ëŠ” í•¨ìˆ˜
 //        string a_str = PhotonNetwork.NetworkClientState.ToString();
 //        GUI.Label(new Rect(10, 1, 1500, 60),
 //                    "<color=#00ff00><size=35>" + a_str + "</size></color>");

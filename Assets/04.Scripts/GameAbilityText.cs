@@ -64,14 +64,14 @@ public class GameAbilityText : MonoBehaviour
 
         showBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            if(isShow == false) // ÆĞ³ÎÀÌ Æ¢¾î³ª¿À°í ÀÖ´Â µµÁß¿¡´Â ´Ù½Ã ½ÇÇà ºÒ°¡
+            if(isShow == false) // íŒ¨ë„ì´ íŠ€ì–´ë‚˜ì˜¤ê³  ìˆëŠ” ë„ì¤‘ì—ëŠ” ë‹¤ì‹œ ì‹¤í–‰ ë¶ˆê°€
             {
-                if (showCo != null) // ÆĞ³ÎÀÌ ¿ÏÀüÈ÷ Æ¢¾î³ª¿ÍÀÖ´Â »óÅÂ
+                if (showCo != null) // íŒ¨ë„ì´ ì™„ì „íˆ íŠ€ì–´ë‚˜ì™€ìˆëŠ” ìƒíƒœ
                 { 
                     StopCoroutine(showCo);
                     showCo = StartCoroutine(IShowPanel(true));
                 }
-                else // ÆĞ³ÎÀÌ µé¾î°¡ÀÖ´Â »óÅÂ
+                else // íŒ¨ë„ì´ ë“¤ì–´ê°€ìˆëŠ” ìƒíƒœ
                     showCo = StartCoroutine(IShowPanel());
             }
         });
@@ -109,7 +109,7 @@ public class GameAbilityText : MonoBehaviour
         string talentDetailValue = "";
         string heartDetailValue = "";
 
-        // Ä£±¸ ´É·ÂÄ¡ Á¤¸®
+        // ì¹œêµ¬ ëŠ¥ë ¥ì¹˜ ì •ë¦¬
         foreach(FriendController nodeCtrl in FriendManager.assignedList)
         {
             if (nodeCtrl.friend.gameAbility != null)
@@ -149,27 +149,27 @@ public class GameAbilityText : MonoBehaviour
 
         if(expFriendValue > 0)
         { 
-            expDetailStr = "Ä£±¸\n";
+            expDetailStr = "ì¹œêµ¬\n";
             expDetailValue =expFriendValue.ToString("F1") + "%\n";
         }
 
         if (scoreFriendValue > 0)
         { 
-            scoreDetailStr = "Ä£±¸\n";
+            scoreDetailStr = "ì¹œêµ¬\n";
             scoreDetailValue =scoreFriendValue.ToString("F1") + "%\n";
         }
         if (talentFriendValue > 0)
         { 
-            talentDetailStr = "Ä£±¸\n";
+            talentDetailStr = "ì¹œêµ¬\n";
             talentDetailValue =talentFriendValue.ToString("F1") + "%\n";
         }
         if (heartFriendValue > 0)
         { 
-            heartDetailStr = "Ä£±¸\n";
+            heartDetailStr = "ì¹œêµ¬\n";
             heartDetailValue = heartFriendValue.ToString("F1") + "%\n";
         }
 
-        // °øµ¿Ã¼ ´É·ÂÄ¡ Á¤¸®
+        // ê³µë™ì²´ ëŠ¥ë ¥ì¹˜ ì •ë¦¬
         if (GlobalValue.userData.churchNo > 1)
         {
             Community myCommu = new Community();
@@ -189,25 +189,25 @@ public class GameAbilityText : MonoBehaviour
                 if (myCommu.gameAbility[i].type == GameAbilityType.ExpBonus)
                 {
                     expValue += myCommu.gameAbility[i].startValue;
-                    expDetailStr += "°øµ¿Ã¼";
+                    expDetailStr += "ê³µë™ì²´";
                     expDetailValue += myCommu.gameAbility[i].startValue + "%";
                 }
                 else if (myCommu.gameAbility[i].type == GameAbilityType.ScoreBonus)
                 {
                     scoreValue += myCommu.gameAbility[i].startValue;
-                    scoreDetailStr += "°øµ¿Ã¼";
+                    scoreDetailStr += "ê³µë™ì²´";
                     scoreDetailValue += myCommu.gameAbility[i].startValue + "%";
                 }
                 else if (myCommu.gameAbility[i].type == GameAbilityType.TalentBonus)
                 {
                     talentValue += myCommu.gameAbility[i].startValue;
-                    talentDetailStr += "°øµ¿Ã¼";
+                    talentDetailStr += "ê³µë™ì²´";
                     talentDetailValue += myCommu.gameAbility[i].startValue + "%";
                 }
                 else if (myCommu.gameAbility[i].type == GameAbilityType.HeartBonus)
                 {
                     heartValue += myCommu.gameAbility[i].startValue;
-                    heartDetailStr += "°øµ¿Ã¼";
+                    heartDetailStr += "ê³µë™ì²´";
                     heartDetailValue += myCommu.gameAbility[i].startValue + "%";
                 }
             }
@@ -289,7 +289,7 @@ public class GameAbilityText : MonoBehaviour
         int strTypingLength = str.GetTypingLength();
         textUI.text = "";
 
-        // ÅØ½ºÆ® ³Ö±â
+        // í…ìŠ¤íŠ¸ ë„£ê¸°
         for (int i = 0; i <= strTypingLength; i++)
         {
             textUI.text = str.Typing(i);
@@ -301,12 +301,12 @@ public class GameAbilityText : MonoBehaviour
 
     internal void DelegateShowPanelCo()
     {
-        if (showCo != null) // ÆĞ³ÎÀÌ ¿ÏÀüÈ÷ Æ¢¾î³ª¿ÍÀÖ´Â »óÅÂ
+        if (showCo != null) // íŒ¨ë„ì´ ì™„ì „íˆ íŠ€ì–´ë‚˜ì™€ìˆëŠ” ìƒíƒœ
         {
             StopCoroutine(showCo);
             showCo = StartCoroutine(IShowPanel(true));
         }
-        else // ÆĞ³ÎÀÌ µé¾î°¡ÀÖ´Â »óÅÂ
+        else // íŒ¨ë„ì´ ë“¤ì–´ê°€ìˆëŠ” ìƒíƒœ
             showCo = StartCoroutine(IShowPanel());
     }
 
@@ -330,10 +330,10 @@ public class GameAbilityText : MonoBehaviour
             }
         }
 
-        // ÆĞ³ÎÀÌ ¿ÏÀüÈ÷ º¸¿©Á³´Ù¸é...
+        // íŒ¨ë„ì´ ì™„ì „íˆ ë³´ì—¬ì¡Œë‹¤ë©´...
         isShow = false;
         
-        // ¸î ÃÊ ÈÄ ÆĞ³Î »ç¶óÁö±â
+        // ëª‡ ì´ˆ í›„ íŒ¨ë„ ì‚¬ë¼ì§€ê¸°
         while(hideTimer > 0)
         {
             if(!touchThis)
@@ -359,7 +359,7 @@ public class GameAbilityText : MonoBehaviour
         }
     }
 
-    void IsPointerOverUI() // ÇöÀç UI°¡ ÅÍÄ¡µÇ°í ÀÖÀ» °æ¿ì ÇÏÀÌµå Å¸ÀÌ¸Ó¸¦ ÀÛµ¿½ÃÅ°Áö ¾ÊÀ½
+    void IsPointerOverUI() // í˜„ì¬ UIê°€ í„°ì¹˜ë˜ê³  ìˆì„ ê²½ìš° í•˜ì´ë“œ íƒ€ì´ë¨¸ë¥¼ ì‘ë™ì‹œí‚¤ì§€ ì•ŠìŒ
     {
         eDCurPos = new PointerEventData(EventSystem.current);
 

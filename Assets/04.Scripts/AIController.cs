@@ -32,13 +32,13 @@ public class AIController : MonoBehaviour
 
         timer = animSpeed;
 
-        // ¸®¼Ò½º ·Îµå
+        // ë¦¬ì†ŒìŠ¤ ë¡œë“œ
         mySprites[0] = Resources.Load<Sprite>("Character/Character_Sit/" + myPath + "1");
         mySprites[1] = Resources.Load<Sprite>("Character/Character_Sit/" + myPath + "2");
         mySprites[2] = Resources.Load<Sprite>("Character/Character_Sit/" + myPath + "3");
         failSprite   = Resources.Load<Sprite>("Character/Character_Sit/" + gameObject.name.Substring(0, 6) + "W");
         
-        // ¸®¼Ò½º ·Îµå
+        // ë¦¬ì†ŒìŠ¤ ë¡œë“œ
         animSpeed = Random.Range(0.15f, 0.2f);
 
         text = transform.GetComponentInChildren<TextMeshProUGUI>();

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using Doozy.Engine.UI;
 using UnityEngine.UI;
 using TMPro;
@@ -36,7 +37,7 @@ public class Rank : MonoBehaviour
 
     UIView curView;
 
-    [Header("Ω∫≈©∑—∫‰ RectTr")]
+    [Header("Ïä§ÌÅ¨Î°§Î∑∞ RectTr")]
     public RectTransform totalSvTr;
     public RectTransform weekSvTr;
     public RectTransform commuSvTr;
@@ -47,7 +48,7 @@ public class Rank : MonoBehaviour
         totalRankBtn.GetComponent<Image>().sprite = rankBottomButtonSprites[1];
         ResizeScrollView(totalSvTr);
 
-        #region πˆ∆∞¥Î±‚«‘ºˆ
+        #region Î≤ÑÌäºÎåÄÍ∏∞Ìï®Ïàò
         backBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
             GameObject.Find("GameManager").GetComponent<GameManager>().PlayLobbyBGM();
@@ -135,7 +136,11 @@ public class Rank : MonoBehaviour
         if (!GlobalValue.userData.removeAd)
         {
             RectTransform backgroundRect = transform.Find("Background").GetComponent<RectTransform>();
+#if !UNITY_IOS
             backgroundRect.offsetMin = new Vector2(0, GoogleAdmob.bannerHeight);
+#else
+            backgroundRect.offsetMin = new Vector2(0, 0);
+#endif
             baseHeight = backgroundRect.rect.height;
             //baseHeight = Screen.height - GoogleAdmob.bannerHeight;
         }
@@ -157,12 +162,12 @@ public class Rank : MonoBehaviour
         if (curView != null)
             Destroy(curView.gameObject);
     }
-    void ResizeScrollView(RectTransform rect) // ∑©≈∑ Ω∫≈©∑—∫‰¿« ªÁ¿Ã¡Ó∏¶ ¡∂¿˝
+    void ResizeScrollView(RectTransform rect) // Îû≠ÌÇπ Ïä§ÌÅ¨Î°§Î∑∞Ïùò ÏÇ¨Ïù¥Ï¶àÎ•º Ï°∞Ï†à
     {
         float canvasHeight = GameObject.Find("MasterCanvas").GetComponent<RectTransform>().sizeDelta.y;
-        // πŸ¥⁄∫Œ≈Õ ±‚¡ÿ¡°±Ó¡ˆ∞° ¿¸√º ≥Ù¿Ãø°º≠ ∏Ó ∆€ºæ∆Æ∏¶ ¬˜¡ˆ«œ¥¬¡ˆ??
+        // Î∞îÎã•Î∂ÄÌÑ∞ Í∏∞Ï§ÄÏ†êÍπåÏßÄÍ∞Ä Ï†ÑÏ≤¥ ÎÜíÏù¥ÏóêÏÑú Î™á ÌçºÏÑºÌä∏Î•º Ï∞®ÏßÄÌïòÎäîÏßÄ??
         // 240 ~ 1000
-        // 1920 ±‚¡ÿø°º≠ 960
+        // 1920 Í∏∞Ï§ÄÏóêÏÑú 960
         float height = canvasHeight * 0.3f;
         rect.sizeDelta = new Vector2(rect.sizeDelta.x, height);
     }
@@ -243,7 +248,7 @@ public class Rank : MonoBehaviour
                     node.commuScore = n.Value["commu_score"];
                     int rankTrIdx = rank - 1;
 
-                    // 3µÓ±Ó¡ˆ¿« ∑©≈© ∞¯µø√º¥¬ ∏Æ¥ı¿« æ∆πŸ≈∏∏¶ ¿¸Ω√
+                    // 3Îì±ÍπåÏßÄÏùò Îû≠ÌÅ¨ Í≥µÎèôÏ≤¥Îäî Î¶¨ÎçîÏùò ÏïÑÎ∞îÌÉÄÎ•º Ï†ÑÏãú
                     if (rankTrIdx + 1 < 4)
                     {
                         int skinColor = n.Value["leaderBodyInfo"]["skinColor"];
@@ -251,7 +256,7 @@ public class Rank : MonoBehaviour
                         int lipColor = n.Value["leaderBodyInfo"]["lipColor"];
                         bool gender = !System.Convert.ToBoolean(n.Value["leaderBodyInfo"]["Gender"].AsInt);
 
-                        // ∏ˆ√ºº≥¡§
+                        // Î™∏Ï≤¥ÏÑ§Ï†ï
                         string genderPath;
 
                         if (gender)
@@ -261,31 +266,25 @@ public class Rank : MonoBehaviour
 
                         Addressables.LoadAssetAsync<Sprite>("Skin/Stand/Head/Head_" + skinColor + ".png").Completed += (spr) =>
                         {
-                            if (stage == null)
-                                return;
-
+                            if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                             Sprite headSpr = spr.Result;
                             stage.headSkinImg[rankTrIdx].sprite = headSpr;
                         };
                         Addressables.LoadAssetAsync<Sprite>("Skin/Stand/" + genderPath + "/Body/Body_" + skinColor + ".png").Completed += (spr) =>
                         {
-                            if (stage == null)
-                                return;
-
+                            if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                             Sprite bodySpr = spr.Result;
                             stage.bodySkinImg[rankTrIdx].sprite = bodySpr;
                         };
                         Addressables.LoadAssetAsync<Sprite>("Skin/Stand/" + genderPath + "/Leg/Leg_" + skinColor + ".png").Completed += (spr) =>
                         {
-                            if (stage == null)
-                                return;
-
+                            if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                             Sprite legSpr = spr.Result;
                             stage.legSkinImg[rankTrIdx].sprite = legSpr;
                         };
 
 
-                        // ∏Æ¥ı¿« ¿«ªÛ¡§∫∏∏¶ ∞°¡Æø¿±‚
+                        // Î¶¨ÎçîÏùò ÏùòÏÉÅÏ†ïÎ≥¥Î•º Í∞ÄÏ†∏Ïò§Í∏∞
                         for (int i = 0; i < n.Value["leaderItem"].Count; i++)
                         {
                             bool itemGender = !System.Convert.ToBoolean(n.Value["leaderItem"][i]["item_gender"].AsInt);
@@ -301,9 +300,7 @@ public class Rank : MonoBehaviour
                             {
                                 Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Hair/S_H_" + n.Value["leaderItem"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                                 {
-                                    if (stage == null)
-                                        return;
-
+                                    if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                     Sprite hairSpr = spr.Result;
                                     stage.hairClothImg[rankTrIdx].sprite = hairSpr;
                                 };
@@ -312,15 +309,13 @@ public class Rank : MonoBehaviour
                             {
                                 Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Shirt/S_S_" + n.Value["leaderItem"][assetIdx]["item_path"] + ".png").Completed += (spr) => 
                                 {
-                                    if (stage == null)
-                                        return;
-
+                                    if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                     Sprite shirtSpr = spr.Result;
                                     stage.shirtClothImg[rankTrIdx].sprite = shirtSpr;
 
                                     if (type == ItemType.shirt)
                                     {
-                                        // º¯º≠ πŸ≤Ÿ±‚
+                                        // ÏàúÏÑú Î∞îÍæ∏Í∏∞
                                         stage.bodySkinImg[rankTrIdx].rectTransform.SetSiblingIndex(3);
                                     }
                                     else if (type == ItemType.tightShirt)
@@ -333,9 +328,7 @@ public class Rank : MonoBehaviour
                             {
                                 Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Pants/S_P_" + n.Value["leaderItem"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                                 {
-                                    if (stage == null)
-                                        return;
-
+                                    if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                     Sprite pantsSpr = spr.Result;
                                     stage.pantsClothImg[rankTrIdx].sprite = pantsSpr;
                                 };
@@ -344,9 +337,7 @@ public class Rank : MonoBehaviour
                             {
                                 Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Shoes/S_O_" + n.Value["leaderItem"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                                 {
-                                    if (stage == null)
-                                        return;
-
+                                    if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                     Sprite shoesSpr = spr.Result;
                                     stage.shoesClothImg[rankTrIdx].sprite = shoesSpr;
                                 };
@@ -355,9 +346,7 @@ public class Rank : MonoBehaviour
                             {
                                 Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Accessory/S_G_" + n.Value["leaderItem"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                                 {
-                                    if (stage == null)
-                                        return;
-
+                                    if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                     Sprite glassesSpr = spr.Result;
                                     stage.glassesImg[rankTrIdx].sprite = glassesSpr;
                                     stage.glassesImg[rankTrIdx].gameObject.SetActive(true);
@@ -367,9 +356,7 @@ public class Rank : MonoBehaviour
                             {
                                 Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Accessory/S_A_" + n.Value["leaderItem"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                                 {
-                                    if (stage == null)
-                                        return;
-
+                                    if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                     Sprite paintingSpr = spr.Result;
                                     stage.paintingImg[rankTrIdx].sprite = paintingSpr;
                                     stage.paintingImg[rankTrIdx].gameObject.SetActive(true);
@@ -379,9 +366,7 @@ public class Rank : MonoBehaviour
                             {
                                 Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Accessory/S_E_" + n.Value["leaderItem"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                                 {
-                                    if (stage == null)
-                                        return;
-
+                                    if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                     Sprite earingSpr = spr.Result;
                                     stage.earingImg[rankTrIdx].sprite = earingSpr;
                                     stage.earingImg[rankTrIdx].gameObject.SetActive(true);
@@ -392,9 +377,7 @@ public class Rank : MonoBehaviour
                                 string itemPath = n.Value["leaderItem"][assetIdx]["item_path"];
                                 Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Eye/" + itemPath + "/" + itemPath + "_" + eyeColor + ".png").Completed += (spr) =>
                                 {
-                                    if (stage == null)
-                                        return;
-
+                                    if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                     Sprite eyeSpr = spr.Result;
                                     stage.eyeImg[rankTrIdx].sprite = eyeSpr;
                                 };
@@ -404,9 +387,7 @@ public class Rank : MonoBehaviour
                                 string itemPath = n.Value["leaderItem"][assetIdx]["item_path"];
                                 Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Lip/" + itemPath + "/" + itemPath + "_" + lipColor + ".png").Completed += (spr) =>
                                 {
-                                    if (stage == null)
-                                        return;
-
+                                    if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                     Sprite lipSpr = spr.Result;
                                     stage.lipImg[rankTrIdx].sprite = lipSpr;
                                 };
@@ -422,8 +403,7 @@ public class Rank : MonoBehaviour
                                     {
                                         Addressables.LoadResourceLocationsAsync(prefab).Completed += (handle) =>
                                         {
-                                            if (stage == null)
-                                                return;
+                                            if (stage == null || handle.Status != AsyncOperationStatus.Succeeded) return;
 
                                             for (int j =0; j < handle.Result.Count; j++)
                                             {
@@ -433,6 +413,7 @@ public class Rank : MonoBehaviour
                                                 {
                                                     Addressables.InstantiateAsync(key, stage.effectFrontTr[rankTrIdx]).Completed += (obj) =>
                                                     {
+                                                        if (obj.Status != AsyncOperationStatus.Succeeded) return;
                                                         GameObject effect = obj.Result;
                                                         EffectData effectData = effect.GetComponent<EffectData>();
 
@@ -473,8 +454,7 @@ public class Rank : MonoBehaviour
                                     {
                                         Addressables.LoadResourceLocationsAsync(prefab).Completed += (handle) =>
                                         {
-                                            if (stage == null)
-                                                return;
+                                            if (stage == null || handle.Status != AsyncOperationStatus.Succeeded) return;
 
                                             for (int j = 0; j < handle.Result.Count; j++)
                                             {
@@ -484,6 +464,7 @@ public class Rank : MonoBehaviour
                                                 {
                                                     Addressables.InstantiateAsync(key, stage.effectBackTr[rankTrIdx]).Completed += (obj) =>
                                                     {
+                                                        if (obj.Status != AsyncOperationStatus.Succeeded) return;
                                                         GameObject effect = obj.Result;
                                                         EffectData effectData = effect.GetComponent<EffectData>();
                                                         //effect.GetComponent<RectTransform>().sizeDelta = stage.headSkinImg[rank - 1].rectTransform.sizeDelta;
@@ -622,38 +603,27 @@ public class Rank : MonoBehaviour
                         {
                             Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Hair/S_H_" + n.Value["item"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                             {
-                                if (stage == null)
-                                    return;
-
+                                if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                 Sprite hairSpr = spr.Result;
-                                node.hairClothImg.sprite = hairSpr;
+                                if (node != null) node.hairClothImg.sprite = hairSpr;
                                 if (rankTrIdx+1 < 4)
-                                {
                                     stage.hairClothImg[rankTrIdx].sprite = hairSpr;
-                                }
                             };
                         }
                         else if (type == ItemType.shirt || type == ItemType.tightShirt)
                         {
                             Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Shirt/S_S_" + n.Value["item"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                             {
-                                if (stage == null)
-                                    return;
-
+                                if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                 Sprite shirtSpr = spr.Result;
-                                node.shirtClothImg.sprite = shirtSpr;
+                                if (node != null) node.shirtClothImg.sprite = shirtSpr;
                                 if (rankTrIdx + 1 < 4)
                                 {
                                     stage.shirtClothImg[rankTrIdx].sprite = shirtSpr;
                                     if (type == ItemType.shirt)
-                                    {
-                                        // º¯º≠ πŸ≤Ÿ±‚
                                         stage.bodySkinImg[rankTrIdx].rectTransform.SetSiblingIndex(3);
-                                    }
                                     else if (type == ItemType.tightShirt)
-                                    {
                                         stage.bodySkinImg[rankTrIdx].rectTransform.SetSiblingIndex(2);
-                                    }
                                 }
                             };
                         }
@@ -661,49 +631,41 @@ public class Rank : MonoBehaviour
                         {
                             Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Pants/S_P_" + n.Value["item"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                             {
-                                if (stage == null)
-                                    return;
-                                Sprite pantsSpr = spr.Result;
+                                if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                 if (rankTrIdx + 1 < 4)
-                                    stage.pantsClothImg[rankTrIdx].sprite = pantsSpr;
+                                    stage.pantsClothImg[rankTrIdx].sprite = spr.Result;
                             };
                         }
                         else if (type == ItemType.shoes)
                         {
                             Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Shoes/S_O_" + n.Value["item"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                             {
-                                if (stage == null)
-                                    return;
-                                Sprite shoesSpr = spr.Result;
+                                if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                 if (rankTrIdx + 1 < 4)
-                                    stage.shoesClothImg[rankTrIdx].sprite = shoesSpr;
+                                    stage.shoesClothImg[rankTrIdx].sprite = spr.Result;
                             };
                         }
                         else if (type == ItemType.glasses)
                         {
                             Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Accessory/S_G_" + n.Value["item"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                             {
-                                if (stage == null)
-                                    return;
+                                if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                 Sprite glassesSpr = spr.Result;
-                                 node.glassesImg.sprite = glassesSpr;
-                                 node.glassesImg.gameObject.SetActive(true);
-                                 if (rankTrIdx + 1 < 4)
-                                 {
-                                     stage.glassesImg[rankTrIdx].sprite = glassesSpr;
-                                     stage.glassesImg[rankTrIdx].gameObject.SetActive(true);
-                                 }
+                                if (node != null) { node.glassesImg.sprite = glassesSpr; node.glassesImg.gameObject.SetActive(true); }
+                                if (rankTrIdx + 1 < 4)
+                                {
+                                    stage.glassesImg[rankTrIdx].sprite = glassesSpr;
+                                    stage.glassesImg[rankTrIdx].gameObject.SetActive(true);
+                                }
                             };
                         }
                         else if (type == ItemType.painting)
                         {
                             Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Accessory/S_A_" + n.Value["item"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                             {
-                                if (stage == null)
-                                    return;
+                                if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                 Sprite paintingSpr = spr.Result;
-                                node.paintingImg.sprite = paintingSpr;
-                                node.paintingImg.gameObject.SetActive(true);
+                                if (node != null) { node.paintingImg.sprite = paintingSpr; node.paintingImg.gameObject.SetActive(true); }
                                 if (rankTrIdx + 1 < 4)
                                 {
                                     stage.paintingImg[rankTrIdx].sprite = paintingSpr;
@@ -715,11 +677,9 @@ public class Rank : MonoBehaviour
                         {
                             Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Accessory/S_E_" + n.Value["item"][assetIdx]["item_path"] + ".png").Completed += (spr) =>
                             {
-                                if (stage == null)
-                                    return;
+                                if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                 Sprite earingSpr = spr.Result;
-                                node.earingImg.sprite = earingSpr;
-                                node.earingImg.gameObject.SetActive(true);
+                                if (node != null) { node.earingImg.sprite = earingSpr; node.earingImg.gameObject.SetActive(true); }
                                 if (rankTrIdx + 1 < 4)
                                 {
                                     stage.earingImg[rankTrIdx].sprite = earingSpr;
@@ -732,15 +692,11 @@ public class Rank : MonoBehaviour
                             string itemPath = n.Value["item"][assetIdx]["item_path"];
                             Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Eye/" + itemPath + "/" + itemPath + "_" + eyeColor + ".png").Completed += (spr) =>
                             {
-                                if (stage == null)
-                                    return;
+                                if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                 Sprite eyeSpr = spr.Result;
-                                node.eyeImg.sprite = eyeSpr;
-
+                                if (node != null) node.eyeImg.sprite = eyeSpr;
                                 if (rankTrIdx + 1 < 4)
-                                {
                                     stage.eyeImg[rankTrIdx].sprite = eyeSpr;
-                                }
                             };
                         }
                         else if(type == ItemType.lip)
@@ -748,21 +704,17 @@ public class Rank : MonoBehaviour
                             string itemPath = n.Value["item"][assetIdx]["item_path"];
                             Addressables.LoadAssetAsync<Sprite>(GlobalValue.charStandPath + "Lip/" + itemPath + "/" + itemPath + "_" + lipColor + ".png").Completed += (spr) =>
                             {
-                                if (stage == null)
-                                    return;
+                                if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                                 Sprite lipSpr = spr.Result;
-                                 node.lipImg.sprite = lipSpr;
-
-                                 if (rankTrIdx + 1 < 4)
-                                 {
-                                     stage.lipImg[rankTrIdx].sprite = lipSpr;
-                                 }
+                                if (node != null) node.lipImg.sprite = lipSpr;
+                                if (rankTrIdx + 1 < 4)
+                                    stage.lipImg[rankTrIdx].sprite = lipSpr;
                             };
                         }
                         else if(type == ItemType.effect)
                         {
                             if(rankTrIdx + 1 < 4)
-                            { 
+                            {
                                 GlobalValue globalValue = FindObjectOfType<GlobalValue>();
                                 string itemPath = n.Value["item"][assetIdx]["item_path"];
 
@@ -770,8 +722,7 @@ public class Rank : MonoBehaviour
                                 {
                                     Addressables.LoadResourceLocationsAsync(prefab).Completed += (handle) =>
                                     {
-                                        if (stage == null)
-                                            return;
+                                        if (stage == null || handle.Status != AsyncOperationStatus.Succeeded) return;
 
                                         for (int j =0; j < handle.Result.Count; j++)
                                         {
@@ -780,6 +731,7 @@ public class Rank : MonoBehaviour
                                             {
                                                 Addressables.InstantiateAsync(key, stage.effectFrontTr[rankTrIdx]).Completed += (obj) =>
                                                 {
+                                                    if (obj.Status != AsyncOperationStatus.Succeeded) return;
                                                     GameObject effect = obj.Result;
                                                     EffectData effectData = effect.GetComponent<EffectData>();
 
@@ -792,17 +744,11 @@ public class Rank : MonoBehaviour
                                                         rect.offsetMax = new Vector2(rect.offsetMax.x * rate, rect.offsetMax.y * rate);
 
                                                         if (effectData.slotType == EffectData.SlotType.Head)
-                                                        {
                                                             effect.transform.parent = stage.headSkinImg[rankTrIdx].transform;
-                                                        }
                                                         else if (effectData.slotType == EffectData.SlotType.Body)
-                                                        {
                                                             effect.transform.parent = stage.bodySkinImg[rankTrIdx].transform;
-                                                        }
                                                         else if (effectData.slotType == EffectData.SlotType.Leg)
-                                                        {
                                                             effect.transform.parent = stage.legSkinImg[rankTrIdx].transform;
-                                                        }
 
                                                         stage.effectList.Add(obj.Result);
                                                     }
@@ -820,8 +766,7 @@ public class Rank : MonoBehaviour
                                 {
                                     Addressables.LoadResourceLocationsAsync(prefab).Completed += (handle) =>
                                     {
-                                        if (stage == null)
-                                            return;
+                                        if (stage == null || handle.Status != AsyncOperationStatus.Succeeded) return;
 
                                         for (int j =0; j < handle.Result.Count; j++)
                                         {
@@ -831,6 +776,7 @@ public class Rank : MonoBehaviour
                                             {
                                                 Addressables.InstantiateAsync(key, stage.effectBackTr[rankTrIdx]).Completed += (obj) =>
                                                 {
+                                                    if (obj.Status != AsyncOperationStatus.Succeeded) return;
                                                     GameObject effect = obj.Result;
                                                     EffectData effectData = effect.GetComponent<EffectData>();
                                                     //effect.GetComponent<RectTransform>().sizeDelta = stage.headSkinImg[rank - 1].rectTransform.sizeDelta;
@@ -875,33 +821,25 @@ public class Rank : MonoBehaviour
 
                     Addressables.LoadAssetAsync<Sprite>("Skin/Stand/Head/Head_" + skinColor + ".png").Completed += (spr) =>
                     {
-                        if (stage == null)
-                            return;
+                        if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                         Sprite headSpr = spr.Result;
-                        node.headSkinImg.sprite = headSpr;
+                        if (node != null) node.headSkinImg.sprite = headSpr;
                         if (rankTrIdx + 1 < 4)
-                        {
                             stage.headSkinImg[rankTrIdx].sprite = headSpr;
-                        }
                     };
 
                     Addressables.LoadAssetAsync<Sprite>("Skin/Stand/" + genderPath + "/Body/Body_" + skinColor + ".png").Completed += (spr) =>
                     {
-                        if (stage == null)
-                            return;
+                        if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                         Sprite bodySpr = spr.Result;
-                         node.bodySkinImg.sprite = bodySpr;
-                         if (rankTrIdx + 1 < 4)
-                         {
-                             stage.bodySkinImg[rankTrIdx].sprite = bodySpr;
-
-                         }
+                        if (node != null) node.bodySkinImg.sprite = bodySpr;
+                        if (rankTrIdx + 1 < 4)
+                            stage.bodySkinImg[rankTrIdx].sprite = bodySpr;
                     };
 
                     Addressables.LoadAssetAsync<Sprite>("Skin/Stand/" + genderPath + "/Leg/Leg_" + skinColor + ".png").Completed += (spr) =>
                     {
-                        if (stage == null)
-                            return;
+                        if (stage == null || spr.Status != AsyncOperationStatus.Succeeded) return;
                         Sprite legSpr = spr.Result;
                         if (rankTrIdx + 1 < 4)
                         {

@@ -45,7 +45,7 @@ public class MailNode : MonoBehaviour
     {
         myBtn.OnClick.OnTrigger.Event.AddListener(() =>
         {
-            // ÆíÁö ÆË¾÷ ¶ç¿ì±â
+            // í¸ì§€ íŒì—… ë„ìš°ê¸°
             UIPopup popup = UIPopup.GetPopup("MailContentPopup");
             if(popup != null)
             {
@@ -76,20 +76,20 @@ public class MailNode : MonoBehaviour
     internal void MailNodeInit()
     {
         titleText.text = title;
-        expireText.text = (30 - remainDay) + "ÀÏ ÈÄ ÀÚµ¿»èÁ¦";
+        expireText.text = LocalizationTable.Get("mail.expire_fmt", 30 - remainDay);
         AttachNode attach = new AttachNode();
-        // ´©°¡ º¸³Â´ÂÁö Ã£±â
+        // ëˆ„ê°€ ë³´ëƒˆëŠ”ì§€ ì°¾ê¸°
         if (send == -1)
         {
             // GM
-            fromText.text = "From. ¿î¿µÁø";
+            fromText.text = "From. ìš´ì˜ì§„";
         }
         else
         {
             fromText.text = "From. " + sendNickname;
         }
 
-        // Ã·ºÎ ¾ÆÀÌÅÛ
+        // ì²¨ë¶€ ì•„ì´í…œ
         if(talent > 0)
         {
             attach = Instantiate(attachedPrefab, contentTr).GetComponent<AttachNode>();
@@ -101,8 +101,8 @@ public class MailNode : MonoBehaviour
             attach.dummy.SetActive(false);
             attach.effect_1.gameObject.SetActive(true);
             attach.backgroundImg.sprite = cardSpr[0];
-            attach.attachName = "´Ş¶õÆ®";
-            attach.category = "ÀçÈ­";
+            attach.attachName = "ë‹¬ë€íŠ¸";
+            attach.category = "ì¬í™”";
         }
 
         if (heart > 0)
@@ -119,8 +119,8 @@ public class MailNode : MonoBehaviour
             attach.dummy.SetActive(false);
 
 
-            attach.attachName = "ÇÏÆ®";
-            attach.category = "ÀçÈ­";
+            attach.attachName = "í•˜íŠ¸";
+            attach.category = "ì¬í™”";
         }
 
         if (clothes != null)
@@ -217,7 +217,7 @@ public class MailNode : MonoBehaviour
                 attach.dummy.SetActive(true);
                 attach.effect_2.gameObject.SetActive(true);
                 attach.backgroundImg.sprite = cardSpr[1];
-                attach.category = "ÀÇ»ó";
+                attach.category = "ì˜ìƒ";
 
                 if (isRead)
                     attach.checkObj.SetActive(true);
@@ -251,7 +251,7 @@ public class MailNode : MonoBehaviour
 
                 attach.effect_2.gameObject.SetActive(true);
                 attach.backgroundImg.sprite = cardSpr[2];
-                attach.category = "Ä£±¸";
+                attach.category = "ì¹œêµ¬";
             }
         }
     }

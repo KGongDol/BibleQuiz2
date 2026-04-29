@@ -11,15 +11,15 @@ public class FriendManager : MonoBehaviour
     //public GameObject[] friendPrefabs;
     public static List<FriendController> assignedList = new List<FriendController>();
 
-    public static bool isHeartCollector; // ��Ʈ �ݷ��Ͱ� �ִ���
+    public static bool isHeartCollector; // 하트 콜렉터가 있는지
 
-    // 1. �׸��� ����Ǿ��� ��
-    // 1-1. deskTr�� ���� �Ҵ�޾ƾ� �Ѵ�.
-    // 1-2. ������ ģ�� Sprite�� ��� �����ϰ� �ٽ� ��ġ�ؾ� �Ѵ�.
+    // 1. 테마가 변경되었을 때
+    // 1-1. deskTr을 새로 할당받아야 한다.
+    // 1-2. 기존의 친구 Sprite를 모두 제거하고 다시 배치해야 한다.
 
-    // 2. ģ����ġ�� �������� ��
-    // 2-1. deskTr�� ���� �Ҵ���� �ʿ�� ����.
-    // 2-2. ������ ģ�� Sprite�� ��� �����ϰ� �ٽ� ��ġ�ؾ� �Ѵ�.
+    // 2. 친구배치를 변경했을 때
+    // 2-1. deskTr을 새로 할당받을 필요는 없다.
+    // 2-2. 기존의 친구 Sprite를 모두 제거하고 다시 배치해야 한다.
 
     private void Update()
     {
@@ -38,7 +38,7 @@ public class FriendManager : MonoBehaviour
         }
     }
 
-    public static void ClearFriendsByChangeTheme() // ����� �׸��� �ٲ� �� ģ���� �ʱ�ȭ
+    public static void ClearFriendsByChangeTheme() // 적용된 테마가 바뀔 때 친구들 초기화
     {
         for (int i =0; i< deskTr.Count; i++)
         {
@@ -53,7 +53,7 @@ public class FriendManager : MonoBehaviour
         deskTr.Clear();
     }
 
-    // ģ�� ��ġ ��û���� ��, ģ�� ��ġ ���� ��û���� ��, ģ�� ������ ���� ��, ThemeDirector.cs���� SetTheme() ȣ����� ��
+    // 친구 배치 요청했을 때, 친구 배치 제거 요청했을 때, 친구 레벨업 했을 때, ThemeDirector.cs에서 SetTheme() 호출됐을 때
     public void InitFriend()
     {
         isHeartCollector = false;

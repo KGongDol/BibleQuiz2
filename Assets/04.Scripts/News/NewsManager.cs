@@ -6,10 +6,10 @@ public class NewsManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        SANews();
+        //SANews();
     }
 
-    // ´Ü´ä½Ä ÄûÁî ´º½º
+    // ë‹¨ë‹µì‹ í€´ì¦ˆ ë‰´ìŠ¤
     void SANews()
     {
         if (PlayerPrefs.HasKey("News_SA"))
@@ -35,7 +35,7 @@ public class NewsManager : MonoBehaviour
         }
     }
 
-    // ³Í¼¾½º ´º½º
+    // ë„Œì„¼ìŠ¤ ë‰´ìŠ¤
     void NonsenseNews()
     {
         if (PlayerPrefs.HasKey("News_Nonsense"))

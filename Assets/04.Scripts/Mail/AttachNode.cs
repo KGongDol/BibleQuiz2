@@ -40,7 +40,7 @@ public class AttachNode : MonoBehaviour
                 infoNode.categoryText.text = "[" + category + "]";
                 infoNode.attachImg.sprite = attachImg.sprite;
                 infoNode.attachImg.rectTransform.sizeDelta = new Vector2(100, 100);
-                if (category == "ÀÇ»ó")
+                if (category == "ì˜ìƒ")
                 {
                     infoNode.dummy.SetActive(true);
                 }
@@ -49,7 +49,7 @@ public class AttachNode : MonoBehaviour
 
                 RectTransform rect = GetComponent<RectTransform>();
 
-                // ³ëµå °¡¿îµ¥ Æ÷Áö¼Ç ±¸ÇÏ±â
+                // ë…¸ë“œ ê°€ìš´ë° í¬ì§€ì…˜ êµ¬í•˜ê¸°
                 float posX = rect.position.x - (Screen.width / 2); 
                 float posY = rect.position.y - (Screen.height / 2);
 

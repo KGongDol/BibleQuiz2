@@ -11,9 +11,9 @@ public class HeartGenerator : MonoBehaviour
 {
     public TouchCamera touchCam;
 
-    // ��Ʈ ǳ�� ������
+    // 하트 풍선 프리팝
     public GameObject balloonPrefab;
-    // ���� ǳ�� ������
+    // 광고 풍선 프리팝
     public GameObject adBalloonPrefab;
 
     public GameObject heartEffectPrefab;
@@ -26,18 +26,18 @@ public class HeartGenerator : MonoBehaviour
 
     float timer = 10.0f;
 
-    // ���� ǳ���� 3�и��� �� ���� ������ ����
+    // 광고 풍선은 3분마다 한 번씩 무조건 등장
     float adTimer = 180.0f;
 
     public Doozy.Engine.Nody.GraphController graphCtrl;
     public static bool isLobby = true;
-    // ��� 1
-    // ���� �κ�â�� �������� ���� ��� => ǳ�� ��ġ�� �ƿ� �ȵǰ�
+    // 기능 1
+    // 현재 로비창을 보고있지 않은 경우 => 풍선 터치가 아예 안되게
 
-    // ��� 2
-    // �Ϲ� ǳ�� : ���� �κ�â�� �������� ���� ��� && (��Ʈ �ݷ��Ͱ� �ִ� ���)
-    // ���� ǳ�� : ���� �κ�â�� �������� ���� ��� && (��Ʈ �ݷ��Ͱ� �ִ� ���) && (�������Ÿ� ������ ���)
-    // ��Ʈ �ݷ��Ͱ� ������ �˾Ƽ� �Ͷ߷��ִϱ� ���⼭ ������ �ʿ�� ���� �κ�â�� ���� ���� ���� ��츦 �Ű������.
+    // 기능 2
+    // 일반 풍선 : 현재 로비창을 보고있지 않은 경우 && (하트 콜렉터가 있는 경우)
+    // 광고 풍선 : 현재 로비창을 보고있지 않은 경우 && (하트 콜렉터가 있는 경우) && (광고제거를 구매한 경우)
+    // 하트 콜렉터가 있으면 알아서 터뜨려주니까 여기서 고려할 필요는 없고 로비창을 보고 있지 않은 경우를 신경써주자.
 
     public TextMeshProUGUI adBalloonTimerText;
 
@@ -54,10 +54,10 @@ public class HeartGenerator : MonoBehaviour
             }
         }
 
-        // ��Ʈ ǳ�� ��ġ ����
+        // 하트 풍선 터치 감지
         if (Input.GetMouseButtonDown(0))
         {
-            // UI�� ��ġ���� �ƴ� �� ����
+            // UI를 터치중이 아닐 때 가능
             if(!touchCam.IsPointerOverUIObject())
             { 
                 Vector2 rayPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -86,8 +86,8 @@ public class HeartGenerator : MonoBehaviour
                             }
                             else
                             { 
-                                // ���� �Ͻ�����(�˾����� �Ͻ����� ��Ű��)
-                                // �˾� ����
+                                // 게임 일시정지(팝업에서 일시정지 시키자)
+                                // 팝업 띄우기
                                 UIPopup popup = UIPopup.GetPopup("AdConfirm");
                                 
                                 if(popup != null)
@@ -108,11 +108,11 @@ public class HeartGenerator : MonoBehaviour
         if (adTimer > 0.0f)
             adTimer -= Time.deltaTime;
 
-        adBalloonTimerText.text = "�������: " + adTimer.ToString("F0") +"��";
+        adBalloonTimerText.text = "등장까지: " + adTimer.ToString("F0") +"초";
         if(adTimer <= 0)
         {
             adTimer = 180.0f;
-            // ���� ǳ�� ����
+            // 광고 풍선 등장
             GenerateAdBalloon();
         }
 
@@ -132,10 +132,10 @@ public class HeartGenerator : MonoBehaviour
         balloonObj.GetComponent<AdBalloonCtrl>().heartValue = 10;
     }
 
-    // ��Ʈ ǳ�� ����
+    // 하트 풍선 생성
     public void GenerateBalloon()
     {
-        // </ ǳ�� ���� Ȯ�� ���
+        // </ 풍성 등장 확률 계산
         float bonusValue = 0;
 
         for(int i =0; i< FriendManager.assignedList.Count; i++)
@@ -174,7 +174,7 @@ public class HeartGenerator : MonoBehaviour
                 }
             }
         }
-        // ǳ�� ���� Ȯ�� ��� />
+        // 풍성 등장 확률 계산 />
 
         float rand = Random.Range(1, 101);
         //Debug.Log(bonusValue);
@@ -241,7 +241,7 @@ public class HeartGenerator : MonoBehaviour
                 var N = JSON.Parse(sz);
                 GlobalValue.userData.heart = N["data"]["heart"].AsInt;
                 GlobalValue.userData.dailyGetHeart = N["data"]["dailyGetHeart"].AsInt;
-                // ��Ʈ �Ͷ߸��� -> ������ Ÿ�ֿ̹� ���� ��Ʈ ����Ʈ ���
+                // 하트 터뜨리기 -> 터지는 타이밍에 맞춰 하트 이펙트 재생
                 balloon.GetComponent<Animator>().SetTrigger("Explosion");
             }
         }
@@ -271,27 +271,27 @@ public class HeartGenerator : MonoBehaviour
 
             if (sz.Contains("Success"))
             {
-                // ��Ʈ �Ͷ߸��� -> ������ Ÿ�ֿ̹� ���� ��Ʈ ����Ʈ ���
+                // 하트 터뜨리기 -> 터지는 타이밍에 맞춰 하트 이펙트 재생
                 balloon.GetComponent<Animator>().SetTrigger("Explosion");
             }
         }
     }
 
-    // ǳ�� �Ͷ߸��� �����ϴ� ��Ʈ �̺�Ʈ ( ���� ǳ���� ��� ������ ������ ȣ��, ���� �� �Ⱥ��� ǳ�� �׳� ����� )
+    // 풍선 터뜨리면 등장하는 하트 이벤트 ( 광고 풍선의 경우 광고가 끝나면 호출, 광고 다 안볼시 풍선 그냥 사라짐 )
     public void BalloonParticleEffect(HeartBallon balloon)
     {
-        // �κ� ������ �ƴ� ��� ����Ʈ ���� ����.
+        // 로비나 메인이 아닌 경우 이펙트 생성 안함.
         if (isLobby == false)
         {
             StartCoroutine(IGetUserData());
         }
         else
         {
-            // ��Ʈ ����Ʈ ���� -> ����Ʈ ������ ���� ���� ��������
+            // 하트 이펙트 먼저 -> 이펙트 끝나면 유저 정보 가져오기
             ParticleImage particle = Instantiate(heartEffectPrefab, GameObject.Find("MasterCanvas").transform).GetComponent<ParticleImage>();
             particle.SetBurst(0, 0, balloon.heartValue);
 
-            // Attract�� ���� ���ΰ� �׳� �κ��ΰ��� ���� �޶�������.
+            // Attract는 퀴즈 중인가 그냥 로비인가에 따라 달라져야함.
             particle.emitterConstraintTransform = balloon.transform;
             if (gameManager.gameState == GameState.Ready)
                 particle.attractorTarget = lobbyTargetTr;
@@ -300,8 +300,8 @@ public class HeartGenerator : MonoBehaviour
 
             particle.Play();
 
-            // ���� ��Ʈ Ŀ���� �۾����� �ϴ°� ����
-            // ���� ��Ʈ ���� �ö󰡴� ����
+            // 유저 하트 커졌다 작아졌다 하는거 연출
+            // 유저 하트 숫자 올라가는 연출
             particle.onFirstParticleFinished.AddListener(() =>
             {
                 if (gameManager.gameState == GameState.Ready)
@@ -326,11 +326,11 @@ public class HeartGenerator : MonoBehaviour
                 }
             });
 
-            // ������ ��Ʈ Ŀ���� �۾����� �ϴ� ���� ����
-            // ������ ���� ��Ʈ ���� ���� ������Ʈ
+            // 끝나면 하트 커졌다 작아졌다 하는 연출 정지
+            // 끝나면 유저 하트 숫자 최종 업데이트
             particle.onLastParticleFinished.AddListener(() =>
             {
-                // �� ���� ��������� ����Ʈ�� ��� ������...
+                // 내 정보 가져오기는 이펙트가 모두 끝나면...
                 StartCoroutine(IGetUserData());
 
                 if (gameManager.gameState == GameState.Ready)
@@ -352,18 +352,18 @@ public class HeartGenerator : MonoBehaviour
 
     public void AdBalloonParticleEffect(AdBalloonCtrl balloon)
     {
-        // �κ� ������ �ƴ� ��� ����Ʈ ���� ����.
+        // 로비나 메인이 아닌 경우 이펙트 생성 안함.
         if (isLobby == false)
         {
             StartCoroutine(IGetUserData());
         }
         else
         { 
-            // ��Ʈ ����Ʈ ���� -> ����Ʈ ������ ���� ���� ��������
+            // 하트 이펙트 먼저 -> 이펙트 끝나면 유저 정보 가져오기
             ParticleImage particle = Instantiate(heartEffectPrefab, GameObject.Find("MasterCanvas").transform).GetComponent<ParticleImage>();
             particle.SetBurst(0, 0, balloon.heartValue);
 
-            // Attract�� ���� ���ΰ� �׳� �κ��ΰ��� ���� �޶�������.
+            // Attract는 퀴즈 중인가 그냥 로비인가에 따라 달라져야함.
             particle.emitterConstraintTransform = balloon.transform;
             if (gameManager.gameState == GameState.Ready)
                 particle.attractorTarget = lobbyTargetTr;
@@ -372,8 +372,8 @@ public class HeartGenerator : MonoBehaviour
 
             particle.Play();
 
-            // ���� ��Ʈ Ŀ���� �۾����� �ϴ°� ����
-            // ���� ��Ʈ ���� �ö󰡴� ����
+            // 유저 하트 커졌다 작아졌다 하는거 연출
+            // 유저 하트 숫자 올라가는 연출
             particle.onFirstParticleFinished.AddListener(() =>
             {
                 if (gameManager.gameState == GameState.Ready)
@@ -398,11 +398,11 @@ public class HeartGenerator : MonoBehaviour
                 }
             });
 
-            // ������ ��Ʈ Ŀ���� �۾����� �ϴ� ���� ����
-            // ������ ���� ��Ʈ ���� ���� ������Ʈ
+            // 끝나면 하트 커졌다 작아졌다 하는 연출 정지
+            // 끝나면 유저 하트 숫자 최종 업데이트
             particle.onLastParticleFinished.AddListener(() =>
             {
-                // �� ���� ��������� ����Ʈ�� ��� ������...
+                // 내 정보 가져오기는 이펙트가 모두 끝나면...
                 StartCoroutine(IGetUserData());
 
                 if (gameManager.gameState == GameState.Ready)

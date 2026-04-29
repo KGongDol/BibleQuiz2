@@ -7,29 +7,29 @@ public enum SFX
     talent,
     heart,
 
-    correct,            // Á¤´ä ¸ÂÃâ ¶§ ³ª´Â ¼Ò¸®
-    incorrect,          // Æ²·ÈÀ» ¶§ ³ª´Â ¼Ò¸®
+    correct,            // ì •ë‹µ ë§ì¶œ ë•Œ ë‚˜ëŠ” ì†Œë¦¬
+    incorrect,          // í‹€ë ¸ì„ ë•Œ ë‚˜ëŠ” ì†Œë¦¬
 
-    timerChallenge,     // ÄûÁî µµÀü½Ã 5ÃÊ Å¸ÀÌ¸Ó
-    challengeStart,     // ÄûÁî 0ÃÊ¶§ ½ÃÀÛ È¿°úÀ½
-    timerQuiz,          // 10ÃÊ ÀÜ¿© Å¸ÀÌ¸Ó ¾Ë¶÷
+    timerChallenge,     // í€´ì¦ˆ ë„ì „ì‹œ 5ì´ˆ íƒ€ì´ë¨¸
+    challengeStart,     // í€´ì¦ˆ 0ì´ˆë•Œ ì‹œì‘ íš¨ê³¼ìŒ
+    timerQuiz,          // 10ì´ˆ ì”ì—¬ íƒ€ì´ë¨¸ ì•ŒëŒ
 
-    // ÄûÁî ¸ÂÇûÀ»¶§ (ºü¹ã~ + ¿¬±âpop)
-    // ÄûÁî Æ²·ÈÀ»¶§ (¶ì·Î¸µ~ + ¿¬±âpop)
-    pop,                // ÄûÁî Á¤´ä°ø°³½Ã È¤Àº Ç³¼± ÅÍÆ®¸±½Ã
+    // í€´ì¦ˆ ë§í˜”ì„ë•Œ (ë¹ ë°¤~ + ì—°ê¸°pop)
+    // í€´ì¦ˆ í‹€ë ¸ì„ë•Œ (ë ë¡œë§~ + ì—°ê¸°pop)
+    pop,                // í€´ì¦ˆ ì •ë‹µê³µê°œì‹œ í˜¹ì€ í’ì„  í„°íŠ¸ë¦´ì‹œ
 
     perfectResult_Fanfare,      // Fanfare
     perfectResult_Yay,      // Yay
     perfectResult_Cheer,      // Yay
 
-    goodResult_Fanfare,         // ÇÔ¼º     (±Â)
-    goodResult_Yay,         // ÇÔ¼º     (±Â)
+    goodResult_Fanfare,         // í•¨ì„±     (êµ¿)
+    goodResult_Yay,         // í•¨ì„±     (êµ¿)
 
-    failResult_Fanfare,         // ÃµµÕºø¼Ò¸® (°á°ú ½ÇÆĞ½Ã)
-    failResult_Thunder,         // ÃµµÕºø¼Ò¸® (°á°ú ½ÇÆĞ½Ã)
+    failResult_Fanfare,         // ì²œë‘¥ë¹—ì†Œë¦¬ (ê²°ê³¼ ì‹¤íŒ¨ì‹œ)
+    failResult_Thunder,         // ì²œë‘¥ë¹—ì†Œë¦¬ (ê²°ê³¼ ì‹¤íŒ¨ì‹œ)
 
-    spotlight, // ·©Å© ºÒÄÑÁú¶§
-    dialogueMsg, // Ä³¸¯ÅÍ ¸»Ç³¼±
+    spotlight, // ë­í¬ ë¶ˆì¼œì§ˆë•Œ
+    dialogueMsg, // ìºë¦­í„° ë§í’ì„ 
 }
 
 public class SoundManager : MonoBehaviour
@@ -149,7 +149,7 @@ public class SoundManager : MonoBehaviour
         yield break;
     }
     
-    float minDialogueInterval = 0.0f; // °°Àº ¼Ò¸®ÀÇ È¿°úÀ½ÀÌ Àç»ıµÇ±â À§ÇÑ ÃÖ¼ÒÇÑÀÇ ½Ã°£°£°İ
+    float minDialogueInterval = 0.0f; // ê°™ì€ ì†Œë¦¬ì˜ íš¨ê³¼ìŒì´ ì¬ìƒë˜ê¸° ìœ„í•œ ìµœì†Œí•œì˜ ì‹œê°„ê°„ê²©
 
     public void PlaySFXSoundByInterval(SFX sfx)
     {

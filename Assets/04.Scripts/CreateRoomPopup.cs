@@ -17,21 +17,21 @@
 //        {
 //            string roomName = roomNameText.text;
 
-//            // ¹æ ÀÌ¸§ÀÌ ¾ø°Å³ª NullÀÏ °æ¿ì
+//            // ë°© ì´ë¦„ì´ ì—†ê±°ë‚˜ Nullì¼ ê²½ìš°
 //            if(string.IsNullOrEmpty(roomNameText.text))
 //            {
-//                roomName = "µµÀü ¼º°æ °ñµçº§!";
+//                roomName = "ë„ì „ ì„±ê²½ ê³¨ë“ ë²¨!";
 //            }
 
-//            // ·ÎÄÃ ÇÃ·¹ÀÌ¾îÀÇ ÀÌ¸§À» ¼³Á¤, IsMineÀº Æ÷Åæºä¸¦ ÅëÇØ¼­ Á¢±ÙÇÏ´Â °ÍÀÌ°í LocalPlayer´Â Æ÷Åæºä¸¦ ÅëÇÏÁö ¾Ê°í ·ÎÄÃÀ» ÅëÇØ¼­ Á¢±Ù
+//            // ë¡œì»¬ í”Œë ˆì´ì–´ì˜ ì´ë¦„ì„ ì„¤ì •, IsMineì€ í¬í†¤ë·°ë¥¼ í†µí•´ì„œ ì ‘ê·¼í•˜ëŠ” ê²ƒì´ê³  LocalPlayerëŠ” í¬í†¤ë·°ë¥¼ í†µí•˜ì§€ ì•Šê³  ë¡œì»¬ì„ í†µí•´ì„œ ì ‘ê·¼
 
-//            // »ý¼ºÇÒ ¹æÀÇ Á¶°Ç ¼³Á¤
+//            // ìƒì„±í•  ë°©ì˜ ì¡°ê±´ ì„¤ì •
 //            RoomOptions options = new RoomOptions(); // Photon.Realtime;
-//            options.IsOpen = true;      // ÀÔÀå °¡´É ¿©ºÎ
-//            options.IsVisible = true;   // ·Îºñ ³ëÃâ ¿©ºÎ
-//            options.MaxPlayers = 20;    // ¹æ¿¡ ÀÔÀåÇÒ ¼ö ÀÖ´Â ÃÖ´ë Á¢¼ÓÀÚ ¼ö
+//            options.IsOpen = true;      // ìž…ìž¥ ê°€ëŠ¥ ì—¬ë¶€
+//            options.IsVisible = true;   // ë¡œë¹„ ë…¸ì¶œ ì—¬ë¶€
+//            options.MaxPlayers = 20;    // ë°©ì— ìž…ìž¥í•  ìˆ˜ ìžˆëŠ” ìµœëŒ€ ì ‘ì†ìž ìˆ˜
 
-//            // ÁöÁ¤ÇÑ Á¶°Ç¿¡ ¸Â´Â ¹æ »ý¼º ÇÔ¼ö
+//            // ì§€ì •í•œ ì¡°ê±´ì— ë§žëŠ” ë°© ìƒì„± í•¨ìˆ˜
 //            PhotonNetwork.CreateRoom(roomName, options, TypedLobby.Default);
 //        });
 //    }

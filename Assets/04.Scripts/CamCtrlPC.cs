@@ -4,34 +4,34 @@ using UnityEngine;
 
 public class CamCtrlPC : MonoBehaviour
 {
-    Vector3 originPos = new Vector3(0.0f, 0.0f, -10.0f); // ÃÊ±â À§Ä¡°ª
-    Vector3 originRot = new Vector3(0.0f, 0.0f, 0.0f);  // ÃÊ±â È¸Àü°ª
-    Vector3 tarPos; // ¸ñÇ¥ À§Ä¡°ª
+    Vector3 originPos = new Vector3(0.0f, 0.0f, -10.0f); // ì´ˆê¸° ìœ„ì¹˜ê°’
+    Vector3 originRot = new Vector3(0.0f, 0.0f, 0.0f);  // ì´ˆê¸° íšŒì „ê°’
+    Vector3 tarPos; // ëª©í‘œ ìœ„ì¹˜ê°’
 
-// </ ¸¶¿ì½º ÀÌµ¿ °ü·Ã º¯¼ö
-    float moveHorizontal = 0.0f;    // ¸¶¿ì½º ÁÂ¿ì È¸Àü°ª
-    float moveVertical = 0.0f;      // ¸¶¿ì½º ÁÂ¿ì È¸Àü°ª
-    float camSpeed = 3.0f;          // Ä«¸Ş¶ó ¼Ó·Â
+// </ ë§ˆìš°ìŠ¤ ì´ë™ ê´€ë ¨ ë³€ìˆ˜
+    float moveHorizontal = 0.0f;    // ë§ˆìš°ìŠ¤ ì¢Œìš° íšŒì „ê°’
+    float moveVertical = 0.0f;      // ë§ˆìš°ìŠ¤ ì¢Œìš° íšŒì „ê°’
+    float camSpeed = 3.0f;          // ì¹´ë©”ë¼ ì†ë ¥
 
     float mapSizeH = 156.0f;
     float mapSizeV = 80.0f;
-    // Ä«¸Ş¶ó ÀÌµ¿ Á¦ÇÑ Æ÷Áö¼Ç
+    // ì¹´ë©”ë¼ ì´ë™ ì œí•œ í¬ì§€ì…˜
     public float minX = -64.0f;
     public float maxX = 64.0f;
     public float minZ = -36.0f;
     public float maxZ = 36.0f;
-    // Ä«¸Ş¶ó ÀÌµ¿ Á¦ÇÑ Æ÷Áö¼Ç
-    // ¸¶¿ì½º ÀÌµ¿ °ü·Ã º¯¼ö />
+    // ì¹´ë©”ë¼ ì´ë™ ì œí•œ í¬ì§€ì…˜
+    // ë§ˆìš°ìŠ¤ ì´ë™ ê´€ë ¨ ë³€ìˆ˜ />
 
-    // </ Orthographic Ä«¸Ş¶óÀÇ °æ¿ì - ÁÜÀ» Ä«¸Ş¶ó ÄÄÆ÷³ÍÆ®ÀÇ Size ¿É¼ÇÀ» ÀÌ¿ëÇØ È®´ë/Ãà¼Ò ½ÃÅ²´Ù.
-    float curSize = 5;     // ÇöÀç »çÀÌÁî
-    float tarSize = 5;     // ¸ñÇ¥ »çÀÌÁî
-    float maxSize = 5;     // ÃÖ´ë »çÀÌÁî
-    float minSize = 2;     // ÃÖ¼Ò »çÀÌÁî
-    // Orthographic Ä«¸Ş¶óÀÇ °æ¿ì />
+    // </ Orthographic ì¹´ë©”ë¼ì˜ ê²½ìš° - ì¤Œì„ ì¹´ë©”ë¼ ì»´í¬ë„ŒíŠ¸ì˜ Size ì˜µì…˜ì„ ì´ìš©í•´ í™•ëŒ€/ì¶•ì†Œ ì‹œí‚¨ë‹¤.
+    float curSize = 5;     // í˜„ì¬ ì‚¬ì´ì¦ˆ
+    float tarSize = 5;     // ëª©í‘œ ì‚¬ì´ì¦ˆ
+    float maxSize = 5;     // ìµœëŒ€ ì‚¬ì´ì¦ˆ
+    float minSize = 2;     // ìµœì†Œ ì‚¬ì´ì¦ˆ
+    // Orthographic ì¹´ë©”ë¼ì˜ ê²½ìš° />
 
-    float zoomSpeed = 3.0f; // ¸¶¿ì½º ÈÙ Á¶ÀÛ¿¡ ´ëÇÑ ÁÜ ÀÎ/¾Æ¿ô ½ºÇÇµå ¼³Á¤°ª
-    float damping = 1.0f;  // Ä«¸Ş¶ó Smooth ±â´É ´ïÇÎ°ª
+    float zoomSpeed = 3.0f; // ë§ˆìš°ìŠ¤ íœ  ì¡°ì‘ì— ëŒ€í•œ ì¤Œ ì¸/ì•„ì›ƒ ìŠ¤í”¼ë“œ ì„¤ì •ê°’
+    float damping = 1.0f;  // ì¹´ë©”ë¼ Smooth ê¸°ëŠ¥ ëŒí•‘ê°’
 
     void Start()
     {
@@ -59,9 +59,9 @@ public class CamCtrlPC : MonoBehaviour
         //calcVec = originPos - transform.position;
         //originDir = calcVec.normalized;
 
-        // curSize¿¡ µû¶ó Á¦ÇÑ Æ÷Áö¼ÇÀÌ ÁÙ¾îµé¾î¾ß ÇÔ.
-        // Ä«¸Ş¶ó ÃÖ´ë »çÀÌÁî´Â 40 ÃÖ¼Ò »çÀÌÁî 10
-        // ¸Ê °¡·Î 64, ¼¼·Î 36 => ÃÖ¼Ò»çÀÌÁî ÀÏ ¶§, 64 - (size *2) , 36 - size °¡ µÈ´Ù.
+        // curSizeì— ë”°ë¼ ì œí•œ í¬ì§€ì…˜ì´ ì¤„ì–´ë“¤ì–´ì•¼ í•¨.
+        // ì¹´ë©”ë¼ ìµœëŒ€ ì‚¬ì´ì¦ˆëŠ” 40 ìµœì†Œ ì‚¬ì´ì¦ˆ 10
+        // ë§µ ê°€ë¡œ 64, ì„¸ë¡œ 36 => ìµœì†Œì‚¬ì´ì¦ˆ ì¼ ë•Œ, 64 - (size *2) , 36 - size ê°€ ëœë‹¤.
         maxZ = 5.0f - Camera.main.orthographicSize;
 
         if (maxZ < 0)
@@ -86,16 +86,16 @@ public class CamCtrlPC : MonoBehaviour
         //maxZ = Mathf.Clamp(maxZ, 0, mapSizeV / 2);
         //minZ = Mathf.Clamp(minZ, -(mapSizeV / 2), 0);
 
-        if (Input.GetAxis("Mouse ScrollWheel") < 0 && (tarSize < maxSize)) // ¸¶¿ì½º ÈÙÀ» ¾Æ·¡·Î ³»·ÈÀ» ¶§ (Ãà¼Ò [¸Ö¸®º¸±â] )
+        if (Input.GetAxis("Mouse ScrollWheel") < 0 && (tarSize < maxSize)) // ë§ˆìš°ìŠ¤ íœ ì„ ì•„ë˜ë¡œ ë‚´ë ¸ì„ ë•Œ (ì¶•ì†Œ [ë©€ë¦¬ë³´ê¸°] )
         {
             //distance = Mathf.Lerp(distance, distance + zoomSpeed, Time.deltaTime * damping);
             tarSize += zoomSpeed;
             if (tarSize > maxSize)
                 tarSize = maxSize;
-            //transform.position = Vector3.Lerp(transform.position, transform.position, Time.deltaTime * damping); // Ä«¸Ş¶ó ÀÌµ¿ Àû¿ë
+            //transform.position = Vector3.Lerp(transform.position, transform.position, Time.deltaTime * damping); // ì¹´ë©”ë¼ ì´ë™ ì ìš©
         }
 
-        if (Input.GetAxis("Mouse ScrollWheel") > 0 && (tarSize > minSize)) // ¸¶¿ì½º ÈÙÀ» À§·Î ¿Ã·ÈÀ» ¶§ (È®´ë [°¡±îÀÌº¸±â] )
+        if (Input.GetAxis("Mouse ScrollWheel") > 0 && (tarSize > minSize)) // ë§ˆìš°ìŠ¤ íœ ì„ ìœ„ë¡œ ì˜¬ë ¸ì„ ë•Œ (í™•ëŒ€ [ê°€ê¹Œì´ë³´ê¸°] )
         {
             //distance = Mathf.Lerp(distance, distance - zoomSpeed, Time.deltaTime * damping);
             tarSize -= zoomSpeed;
@@ -103,19 +103,19 @@ public class CamCtrlPC : MonoBehaviour
                 tarSize = minSize;
         }
         // && Mathf.Approximately(curSize,maxSize) == false
-        if (Input.GetMouseButton(0))  // ¸¶¿ì½º ÈÙÀ» Å¬¸¯ÇßÀ» °æ¿ì Ä«¸Ş¶ó ÀÌµ¿ °¡´É
+        if (Input.GetMouseButton(0))  // ë§ˆìš°ìŠ¤ íœ ì„ í´ë¦­í–ˆì„ ê²½ìš° ì¹´ë©”ë¼ ì´ë™ ê°€ëŠ¥
         {
             moveHorizontal -= Input.GetAxis("Mouse X") * camSpeed;
             moveVertical   -= Input.GetAxis("Mouse Y") * camSpeed;
         }
 
-        LimitPosition(); // Ä«¸Ş¶ó ÀÌµ¿ Á¦ÇÑ
+        LimitPosition(); // ì¹´ë©”ë¼ ì´ë™ ì œí•œ
         tarPos = new Vector3(moveHorizontal, moveVertical, -10.0f);
-        Camera.main.transform.position           = Vector3.Lerp(Camera.main.transform.position, tarPos, Time.deltaTime * damping); // Ä«¸Ş¶ó ÀÌµ¿ Àû¿ë
-        Camera.main.orthographicSize = Mathf.Lerp(curSize, tarSize, Time.deltaTime * damping); // Ä«¸Ş¶ó Ãà¼Ò/È®´ë Àû¿ë
+        Camera.main.transform.position           = Vector3.Lerp(Camera.main.transform.position, tarPos, Time.deltaTime * damping); // ì¹´ë©”ë¼ ì´ë™ ì ìš©
+        Camera.main.orthographicSize = Mathf.Lerp(curSize, tarSize, Time.deltaTime * damping); // ì¹´ë©”ë¼ ì¶•ì†Œ/í™•ëŒ€ ì ìš©
     }
 
-    void LimitPosition() // Ä«¸Ş¶ó ÀÌµ¿ Á¦ÇÑ ÇÔ¼ö
+    void LimitPosition() // ì¹´ë©”ë¼ ì´ë™ ì œí•œ í•¨ìˆ˜
     {
         moveHorizontal = Mathf.Clamp(moveHorizontal, minX, maxX);
         moveVertical = Mathf.Clamp(moveVertical, minZ, maxZ);
