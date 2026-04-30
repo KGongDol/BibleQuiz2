@@ -1813,6 +1813,7 @@ public class GlobalValue : MonoBehaviour
     public IEnumerator GetAchievementData()
     {
         WWWForm form = new WWWForm();
+        form.AddField("lang", LanguageManager.GetLanguageCode());
 
         UnityWebRequest www = UnityWebRequest.Post(GetAchievementDataUrl, form);
 

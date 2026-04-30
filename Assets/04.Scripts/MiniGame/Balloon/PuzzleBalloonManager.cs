@@ -641,15 +641,19 @@ public class PuzzleBalloonManager : MonoBehaviour
     }
     void PuzzleInit()
     {
-        puzzleQuizPanel.SetActive(false);
-        guidePanel.SetActive(true);
-        timerText.gameObject.SetActive(true);
+        if (puzzleQuizPanel != null) puzzleQuizPanel.SetActive(false);
+        if (guidePanel != null) guidePanel.SetActive(true);
+        if (timerText != null) timerText.gameObject.SetActive(true);
         timer = 4;
         quizState = QuizState.Ready;
+        correctCount = 0;
         earnScore = 0;
         earnHeart = 0;
-        earnScore = 0;
+        earnTalent = 0;
         earnExp = 0;
+        curQuizIndex = -1;
+        nextQuiz = false;
+        answerBalloon.Clear();
         puzzleTimer = puzzleOriginTimer;
     }
     void PuzzleStartTimer()
@@ -657,7 +661,7 @@ public class PuzzleBalloonManager : MonoBehaviour
         if (timer > 0f)
         {
             timer -= Time.deltaTime;
-            if(timerText.text != ((int)timer).ToString())
+            if (timerText != null && timerText.text != ((int)timer).ToString())
             {
                 SoundManager.instance.PlaySFXSound(SFX.timerChallenge);
                 timerText.text = ((int)timer).ToString();
@@ -668,13 +672,16 @@ public class PuzzleBalloonManager : MonoBehaviour
             // 아직 시작하지 않은 상태라면...
             if(quizState == QuizState.Ready)
             {
+                // 재진입 방지: 예외가 나더라도 이 블록이 매 프레임 반복되지 않도록 먼저 상태 변경
+                quizState = QuizState.Playing;
+
+                if (timerText == null)
+                    Debug.LogError("[PuzzleBalloonManager] timerText is null! Inspector 연결 확인 필요.");
+
                 SoundManager.instance.PlaySFXSound(SFX.challengeStart);
-                // 타이머 텍스트 끄기
-                timerText.gameObject.SetActive(false);
-                // 가이드 텍스트 끄기
-                guidePanel.SetActive(false);
-                // 퀴즈 칠판 켜기
-                puzzleQuizPanel.SetActive(true);
+                if (timerText != null) timerText.gameObject.SetActive(false);
+                if (guidePanel != null) guidePanel.SetActive(false);
+                if (puzzleQuizPanel != null) puzzleQuizPanel.SetActive(true);
                 // 퀴즈 시작하기
                 StartQuiz();
 

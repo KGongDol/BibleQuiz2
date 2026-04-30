@@ -73,6 +73,10 @@ mono_crash.*
 *.unitypackage.meta
 *.app
 
+# Unity iOS/Android build output folders
+/IOS/
+/Android/
+
 # Crashlytics generated file
 crashlytics-build.properties
 
